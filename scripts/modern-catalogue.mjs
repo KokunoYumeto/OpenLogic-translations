@@ -38,6 +38,8 @@ export function verifyReleaseManifest(manifest, release, row, tagCommit) {
   if(release.draft||release.prerelease)throw Error('Manifest belongs to an unpublished release');
   if(manifest.schema_version!==1 || manifest.edition!==row.locale || manifest.tag!==release.tag_name || manifest.commit!==tagCommit || !commit(tagCommit))throw Error('Release identity does not match public tag');
   if(!text(manifest.product_group) || !object(manifest.pins) || !manifest.pins.olp || !commit(manifest.pins.olp.commit))throw Error('Incomplete product group or source pins');
+  if(!object(manifest.unit_ledger)||!/^(?!\/)(?!.*\.\.)(?!.*[\\:]).+$/.test(manifest.unit_ledger.path||'')||!sha(manifest.unit_ledger.sha256))throw Error('Exact unit ledger identity required');
+  if(!['pdflatex','xelatex','lualatex','none'].includes(manifest.engine)||!object(manifest.tool_versions)||!Object.keys(manifest.tool_versions).length||Object.values(manifest.tool_versions).some(v=>!text(v)))throw Error('Recorded engine and tool versions required');
   for(const key of ['source_units','reader_units'])if(!Number.isSafeInteger(manifest[key])||manifest[key]<0)throw Error('Invalid release coverage');
   if(!text(manifest.attribution)||!text(manifest.license))throw Error('Release authorship and rights required');
   if(!Array.isArray(manifest.assets)||!manifest.assets.length||new Set(manifest.assets.map(a=>a.name)).size!==manifest.assets.length)throw Error('Missing or duplicate manifest assets');
@@ -84,7 +86,13 @@ export async function inspectModernSource(row, {api,bytes,parseToml}) {
     const a=candidates[0],data=await bytes(a.browser_download_url,{maxBytes:2*1024*1024});
     if(data.length!==a.size||a.digest!=='sha256:'+hash(data))throw Error('Release manifest download differs from API');
     const tag=await api(`repos/${repository}/commits/${encodeURIComponent(release.tag_name)}`);
-    manifests.push({...verifyReleaseManifest(parse(data),release,row,tag.sha),date:release.published_at,url:release.html_url,sha256:hash(data)});
+    const verified=verifyReleaseManifest(parse(data),release,row,tag.sha);
+    const ledger=verified.manifest.unit_ledger;
+    let ledgerFile=await api(`repos/${repository}/contents/${ledger.path.split('/').map(encodeURIComponent).join('/')}?ref=${tag.sha}`);
+    if(ledgerFile.size>8*1024*1024)throw Error('Unit ledger exceeds metadata limit');
+    if(ledgerFile.encoding==='none' && /^[a-f0-9]{40}$/.test(ledgerFile.sha||''))ledgerFile=await api(`repos/${repository}/git/blobs/${ledgerFile.sha}`);
+    if(ledgerFile.encoding!=='base64'||ledgerFile.size>8*1024*1024||typeof ledgerFile.content!=='string'||hash(Buffer.from(ledgerFile.content,'base64'))!==ledger.sha256)throw Error('Unit ledger bytes differ from release manifest');
+    manifests.push({...verified,date:release.published_at,url:release.html_url,sha256:hash(data)});
   }
   const required=[input.edition.release_tag,input.textbook?.selection?.release_tag].filter(Boolean);
   const absent=required.filter(tag=>!manifests.some(r=>r.manifest.tag===tag));

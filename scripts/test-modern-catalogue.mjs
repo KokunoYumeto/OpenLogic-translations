@@ -11,9 +11,10 @@ function fixture() {
   const contract={locale:'test',repository:row.repository,language_tag:'en',script:'Latn',public:{title:'Title',description:'Scope',limitations:['Review incomplete'],attribution:'Actual model and effort',license:'CC BY 4.0',catalogue:{path:'publication/catalogue.json',sha256:hash(raw)}}};
   const tagCommit='a'.repeat(40);
   const assets=[{name:'reader.pdf',format:'PDF',bytes:123,sha256:'b'.repeat(64),url:row.repository+'/releases/download/v1/reader.pdf'}];
-  const manifest={schema_version:1,edition:'test',product_group:'complete',tag:'v1',commit:tagCommit,pins:{olp:{repository:'https://github.com/OpenLogicProject/OpenLogic',commit:'c'.repeat(40)}},source_units:26,reader_units:7,assets,gates:[{id:'coverage',status:'not-run',scope:'Reader'}],attribution:'Actual model and effort',license:'CC BY 4.0'};
+  const ledgerBytes=Buffer.from('fixture unit ledger');
+  const manifest={schema_version:1,edition:'test',product_group:'complete',tag:'v1',commit:tagCommit,pins:{olp:{repository:'https://github.com/OpenLogicProject/OpenLogic',commit:'c'.repeat(40)}},unit_ledger:{path:'units.jsonl',sha256:hash(ledgerBytes)},engine:'xelatex',tool_versions:{xelatex:'fixture version'},source_units:26,reader_units:7,assets,gates:[{id:'coverage',status:'not-run',scope:'Reader'}],attribution:'Actual model and effort',license:'CC BY 4.0'};
   const release={tag_name:'v1',published_at:'2026-11-14T00:00:00Z',html_url:row.repository+'/releases/tag/v1',draft:false,prerelease:false,assets:assets.map(a=>({name:a.name,size:a.bytes,digest:'sha256:'+a.sha256,browser_download_url:a.url}))};
-  return {row,input,raw,contract,tagCommit,manifest,release};
+  return {row,input,raw,contract,tagCommit,manifest,release,ledgerBytes};
 }
 test('modern record preserves historical DOI, distinct source/reader counts and qualifiers',()=>{
   const f=fixture(),r=bindModernRecord(f.row,f.contract,f.raw);
@@ -35,7 +36,7 @@ test('modern public record rejects private chat and machine locators without pri
 });
 test('release binding requires exact tag, edition, bytes, hashes and asset links',()=>{
   const f=fixture();assert.equal(verifyReleaseManifest(f.manifest,f.release,f.row,f.tagCommit).all_gates_pass,false);
-  for(const change of [{tag:'v2'},{edition:'other'},{commit:'d'.repeat(40)},{source_units:-1},{gates:[]},{gates:[...f.manifest.gates,...f.manifest.gates]}])assert.throws(()=>verifyReleaseManifest({...f.manifest,...change},f.release,f.row,f.tagCommit));
+  for(const change of [{tag:'v2'},{edition:'other'},{commit:'d'.repeat(40)},{source_units:-1},{gates:[]},{gates:[...f.manifest.gates,...f.manifest.gates]},{unit_ledger:undefined},{engine:undefined},{tool_versions:{}}])assert.throws(()=>verifyReleaseManifest({...f.manifest,...change},f.release,f.row,f.tagCommit));
   for(const change of [{size:124},{digest:'sha256:'+'d'.repeat(64)},{browser_download_url:'https://example.invalid/wrong'}])assert.throws(()=>verifyReleaseManifest(f.manifest,{...f.release,assets:[{...f.release.assets[0],...change}]},f.row,f.tagCommit),/asset differs/);
 });
 test('failed or unperformed gates are retained and never become a passed release',()=>{
@@ -65,7 +66,7 @@ test('complete source replay verifies contract, metadata and actual release mani
     requests.push(path);
     if(path.includes('/commits/'))return {sha:f.tagCommit};
     if(path.includes('/contents/')) {
-      const raw=path.includes('olp-edition.toml')?Buffer.from('fixture contract'):f.raw;
+      const raw=path.includes('olp-edition.toml')?Buffer.from('fixture contract'):path.includes('units.jsonl')?f.ledgerBytes:f.raw;
       return {encoding:'base64',size:raw.length,content:raw.toString('base64')};
     }
     return [f.release];

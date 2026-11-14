@@ -42,7 +42,7 @@ export function assembleLegacyCatalogue(registry, metadata, inputs) {
   const editions=[], promotions={}, textbooks=[], witnesses=[];
   for(const row of registry.editions) {
     const input=inputs.get(row.id);
-    if(!input || input.schema!=='openlogic.legacy-edition-input.v1')throw Error('Missing legacy source: '+row.id);
+    if(!input || !['openlogic.legacy-edition-input.v1','openlogic.edition-catalogue.v1'].includes(input.schema))throw Error('Missing edition source: '+row.id);
     const edition=input.edition;
     if(edition.id!==row.id || (edition.repository||'')!==row.repository)throw Error('Edition identity differs from registry: '+row.id);
     if(!['accepted-only','latest'].includes(input.release_discovery))throw Error('Explicit release discovery policy required: '+row.id);
@@ -53,7 +53,7 @@ export function assembleLegacyCatalogue(registry, metadata, inputs) {
       textbooks.push({...structuredClone(t),repository:row.repository});
     }
     editions.push(structuredClone(edition));
-    witnesses.push({id:row.id,kind:'legacy',releaseDiscovery:input.release_discovery});
+    witnesses.push({id:row.id,kind:input.schema==='openlogic.edition-catalogue.v1'?'modern':'legacy',releaseDiscovery:input.release_discovery});
   }
   textbooks.sort((a,b)=>a.order-b.order);
   if(new Set(textbooks.map(t=>t.id)).size!==textbooks.length || new Set(textbooks.map(t=>t.order)).size!==textbooks.length)throw Error('Ambiguous textbook identity/order');
@@ -63,17 +63,26 @@ export function assembleLegacyCatalogue(registry, metadata, inputs) {
     textbooks,witnesses};
 }
 
-export async function loadCatalogueSources(root) {
+export async function loadCatalogueSources(root, {readModern}={}) {
   const registryText=await readFile(resolve(root,'registry.toml'),'utf8');
   const registry=validateRegistry(await parseToml(registryText));
   const metadataText=await readFile(resolve(root,'catalogue/catalogue-metadata.json'),'utf8');
   const names=(await readdir(resolve(root,'catalogue/legacy'))).filter(n=>n.endsWith('.json')).sort();
   const expected=registry.editions.map(r=>r.id+'.json').sort();
-  if(JSON.stringify(names)!==JSON.stringify(expected))throw Error('Legacy input files differ from registry');
-  const inputs=new Map(), sourceFiles=[{path:'registry.toml',sha256:digest(registryText)},{path:'catalogue/catalogue-metadata.json',sha256:digest(metadataText)}];
+  if(names.some(name=>!expected.includes(name)))throw Error('Legacy input files differ from registry');
+  const inputs=new Map(), migrations=[], sourceFiles=[{path:'registry.toml',sha256:digest(registryText)},{path:'catalogue/catalogue-metadata.json',sha256:digest(metadataText)}];
   for(const row of registry.editions) {
+    const modern=readModern?await readModern(row):null;
+    if(modern) migrations.push(modern);
+    if(modern?.kind==='modern') {
+      if(names.includes(row.id+'.json'))throw Error('Both modern and legacy sources present; reconcile before removing legacy: '+row.id);
+      inputs.set(row.id,modern.input);
+      sourceFiles.push({url:modern.contract_url,sha256:modern.contract_sha256,commit:modern.commit,catalogue_sha256:modern.catalogue_sha256});
+      continue;
+    }
+    if(!names.includes(row.id+'.json'))throw Error('No usable source for edition: '+row.id);
     const name='catalogue/legacy/'+row.id+'.json';const text=await readFile(resolve(root,name),'utf8');
     inputs.set(row.id,parse(text));sourceFiles.push({path:name,sha256:digest(text)});
   }
-  return {...assembleLegacyCatalogue(registry,parse(metadataText),inputs),registry,sourceFiles};
+  return {...assembleLegacyCatalogue(registry,parse(metadataText),inputs),registry,sourceFiles,migrations};
 }

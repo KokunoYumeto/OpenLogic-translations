@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, writeFile, rm, unlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname, basename } from 'node:path';
-import { parseToml, validateRegistry, assembleLegacyCatalogue } from './catalogue-sources.mjs';
+import { parseToml, validateRegistry, assembleLegacyCatalogue, loadCatalogueSources } from './catalogue-sources.mjs';
 import { editionTable, fillTemplate } from './catalogue-render.mjs';
 import { output } from './generate-catalogue.mjs';
 
@@ -62,6 +62,27 @@ test('templates reject forgotten and misspelled slots',()=>{
   assert.equal(fillTemplate('a {{editions}} b',{editions:'ok'}),'a ok b');
   assert.throws(()=>fillTemplate('{{typo}}',{editions:'ok'}),/Unknown/);
   assert.throws(()=>fillTemplate('no slot',{editions:'ok'}),/Missing/);
+});
+test('legacy and modern inputs form an exact partition; incomplete metadata never erases accepted work',async()=>{
+  const root=await mkdtemp(join(tmpdir(),'olp-catalogue-test-'));
+  try {
+    const f=fixture();await mkdir(join(root,'catalogue/legacy'),{recursive:true});
+    await writeFile(join(root,'registry.toml'),'schema_version = 1\n[[editions]]\nid = "openlogic-a"\nrepository = "https://github.com/example/a"\nlocale = "aa"\n');
+    await writeFile(join(root,'catalogue/catalogue-metadata.json'),JSON.stringify(f.metadata));
+    const legacy=join(root,'catalogue/legacy/openlogic-a.json');
+    await writeFile(legacy,JSON.stringify(f.inputs.get('openlogic-a')));
+    const retained=await loadCatalogueSources(root,{readModern:async()=>({id:'openlogic-a',kind:'incomplete',missing:['release.json']})});
+    assert.deepEqual(retained.catalogue.editions,[f.edition]);assert.equal(retained.witnesses[0].kind,'legacy');
+    const modern={kind:'modern',id:'openlogic-a',input:{...f.inputs.get('openlogic-a'),schema:'openlogic.edition-catalogue.v1'}};
+    await assert.rejects(loadCatalogueSources(root,{readModern:async()=>modern}),/Both modern and legacy/);
+    await unlink(legacy);
+    const migrated=await loadCatalogueSources(root,{readModern:async()=>modern});
+    assert.equal(migrated.witnesses[0].kind,'modern');assert.deepEqual(migrated.catalogue.editions,[f.edition]);
+    await assert.rejects(loadCatalogueSources(root,{readModern:async()=>({kind:'incomplete'})}),/No usable source/);
+  } finally {
+    assert.equal(dirname(resolve(root)),resolve(tmpdir()));assert.ok(basename(root).startsWith('olp-catalogue-test-'));
+    await rm(root,{recursive:true,force:true});
+  }
 });
 test('one-character drift in every generated output is detected without writing in check mode',async()=>{
   const root=await mkdtemp(join(tmpdir(),'olp-catalogue-test-'));

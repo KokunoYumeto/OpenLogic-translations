@@ -5,8 +5,9 @@ import { promisify } from 'node:util';
 import { resolve, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { loadCatalogueSources } from './catalogue-sources.mjs';
+import { loadCatalogueSources, parseToml } from './catalogue-sources.mjs';
 import { editionTable, fillTemplate } from './catalogue-render.mjs';
+import { inspectModernSource } from './modern-catalogue.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const exec = promisify(execFile);
@@ -17,24 +18,35 @@ const hash = data => createHash('sha256').update(data).digest('hex');
 const escape = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const requestCache = new Map();
 
-async function api(path) {
+export async function api(path, {optional=false}={}) {
   if (!/^repos\/[\w.-]+\/[\w.-]+\//.test(path)) throw Error('Unsupported GitHub API path');
-  if (!requestCache.has(path)) requestCache.set(path, (async () => {
+  const key=path+(optional?'#optional':'');
+  if (!requestCache.has(key)) requestCache.set(key, (async () => {
     // gh reads its credential store; neither credentials nor response headers are printed.
     try { return parse((await exec('gh', ['api', path], { maxBuffer: 32 * 1024 * 1024 })).stdout); }
     catch {
       const response = await fetch('https://api.github.com/' + path, { signal: AbortSignal.timeout(60000) });
+      if(response.status===404 && optional)return null;
       if (!response.ok) throw Error(`GitHub API ${response.status}: ${path}`);
       return response.json();
     }
   })());
-  return requestCache.get(path);
+  return requestCache.get(key);
 }
 
-async function bytes(url) {
+export async function bytes(url,{maxBytes=256*1024*1024}={}) {
   const response = await fetch(url, { signal: AbortSignal.timeout(60000) });
   if (!response.ok) throw Error(`Download ${response.status}: ${url}`);
-  return Buffer.from(await response.arrayBuffer());
+  const chunks=[];let size=0;
+  for await(const chunk of response.body) {
+    size+=chunk.length;if(size>maxBytes)throw Error('Download exceeds byte limit');
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks);
+}
+
+async function loadSources() {
+  return loadCatalogueSources(root,{readModern:row=>inspectModernSource(row,{api,bytes,parseToml})});
 }
 
 function block(text, name, content, before) {
@@ -170,7 +182,7 @@ function bookLinks(t, html=false) {
 }
 
 async function textbooks(check, {sources,base={},collect=false}={}) {
-  sources??=await loadCatalogueSources(root);
+  sources??=await loadSources();
   const page=async name=>base[name]??await read(name);
   const selection=sources.textbookSelection;
   const records=[];
@@ -205,7 +217,7 @@ function releaseFact(release) {
 }
 
 async function releases(check, {sources,base={},collect=false}={}) {
-  sources??=await loadCatalogueSources(root);
+  sources??=await loadSources();
   const page=async name=>base[name]??await read(name);
   const catalogue=sources.catalogue;
   const policy=sources.policy;
@@ -293,7 +305,7 @@ export async function main(args=process.argv.slice(2)) {
   const [command,...options]=args;
   if (options.some(x=>x!=='--check')) throw Error('Only --check is supported');
   if(command==='all') {
-    const sources=await loadCatalogueSources(root);
+    const sources=await loadSources();
     const base={'README.md':fillTemplate(await read('templates/README.md'),{editions:editionTable(sources.catalogue)})};
     for(const name of ['index.html','index.ps.html'])base[name]=await read('templates/'+name);
     const generated=await releases(false,{sources,base,collect:true});
@@ -302,16 +314,24 @@ export async function main(args=process.argv.slice(2)) {
     generated['catalogue/textbook-selection.json']=json(sources.textbookSelection);
     const changed=await output(generated,options.includes('--check'));
     console.log(`all: ${sources.registry.editions.length} entries; ${Object.keys(generated).length} generated files; ${changed.length} changed`);
+    const pending=sources.migrations.filter(m=>m.kind==='incomplete');
+    if(pending.length)console.log(`migration incomplete: ${pending.length} edition contracts; accepted legacy records retained`);
   }
   else if(command==='textbooks')await textbooks(options.includes('--check'));
   else if(command==='releases')await releases(options.includes('--check'));
   else if(command==='urls')await urls();
+  else if(command==='migration') {
+    const result=await loadSources();
+    const rows=result.migrations.map(({id,kind,commit,reason,missing,contract_sha256,catalogue_sha256})=>({id,kind,commit,reason,missing,contract_sha256,catalogue_sha256}));
+    console.log(json({schema:'openlogic.metadata-migration.v1',editions:rows}));
+    if(options.includes('--check') && rows.some(row=>row.kind==='incomplete'))throw Error('Edition metadata migration is incomplete');
+  }
   else if(command==='inputs') {
     const sources=await loadCatalogueSources(root);
     await output({'catalogue/release-selection.json':json(sources.policy),'catalogue/textbook-selection.json':json(sources.textbookSelection)},options.includes('--check'));
     console.log(`inputs: ${sources.registry.editions.length} edition records; source partition verified`);
   }
-  else throw Error('Use all, inputs, textbooks, releases or urls, optionally with --check');
+  else throw Error('Use all, migration, inputs, textbooks, releases or urls, optionally with --check');
 }
 if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   main().catch(error=>{console.error(error.message);process.exitCode=1;});

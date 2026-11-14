@@ -34,4 +34,7 @@ jobs:
       - run: node scripts/generate-catalogue.mjs all --check
         env:
           GH_TOKEN: ${{ github.token }}
+      - run: node scripts/generate-catalogue.mjs migration --check
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: npm run check

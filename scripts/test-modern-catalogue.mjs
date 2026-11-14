@@ -18,7 +18,9 @@ function fixture() {
 test('modern record preserves historical DOI, distinct source/reader counts and qualifiers',()=>{
   const f=fixture(),r=bindModernRecord(f.row,f.contract,f.raw);
   assert.equal(r.edition.version_doi,'10.1234/retained');assert.equal(r.edition.source_units_translated,26);assert.equal(r.edition.standalone_reader_units,7);
-  assert.deepEqual(r,f.input);r.edition.name='Changed';assert.equal(f.input.edition.name,'Test');
+  const preserved=structuredClone(r);delete preserved.edition.public_metadata;
+  assert.deepEqual(preserved,f.input);assert.equal(r.edition.public_metadata.attribution,f.contract.public.attribution);
+  r.edition.name='Changed';assert.equal(f.input.edition.name,'Test');
 });
 test('modern record rejects changed bytes and cross-language/repository substitution',()=>{
   const f=fixture();assert.throws(()=>bindModernRecord(f.row,f.contract,Buffer.concat([f.raw,Buffer.from(' ')])),/bytes differ/);

@@ -29,7 +29,9 @@ export function bindModernRecord(row, contract, raw) {
   if(!Array.isArray(contract.public.limitations)||contract.public.limitations.some(x=>!text(x)))throw Error('Explicit public limitations required');
   if(!['accepted-only','latest'].includes(input.release_discovery))throw Error('Explicit release discovery policy required');
   checkPublicRecord(input);
-  return structuredClone(input);
+  const result=structuredClone(input);
+  result.edition.public_metadata=Object.fromEntries(['title','description','limitations','attribution','license'].map(key=>[key,structuredClone(contract.public[key])]));
+  return result;
 }
 
 export function verifyReleaseManifest(manifest, release, row, tagCommit) {

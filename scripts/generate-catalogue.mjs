@@ -18,13 +18,25 @@ const hash = data => createHash('sha256').update(data).digest('hex');
 const escape = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const requestCache = new Map();
 
+export function gitHubFailureStatus(error) {
+  let status;
+  try {status=Number(parse(error.stdout).status);} catch {}
+  if(!Number.isInteger(status)||status<400||status>599)status=Number(String(error.stderr||'').match(/\(HTTP (\d{3})\)/)?.[1]);
+  return Number.isInteger(status)&&status>=400&&status<=599?status:null;
+}
+
 export async function api(path, {optional=false}={}) {
   if (!/^repos\/[\w.-]+\/[\w.-]+\//.test(path)) throw Error('Unsupported GitHub API path');
   const key=path+(optional?'#optional':'');
   if (!requestCache.has(key)) requestCache.set(key, (async () => {
     // gh reads its credential store; neither credentials nor response headers are printed.
     try { return parse((await exec('gh', ['api', path], { maxBuffer: 32 * 1024 * 1024 })).stdout); }
-    catch {
+    catch (error) {
+      const status=gitHubFailureStatus(error);
+      if(status===404&&optional)return null;
+      // A known HTTP result is authoritative. Do not retry permissions, missing
+      // files or quota errors through a second anonymous identity.
+      if(status!==null)throw Error(`GitHub API ${status}: ${path}`);
       const response = await fetch('https://api.github.com/' + path, { signal: AbortSignal.timeout(60000) });
       if(response.status===404 && optional)return null;
       if (!response.ok) throw Error(`GitHub API ${response.status}: ${path}`);

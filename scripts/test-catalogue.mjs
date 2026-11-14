@@ -1,8 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { selectRelease, textbookReleaseAssets } from './generate-catalogue.mjs';
+import { selectRelease, textbookReleaseAssets, gitHubFailureStatus } from './generate-catalogue.mjs';
 
 const release=(tag,date='2026-11-13T00:00:00Z',extra={})=>({tag_name:tag,published_at:date,draft:false,prerelease:false,...extra});
+test('authenticated HTTP failures are distinguished from an unavailable gh executable',()=>{
+  assert.equal(gitHubFailureStatus({stdout:'{"status":"404","message":"Not Found"}'}),404);
+  assert.equal(gitHubFailureStatus({stderr:'gh: Forbidden (HTTP 403)'}),403);
+  assert.equal(gitHubFailureStatus({stderr:'gh: Unauthorized (HTTP 401)'}),401);
+  assert.equal(gitHubFailureStatus({code:'ENOENT'}),null);
+  assert.equal(gitHubFailureStatus({stdout:'not JSON',stderr:'connection reset'}),null);
+});
 test('English preservation cannot become the accessibility product',()=>{
   const old=release('frozen','2026-09-05T00:00:00Z');
   const result=selectRelease({id:'openlogic-en-frozen-722',release_tag:'frozen'},[release('accessible'),old]);

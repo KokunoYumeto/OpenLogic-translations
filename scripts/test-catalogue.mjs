@@ -21,7 +21,7 @@ test('Inter-Farsi cannot inherit an Iranian Persian reader release',()=>{
 });
 test('Later ordinary releases are discoverable without overwriting accepted coverage',()=>{
   const earlier=release('v1','2026-09-01T00:00:00Z');const later=release('v2');
-  const result=selectRelease({id:'openlogic-fr',release_tag:'v1'},[earlier,later,release('draft',undefined,{draft:true})]);
+  const result=selectRelease({id:'openlogic-fr',release_tag:'v1'},[earlier,later,release('draft',undefined,{draft:true})],{discovery:'latest'});
   assert.equal(result.accepted,earlier);assert.equal(result.available,later);
 });
 test('Missing accepted release stays absent rather than silently falling back',()=>{
@@ -31,7 +31,7 @@ test('Missing accepted release stays absent rather than silently falling back',(
 test('A textbook release cannot replace the full OpenLogic edition',()=>{
   const complete=release('complete-v1.4','2026-11-13T00:00:00Z');
   const textbook=release('slc-2026-11-14','2026-11-14T00:00:00Z');
-  const result=selectRelease({id:'openlogic-mr-deva-in',release_tag:'complete-v1.4'},[textbook,complete]);
+  const result=selectRelease({id:'openlogic-mr-deva-in',release_tag:'complete-v1.4'},[textbook,complete],{discovery:'latest'});
   assert.equal(result.accepted,complete);assert.equal(result.available,complete);
 });
 

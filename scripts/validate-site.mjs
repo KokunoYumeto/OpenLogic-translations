@@ -769,14 +769,18 @@ check(script.includes("evidence.public_reader_delivery || evidence.local_reader_
 // Keep the secondary README entry points consistent with the live catalogue.
 const currentReadme = await read("README.md");
 const pnbReadmeRow = currentReadme.split("\n").find(line => line.startsWith("| Punjabi (Pakistan, Shahmukhi) |"));
-check(pnbReadmeRow?.includes(`**${punjabi.source_units_translated}/722**`) && pnbReadmeRow.includes(`**${punjabi.standalone_reader_units}-unit**`), "Punjabi README must distinguish the current rechecked source from the released reader");
+check(pnbReadmeRow?.includes(`| ${punjabi.source_units_translated} | ${punjabi.standalone_reader_units} |`), "Punjabi README must distinguish the current rechecked source from the released reader");
 check(pnbReadmeRow?.includes(punjabi.release) && pnbReadmeRow.includes(punjabi.public_source_checkpoint_commit), "Punjabi README must link current release and public source checkpoint");
-check(currentReadme.includes("The historical [Punjabi 70-unit replay]") && !currentReadme.includes("The current [Punjabi 70-unit replay]"), "Superseded Punjabi structural evidence must not be presented as current linguistic acceptance");
+check(!currentReadme.includes("The current [Punjabi 70-unit replay]") && pnbReadmeRow?.includes(`| ${punjabi.source_units_translated} |`), "Superseded Punjabi structural evidence must not replace current accepted source coverage");
 const guReadmeRow = currentReadme.split("\n").find(line => line.startsWith("| ગુજરાતી |"));
 const currentGu = catalogue.editions.find(item => item.id === "openlogic-gu-gujr-in");
-check(guReadmeRow?.includes(`${currentGu.standalone_reader_units}/722`), "Gujarati README must use the current reader scope");
+check(guReadmeRow?.includes(`| ${currentGu.source_units_translated} | ${currentGu.standalone_reader_units} |`), "Gujarati README must use the current reader scope");
 check(currentGu.ordered_downloads.filter(item => ["PDF", "EPUB"].includes(item.format) || item.role === "complete-cumulative-full-text").every(item => guReadmeRow?.includes(item.url)), "Gujarati README must use the published current reader/direct-source links");
-check(currentReadme.includes("Bengali, Telugu and Marathi now have complete 722-unit EPUBs.") && !currentReadme.includes("Javanese, Marathi, Pashto and Punjabi"), "EPUB summary must not call the full Marathi reader partial");
+for (const edition of catalogue.editions) {
+  const row=currentReadme.split('\n').find(line=>line.startsWith(`| ${edition.name} |`));
+  const n=value=>Number.isSafeInteger(value)&&value>=0?String(value):'—';
+  check(row?.includes(`| ${n(edition.source_units_translated)} | ${n(edition.standalone_reader_units)} | ${n(edition.epub_reader_units)} |`), edition.id+": README source, reader and EPUB scope must equal the catalogue, with missing counts explicitly unknown");
+}
 check(currentReadme.includes("https://kokunoyumeto.github.io/OpenLogic-te-Telu-IN/review/") && !currentReadme.includes("పూర్తి నిర్ణయాల తెలుగు సమీక్షా వివరణలు ఇంకా సిద్ధమవుతున్నాయి") && !currentReadme.includes("రెండు నమ్మకస్థాయి అసంగతతల సవరణ ఇంకా అవసరం"), "Telugu README must link the completed native review and retire resolved findings");
 check(ps500.status.includes(`partial-source-${ps500.source_units_translated}/722`), "Pashto source status tag must agree with its verified count");
 const currentFormats = JSON.parse(await read("evidence/CURRENT_JV_GU_FORMATS_20261113.json"));

@@ -174,6 +174,8 @@ The Marathi textbook uses 176 imported units. The complete collection covers 722
 
 Legacy editions with missing pins, resource indexes or product profiles need those inputs before they can complete an unattended release.
 
+The catalogue check runs daily at 06:17 UTC and on demand. It regenerates the catalogue from the editions' current releases, runs every check, and commits the refresh when something changed; on pushes it only checks. An edition on the edition contract (`olp-edition.toml` and `publication/catalogue.json` in its repository) is listed from its own release metadata. A legacy edition keeps its record in `catalogue/legacy/`; to list a newer release, set the record's `release`, unit counts and limitations, put the verified assets in its `release_selection` (see the French record), add the anonymous readback to `evidence/`, and regenerate.
+
 ## Daily notification
 
 The hub checks upstream master at 05:41 UTC daily. A new commit range produces an issue here with the changed files and the editions' individual source comparisons. Closing the issue retains its marker and prevents a repeat for the same revision. On a workstation with the GitHub CLI, preview the next notice with `python maintain.py watch --out ../olp-advisory`. The scheduled workflow supplies its own hub-scoped token.

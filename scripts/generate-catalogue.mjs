@@ -282,7 +282,7 @@ async function releases(check, {sources,base={},collect=false}={}) {
       edition.readers=current.filter(a=>['PDF','EPUB','HTML'].includes(a.format));
       edition.source_archive=current.find(a=>a.format==='ZIP');
       edition.direct_cumulative_source=current.find(a=>a.format==='TEX');
-      edition.epub_reader_units=722;
+      edition.epub_reader_units=current.find(a=>a.format==='EPUB')?.source_units ?? 722;
       edition.status=edition.status.filter(s=>s!=='full-epub-pending');
       edition.epub_coverage_note=promotion.epub_coverage_note;
       if (promotion.remove_limitation) edition.limitations=edition.limitations.filter(t=>t!==promotion.remove_limitation);

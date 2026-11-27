@@ -1,4 +1,6 @@
 name: Catalogue check
+# Pushes are checked only. The daily and manual runs also refresh the generated catalogue from the editions' current
+# releases and commit it when it changed, so that the site never falls behind a published release (27 Nov 2026).
 on:
   schedule:
     - cron: '17 6 * * *'
@@ -14,7 +16,7 @@ on:
       - 'package.json'
       - '.github/workflows/catalogue-check.yml'
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: catalogue-check
   cancel-in-progress: true
@@ -31,6 +33,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Refresh the generated catalogue (daily and manual runs)
+        if: github.event_name != 'push'
+        run: node scripts/generate-catalogue.mjs all
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: node scripts/generate-catalogue.mjs all --check
         env:
           GH_TOKEN: ${{ github.token }}
@@ -38,3 +45,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - run: npm run check
+      - name: Commit the refreshed catalogue (only after every check passed)
+        if: github.event_name != 'push'
+        run: |
+          if [ -n "$(git status --porcelain -- README.md index.html index.ps.html catalogue)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- README.md index.html index.ps.html catalogue
+            git commit -m "Catalogue: refresh from the editions' current releases"
+            git push
+          else
+            echo "The catalogue is current."
+          fi

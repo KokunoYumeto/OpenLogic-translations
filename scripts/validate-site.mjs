@@ -220,9 +220,20 @@ check(french111.files.length === 8 && french111.files.every(file => file.matches
 check(french111.source_package.static_assembly_matches_direct_tex && french111.source_package.complete_embedded_body_count === 111 && french111.source_package.external_body_imports === 0, "French111 requires complete cumulative source");
 check(french111.source_package.frozen_english_files_matched === 722 && french111.source_package.aligned_draft_units === 132 && french111.qa.failures === 0, "French111 requires frozen-source and draft-alignment evidence");
 check(french.metadata_language === "fr" && french.name === "Français" && french.ui_labels?.details === "Contenu et limites", "French card metadata must be in French");
-check(french.source_units_translated === 132 && french.reader_excluded_drafts.length === 21, "French source drafts must remain distinct from loaded reader units");
+const french111Current = french.release_tag === "v0.11.0-first-order-introduction";
+if (french111Current) check(french.source_units_translated === 132 && french.reader_excluded_drafts.length === 21, "French source drafts must remain distinct from loaded reader units");
+if (french.release_tag === "v1.0.0") {
+  // 27 Nov 2026: v1.0.0 (13 Nov) holds all 722 units in its sources; its PDF and EPUB assemble 717.
+  const french100 = JSON.parse(await read("evidence/CURRENT_FR_V100_FORMATS_20261127.json"));
+  check(french100.files.length === 3 && french100.files.every(file => file.anonymous && file.matches), "French v1.0.0 needs three anonymous release-file matches");
+  check(french.source_units_translated === 722 && french.standalone_reader_units === 717, "French v1.0.0: 722 source units, 717 in the reader");
+  check(french.ordered_downloads.map(item => item.format).join(",") === "PDF,EPUB,ZIP", "French v1.0.0: PDF, EPUB, then the source ZIP");
+  check(french.readers.some(item => item.format === "EPUB" && item.source_units === 717), "French v1.0.0: the 717-unit EPUB");
+  for (const item of french.ordered_downloads) check(french100.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes && file.matches), "French v1.0.0: download lacks matching byte evidence");
+  check(french100.files.find(file => file.name === "openlogic-fr.pdf")?.pages === french.readers.find(item => item.format === "PDF")?.pages, "French v1.0.0: PDF page count must match its readback");
+}
 check(frGuDelivery.files.length === 22 && frGuDelivery.files.every(file => file.matches), "French/Gujarati need all22 anonymous release-file checks");
-for (const [id, units] of [["openlogic-fr",111],["openlogic-gu-gujr-in",270]]) {
+for (const [id, units] of [...(french111Current ? [["openlogic-fr",111]] : []),["openlogic-gu-gujr-in",270]]) {
   const edition = id === "openlogic-gu-gujr-in" ? gu270Historical : catalogue.editions.find(item => item.id === id);
   check(edition.source_units_translated === (id === "openlogic-fr" ? 132 : units) && edition.standalone_reader_units === units, `${id}: source/reader scopes must match the verified package`);
   check(edition.ordered_downloads.slice(0,3).map(item => item.format).join(",") === "PDF,TEX,ZIP", `${id}: retain PDF/TeX/source-ZIP link order`);
@@ -231,7 +242,7 @@ for (const [id, units] of [["openlogic-fr",111],["openlogic-gu-gujr-in",270]]) {
   for (const item of edition.ordered_downloads) check(delivery.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes && file.matches), `${id}: download lacks matching byte evidence`);
 }
 check(frGuSources.french.direct_tex_unique_embedded_sources === 51 && frGuSources.french.external_content_imports === 0, "French cumulative LaTeX must contain the51-unit body");
-check(french.direct_cumulative_source.sha256 === french.ordered_downloads[1].sha256, "French direct-source metadata must describe the current release");
+if (french111Current) check(french.direct_cumulative_source.sha256 === french.ordered_downloads[1].sha256, "French direct-source metadata must describe the current release");
 // Preserve the tests of the historically inspected source package at its exact edition.
 const gujaratiCurrent = JSON.parse(await read("evidence/GUJARATI_V101_CATALOGUE.json"));
 check(gujaratiCurrent.source_units_translated === 722 && gujaratiCurrent.standalone_reader_units === 722 && gujaratiCurrent.readers[0].pages === 960, "Gujarati full reader requires722 units and960 pages");

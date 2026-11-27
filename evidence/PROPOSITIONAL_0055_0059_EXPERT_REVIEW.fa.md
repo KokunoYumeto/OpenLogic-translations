@@ -259,15 +259,15 @@
 
 منبع انگلیسی:
 ```latex
-\begin{editorial}
-  This part contains material on classical propositional logic. The
-  first chapter is relatively rudimentary and just lists definitions
-  and results, many proofs are not carried out but are left as
-  exercises. The material on proof systems and the completeness
-  theorem is included from the part on first-order logic, with the
-  ``FOL'' tag set to false. This leaves out everything related to
-  predicates, terms, and quantifiers, and replaces talk of
-  !!{structure}s~$\Struct{M}$ with talk about
+\begin{editorial}
+  This part contains material on classical propositional logic. The
+  first chapter is relatively rudimentary and just lists definitions
+  and results, many proofs are not carried out but are left as
+  exercises. The material on proof systems and the completeness
+  theorem is included from the part on first-order logic, with the
+  ``FOL'' tag set to false. This leaves out everything related to
+  predicates, terms, and quantifiers, and replaces talk of
+  !!{structure}s~$\Struct{M}$ with talk about
   !!{valuation}s~$\pAssign{v}$.
 ```
 
@@ -297,9 +297,9 @@
 
 منبع انگلیسی:
 ```latex
-  It is planned to expand this part to include
-  more detail, and to add further topics and results, such as
-  truth-functional completeness.
+  It is planned to expand this part to include
+  more detail, and to add further topics and results, such as
+  truth-functional completeness.
 \end{editorial}
 ```
 
@@ -383,8 +383,8 @@
 
 منبع انگلیسی:
 ```latex
-\iftag{prfSC}{%
-  \olimport[../first-order-logic/sequent-calculus]{sequent-calculus}
+\iftag{prfSC}{%
+  \olimport[../first-order-logic/sequent-calculus]{sequent-calculus}
 }{}
 ```
 
@@ -407,8 +407,8 @@
 
 منبع انگلیسی:
 ```latex
-\iftag{prfND}{%
-  \olimport[../first-order-logic/natural-deduction]{natural-deduction}
+\iftag{prfND}{%
+  \olimport[../first-order-logic/natural-deduction]{natural-deduction}
 }{}
 ```
 
@@ -431,8 +431,8 @@
 
 منبع انگلیسی:
 ```latex
-\iftag{prfTab}{%
-  \olimport[../first-order-logic/tableaux]{tableaux}
+\iftag{prfTab}{%
+  \olimport[../first-order-logic/tableaux]{tableaux}
 }{}
 ```
 
@@ -455,8 +455,8 @@
 
 منبع انگلیسی:
 ```latex
-\iftag{prfAX}{%
-  \olimport[../first-order-logic/axiomatic-deduction]{axiomatic-deduction}
+\iftag{prfAX}{%
+  \olimport[../first-order-logic/axiomatic-deduction]{axiomatic-deduction}
 }{}
 ```
 
@@ -559,10 +559,10 @@
 
 منبع انگلیسی:
 ```latex
-\begin{editorial}
-  This is a very quick summary of definitions only. It should be
-  expanded to provide a gentle intro to proofs by induction on
-  formulas, with lots more examples.
+\begin{editorial}
+  This is a very quick summary of definitions only. It should be
+  expanded to provide a gentle intro to proofs by induction on
+  formulas, with lots more examples.
 \end{editorial}
 ```
 
@@ -768,28 +768,28 @@
 
 منبع انگلیسی:
 ```latex
-Propositional logic deals with !!{formula}s that are built from
-!!{propositional variable}s using the propositional connectives
-$\lnot$, $\land$, $\lor$, $\lif$, and $\liff$.  Intuitively,
-!!a{propositional variable}~$p$ stands for a sentence or proposition
-that is true or false. Whenever the ``truth value'' of the
-!!{propositional variable} in !!a{formula} is determined, so is the
-truth value of any !!{formula}s formed from them using propositional
-connectives.  We say that propositional logic is \emph{truth
-  functional}, because its semantics is given by functions of truth
-values. In particular, in propositional logic we leave out of
-consideration any further determination of truth and falsity, e.g.,
-whether something is necessarily true rather than just contingently
-true, or whether something is known to be true, or whether something
-is true now rather than was true or will be true.  We only consider
-two truth values true ($\True$) and false ($\False$), and so exclude
-from discussion the possibility that a statement may be neither true
-nor false, or only half true. We also concentrate only on connectives where
-the truth value of !!a{formula} built from them is completely
-determined by the truth values of its parts (and not, say, on its
-meaning). In particular, whether the truth value of conditionals in
-English is truth functional in this sense is contentious. The material
-conditional~$\lif$ is; other logics deal with conditionals that are
+Propositional logic deals with !!{formula}s that are built from
+!!{propositional variable}s using the propositional connectives
+$\lnot$, $\land$, $\lor$, $\lif$, and $\liff$.  Intuitively,
+!!a{propositional variable}~$p$ stands for a sentence or proposition
+that is true or false. Whenever the ``truth value'' of the
+!!{propositional variable} in !!a{formula} is determined, so is the
+truth value of any !!{formula}s formed from them using propositional
+connectives.  We say that propositional logic is \emph{truth
+  functional}, because its semantics is given by functions of truth
+values. In particular, in propositional logic we leave out of
+consideration any further determination of truth and falsity, e.g.,
+whether something is necessarily true rather than just contingently
+true, or whether something is known to be true, or whether something
+is true now rather than was true or will be true.  We only consider
+two truth values true ($\True$) and false ($\False$), and so exclude
+from discussion the possibility that a statement may be neither true
+nor false, or only half true. We also concentrate only on connectives where
+the truth value of !!a{formula} built from them is completely
+determined by the truth values of its parts (and not, say, on its
+meaning). In particular, whether the truth value of conditionals in
+English is truth functional in this sense is contentious. The material
+conditional~$\lif$ is; other logics deal with conditionals that are
 not truth functional.
 ```
 
@@ -830,19 +830,19 @@ $\lnot$، $\land$، $\lor$، $\lif$ و $\liff$ ساخته می‌شوند. از 
 
 منبع انگلیسی:
 ```latex
-In order to develop the theory and metatheory of truth-functional
-propositional logic, we must first define the syntax and semantics of
-its expressions.  We will describe one way of constructing
-!!{formula}s from !!{propositional variable}s using the connectives.
-Alternative definitions are possible. Other systems will choose
-different symbols, will select different sets of connectives as
-primitive, and will use parentheses differently (or even not at all,
-as in the case of so-called Polish notation).  What all approaches
-have in common, though, is that the formation rules define the set of
-!!{formula}s \emph{inductively}. If done properly, every expression
-can result essentially in only one way according to the formation
-rules.  The inductive definition resulting in expressions that are
-\emph{uniquely readable} means we can give meanings to these
+In order to develop the theory and metatheory of truth-functional
+propositional logic, we must first define the syntax and semantics of
+its expressions.  We will describe one way of constructing
+!!{formula}s from !!{propositional variable}s using the connectives.
+Alternative definitions are possible. Other systems will choose
+different symbols, will select different sets of connectives as
+primitive, and will use parentheses differently (or even not at all,
+as in the case of so-called Polish notation).  What all approaches
+have in common, though, is that the formation rules define the set of
+!!{formula}s \emph{inductively}. If done properly, every expression
+can result essentially in only one way according to the formation
+rules.  The inductive definition resulting in expressions that are
+\emph{uniquely readable} means we can give meanings to these
 expressions using the same method---inductive definition.
 ```
 
@@ -875,16 +875,16 @@ expressions using the same method---inductive definition.
 
 منبع انگلیسی:
 ```latex
-Giving the meaning of expressions is the domain of semantics.  The
-central concept in semantics for propositional logic is that of
-satisfaction in !!a{valuation}. !!^a{valuation}~$\pAssign{v}$ assigns
-truth values $\True$, $\False$ to the !!{propositional variable}s. Any
-!!{valuation} determines a truth value $\pValue{v}(!A)$ for any
-!!{formula}~$!A$.  !!^a{formula} is satisfied in
-!!a{valuation}~$\pAssign{v}$ iff $\pValue{v}(!A) = \True$---we write
-this as $\pSat{v}{!A}$. This relation can also be defined by induction on
-the structure of~$!A$, using the truth functions for the logical
-connectives to define, say, satisfaction of $!A \land !B$ in terms of
+Giving the meaning of expressions is the domain of semantics.  The
+central concept in semantics for propositional logic is that of
+satisfaction in !!a{valuation}. !!^a{valuation}~$\pAssign{v}$ assigns
+truth values $\True$, $\False$ to the !!{propositional variable}s. Any
+!!{valuation} determines a truth value $\pValue{v}(!A)$ for any
+!!{formula}~$!A$.  !!^a{formula} is satisfied in
+!!a{valuation}~$\pAssign{v}$ iff $\pValue{v}(!A) = \True$---we write
+this as $\pSat{v}{!A}$. This relation can also be defined by induction on
+the structure of~$!A$, using the truth functions for the logical
+connectives to define, say, satisfaction of $!A \land !B$ in terms of
 satisfaction (or not) of $!A$ and~$!B$.
 ```
 
@@ -915,18 +915,18 @@ $\pValue{v}(!A) = \True$؛ این را به‌صورت $\pSat{v}{!A}$ می‌ن�
 
 منبع انگلیسی:
 ```latex
-On the basis of the satisfaction relation $\pSat{v}{!A}$ for sentences
-we can then define the basic semantic notions of tautology,
-entailment, and satisfiability.  !!^a{formula} is a tautology,
-$\Entails !A$, if every !!{valuation} satisfies it, i.e.,
-$\pValue{v}(!A) = \True$ for any~$\pAssign{v}$. It is entailed by a
-set of !!{formula}s, $\Gamma \Entails !A$, if every !!{valuation} that
-satisfies all the !!{formula}s in~$\Gamma$ also satisfies~$!A$. And a
-set of !!{formula}s is satisfiable if some !!{valuation} satisfies all
-!!{formula}s in it at the same time.  Because !!{formula}s are
-inductively defined, and satisfaction is in turn defined by induction
-on the structure of !!{formula}s, we can use induction to prove
-properties of our semantics and to relate the semantic notions
+On the basis of the satisfaction relation $\pSat{v}{!A}$ for sentences
+we can then define the basic semantic notions of tautology,
+entailment, and satisfiability.  !!^a{formula} is a tautology,
+$\Entails !A$, if every !!{valuation} satisfies it, i.e.,
+$\pValue{v}(!A) = \True$ for any~$\pAssign{v}$. It is entailed by a
+set of !!{formula}s, $\Gamma \Entails !A$, if every !!{valuation} that
+satisfies all the !!{formula}s in~$\Gamma$ also satisfies~$!A$. And a
+set of !!{formula}s is satisfiable if some !!{valuation} satisfies all
+!!{formula}s in it at the same time.  Because !!{formula}s are
+inductively defined, and satisfaction is in turn defined by induction
+on the structure of !!{formula}s, we can use induction to prove
+properties of our semantics and to relate the semantic notions
 defined.
 ```
 
@@ -998,11 +998,11 @@ $\Gamma \Entails !A$، اگر هر !!{valuation} که همهٔ !!{formula}s در
 
 منبع انگلیسی:
 ```latex
-!!^{formula}s of propositional logic are built up from
-\emph{!!{propositional
-    variable}s}\iftag{prvFalse}{\iftag{prvTrue}{,}{ and} the
-  propositional constant~$\lfalse$}{}\iftag{prvTrue}{\iftag{prvFalse}{
-    and}{} the propositional constant~$\ltrue$}{} using \emph{logical
+!!^{formula}s of propositional logic are built up from
+\emph{!!{propositional
+    variable}s}\iftag{prvFalse}{\iftag{prvTrue}{,}{ and} the
+  propositional constant~$\lfalse$}{}\iftag{prvTrue}{\iftag{prvFalse}{
+    and}{} the propositional constant~$\ltrue$}{} using \emph{logical
   connectives}.
 ```
 
@@ -1028,19 +1028,19 @@ $\Gamma \Entails !A$، اگر هر !!{valuation} که همهٔ !!{formula}s در
 
 منبع انگلیسی:
 ```latex
-\begin{enumerate}
-\item !!^a{denumerable} set~$\PVar$ of !!{propositional variable}s $\Obj p_0$,
-  $\Obj p_1$, \dots
-\tagitem{prvFalse}{The propositional constant for !!{falsity}~$\lfalse$.}{}
-\tagitem{prvTrue}{The propositional constant for !!{truth}~$\ltrue$.}{}
-\item The logical connectives:
-  \startycommalist
-  \iftag{prvNot}{\ycomma $\lnot$ (negation)}{}%
-  \iftag{prvAnd}{\ycomma $\land$ (conjunction)}{}%
-  \iftag{prvOr}{\ycomma $\lor$ (disjunction)}{}%
-  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}%
-  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}%
-\item Punctuation marks: (, ), and the comma.
+\begin{enumerate}
+\item !!^a{denumerable} set~$\PVar$ of !!{propositional variable}s $\Obj p_0$,
+  $\Obj p_1$, \dots
+\tagitem{prvFalse}{The propositional constant for !!{falsity}~$\lfalse$.}{}
+\tagitem{prvTrue}{The propositional constant for !!{truth}~$\ltrue$.}{}
+\item The logical connectives:
+  \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (negation)}{}%
+  \iftag{prvAnd}{\ycomma $\land$ (conjunction)}{}%
+  \iftag{prvOr}{\ycomma $\lor$ (disjunction)}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}%
+\item Punctuation marks: (, ), and the comma.
 \end{enumerate}
 ```
 
@@ -1096,16 +1096,16 @@ We denote this language of propositional logic by $\Lang L_0$.
 
 منبع انگلیسی:
 ```latex
-\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{%
-In addition to the primitive connectives introduced
-above, we also use the following \emph{defined} symbols:
-\startycommalist
-  \iftag{defNot}{\ycomma $\lnot$ (negation)}{}%
-  \iftag{defAnd}{\ycomma $\land$ (conjunction)}{}%
-  \iftag{defOr}{\ycomma $\lor$ (disjunction)}{}%
-  \iftag{defIf}{\ycomma $\lif$ (!!{conditional})}{}%
-  \iftag{defIff}{\ycomma $\liff$ (!!{biconditional})}{}%
-  \iftag{defFalse}{\ycomma $\lfalse$ (!!{falsity})}{}%
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{%
+In addition to the primitive connectives introduced
+above, we also use the following \emph{defined} symbols:
+\startycommalist
+  \iftag{defNot}{\ycomma $\lnot$ (negation)}{}%
+  \iftag{defAnd}{\ycomma $\land$ (conjunction)}{}%
+  \iftag{defOr}{\ycomma $\lor$ (disjunction)}{}%
+  \iftag{defIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{defIff}{\ycomma $\liff$ (!!{biconditional})}{}%
+  \iftag{defFalse}{\ycomma $\lfalse$ (!!{falsity})}{}%
   \iftag{defTrue}{\ycomma $\ltrue$ (!!{truth})}}{}.
 ```
 
@@ -1136,16 +1136,16 @@ above, we also use the following \emph{defined} symbols:
 
 منبع انگلیسی:
 ```latex
-\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
-\begin{explain}
-A defined symbol is not officially part of the language, but is
-introduced as an informal abbreviation: it allows us to abbreviate
-formulas which would, if we only used primitive symbols, get quite
-long.  This is obviously an advantage.  The bigger advantage, however,
-is that proofs become shorter.  If a symbol is primitive, it has to be
-treated separately in proofs. The more primitive symbols, therefore,
-the longer our proofs.
-\end{explain}
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+\begin{explain}
+A defined symbol is not officially part of the language, but is
+introduced as an informal abbreviation: it allows us to abbreviate
+formulas which would, if we only used primitive symbols, get quite
+long.  This is obviously an advantage.  The bigger advantage, however,
+is that proofs become shorter.  If a symbol is primitive, it has to be
+treated separately in proofs. The more primitive symbols, therefore,
+the longer our proofs.
+\end{explain}
 \end{tagblock}
 ```
 
@@ -1196,19 +1196,19 @@ the longer our proofs.
 
 منبع انگلیسی:
 ```latex
-\begin{intro}
-You may be familiar with different terminology and symbols than the
-ones we use above. Logic texts (and teachers) commonly use either
-$\sim$, $\neg$, and~!\ for ``negation'', $\wedge$, $\cdot$, and $\&$
-for ``conjunction''.  Commonly used symbols for the ``conditional'' or
-``implication'' are $\rightarrow$, $\Rightarrow$, and $\supset$.
-\iftag{prvIff,defIff}{Symbols for ``biconditional,'' ``bi-implication,''
-  or ``(material) equivalence'' are $\leftrightarrow$,
-  $\Leftrightarrow$, and $\equiv$.}{}
-\iftag{prvFalse,defFalse}{The $\lfalse$ symbol is variously called
-  ``falsity,'' ``falsum,'' ``absurdity,'' or ``bottom.''}{}
-\iftag{prvTrue,defTrue}{The $\ltrue$ symbol is variously called
-  ``truth,'' ``verum,'' or ``top.''}{}
+\begin{intro}
+You may be familiar with different terminology and symbols than the
+ones we use above. Logic texts (and teachers) commonly use either
+$\sim$, $\neg$, and~!\ for ``negation'', $\wedge$, $\cdot$, and $\&$
+for ``conjunction''.  Commonly used symbols for the ``conditional'' or
+``implication'' are $\rightarrow$, $\Rightarrow$, and $\supset$.
+\iftag{prvIff,defIff}{Symbols for ``biconditional,'' ``bi-implication,''
+  or ``(material) equivalence'' are $\leftrightarrow$,
+  $\Leftrightarrow$, and $\equiv$.}{}
+\iftag{prvFalse,defFalse}{The $\lfalse$ symbol is variously called
+  ``falsity,'' ``falsum,'' ``absurdity,'' or ``bottom.''}{}
+\iftag{prvTrue,defTrue}{The $\ltrue$ symbol is variously called
+  ``truth,'' ``verum,'' or ``top.''}{}
 \end{intro}
 ```
 
@@ -1242,11 +1242,11 @@ $\rightarrow$، $\Rightarrow$ و $\supset$.
 
 منبع انگلیسی:
 ```latex
-\begin{defn}[Formula]
-\ollabel{defn:formulas}
-The set~$\Frm[L_0]$ of \emph{!!{formula}s} of propositional logic
-is defined inductively as follows:
-\begin{enumerate}
+\begin{defn}[Formula]
+\ollabel{defn:formulas}
+The set~$\Frm[L_0]$ of \emph{!!{formula}s} of propositional logic
+is defined inductively as follows:
+\begin{enumerate}
 \tagitem{prvFalse}{$\lfalse$ is an atomic !!{formula}.}{}
 ```
 
@@ -1292,7 +1292,7 @@ is defined inductively as follows:
 
 منبع انگلیسی:
 ```latex
-\item Every !!{propositional variable}~$\Obj p_i$ is an atomic
+\item Every !!{propositional variable}~$\Obj p_i$ is an atomic
   !!{formula}.
 ```
 
@@ -1313,7 +1313,7 @@ is defined inductively as follows:
 
 منبع انگلیسی:
 ```latex
-\tagitem{prvNot}{If $!A$ is !!a{formula}, then $\lnot !A$ is
+\tagitem{prvNot}{If $!A$ is !!a{formula}, then $\lnot !A$ is
   !!a{formula}.}{}
 ```
 
@@ -1335,7 +1335,7 @@ is defined inductively as follows:
 
 منبع انگلیسی:
 ```latex
-\tagitem{prvAnd}{If $!A$ and $!B$ are !!{formula}s, then $(!A \land
+\tagitem{prvAnd}{If $!A$ and $!B$ are !!{formula}s, then $(!A \land
   !B)$ is !!a{formula}.}{}
 ```
 
@@ -1357,7 +1357,7 @@ is defined inductively as follows:
 
 منبع انگلیسی:
 ```latex
-\tagitem{prvOr}{If $!A$ and $!B$ are !!{formula}s, then $(!A \lor !B)$
+\tagitem{prvOr}{If $!A$ and $!B$ are !!{formula}s, then $(!A \lor !B)$
   is !!a{formula}.}{}
 ```
 
@@ -1379,7 +1379,7 @@ is defined inductively as follows:
 
 منبع انگلیسی:
 ```latex
-\tagitem{prvIf}{If $!A$ and $!B$ are !!{formula}s, then $(!A \lif !B)$
+\tagitem{prvIf}{If $!A$ and $!B$ are !!{formula}s, then $(!A \lif !B)$
   is !!a{formula}.}{}
 ```
 
@@ -1401,7 +1401,7 @@ is defined inductively as follows:
 
 منبع انگلیسی:
 ```latex
-\tagitem{prvIff}{If $!A$ and $!B$ are !!{formula}s, then $(!A \liff !B)$
+\tagitem{prvIff}{If $!A$ and $!B$ are !!{formula}s, then $(!A \liff !B)$
   is !!a{formula}.}{}
 ```
 
@@ -1423,8 +1423,8 @@ is defined inductively as follows:
 
 منبع انگلیسی:
 ```latex
-\tagitem{limitClause}{Nothing else is !!a{formula}.}{}
-\end{enumerate}
+\tagitem{limitClause}{Nothing else is !!a{formula}.}{}
+\end{enumerate}
 \end{defn}
 ```
 
@@ -1447,15 +1447,15 @@ is defined inductively as follows:
 
 منبع انگلیسی:
 ```latex
-\begin{explain}
-The definition of !!{formula}s is an
-\emph{inductive definition}.  Essentially, we construct the set of
-!!{formula}s in infinitely many stages.  In the initial stage, we
-pronounce all atomic formulas to be formulas; this corresponds to the
-first few cases of the definition, i.e., the cases for
-\iftag{prvTrue}{$\ltrue$, }{}%
-\iftag{prvFalse}{$\lfalse$, }{}%
-$\Obj p_i$.  ``Atomic !!{formula}''
+\begin{explain}
+The definition of !!{formula}s is an
+\emph{inductive definition}.  Essentially, we construct the set of
+!!{formula}s in infinitely many stages.  In the initial stage, we
+pronounce all atomic formulas to be formulas; this corresponds to the
+first few cases of the definition, i.e., the cases for
+\iftag{prvTrue}{$\ltrue$, }{}%
+\iftag{prvFalse}{$\lfalse$, }{}%
+$\Obj p_i$.  ``Atomic !!{formula}''
 thus means any !!{formula} of this form.
 ```
 
@@ -1484,13 +1484,13 @@ $\Obj p_i$ متناظر است. پس «!!{formula} اتمی» یعنی هر !!{f
 
 منبع انگلیسی:
 ```latex
-The other cases of the definition give rules for constructing new
-!!{formula}s out of !!{formula}s already constructed.  At the second
-stage, we can use them to construct !!{formula}s out of atomic
-!!{formula}s.  At the third stage, we construct new formulas from the
-atomic formulas and those obtained in the second stage, and so on.  A
-!!{formula} is anything that is eventually constructed at such a
-stage, and nothing else.
+The other cases of the definition give rules for constructing new
+!!{formula}s out of !!{formula}s already constructed.  At the second
+stage, we can use them to construct !!{formula}s out of atomic
+!!{formula}s.  At the third stage, we construct new formulas from the
+atomic formulas and those obtained in the second stage, and so on.  A
+!!{formula} is anything that is eventually constructed at such a
+stage, and nothing else.
 \end{explain}
 ```
 
@@ -1519,8 +1519,8 @@ stage, and nothing else.
 
 منبع انگلیسی:
 ```latex
-When writing a formula $(!B \ast !C)$ constructed from $!B$, $!C$
-using a two-place connective~$\ast$, we will often leave out the
+When writing a formula $(!B \ast !C)$ constructed from $!B$, $!C$
+using a two-place connective~$\ast$, we will often leave out the
 outermost pair of parentheses and write simply~$!B \ast !C$.
 ```
 
@@ -1543,9 +1543,9 @@ outermost pair of parentheses and write simply~$!B \ast !C$.
 
 منبع انگلیسی:
 ```latex
-\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
-\begin{defn}
-Formulas constructed using the defined operators are to be understood
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+\begin{defn}
+Formulas constructed using the defined operators are to be understood
 as follows:
 ```
 
@@ -1589,8 +1589,8 @@ as follows:
 
 منبع انگلیسی:
 ```latex
-\tagitem{defTrue}{$\ltrue$ abbreviates
-  \iftag{prvFalse}{$\lnot\lfalse$}{$(!A \lor \lnot !A)$ for some
+\tagitem{defTrue}{$\ltrue$ abbreviates
+  \iftag{prvFalse}{$\lnot\lfalse$}{$(!A \lor \lnot !A)$ for some
     fixed atomic !!{formula}~$!A$}.}{}
 ```
 
@@ -1614,8 +1614,8 @@ as follows:
 
 منبع انگلیسی:
 ```latex
-\tagitem{defFalse}{$\lfalse$ abbreviates
-  \iftag{prvTrue}{$\lnot\ltrue$}{$(!A \land \lnot !A)$ for some
+\tagitem{defFalse}{$\lfalse$ abbreviates
+  \iftag{prvTrue}{$\lnot\ltrue$}{$(!A \land \lnot !A)$ for some
     fixed atomic !!{formula}~$!A$}.}{}
 ```
 
@@ -1660,8 +1660,8 @@ as follows:
 
 منبع انگلیسی:
 ```latex
-\tagitem{defOr}{$!A \lor !B$ abbreviates
-  \iftag{prvAnd}{$\lnot(\lnot !A \land \lnot !B)$}{$\lnot !A \lif
+\tagitem{defOr}{$!A \lor !B$ abbreviates
+  \iftag{prvAnd}{$\lnot(\lnot !A \land \lnot !B)$}{$\lnot !A \lif
     !B$}.}{}
 ```
 
@@ -1685,8 +1685,8 @@ as follows:
 
 منبع انگلیسی:
 ```latex
-\tagitem{defAnd}{$!A \land !B$ abbreviates
-  \iftag{prvOr}{$\lnot(\lnot !A \lor \lnot !B)$}{$\lnot (!A \lif
+\tagitem{defAnd}{$!A \land !B$ abbreviates
+  \iftag{prvOr}{$\lnot(\lnot !A \lor \lnot !B)$}{$\lnot (!A \lif
     \lnot !B)$}.}{}
 ```
 
@@ -1710,7 +1710,7 @@ as follows:
 
 منبع انگلیسی:
 ```latex
-\tagitem{defIf}{$!A \lif !B$ abbreviates
+\tagitem{defIf}{$!A \lif !B$ abbreviates
   \iftag{prvOr}{$\lnot !A \lor !B)$}{$\lnot (!A \land \lnot !B)$}.}{}
 ```
 
@@ -1733,10 +1733,10 @@ as follows:
 
 منبع انگلیسی:
 ```latex
-\tagitem{defIff}{$!A \liff !B$ abbreviates $(!A \lif !B) \land (!B
-  \lif !A)$.}{}
-\end{tagenumerate}
-\end{defn}
+\tagitem{defIff}{$!A \liff !B$ abbreviates $(!A \lif !B) \land (!B
+  \lif !A)$.}{}
+\end{tagenumerate}
+\end{defn}
 \end{tagblock}
 ```
 
@@ -1762,10 +1762,10 @@ as follows:
 
 منبع انگلیسی:
 ```latex
-\begin{defn}[Syntactic identity]
-The symbol $\ident$ expresses syntactic identity between strings of
-symbols, i.e., $!A \ident !B$ iff $!A$ and $!B$ are strings of symbols
-of the same length and which contain the same symbol in each place.
+\begin{defn}[Syntactic identity]
+The symbol $\ident$ expresses syntactic identity between strings of
+symbols, i.e., $!A \ident !B$ iff $!A$ and $!B$ are strings of symbols
+of the same length and which contain the same symbol in each place.
 \end{defn}
 ```
 
@@ -1791,13 +1791,13 @@ $!A \ident !B$ اگر و تنها اگر $!A$ و $!B$ رشته‌هایی از �
 
 منبع انگلیسی:
 ```latex
-The $\ident$ symbol may be flanked by strings obtained by
-concatenation, e.g., $!A \ident (!B \lor !C)$ means: the string of
-symbols~$!A$ is the same string as the one obtained by concatenating
-an opening parenthesis, the string $!B$, the $\lor$ symbol, the
-string~$!C$, and a closing parenthesis, in this order. If this is the
-case, then we know that the first symbol of $!A$ is an opening
-parenthesis, $!A$ contains $!B$ as a substring (starting at the second
+The $\ident$ symbol may be flanked by strings obtained by
+concatenation, e.g., $!A \ident (!B \lor !C)$ means: the string of
+symbols~$!A$ is the same string as the one obtained by concatenating
+an opening parenthesis, the string $!B$, the $\lor$ symbol, the
+string~$!C$, and a closing parenthesis, in this order. If this is the
+case, then we know that the first symbol of $!A$ is an opening
+parenthesis, $!A$ contains $!B$ as a substring (starting at the second
 symbol), that substring is followed by $\lor$, etc.
 ```
 
@@ -1864,23 +1864,23 @@ $!C$ و یک پرانتز بسته، به همین ترتیب، به دست می
 
 منبع انگلیسی:
 ```latex
-\begin{thm}[\emph{Principle of induction on !!{formula}s}]
-  \ollabel{thm:induction}  
-  If some property~$P$ holds for all the atomic !!{formula}s and is
-  such that
-  \begin{enumerate}
-    \tagitem{prvNot}{it holds for $\lnot !A$ whenever it holds
-      for~$!A$;}{}
-    \tagitem{prvAnd}{it holds for $(!A \land !B)$
-      whenever it holds for $!A$ and~$!B$;}{}
-    \tagitem{prvOr}{it holds for $(!A \lor !B)$
-      whenever it holds for $!A$ and~$!B$;}{}
-    \tagitem{prvIf}{it holds for $(!A \lif !B)$
-      whenever it holds for $!A$ and~$!B$;}{}
-    \tagitem{prvIff}{it holds for $(!A \liff !B)$
-      whenever it holds for $!A$ and~$!B$;}{}
-  \end{enumerate}
-  then $P$ holds for all !!{formula}s.
+\begin{thm}[\emph{Principle of induction on !!{formula}s}]
+  \ollabel{thm:induction}  
+  If some property~$P$ holds for all the atomic !!{formula}s and is
+  such that
+  \begin{enumerate}
+    \tagitem{prvNot}{it holds for $\lnot !A$ whenever it holds
+      for~$!A$;}{}
+    \tagitem{prvAnd}{it holds for $(!A \land !B)$
+      whenever it holds for $!A$ and~$!B$;}{}
+    \tagitem{prvOr}{it holds for $(!A \lor !B)$
+      whenever it holds for $!A$ and~$!B$;}{}
+    \tagitem{prvIf}{it holds for $(!A \lif !B)$
+      whenever it holds for $!A$ and~$!B$;}{}
+    \tagitem{prvIff}{it holds for $(!A \liff !B)$
+      whenever it holds for $!A$ and~$!B$;}{}
+  \end{enumerate}
+  then $P$ holds for all !!{formula}s.
 \end{thm}
 ```
 
@@ -1918,13 +1918,13 @@ $!C$ و یک پرانتز بسته، به همین ترتیب، به دست می
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-  Let $S$ be the collection of all !!{formula}s with
-  property~$P$. Clearly $S \subseteq \Frm[L_0]$. $S$~satisfies all the
-  conditions of \olref[fml]{defn:formulas}: it contains all atomic
-  !!{formula}s and is closed under the !!{operator}s.  $\Frm[L_0]$ is
-  the smallest such class, so $\Frm[L_0] \subseteq S$. So $\Frm[L_0] = S$, and
-  every formula has property~$P$.
+\begin{proof}
+  Let $S$ be the collection of all !!{formula}s with
+  property~$P$. Clearly $S \subseteq \Frm[L_0]$. $S$~satisfies all the
+  conditions of \olref[fml]{defn:formulas}: it contains all atomic
+  !!{formula}s and is closed under the !!{operator}s.  $\Frm[L_0]$ is
+  the smallest such class, so $\Frm[L_0] \subseteq S$. So $\Frm[L_0] = S$, and
+  every formula has property~$P$.
 \end{proof}
 ```
 
@@ -1952,9 +1952,9 @@ $!C$ و یک پرانتز بسته، به همین ترتیب، به دست می
 
 منبع انگلیسی:
 ```latex
-\begin{prop}\ollabel{prop:balanced}
-   Any !!{formula} in~$\Frm[L_0]$ is \emph{balanced}, in that it has
-   as many left parentheses as right ones.
+\begin{prop}\ollabel{prop:balanced}
+   Any !!{formula} in~$\Frm[L_0]$ is \emph{balanced}, in that it has
+   as many left parentheses as right ones.
 \end{prop}
 ```
 
@@ -1978,8 +1978,8 @@ $!C$ و یک پرانتز بسته، به همین ترتیب، به دست می
 
 منبع انگلیسی:
 ```latex
-\begin{prob}
-Prove \olref[pl][syn][pre]{prop:balanced}
+\begin{prob}
+Prove \olref[pl][syn][pre]{prop:balanced}
 \end{prob}
 ```
 
@@ -2003,8 +2003,8 @@ proper initial segment با قطعهٔ آغازین سره حفظ شده؛ کل 
 
 منبع انگلیسی:
 ```latex
-\begin{prop} \ollabel{prop:noinit}
-No proper initial segment of !!a{formula} is !!a{formula}.
+\begin{prop} \ollabel{prop:noinit}
+No proper initial segment of !!a{formula} is !!a{formula}.
 \end{prop}
 ```
 
@@ -2027,8 +2027,8 @@ No proper initial segment of !!a{formula} is !!a{formula}.
 
 منبع انگلیسی:
 ```latex
-\begin{prob}
-  Prove \olref[pl][syn][pre]{prop:noinit}
+\begin{prob}
+  Prove \olref[pl][syn][pre]{prop:noinit}
 \end{prob}
 ```
 
@@ -2052,10 +2052,10 @@ No proper initial segment of !!a{formula} is !!a{formula}.
 
 منبع انگلیسی:
 ```latex
-\begin{prop}[Unique Readability]
-Any !!{formula}~$!A$ in $ \Frm[L_0]$ has exactly one parsing as one of
-the following
-\begin{enumerate}
+\begin{prop}[Unique Readability]
+Any !!{formula}~$!A$ in $ \Frm[L_0]$ has exactly one parsing as one of
+the following
+\begin{enumerate}
 \tagitem{prvFalse}{$\lfalse$.}{}
 ```
 
@@ -2200,9 +2200,9 @@ the following
 
 منبع انگلیسی:
 ```latex
-\tagitem{prvIff}{$(!B \liff !C)$ for some !!{formula}s $!B$ and~$!C$.}{}
-\end{enumerate}
-Moreover, this parsing is \emph{unique}.
+\tagitem{prvIff}{$(!B \liff !C)$ for some !!{formula}s $!B$ and~$!C$.}{}
+\end{enumerate}
+Moreover, this parsing is \emph{unique}.
 \end{prop}
 ```
 
@@ -2227,13 +2227,13 @@ Moreover, this parsing is \emph{unique}.
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-By induction on $!A$. For instance, suppose that $!A$ has two distinct
-readings as $(!B \lif !C)$ and $(!B' \lif !C')$. Then $!B$ and $!B'$
-must be the same (or else one would be a proper initial segment of the
-other); so if the two readings of $!A$ are distinct it must be because
-$!C$ and $!C'$ are distinct readings of the same sequence of symbols,
-which is impossible by the inductive hypothesis.
+\begin{proof}
+By induction on $!A$. For instance, suppose that $!A$ has two distinct
+readings as $(!B \lif !C)$ and $(!B' \lif !C')$. Then $!B$ and $!B'$
+must be the same (or else one would be a proper initial segment of the
+other); so if the two readings of $!A$ are distinct it must be because
+$!C$ and $!C'$ are distinct readings of the same sequence of symbols,
+which is impossible by the inductive hypothesis.
 \end{proof}
 ```
 
@@ -2261,14 +2261,14 @@ $(!B \lif !C)$ و $(!B' \lif !C')$ دارد. در این صورت $!B$ و~$!B'$ 
 
 منبع انگلیسی:
 ```latex
-
-\begin{defn}[Uniform Substitution]
-If $!A$ and $!B$ are !!{formula}s, and $\Obj p_i$ is a !!{propositional
-variable}, then $\Subst{!A}{!B}{\Obj p_i}$ denotes the result of
-replacing each occurrence of $\Obj p_i$ by an occurrence of $!B$ in $!A$;
-similarly, the simultaneous substitution of $\Obj p_1$, \dots,~$\Obj p_n$ by
-!!{formula}s $!B_1$, \dots,~$!B_n$ is denoted by
-$\SSubst{!A}{\subst{!B_1}{\Obj p_1},\dots,\subst{!B_n}{\Obj p_n}}$.
+
+\begin{defn}[Uniform Substitution]
+If $!A$ and $!B$ are !!{formula}s, and $\Obj p_i$ is a !!{propositional
+variable}, then $\Subst{!A}{!B}{\Obj p_i}$ denotes the result of
+replacing each occurrence of $\Obj p_i$ by an occurrence of $!B$ in $!A$;
+similarly, the simultaneous substitution of $\Obj p_1$, \dots,~$\Obj p_n$ by
+!!{formula}s $!B_1$, \dots,~$!B_n$ is denoted by
+$\SSubst{!A}{\subst{!B_1}{\Obj p_1},\dots,\subst{!B_n}{\Obj p_n}}$.
 \end{defn}
 ```
 
@@ -2297,18 +2297,18 @@ $\SSubst{!A}{\subst{!B_1}{\Obj p_1},\dots,\subst{!B_n}{\Obj p_n}}$ نشان دا
 
 منبع انگلیسی:
 ```latex
-\begin{prob} For each of the five !!{formula}s below determine whether the 
- !!{formula} can be expressed as a substitution \( \Subst{!A}{!B}{\Obj p_i} \)
- where \( !A \) is (i) \( \Obj p_0 \); (ii) \( ( \lnot \Obj p_0 \land \Obj
- p_1) \); and (iii) \( ( ( \lnot \Obj p_0 \lif \Obj p_1 ) \land \Obj
- p_2 ) \). In each case specify the relevant substitution.
-  \begin{enumerate}
-    \item \( \Obj p_1 \) 
-    \item \( ( \lnot \Obj p_0 \land \Obj p_0 ) \)
-    \item \( ( ( \Obj p_0 \lor \Obj p_1 ) \land \Obj p_2 )  \)
-    \item \( \lnot ( ( \Obj p_0 \lif \Obj p_1 ) \land \Obj p_2 ) \)
-    \item \( (( \lnot ( \Obj p_0 \lif \Obj p_1 ) \lif ( \Obj p_0 \lor \Obj p_1 )) \land \lnot ( \Obj p_0 \land \Obj p_1 )) \)
-  \end{enumerate}
+\begin{prob} For each of the five !!{formula}s below determine whether the 
+ !!{formula} can be expressed as a substitution \( \Subst{!A}{!B}{\Obj p_i} \)
+ where \( !A \) is (i) \( \Obj p_0 \); (ii) \( ( \lnot \Obj p_0 \land \Obj
+ p_1) \); and (iii) \( ( ( \lnot \Obj p_0 \lif \Obj p_1 ) \land \Obj
+ p_2 ) \). In each case specify the relevant substitution.
+  \begin{enumerate}
+    \item \( \Obj p_1 \) 
+    \item \( ( \lnot \Obj p_0 \land \Obj p_0 ) \)
+    \item \( ( ( \Obj p_0 \lor \Obj p_1 ) \land \Obj p_2 )  \)
+    \item \( \lnot ( ( \Obj p_0 \lif \Obj p_1 ) \land \Obj p_2 ) \)
+    \item \( (( \lnot ( \Obj p_0 \lif \Obj p_1 ) \lif ( \Obj p_0 \lor \Obj p_1 )) \land \lnot ( \Obj p_0 \land \Obj p_1 )) \)
+  \end{enumerate}
 \end{prob}
 ```
 
@@ -2341,9 +2341,9 @@ $\SSubst{!A}{\subst{!B_1}{\Obj p_1},\dots,\subst{!B_n}{\Obj p_n}}$ نشان دا
 
 منبع انگلیسی:
 ```latex
-\begin{prob}
-Give a mathematically rigorous definition of $\Subst{!A}{!B}{p}$ by
-induction.
+\begin{prob}
+Give a mathematically rigorous definition of $\Subst{!A}{!B}{p}$ by
+induction.
 \end{prob}
 ```
 

@@ -506,8 +506,8 @@ identicals به برابرها اشاره می‌کند، نه به مجموعه
 
 منبع انگلیسی:
 ```latex
-\iftag{FOL}
-      {\olfileid{fol}{seq}{ppr}}
+\iftag{FOL}
+      {\olfileid{fol}{seq}{ppr}}
       {\olfileid{pl}{seq}{ppr}}
 ```
 
@@ -551,12 +551,12 @@ identicals به برابرها اشاره می‌کند، نه به مجموعه
 
 منبع انگلیسی:
 ```latex
-\begin{explain}
-  We establish that the !!{derivability} relation~$\Proves$ of the
-  sequent calculus is strong enough to establish some basic facts
-  involving the propositional connectives, such as that $!A \land !B
-  \Proves !A$ and $!A, !A \lif !B \Proves !B$ (modus ponens). These
-  facts are needed for the proof of the completeness theorem.
+\begin{explain}
+  We establish that the !!{derivability} relation~$\Proves$ of the
+  sequent calculus is strong enough to establish some basic facts
+  involving the propositional connectives, such as that $!A \land !B
+  \Proves !A$ and $!A, !A \lif !B \Proves !B$ (modus ponens). These
+  facts are needed for the proof of the completeness theorem.
 \end{explain}
 ```
 
@@ -583,13 +583,13 @@ identicals به برابرها اشاره می‌کند، نه به مجموعه
 
 منبع انگلیسی:
 ```latex
-\begin{prop}\ollabel{prop:provability-land}
-  \begin{enumerate}
-  \item \ollabel{prop:provability-land-left} Both $!A \land !B \Proves
-    !A$ and $!A \land !B \Proves !B$.
-  \item \ollabel{prop:provability-land-right} $!A, !B \Proves !A \land
-    !B$.
-  \end{enumerate}
+\begin{prop}\ollabel{prop:provability-land}
+  \begin{enumerate}
+  \item \ollabel{prop:provability-land-left} Both $!A \land !B \Proves
+    !A$ and $!A \land !B \Proves !B$.
+  \item \ollabel{prop:provability-land-right} $!A, !B \Proves !A \land
+    !B$.
+  \end{enumerate}
 \end{prop}
 ```
 
@@ -617,27 +617,27 @@ identicals به برابرها اشاره می‌کند، نه به مجموعه
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-  \begin{enumerate}
-  \item Both sequents $!A \land !B \Sequent !A$ and $!A \land !B \Sequent
-    !B$ are !!{derivable}:
-    \begin{prooftree}
-      \Axiom$!A \fCenter !A$
-      \RightLabel{\LeftR{\land}}
-      \UnaryInf$!A \land !B \fCenter !A$
-      \DisplayProof\qquad\bottomAlignProof
-      \Axiom$!B \fCenter !B$
-      \RightLabel{\LeftR{\land}}
-      \UnaryInf$!A \land !B \fCenter !B$
-    \end{prooftree}
-    \item Here is !!a{derivation} of the sequent $!A, !B \Sequent !A \land !B$:
-    \begin{prooftree}
-      \Axiom$!A \fCenter !A$
-      \Axiom$!B \fCenter !B$
-      \RightLabel{\RightR{\land}}
-      \BinaryInf$!A, !B \fCenter !A \land !B$
-    \end{prooftree}
-  \end{enumerate}
+\begin{proof}
+  \begin{enumerate}
+  \item Both sequents $!A \land !B \Sequent !A$ and $!A \land !B \Sequent
+    !B$ are !!{derivable}:
+    \begin{prooftree}
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\LeftR{\land}}
+      \UnaryInf$!A \land !B \fCenter !A$
+      \DisplayProof\qquad\bottomAlignProof
+      \Axiom$!B \fCenter !B$
+      \RightLabel{\LeftR{\land}}
+      \UnaryInf$!A \land !B \fCenter !B$
+    \end{prooftree}
+    \item Here is !!a{derivation} of the sequent $!A, !B \Sequent !A \land !B$:
+    \begin{prooftree}
+      \Axiom$!A \fCenter !A$
+      \Axiom$!B \fCenter !B$
+      \RightLabel{\RightR{\land}}
+      \BinaryInf$!A, !B \fCenter !A \land !B$
+    \end{prooftree}
+  \end{enumerate}
 \end{proof}
 ```
 
@@ -680,11 +680,11 @@ identicals به برابرها اشاره می‌کند، نه به مجموعه
 
 منبع انگلیسی:
 ```latex
-\begin{prop}\ollabel{prop:provability-lor}
-  \begin{enumerate}
-  \item $!A \lor !B, \lnot !A, \lnot !B$ is inconsistent.
-  \item Both $!A \Proves !A \lor !B$ and $!B \Proves !A \lor !B$.
-  \end{enumerate}
+\begin{prop}\ollabel{prop:provability-lor}
+  \begin{enumerate}
+  \item $!A \lor !B, \lnot !A, \lnot !B$ is inconsistent.
+  \item Both $!A \Proves !A \lor !B$ and $!B \Proves !A \lor !B$.
+  \end{enumerate}
 \end{prop}
 ```
 
@@ -711,38 +711,38 @@ identicals به برابرها اشاره می‌کند، نه به مجموعه
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-  \begin{enumerate}
-  \item We give !!a{derivation} of the sequent $!A \lor !B, \lnot !A,
-    \lnot !B \Sequent$:
-    \begin{prooftree}
-      \Axiom$!A \fCenter !A$
-      \RightLabel{\LeftR{\lnot}}
-      \UnaryInf$\lnot !A, !A \fCenter$
-      \doubleLine
-      \UnaryInf$!A, \lnot !A, \lnot !B \fCenter$
-      \Axiom$!B \fCenter !B$
-      \RightLabel{\LeftR{\lnot}}
-      \UnaryInf$\lnot !B, !B \fCenter$
-      \doubleLine
-      \UnaryInf$!B, \lnot !A, \lnot !B \fCenter$
-      \RightLabel{\LeftR{\lor}}
-      \BinaryInf$ !A \lor !B, \lnot !A, \lnot !B \fCenter $
-    \end{prooftree}
-    (Recall that double inference lines indicate several weakening,
-    contraction, and exchange inferences.)
-  \item   Both sequents $!A \Sequent !A \lor !B$ and $!B \Sequent !A
-    \lor !B$ have !!{derivation}s:
-    \begin{prooftree}
-      \Axiom$!A \fCenter !A$
-      \RightLabel{\RightR{\lor}}
-      \UnaryInf$!A \fCenter !A \lor !B$
-      \DisplayProof\qquad\bottomAlignProof
-      \Axiom$!B \fCenter !B$
-      \RightLabel{\RightR{\lor}}
-      \UnaryInf$!B \fCenter !A \lor !B$
-    \end{prooftree}
-  \end{enumerate}
+\begin{proof}
+  \begin{enumerate}
+  \item We give !!a{derivation} of the sequent $!A \lor !B, \lnot !A,
+    \lnot !B \Sequent$:
+    \begin{prooftree}
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\LeftR{\lnot}}
+      \UnaryInf$\lnot !A, !A \fCenter$
+      \doubleLine
+      \UnaryInf$!A, \lnot !A, \lnot !B \fCenter$
+      \Axiom$!B \fCenter !B$
+      \RightLabel{\LeftR{\lnot}}
+      \UnaryInf$\lnot !B, !B \fCenter$
+      \doubleLine
+      \UnaryInf$!B, \lnot !A, \lnot !B \fCenter$
+      \RightLabel{\LeftR{\lor}}
+      \BinaryInf$ !A \lor !B, \lnot !A, \lnot !B \fCenter $
+    \end{prooftree}
+    (Recall that double inference lines indicate several weakening,
+    contraction, and exchange inferences.)
+  \item   Both sequents $!A \Sequent !A \lor !B$ and $!B \Sequent !A
+    \lor !B$ have !!{derivation}s:
+    \begin{prooftree}
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\RightR{\lor}}
+      \UnaryInf$!A \fCenter !A \lor !B$
+      \DisplayProof\qquad\bottomAlignProof
+      \Axiom$!B \fCenter !B$
+      \RightLabel{\RightR{\lor}}
+      \UnaryInf$!B \fCenter !A \lor !B$
+    \end{prooftree}
+  \end{enumerate}
 \end{proof}
 ```
 
@@ -795,12 +795,12 @@ identicals به برابرها اشاره می‌کند، نه به مجموعه
 
 منبع انگلیسی:
 ```latex
-\begin{prop}\ollabel{prop:provability-lif}
-  \begin{enumerate}
-  \item \ollabel{prop:provability-lif-left}  $!A, !A \lif !B \Proves !B$.
-  \item \ollabel{prop:provability-lif-right}
-    Both $\lnot !A \Proves !A \lif !B$ and $!B \Proves !A \lif !B$.
-  \end{enumerate}
+\begin{prop}\ollabel{prop:provability-lif}
+  \begin{enumerate}
+  \item \ollabel{prop:provability-lif-left}  $!A, !A \lif !B \Proves !B$.
+  \item \ollabel{prop:provability-lif-right}
+    Both $\lnot !A \Proves !A \lif !B$ and $!B \Proves !A \lif !B$.
+  \end{enumerate}
 \end{prop}
 ```
 
@@ -829,35 +829,35 @@ identicals به برابرها اشاره می‌کند، نه به مجموعه
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-  \begin{enumerate}
-    \item The sequent $!A \lif !B, !A \Sequent !B$ is !!{derivable}:
-      \begin{prooftree}
-        \Axiom$!A \fCenter !A$
-        \Axiom$!B \fCenter !B$
-        \RightLabel{\LeftR{\lif}}
-        \BinaryInf$!A \lif !B, !A  \fCenter !B$
-      \end{prooftree}
-    \item Both sequents $\lnot !A \Sequent !A \lif !B$ and $!B
-      \Sequent !A \lif !B$ are !!{derivable}:
-      \begin{prooftree}
-        \Axiom$!A \fCenter !A$
-        \RightLabel{\LeftR{\lnot}}
-        \UnaryInf$\lnot !A, !A \fCenter$
-        \RightLabel{\LeftR{\Exchange}}
-        \UnaryInf$!A, \lnot !A \fCenter$
-        \RightLabel{\RightR{\Weakening}}
-        \UnaryInf$!A, \lnot !A \fCenter !B$
-        \RightLabel{\RightR{\lif}}
-        \UnaryInf$\lnot !A \fCenter !A \lif !B$
-        \DisplayProof\qquad\bottomAlignProof
-        \Axiom$!B \fCenter !B$
-        \RightLabel{\LeftR{\Weakening}}
-        \UnaryInf$!A, !B \fCenter !B$
-        \RightLabel{\RightR{\lif}}
-        \UnaryInf$!B \fCenter !A \lif !B$
-      \end{prooftree}
-  \end{enumerate}
+\begin{proof}
+  \begin{enumerate}
+    \item The sequent $!A \lif !B, !A \Sequent !B$ is !!{derivable}:
+      \begin{prooftree}
+        \Axiom$!A \fCenter !A$
+        \Axiom$!B \fCenter !B$
+        \RightLabel{\LeftR{\lif}}
+        \BinaryInf$!A \lif !B, !A  \fCenter !B$
+      \end{prooftree}
+    \item Both sequents $\lnot !A \Sequent !A \lif !B$ and $!B
+      \Sequent !A \lif !B$ are !!{derivable}:
+      \begin{prooftree}
+        \Axiom$!A \fCenter !A$
+        \RightLabel{\LeftR{\lnot}}
+        \UnaryInf$\lnot !A, !A \fCenter$
+        \RightLabel{\LeftR{\Exchange}}
+        \UnaryInf$!A, \lnot !A \fCenter$
+        \RightLabel{\RightR{\Weakening}}
+        \UnaryInf$!A, \lnot !A \fCenter !B$
+        \RightLabel{\RightR{\lif}}
+        \UnaryInf$\lnot !A \fCenter !A \lif !B$
+        \DisplayProof\qquad\bottomAlignProof
+        \Axiom$!B \fCenter !B$
+        \RightLabel{\LeftR{\Weakening}}
+        \UnaryInf$!A, !B \fCenter !B$
+        \RightLabel{\RightR{\lif}}
+        \UnaryInf$!B \fCenter !A \lif !B$
+      \end{prooftree}
+  \end{enumerate}
 \end{proof}
 ```
 
@@ -907,7 +907,7 @@ identicals به برابرها اشاره می‌کند، نه به مجموعه
 
 منبع انگلیسی:
 ```latex
-\olfileid{fol}{seq}{qpr}
+\olfileid{fol}{seq}{qpr}
 \olsection{\usetoken{S}{derivability} and the Quantifiers}
 ```
 
@@ -929,10 +929,10 @@ identicals به برابرها اشاره می‌کند، نه به مجموعه
 
 منبع انگلیسی:
 ```latex
-\begin{explain}
-  The completeness theorem also requires that the sequent calculus
-  rules yield the facts about~$\Proves$ established in this
-  section.
+\begin{explain}
+  The completeness theorem also requires that the sequent calculus
+  rules yield the facts about~$\Proves$ established in this
+  section.
 \end{explain}
 ```
 
@@ -957,10 +957,10 @@ c نه در مجموعهٔ فرض‌ها و نه در A(x) رخ می‌دهد؛ 
 
 منبع انگلیسی:
 ```latex
-\begin{thm}
-\ollabel{thm:strong-generalization} If $c$ is a constant not occurring
-in $\Gamma$ or $!A(x)$ and $\Gamma \Proves !A(c)$, then $\Gamma
-\Proves \lforall[x][!A(x)]$.
+\begin{thm}
+\ollabel{thm:strong-generalization} If $c$ is a constant not occurring
+in $\Gamma$ or $!A(x)$ and $\Gamma \Proves !A(c)$, then $\Gamma
+\Proves \lforall[x][!A(x)]$.
 \end{thm}
 ```
 
@@ -985,12 +985,12 @@ $\Gamma \Proves \lforall[x][!A(x)]$.
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-Let $\pi_0$ be an $\Log{LK}$-!!{derivation} of $\Gamma_0 \Sequent !A(c)$
-for some finite $\Gamma_0 \subseteq \Gamma$.  By adding a
-$\RightR{\lforall}$ inference, we obtain !!a{derivation} of $\Gamma_0 \Sequent
-\lforall[x][!A(x)]$, since $c$ does not occur in $\Gamma$ or $!A(x)$
-and thus the eigenvariable condition is satisfied.
+\begin{proof}
+Let $\pi_0$ be an $\Log{LK}$-!!{derivation} of $\Gamma_0 \Sequent !A(c)$
+for some finite $\Gamma_0 \subseteq \Gamma$.  By adding a
+$\RightR{\lforall}$ inference, we obtain !!a{derivation} of $\Gamma_0 \Sequent
+\lforall[x][!A(x)]$, since $c$ does not occur in $\Gamma$ or $!A(x)$
+and thus the eigenvariable condition is satisfied.
 \end{proof}
 ```
 
@@ -1018,12 +1018,12 @@ $\Gamma_0 \Sequent !A(c)$ باشد، که در آن $\Gamma_0 \subseteq \Gamma$
 
 منبع انگلیسی:
 ```latex
-\begin{prop}
-\ollabel{prop:provability-quantifiers}
-\begin{tagenumerate}{prvEx,prvAll}
-\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$.}{}
-\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$.}{}
-\end{tagenumerate}
+\begin{prop}
+\ollabel{prop:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$.}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$.}{}
+\end{tagenumerate}
 \end{prop}
 ```
 
@@ -1050,23 +1050,23 @@ $\Gamma_0 \Sequent !A(c)$ باشد، که در آن $\Gamma_0 \subseteq \Gamma$
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-\begin{tagenumerate}{prvEx,prvAll}
-\tagitem{prvEx}{The sequent $!A(t) \Sequent \lexists[x][!A(x)]$ is
-  !!{derivable}:
-  \begin{prooftree}
-    \Axiom$!A(t) \fCenter !A(t)$
-    \RightLabel{\RightR{\lexists}}
-    \UnaryInf$!A(t) \fCenter \lexists[x][!A(x)]$
-    \end{prooftree}}{}
-\tagitem{prvAll}{The sequent $\lforall[x][!A(x)] \Sequent !A(t)$ is
-  !!{derivable}:
-  \begin{prooftree}
-    \Axiom$!A(t) \fCenter !A(t)$
-    \RightLabel{\LeftR{\lforall}}
-    \UnaryInf$\lforall[x][!A(x)] \fCenter !A(t)$
-    \end{prooftree}}{}
-\end{tagenumerate}
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{The sequent $!A(t) \Sequent \lexists[x][!A(x)]$ is
+  !!{derivable}:
+  \begin{prooftree}
+    \Axiom$!A(t) \fCenter !A(t)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$!A(t) \fCenter \lexists[x][!A(x)]$
+    \end{prooftree}}{}
+\tagitem{prvAll}{The sequent $\lforall[x][!A(x)] \Sequent !A(t)$ is
+  !!{derivable}:
+  \begin{prooftree}
+    \Axiom$!A(t) \fCenter !A(t)$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x)] \fCenter !A(t)$
+    \end{prooftree}}{}
+\end{tagenumerate}
 \end{proof}
 ```
 
@@ -1104,8 +1104,8 @@ $\Gamma_0 \Sequent !A(c)$ باشد، که در آن $\Gamma_0 \subseteq \Gamma$
 
 منبع انگلیسی:
 ```latex
-\iftag{FOL}
-      {\olfileid{fol}{seq}{sou}}
+\iftag{FOL}
+      {\olfileid{fol}{seq}{sou}}
       {\olfileid{pl}{seq}{sou}}
 ```
 
@@ -1148,21 +1148,21 @@ $\Gamma_0 \Sequent !A(c)$ باشد، که در آن $\Gamma_0 \subseteq \Gamma$
 
 منبع انگلیسی:
 ```latex
-\begin{explain}
-!!^a{derivation} system, such as the sequent calculus, is \emph{sound}
-if it cannot !!{derive} things that do not actually hold.  Soundness is
-thus a kind of guaranteed safety property for !!{derivation} systems.
-Depending on which proof theoretic property is in question, we would
-like to know for instance, that
-\begin{enumerate}
-\item every !!{derivable}~$!A$ is \iftag{FOL}{valid}{a tautology};
-\item if !!a{sentence} is !!{derivable} from some others, it is also a
-  consequence of them;
-\item if a set of !!{sentence}s is inconsistent, it is unsatisfiable.
-\end{enumerate}
-These are important properties of !!a{derivation} system.  If any of
-them do not hold, the !!{derivation} system is deficient---it would
-!!{derive} too much.  Consequently, establishing the soundness of a
+\begin{explain}
+!!^a{derivation} system, such as the sequent calculus, is \emph{sound}
+if it cannot !!{derive} things that do not actually hold.  Soundness is
+thus a kind of guaranteed safety property for !!{derivation} systems.
+Depending on which proof theoretic property is in question, we would
+like to know for instance, that
+\begin{enumerate}
+\item every !!{derivable}~$!A$ is \iftag{FOL}{valid}{a tautology};
+\item if !!a{sentence} is !!{derivable} from some others, it is also a
+  consequence of them;
+\item if a set of !!{sentence}s is inconsistent, it is unsatisfiable.
+\end{enumerate}
+These are important properties of !!a{derivation} system.  If any of
+them do not hold, the !!{derivation} system is deficient---it would
+!!{derive} too much.  Consequently, establishing the soundness of a
 !!{derivation} system is of the utmost importance.
 ```
 
@@ -1198,13 +1198,13 @@ them do not hold, the !!{derivation} system is deficient---it would
 
 منبع انگلیسی:
 ```latex
-Because all these proof-theoretic properties are defined via
-!!{derivability} in the sequent calculus of certain sequents, proving
-(1)--(3) above requires proving something about the semantic
-properties of !!{derivable} sequents.  We will first define what it
-means for a sequent to be \emph{valid}, and then show that every
-!!{derivable} sequent is valid.  (1)--(3) then follow as corollaries
-from this result.
+Because all these proof-theoretic properties are defined via
+!!{derivability} in the sequent calculus of certain sequents, proving
+(1)--(3) above requires proving something about the semantic
+properties of !!{derivable} sequents.  We will first define what it
+means for a sequent to be \emph{valid}, and then show that every
+!!{derivable} sequent is valid.  (1)--(3) then follow as corollaries
+from this result.
 \end{explain}
 ```
 
@@ -1231,11 +1231,11 @@ from this result.
 
 منبع انگلیسی:
 ```latex
-\begin{defn}
-\iftag{FOL}{!!^a{structure}~$\Struct
-  M$}{!!^a{valuation}~$\pAssign{v}$} \emph{satisfies} a sequent
-$\Gamma \Sequent \Delta$ iff either
-$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ for some $!A \in \Gamma$ or
+\begin{defn}
+\iftag{FOL}{!!^a{structure}~$\Struct
+  M$}{!!^a{valuation}~$\pAssign{v}$} \emph{satisfies} a sequent
+$\Gamma \Sequent \Delta$ iff either
+$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ for some $!A \in \Gamma$ or
 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ for some $!A \in \Delta$.
 ```
 
@@ -1261,8 +1261,8 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ برای یک $!A \in \Delta$ برقرار 
 
 منبع انگلیسی:
 ```latex
-A sequent is \emph{valid} iff every \iftag{FOL}{!!{structure}~$\Struct
-  M$}{!!{valuation}~$\pAssign{v}$} satisfies it.
+A sequent is \emph{valid} iff every \iftag{FOL}{!!{structure}~$\Struct
+  M$}{!!{valuation}~$\pAssign{v}$} satisfies it.
 \end{defn}
 ```
 
@@ -1286,9 +1286,9 @@ A sequent is \emph{valid} iff every \iftag{FOL}{!!{structure}~$\Struct
 
 منبع انگلیسی:
 ```latex
-\begin{thm}[Soundness]
-\ollabel{thm:sequent-soundness} If $\Log{LK}$ !!{derive}s $\Theta
-\Sequent \Xi$, then $\Theta \Sequent \Xi$ is valid.
+\begin{thm}[Soundness]
+\ollabel{thm:sequent-soundness} If $\Log{LK}$ !!{derive}s $\Theta
+\Sequent \Xi$, then $\Theta \Sequent \Xi$ is valid.
 \end{thm}
 ```
 
@@ -1312,8 +1312,8 @@ A sequent is \emph{valid} iff every \iftag{FOL}{!!{structure}~$\Struct
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-Let $\pi$ be !!a{derivation} of $\Theta \Sequent \Xi$. We proceed by
+\begin{proof}
+Let $\pi$ be !!a{derivation} of $\Theta \Sequent \Xi$. We proceed by
 induction on the number of inferences~$n$ in~$\pi$.
 ```
 
@@ -1336,10 +1336,10 @@ induction on the number of inferences~$n$ in~$\pi$.
 
 منبع انگلیسی:
 ```latex
-If the number of inferences is~$0$, then $\pi$ consists only of an
-initial sequent. Every initial sequent $!A \Sequent !A$ is obviously
-valid, since for every \iftag{FOL}{$\Struct M$}{$\pAssign{v}$}, either
-$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ or
+If the number of inferences is~$0$, then $\pi$ consists only of an
+initial sequent. Every initial sequent $!A \Sequent !A$ is obviously
+valid, since for every \iftag{FOL}{$\Struct M$}{$\pAssign{v}$}, either
+$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ or
 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$.
 ```
 
@@ -1364,10 +1364,10 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$.
 
 منبع انگلیسی:
 ```latex
-If the number of inferences is greater than~0, we distinguish cases
-according to the type of the lowermost inference. By induction
-hypothesis, we can assume that the premises of that inference are
-valid, since the number of inferences in the !!{derivation} of any premise is
+If the number of inferences is greater than~0, we distinguish cases
+according to the type of the lowermost inference. By induction
+hypothesis, we can assume that the premises of that inference are
+valid, since the number of inferences in the !!{derivation} of any premise is
 smaller than~$n$.
 ```
 
@@ -1391,28 +1391,28 @@ smaller than~$n$.
 
 منبع انگلیسی:
 ```latex
-First, we consider the possible inferences with only one premise.
-\begin{enumerate}
-\item The last inference is a weakening.  Then $\Theta \Sequent \Xi$
-  is either $!A, \Gamma \Sequent \Delta$ (if the last inference is
-  \LeftR{\Weakening}) or $\Gamma \Sequent \Delta, !A$ (if it's
-  \RightR{\Weakening}), and the !!{derivation} ends in one of
-  \begin{prooftree}
-    \AxiomC{}
-    \Deduce$\Gamma \fCenter \Delta$
-    \RightLabel{\LeftR{\Weakening}}
-    \UnaryInf$!A, \Gamma \fCenter \Delta$
-    \DisplayProof\qquad\bottomAlignProof
-    \AxiomC{}
-    \Deduce$\Gamma \fCenter \Delta$
-    \RightLabel{\RightR{\Weakening}}
-    \UnaryInf$\Gamma \fCenter \Delta, !A$
-  \end{prooftree}
-  By induction hypothesis, $\Gamma \Sequent \Delta$ is valid, i.e.,
-  for every
-  \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$},
-  either there is some $!C \in \Gamma$ such that
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ or there is some $!C \in
+First, we consider the possible inferences with only one premise.
+\begin{enumerate}
+\item The last inference is a weakening.  Then $\Theta \Sequent \Xi$
+  is either $!A, \Gamma \Sequent \Delta$ (if the last inference is
+  \LeftR{\Weakening}) or $\Gamma \Sequent \Delta, !A$ (if it's
+  \RightR{\Weakening}), and the !!{derivation} ends in one of
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\Weakening}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof\qquad\bottomAlignProof
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\RightR{\Weakening}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A$
+  \end{prooftree}
+  By induction hypothesis, $\Gamma \Sequent \Delta$ is valid, i.e.,
+  for every
+  \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$},
+  either there is some $!C \in \Gamma$ such that
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ or there is some $!C \in
   \Delta$ such that $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$.
 ```
 
@@ -1455,21 +1455,21 @@ First, we consider the possible inferences with only one premise.
 
 منبع انگلیسی:
 ```latex
-  If $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ for some $!C \in \Gamma$,
-  then $!C \in \Theta$ as well since $\Theta = !A, \Gamma$, and so
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ for some $!C \in \Theta$.
-  Similarly, if $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ for some $!C \in
-  \Delta$, as $!C \in \Xi$, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ for
-  some $!C \in \Xi$. Consequently, $\Theta \Sequent \Xi$ is valid.
-\item The last inference is \LeftR{\lnot}: Then the premise of the
-  last inference is $\Gamma \Sequent \Delta, !A$ and the conclusion is
-  $\lnot !A, \Gamma \Sequent \Delta$, i.e., the !!{derivation} ends in
-  \begin{prooftree}
-    \AxiomC{}
-    \Deduce$\Gamma \fCenter \Delta, !A$
-    \RightLabel{\LeftR{\lnot}}
-    \UnaryInf$\lnot !A, \Gamma \fCenter \Delta$
-  \end{prooftree}
+  If $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ for some $!C \in \Gamma$,
+  then $!C \in \Theta$ as well since $\Theta = !A, \Gamma$, and so
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ for some $!C \in \Theta$.
+  Similarly, if $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ for some $!C \in
+  \Delta$, as $!C \in \Xi$, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ for
+  some $!C \in \Xi$. Consequently, $\Theta \Sequent \Xi$ is valid.
+\item The last inference is \LeftR{\lnot}: Then the premise of the
+  last inference is $\Gamma \Sequent \Delta, !A$ and the conclusion is
+  $\lnot !A, \Gamma \Sequent \Delta$, i.e., the !!{derivation} ends in
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \RightLabel{\LeftR{\lnot}}
+    \UnaryInf$\lnot !A, \Gamma \fCenter \Delta$
+  \end{prooftree}
   and $\Theta = \lnot !A, \Gamma$ while $\Xi = \Delta$.
 ```
 
@@ -1507,134 +1507,134 @@ First, we consider the possible inferences with only one premise.
 
 منبع انگلیسی:
 ```latex
-  The induction hypothesis tells us that $\Gamma \Sequent \Delta, !A$
-  is valid, i.e., for every \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$},
-  either (a) for some $!C \in \Gamma$,
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, or (b) for some $!C \in
-  \Delta$, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, or (c)
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. We want to show that $\Theta
-  \Sequent \Xi$ is also valid.  Let \iftag{FOL}{$\Struct{M}$ be
-    !!a{structure}}{$\pAssign{v}$ be !!a{valuation}}. If (a) holds,
-  then there is $!C \in \Gamma$ so that
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, but $!C \in \Theta$ as
-  well. If (b) holds, there is $!C \in \Delta$ such that
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, but $!C \in \Xi$ as
-  well. Finally, if $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, then
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lnot !A}$. Since $\lnot !A \in
-  \Theta$, there is $!C \in \Theta$ such that
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$. Consequently, $\Theta
-  \Sequent \Xi$ is valid.
-\item The last inference is \RightR{\lnot}: Exercise.
-\item The last inference is \LeftR{\land}: There are two variants: $!A
-  \land !B$ may be inferred on the left from $!A$ or from $!B$ on the
-  left side of the premise.  In the first case, the $\pi$ ends in
-  \begin{prooftree}
-    \AxiomC{}
-    \Deduce$!A, \Gamma \fCenter \Delta$
-    \RightLabel{\LeftR{\land}}
-    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
-  \end{prooftree}
-  and $\Theta = !A \land !B, \Gamma$ while $\Xi = \Delta$.  Consider
-  \iftag{FOL}{!!a{structure}~$\Struct
-    M$}{!!a{valuation}~$\pAssign{v}$}.  Since by induction hypothesis,
-  $!A, \Gamma \Sequent \Delta$ is valid, (a)
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, (b)
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ for some $!C \in \Gamma$, or
-  (c)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ for some $!C \in \Delta$.
-  In case (a), $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \land !B}$, so
-  there is $!C \in \Theta$ (namely, $!A \land !B$) such that
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$.  In case (b), there is $!C
-  \in \Gamma$ such that $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, and
-  $!C \in \Theta$ as well. In case (c), there is $!C \in \Delta$ such
-  that $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, and $!C \in \Xi$ as well
-  since $\Xi = \Delta$. So in each case, \iftag{FOL}{$\Struct
-    M$}{$\pAssign{v}$} satisfies $!A \land !B, \Gamma \Sequent
-  \Delta$.  Since \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} was
-  arbitrary, $\Gamma \Sequent \Delta$ is valid.  The case where $!A
-  \land !B$ is inferred from $!B$ is handled the same, changing $!A$
-  to $!B$.
-\item The last inference is \RightR{\lor}: There are two variants: $!A
-  \lor !B$ may be inferred on the right from $!A$ or from $!B$ on the
-  right side of the premise.  In the first case, $\pi$ ends in
-  \begin{prooftree}
-    \AxiomC{}
-    \Deduce$\Gamma \fCenter \Delta, !A$
-    \RightLabel{\RightR{\lor}}
-    \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B$
-  \end{prooftree}
-  Now $\Theta = \Gamma$ and $\Xi = \Delta, !A \lor !B$.  Consider
-  \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}.
-  Since $\Gamma \Sequent \Delta, !A$ is valid, (a)
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, (b)
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ for some $!C \in \Gamma$, or
-  (c)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ for some $!C \in \Delta$.
-  In case (a), $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$.  In case
-  (b), there is $!C \in \Gamma$ such that
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$.  In case (c), there is $!C
-  \in \Delta$ such that $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$. So in
-  each case, \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisfies
-  $\Gamma \Sequent \Delta, !A \lor !B$, i.e., $\Theta \Sequent \Xi$.
-  Since \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} was arbitrary,
-  $\Theta \Sequent \Xi$ is valid.  The case where $!A \lor !B$ is
-  inferred from $!B$ is handled the same, changing $!A$ to $!B$.
-\item The last inference is \RightR{\lif}: Then $\pi$ ends in
-  \begin{prooftree}
-    \AxiomC{}
-    \Deduce$!A, \Gamma \fCenter \Delta, !B$
-    \RightLabel{\RightR{\lif}}
-    \UnaryInf$\Gamma \fCenter \Delta, !A \lif !B$
-  \end{prooftree}
-  Again, the induction hypothesis says that the premise is valid; we
-  want to show that the conclusion is valid as well. Let
-  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} be arbitrary. Since $!A,
-  \Gamma \Sequent \Delta, !B$ is valid, at least one of the following
-  cases obtains: (a) $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, (b)
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$, (c)
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ for some~$~!C \in \Gamma$, or
-  (d) $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ for some $!C \in \Delta$.
-  In cases (a) and (b), $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$
-  and so there is a $!C \in \Delta, !A \lif !B$ such that
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$.  In case (c), for some $!C \in
-  \Gamma$, $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$. In case (d), for
-  some $!C \in \Delta$, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$.  In each
-  case, \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisfies $\Gamma
-  \Sequent \Delta, !A \lif !B$.  Since
-  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} was arbitrary, $\Gamma
-  \Sequent \Delta, !A \lif !B$ is valid.  \iftag{FOL}{%
-\item The last inference is \LeftR{\lforall}: Then there is
-  !!a{formula}~$!A(x)$ and a closed term~$t$ such that $\pi$ ends in
-  \begin{prooftree}
-    \AxiomC{}
-    \Deduce$!A(t), \Gamma \fCenter \Delta$
-    \RightLabel{\LeftR{\lforall}}
-    \UnaryInf$\lforall[x][!A(x)], \Gamma \fCenter \Delta$
-  \end{prooftree}
-  We want to show that the conclusion $\lforall[x][!A(x)], \Gamma
-  \Sequent \Delta$ is valid.  Consider !!a{structure}~$\Struct M$.
-  Since the premise $!A(t), \Gamma \Sequent \Delta$ is valid, (a)
-  $\Sat/{M}{!A(t)}$, (b) $\Sat/{M}{!C}$ for some $!C \in \Gamma$, or
-  (c)~$\Sat{M}{!C}$ for some $!C \in \Delta$.  In case (a), by
-  \olref[syn][sem]{prop:quant-terms}, if
-  $\Sat{M}{\lforall[x][!A(x)]}$, then $\Sat{M}{!A(t)}$. Since
-  $\Sat/{M}{!A(t)}$, $\Sat/{M}{\lforall[x][!A(x)]}$ . In case (b) and
-  (c), $\Struct{M}$ also satisfies $\lforall[x][!A(x)], \Gamma
-  \Sequent \Delta$.  Since $\Struct M$ was arbitrary,
-  $\lforall[x][!A(x)], \Gamma \Sequent \Delta$ is valid.
-\item The last inference is \RightR{\lexists}: Exercise.
-\item The last inference is \RightR{\lforall}: Then there is
-  !!a{formula}~$!A(x)$ and !!a{constant}~$a$ such that $\pi$ ends in
-  \begin{prooftree}
-    \AxiomC{}
-    \Deduce$\Gamma \fCenter \Delta, !A(a)$
-    \RightLabel{\RightR{\lforall}}
-    \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
-  \end{prooftree}
-  where the eigenvariable condition is satisfied, i.e., $a$ does not
-  occur in $!A(x)$, $\Gamma$, or $\Delta$.  By induction hypothesis,
-  the premise of the last inference is valid.  We have to show that
-  the conclusion is valid as well, i.e., that for any
-  !!{structure}~$\Struct M$, (a) $\Sat{M}{\lforall[x][!A(x)]}$, (b)
-  $\Sat/{M}{!C}$ for some $!C \in \Gamma$, or (c)~$\Sat{M}{!C}$ for
+  The induction hypothesis tells us that $\Gamma \Sequent \Delta, !A$
+  is valid, i.e., for every \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$},
+  either (a) for some $!C \in \Gamma$,
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, or (b) for some $!C \in
+  \Delta$, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, or (c)
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. We want to show that $\Theta
+  \Sequent \Xi$ is also valid.  Let \iftag{FOL}{$\Struct{M}$ be
+    !!a{structure}}{$\pAssign{v}$ be !!a{valuation}}. If (a) holds,
+  then there is $!C \in \Gamma$ so that
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, but $!C \in \Theta$ as
+  well. If (b) holds, there is $!C \in \Delta$ such that
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, but $!C \in \Xi$ as
+  well. Finally, if $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, then
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lnot !A}$. Since $\lnot !A \in
+  \Theta$, there is $!C \in \Theta$ such that
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$. Consequently, $\Theta
+  \Sequent \Xi$ is valid.
+\item The last inference is \RightR{\lnot}: Exercise.
+\item The last inference is \LeftR{\land}: There are two variants: $!A
+  \land !B$ may be inferred on the left from $!A$ or from $!B$ on the
+  left side of the premise.  In the first case, the $\pi$ ends in
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+  \end{prooftree}
+  and $\Theta = !A \land !B, \Gamma$ while $\Xi = \Delta$.  Consider
+  \iftag{FOL}{!!a{structure}~$\Struct
+    M$}{!!a{valuation}~$\pAssign{v}$}.  Since by induction hypothesis,
+  $!A, \Gamma \Sequent \Delta$ is valid, (a)
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, (b)
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ for some $!C \in \Gamma$, or
+  (c)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ for some $!C \in \Delta$.
+  In case (a), $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \land !B}$, so
+  there is $!C \in \Theta$ (namely, $!A \land !B$) such that
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$.  In case (b), there is $!C
+  \in \Gamma$ such that $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, and
+  $!C \in \Theta$ as well. In case (c), there is $!C \in \Delta$ such
+  that $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, and $!C \in \Xi$ as well
+  since $\Xi = \Delta$. So in each case, \iftag{FOL}{$\Struct
+    M$}{$\pAssign{v}$} satisfies $!A \land !B, \Gamma \Sequent
+  \Delta$.  Since \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} was
+  arbitrary, $\Gamma \Sequent \Delta$ is valid.  The case where $!A
+  \land !B$ is inferred from $!B$ is handled the same, changing $!A$
+  to $!B$.
+\item The last inference is \RightR{\lor}: There are two variants: $!A
+  \lor !B$ may be inferred on the right from $!A$ or from $!B$ on the
+  right side of the premise.  In the first case, $\pi$ ends in
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B$
+  \end{prooftree}
+  Now $\Theta = \Gamma$ and $\Xi = \Delta, !A \lor !B$.  Consider
+  \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}.
+  Since $\Gamma \Sequent \Delta, !A$ is valid, (a)
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, (b)
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ for some $!C \in \Gamma$, or
+  (c)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ for some $!C \in \Delta$.
+  In case (a), $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$.  In case
+  (b), there is $!C \in \Gamma$ such that
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$.  In case (c), there is $!C
+  \in \Delta$ such that $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$. So in
+  each case, \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisfies
+  $\Gamma \Sequent \Delta, !A \lor !B$, i.e., $\Theta \Sequent \Xi$.
+  Since \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} was arbitrary,
+  $\Theta \Sequent \Xi$ is valid.  The case where $!A \lor !B$ is
+  inferred from $!B$ is handled the same, changing $!A$ to $!B$.
+\item The last inference is \RightR{\lif}: Then $\pi$ ends in
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A, \Gamma \fCenter \Delta, !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A \lif !B$
+  \end{prooftree}
+  Again, the induction hypothesis says that the premise is valid; we
+  want to show that the conclusion is valid as well. Let
+  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} be arbitrary. Since $!A,
+  \Gamma \Sequent \Delta, !B$ is valid, at least one of the following
+  cases obtains: (a) $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, (b)
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$, (c)
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ for some~$~!C \in \Gamma$, or
+  (d) $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ for some $!C \in \Delta$.
+  In cases (a) and (b), $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$
+  and so there is a $!C \in \Delta, !A \lif !B$ such that
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$.  In case (c), for some $!C \in
+  \Gamma$, $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$. In case (d), for
+  some $!C \in \Delta$, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$.  In each
+  case, \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisfies $\Gamma
+  \Sequent \Delta, !A \lif !B$.  Since
+  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} was arbitrary, $\Gamma
+  \Sequent \Delta, !A \lif !B$ is valid.  \iftag{FOL}{%
+\item The last inference is \LeftR{\lforall}: Then there is
+  !!a{formula}~$!A(x)$ and a closed term~$t$ such that $\pi$ ends in
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A(t), \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x)], \Gamma \fCenter \Delta$
+  \end{prooftree}
+  We want to show that the conclusion $\lforall[x][!A(x)], \Gamma
+  \Sequent \Delta$ is valid.  Consider !!a{structure}~$\Struct M$.
+  Since the premise $!A(t), \Gamma \Sequent \Delta$ is valid, (a)
+  $\Sat/{M}{!A(t)}$, (b) $\Sat/{M}{!C}$ for some $!C \in \Gamma$, or
+  (c)~$\Sat{M}{!C}$ for some $!C \in \Delta$.  In case (a), by
+  \olref[syn][sem]{prop:quant-terms}, if
+  $\Sat{M}{\lforall[x][!A(x)]}$, then $\Sat{M}{!A(t)}$. Since
+  $\Sat/{M}{!A(t)}$, $\Sat/{M}{\lforall[x][!A(x)]}$ . In case (b) and
+  (c), $\Struct{M}$ also satisfies $\lforall[x][!A(x)], \Gamma
+  \Sequent \Delta$.  Since $\Struct M$ was arbitrary,
+  $\lforall[x][!A(x)], \Gamma \Sequent \Delta$ is valid.
+\item The last inference is \RightR{\lexists}: Exercise.
+\item The last inference is \RightR{\lforall}: Then there is
+  !!a{formula}~$!A(x)$ and !!a{constant}~$a$ such that $\pi$ ends in
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A(a)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+  \end{prooftree}
+  where the eigenvariable condition is satisfied, i.e., $a$ does not
+  occur in $!A(x)$, $\Gamma$, or $\Delta$.  By induction hypothesis,
+  the premise of the last inference is valid.  We have to show that
+  the conclusion is valid as well, i.e., that for any
+  !!{structure}~$\Struct M$, (a) $\Sat{M}{\lforall[x][!A(x)]}$, (b)
+  $\Sat/{M}{!C}$ for some $!C \in \Gamma$, or (c)~$\Sat{M}{!C}$ for
   some $!C \in \Delta$.
 ```
 
@@ -1784,94 +1784,94 @@ First, we consider the possible inferences with only one premise.
 
 منبع انگلیسی:
 ```latex
-  Suppose $\Struct{M}$ is an arbitrary !!{structure}. If (b) or (c)
-  holds, we are done, so suppose neither holds: for all $!C \in
-  \Gamma$, $\Sat{M}{!C}$, and for all $!C \in \Delta$,
-  $\Sat/{M}{!C}$. We have to show that (a) holds, i.e.,
-  $\Sat{M}{\lforall[x][!A(x)]}$.  By
-  \olref[syn][ass]{prop:sat-quant}, if suffices to show that
-  $\Sat{M}{!A(x)}[s]$ for all variable assignments~$s$.  So let $s$ be
-  an arbitrary variable assignment. Consider the
-  structure~$\Struct{M'}$ which is just like~$\Struct{M}$ except
-  $\Assign{a}{M'} = s(x)$. By
-  \olref[syn][ext]{cor:extensionality-sent}, for any $!C \in \Gamma$,
-  $\Sat{M'}{!C}$ since $a$ does not occur in~$\Gamma$, and for any
-  $!C \in \Delta$, $\Sat/{M'}{!C}$. But the premise is valid, so
-  $\Sat{M'}{!A(a)}$. By \olref[syn][ass]{prop:sentence-sat-true},
-  $\Sat{M'}{!A(a)}[s]$, since $!A(a)$ is a sentence. Now $\varAssign{s}{s}{x}$
-  with $s(x) = \Value{a}{M'}[s]$, since we've defined $\Struct{M'}$ in
-  just this way. So \olref[syn][ext]{prop:ext-formulas} applies, and
-  we get $\Sat{M'}{!A(x)}[s]$. Since $a$ does not occur in~$!A(x)$, by
-  \olref[syn][ext]{prop:extensionality}, $\Sat{M}{!A(x)}[s]$. Since
-  $s$ was arbitrary, we've completed the proof that
-  $\Sat{M}{!A(x)}[s]$ for all variable assignments.
-\item The last inference is \LeftR{\lexists}: Exercise.
-}{}
-\end{enumerate}
-Now let's consider the possible inferences with two premises.
-\begin{enumerate}
-\item The last inference is a cut: then $\pi$ ends in
-  \begin{prooftree}
-    \AxiomC{}
-    \Deduce$\Gamma \fCenter \Delta, !A$
-    \AxiomC{}
-    \Deduce$!A, \Pi \fCenter \Lambda$
-    \RightLabel{\Cut}
-    \BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
-  \end{prooftree}
-  Let \iftag{FOL}{$\Struct{M}$ be !!a{structure}}{$\pAssign{v}$ be
-    !!a{valuation}}.  By induction hypothesis, the premises are valid,
-  so \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisfies both premises.
-  We distinguish two cases: (a) $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$
-  and (b) $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$.  In case (a), in order
-  for \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} to satisfy the left
-  premise, it must satisfy $\Gamma \Sequent \Delta$.  But then it also
-  satisfies the conclusion.  In case (b), in order for
-  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} to satisfy the right
-  premise, it must satisfy $\Pi \setminus \Lambda$.  Again,
-  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisfies the conclusion.
-\item The last inference is \RightR{\land}.  Then $\pi$ ends in
-  \begin{prooftree}
-    \AxiomC{}
-    \Deduce$\Gamma \fCenter \Delta, !A$
-    \AxiomC{}
-    \Deduce$\Gamma \fCenter \Delta, !B$
-    \RightLabel{\RightR{\land}}
-    \BinaryInf$\Gamma \fCenter \Delta, !A \land !B$
-  \end{prooftree}
-  Consider \iftag{FOL}{!!a{structure}~$\Struct
-    M$}{!!a{valuation}~$\pAssign{v}$}. If
-  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisfies $\Gamma \Sequent
-  \Delta$, we are done. So suppose it doesn't. Since $\Gamma \fCenter
-  \Delta, !A$ is valid by induction hypothesis,
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Similarly, since $\Gamma
-  \Sequent \Delta, !B$ is valid,
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$. But then
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$.
-\item The last inference is \LeftR{\lor}: Exercise.
-\item The last inference is \LeftR{\lif}.  Then $\pi$ ends in
-  \begin{prooftree}
-    \AxiomC{}
-    \Deduce$\Gamma \fCenter \Delta, !A$
-    \AxiomC{}
-    \Deduce$!B, \Pi \fCenter \Lambda$
-    \RightLabel{\LeftR{\lif}}
-    \BinaryInf$!A \lif !B, \Gamma, \Pi \fCenter \Delta, \Lambda$
-  \end{prooftree}
-  Again, consider
-  \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
-  and suppose \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} doesn't satisfy
-  $\Gamma, \Pi \Sequent \Delta, \Lambda$. We have to show that
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$. If
-  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} doesn't satisfy $\Gamma,
-  \Pi \Sequent \Delta, \Lambda$, it satisfies neither $\Gamma \Sequent
-  \Delta$ nor $\Pi \Sequent \Lambda$. Since, $\Gamma \Sequent \Delta,
-  !A$ is valid, we have $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Since
-  $!B, \Pi \Sequent \Lambda$ is valid, we have
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$. But then
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$, which is what we
-  wanted to show.
-\end{enumerate}
+  Suppose $\Struct{M}$ is an arbitrary !!{structure}. If (b) or (c)
+  holds, we are done, so suppose neither holds: for all $!C \in
+  \Gamma$, $\Sat{M}{!C}$, and for all $!C \in \Delta$,
+  $\Sat/{M}{!C}$. We have to show that (a) holds, i.e.,
+  $\Sat{M}{\lforall[x][!A(x)]}$.  By
+  \olref[syn][ass]{prop:sat-quant}, if suffices to show that
+  $\Sat{M}{!A(x)}[s]$ for all variable assignments~$s$.  So let $s$ be
+  an arbitrary variable assignment. Consider the
+  structure~$\Struct{M'}$ which is just like~$\Struct{M}$ except
+  $\Assign{a}{M'} = s(x)$. By
+  \olref[syn][ext]{cor:extensionality-sent}, for any $!C \in \Gamma$,
+  $\Sat{M'}{!C}$ since $a$ does not occur in~$\Gamma$, and for any
+  $!C \in \Delta$, $\Sat/{M'}{!C}$. But the premise is valid, so
+  $\Sat{M'}{!A(a)}$. By \olref[syn][ass]{prop:sentence-sat-true},
+  $\Sat{M'}{!A(a)}[s]$, since $!A(a)$ is a sentence. Now $\varAssign{s}{s}{x}$
+  with $s(x) = \Value{a}{M'}[s]$, since we've defined $\Struct{M'}$ in
+  just this way. So \olref[syn][ext]{prop:ext-formulas} applies, and
+  we get $\Sat{M'}{!A(x)}[s]$. Since $a$ does not occur in~$!A(x)$, by
+  \olref[syn][ext]{prop:extensionality}, $\Sat{M}{!A(x)}[s]$. Since
+  $s$ was arbitrary, we've completed the proof that
+  $\Sat{M}{!A(x)}[s]$ for all variable assignments.
+\item The last inference is \LeftR{\lexists}: Exercise.
+}{}
+\end{enumerate}
+Now let's consider the possible inferences with two premises.
+\begin{enumerate}
+\item The last inference is a cut: then $\pi$ ends in
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$!A, \Pi \fCenter \Lambda$
+    \RightLabel{\Cut}
+    \BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+  \end{prooftree}
+  Let \iftag{FOL}{$\Struct{M}$ be !!a{structure}}{$\pAssign{v}$ be
+    !!a{valuation}}.  By induction hypothesis, the premises are valid,
+  so \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisfies both premises.
+  We distinguish two cases: (a) $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$
+  and (b) $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$.  In case (a), in order
+  for \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} to satisfy the left
+  premise, it must satisfy $\Gamma \Sequent \Delta$.  But then it also
+  satisfies the conclusion.  In case (b), in order for
+  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} to satisfy the right
+  premise, it must satisfy $\Pi \setminus \Lambda$.  Again,
+  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisfies the conclusion.
+\item The last inference is \RightR{\land}.  Then $\pi$ ends in
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !B$
+    \RightLabel{\RightR{\land}}
+    \BinaryInf$\Gamma \fCenter \Delta, !A \land !B$
+  \end{prooftree}
+  Consider \iftag{FOL}{!!a{structure}~$\Struct
+    M$}{!!a{valuation}~$\pAssign{v}$}. If
+  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisfies $\Gamma \Sequent
+  \Delta$, we are done. So suppose it doesn't. Since $\Gamma \fCenter
+  \Delta, !A$ is valid by induction hypothesis,
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Similarly, since $\Gamma
+  \Sequent \Delta, !B$ is valid,
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$. But then
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$.
+\item The last inference is \LeftR{\lor}: Exercise.
+\item The last inference is \LeftR{\lif}.  Then $\pi$ ends in
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$!B, \Pi \fCenter \Lambda$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, \Gamma, \Pi \fCenter \Delta, \Lambda$
+  \end{prooftree}
+  Again, consider
+  \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
+  and suppose \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} doesn't satisfy
+  $\Gamma, \Pi \Sequent \Delta, \Lambda$. We have to show that
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$. If
+  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} doesn't satisfy $\Gamma,
+  \Pi \Sequent \Delta, \Lambda$, it satisfies neither $\Gamma \Sequent
+  \Delta$ nor $\Pi \Sequent \Lambda$. Since, $\Gamma \Sequent \Delta,
+  !A$ is valid, we have $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Since
+  $!B, \Pi \Sequent \Lambda$ is valid, we have
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$. But then
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$, which is what we
+  wanted to show.
+\end{enumerate}
 \end{proof}
 ```
 
@@ -1983,10 +1983,10 @@ Now let's consider the possible inferences with two premises.
 
 منبع انگلیسی:
 ```latex
-\tagprob{FOL}
-\begin{prob}
-Complete the proof of \olref[fol][seq][sou]{thm:sequent-soundness}.
-\end{prob}
+\tagprob{FOL}
+\begin{prob}
+Complete the proof of \olref[fol][seq][sou]{thm:sequent-soundness}.
+\end{prob}
 \tagendprob
 ```
 
@@ -2011,10 +2011,10 @@ Complete the proof of \olref[fol][seq][sou]{thm:sequent-soundness}.
 
 منبع انگلیسی:
 ```latex
-\tagprob{notFOL}
-\begin{prob}
-Complete the proof of \olref[pl][seq][sou]{thm:sequent-soundness}.
-\end{prob}
+\tagprob{notFOL}
+\begin{prob}
+Complete the proof of \olref[pl][seq][sou]{thm:sequent-soundness}.
+\end{prob}
 \tagendprob
 ```
 
@@ -2039,9 +2039,9 @@ Complete the proof of \olref[pl][seq][sou]{thm:sequent-soundness}.
 
 منبع انگلیسی:
 ```latex
-\begin{cor}
-\ollabel{cor:weak-soundness}
-If $\Proves !A$ then $!A$ is \iftag{FOL}{valid}{a tautology}.
+\begin{cor}
+\ollabel{cor:weak-soundness}
+If $\Proves !A$ then $!A$ is \iftag{FOL}{valid}{a tautology}.
 \end{cor}
 ```
 
@@ -2065,9 +2065,9 @@ If $\Proves !A$ then $!A$ is \iftag{FOL}{valid}{a tautology}.
 
 منبع انگلیسی:
 ```latex
-\begin{cor}
-\ollabel{cor:entailment-soundness}
-If $\Gamma \Proves !A$ then $\Gamma \Entails !A$.
+\begin{cor}
+\ollabel{cor:entailment-soundness}
+If $\Gamma \Proves !A$ then $\Gamma \Entails !A$.
 \end{cor}
 ```
 
@@ -2091,14 +2091,14 @@ If $\Gamma \Proves !A$ then $\Gamma \Entails !A$.
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-If $\Gamma \Proves !A$ then for some finite subset $\Gamma_0 \subseteq
-\Gamma$, there is !!a{derivation} of $\Gamma_0 \Sequent !A$.  By
-\olref{thm:sequent-soundness}, every
-\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
-either makes some $!B \in \Gamma_0$ false or makes $!A$ true.  Hence,
-if $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ then also
-$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$.
+\begin{proof}
+If $\Gamma \Proves !A$ then for some finite subset $\Gamma_0 \subseteq
+\Gamma$, there is !!a{derivation} of $\Gamma_0 \Sequent !A$.  By
+\olref{thm:sequent-soundness}, every
+\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
+either makes some $!B \in \Gamma_0$ false or makes $!A$ true.  Hence,
+if $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ then also
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$.
 \end{proof}
 ```
 
@@ -2127,9 +2127,9 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ نیز.
 
 منبع انگلیسی:
 ```latex
-\begin{cor}
-\ollabel{cor:consistency-soundness}
-If $\Gamma$ is satisfiable, then it is consistent.
+\begin{cor}
+\ollabel{cor:consistency-soundness}
+If $\Gamma$ is satisfiable, then it is consistent.
 \end{cor}
 ```
 
@@ -2153,17 +2153,17 @@ If $\Gamma$ is satisfiable, then it is consistent.
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-We prove the contrapositive.  Suppose that $\Gamma$ is not consistent.
-Then there is a finite $\Gamma_0 \subseteq \Gamma$ and !!a{derivation}
-of $\Gamma_0 \Sequent \quad$.  By \olref{thm:sequent-soundness},
-$\Gamma_0 \Sequent \quad$ is valid.  In other words, for every
-\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$},
-there is $!C \in \Gamma_0$ so that
-$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, and since $\Gamma_0
-\subseteq \Gamma$, that $!C$ is also in~$\Gamma$.  Thus, no
-\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisfies~$\Gamma$, and
-$\Gamma$ is not satisfiable.
+\begin{proof}
+We prove the contrapositive.  Suppose that $\Gamma$ is not consistent.
+Then there is a finite $\Gamma_0 \subseteq \Gamma$ and !!a{derivation}
+of $\Gamma_0 \Sequent \quad$.  By \olref{thm:sequent-soundness},
+$\Gamma_0 \Sequent \quad$ is valid.  In other words, for every
+\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$},
+there is $!C \in \Gamma_0$ so that
+$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, and since $\Gamma_0
+\subseteq \Gamma$, that $!C$ is also in~$\Gamma$.  Thus, no
+\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisfies~$\Gamma$, and
+$\Gamma$ is not satisfiable.
 \end{proof}
 ```
 
@@ -2237,7 +2237,7 @@ $\Gamma$ ارضاپذیر نیست.
 
 منبع انگلیسی:
 ```latex
-!!^{derivation}s with !!{identity} require additional initial sequents
+!!^{derivation}s with !!{identity} require additional initial sequents
 and inference rules.
 ```
 
@@ -2259,8 +2259,8 @@ and inference rules.
 
 منبع انگلیسی:
 ```latex
-\begin{defn}[Initial sequents for $\eq$]
-If $t$ is a closed term, then ${} \Sequent \eq[t][t]$ is an initial sequent.
+\begin{defn}[Initial sequents for $\eq$]
+If $t$ is a closed term, then ${} \Sequent \eq[t][t]$ is an initial sequent.
 \end{defn}
 ```
 
@@ -2304,16 +2304,16 @@ The rules for $\eq$ are ($t_1$ and $t_2$ are closed terms):
 
 منبع انگلیسی:
 ```latex
-\begin{defish}
-\Axiom$ \eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_1) $
-\RightLabel{$\eq$}
-\UnaryInf$\eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_2)$
-\DisplayProof
-\hfill
-\Axiom$\eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_2) $
-\RightLabel{$\eq$}
-\UnaryInf$\eq[t_1][t_2], \Gamma  \fCenter \Delta, !A(t_1)$
-\DisplayProof
+\begin{defish}
+\Axiom$ \eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_1) $
+\RightLabel{$\eq$}
+\UnaryInf$\eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_2)$
+\DisplayProof
+\hfill
+\Axiom$\eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_2) $
+\RightLabel{$\eq$}
+\UnaryInf$\eq[t_1][t_2], \Gamma  \fCenter \Delta, !A(t_1)$
+\DisplayProof
 \end{defish}
 ```
 
@@ -2345,17 +2345,17 @@ The rules for $\eq$ are ($t_1$ and $t_2$ are closed terms):
 
 منبع انگلیسی:
 ```latex
-\begin{ex}
-If $s$ and $t$ are closed terms, then $\eq[s][t], !A(s)
-\Proves !A(t)$:
-\begin{prooftree}
-\Axiom$ !A(s) \fCenter !A(s)$
-\RightLabel{\LeftR{\Weakening}}
-\UnaryInf$\eq[s][t], !A(s)  \fCenter !A(s)$
-\RightLabel{$\eq$}
-\UnaryInf$\eq[s][t], !A(s)  \fCenter !A(t)$
-\end{prooftree}
-This may be familiar as the principle of substitutability of
+\begin{ex}
+If $s$ and $t$ are closed terms, then $\eq[s][t], !A(s)
+\Proves !A(t)$:
+\begin{prooftree}
+\Axiom$ !A(s) \fCenter !A(s)$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$\eq[s][t], !A(s)  \fCenter !A(s)$
+\RightLabel{$\eq$}
+\UnaryInf$\eq[s][t], !A(s)  \fCenter !A(t)$
+\end{prooftree}
+This may be familiar as the principle of substitutability of
 identicals, or Leibniz' Law.
 ```
 
@@ -2387,24 +2387,24 @@ $\eq[s][t], !A(s) \Proves !A(t)$:
 
 منبع انگلیسی:
 ```latex
-$\Log{LK}$ proves that $\eq$ is symmetric and transitive:
-\begin{prooftree}
-\Axiom$ \fCenter \eq[t_1][t_1] $
-\RightLabel{\LeftR{\Weakening}}
-\UnaryInf$ \eq[t_1][t_2] \fCenter \eq[t_1][t_1] $
-\RightLabel{$\eq$}
-\UnaryInf$ \eq[t_1][t_2] \fCenter \eq[t_2][t_1]$
-\DisplayProof\qquad\bottomAlignProof
-\Axiom$ \eq[t_1][t_2] \fCenter \eq[t_1][t_2] $
-\RightLabel{\LeftR{\Weakening}}
-\UnaryInf$\eq[t_2][t_3], \eq[t_1][t_2]  \fCenter \eq[t_1][t_2] $
-\RightLabel{$\eq$}
-\UnaryInf$\eq[t_2][t_3], \eq[t_1][t_2]  \fCenter \eq[t_1][t_3]$
-\RightLabel{\LeftR{\Exchange}}
-\UnaryInf$\eq[t_1][t_2], \eq[t_2][t_3]  \fCenter \eq[t_1][t_3]$
-\end{prooftree}
-In the !!{derivation} on the left, the !!{formula}~$\eq[x][t_1]$ is our
-$!A(x)$. On the right, we take $!A(x)$ to be~$\eq[t_1][x]$.
+$\Log{LK}$ proves that $\eq$ is symmetric and transitive:
+\begin{prooftree}
+\Axiom$ \fCenter \eq[t_1][t_1] $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ \eq[t_1][t_2] \fCenter \eq[t_1][t_1] $
+\RightLabel{$\eq$}
+\UnaryInf$ \eq[t_1][t_2] \fCenter \eq[t_2][t_1]$
+\DisplayProof\qquad\bottomAlignProof
+\Axiom$ \eq[t_1][t_2] \fCenter \eq[t_1][t_2] $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$\eq[t_2][t_3], \eq[t_1][t_2]  \fCenter \eq[t_1][t_2] $
+\RightLabel{$\eq$}
+\UnaryInf$\eq[t_2][t_3], \eq[t_1][t_2]  \fCenter \eq[t_1][t_3]$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\eq[t_1][t_2], \eq[t_2][t_3]  \fCenter \eq[t_1][t_3]$
+\end{prooftree}
+In the !!{derivation} on the left, the !!{formula}~$\eq[x][t_1]$ is our
+$!A(x)$. On the right, we take $!A(x)$ to be~$\eq[t_1][x]$.
 \end{ex}
 ```
 
@@ -2443,14 +2443,14 @@ $!A(x)$ ماست. در سمت راست، $!A(x)$ را~$\eq[t_1][x]$ می‌گی�
 
 منبع انگلیسی:
 ```latex
-\begin{prob}
-Give !!{derivation}s of the following sequents:
-\begin{enumerate}
-\item $\Sequent \lforall[x][\lforall[y][((x = y \land !A(x)) \lif !A(y))]]$
-\item $\lexists[x][!A(x)] \land \lforall[y][\lforall[z][((!A(y) \land
-    !A(z)) \lif y = z)]] \Sequent 
-\lexists[x][(!A(x) \land \lforall[y][(!A(y) \lif y = x)])]$
-\end{enumerate}
+\begin{prob}
+Give !!{derivation}s of the following sequents:
+\begin{enumerate}
+\item $\Sequent \lforall[x][\lforall[y][((x = y \land !A(x)) \lif !A(y))]]$
+\item $\lexists[x][!A(x)] \land \lforall[y][\lforall[z][((!A(y) \land
+    !A(z)) \lif y = z)]] \Sequent 
+\lexists[x][(!A(x) \land \lforall[y][(!A(y) \lif y = x)])]$
+\end{enumerate}
 \end{prob}
 ```
 
@@ -2519,8 +2519,8 @@ Give !!{derivation}s of the following sequents:
 
 منبع انگلیسی:
 ```latex
-\begin{prop}
-$\Log{LK}$ with initial sequents and rules for identity is sound.
+\begin{prop}
+$\Log{LK}$ with initial sequents and rules for identity is sound.
 \end{prop}
 ```
 
@@ -2543,10 +2543,10 @@ $\Log{LK}$ همراه با رشته‌های آغازین و قواعد همان
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-Initial sequents of the form ${} \Sequent \eq[t][t]$ are valid, since
-for every !!{structure}~$\Struct M$, $\Sat{M}{\eq[t][t]}$. (Note that
-we assume the term $t$ to be closed, i.e., it contains no variables,
+\begin{proof}
+Initial sequents of the form ${} \Sequent \eq[t][t]$ are valid, since
+for every !!{structure}~$\Struct M$, $\Sat{M}{\eq[t][t]}$. (Note that
+we assume the term $t$ to be closed, i.e., it contains no variables,
 so variable assignments are irrelevant).
 ```
 
@@ -2571,11 +2571,11 @@ so variable assignments are irrelevant).
 
 منبع انگلیسی:
 ```latex
-Suppose the last inference in !!a{derivation} is $=$. Then the premise
-is $\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_1)$ and the conclusion
-is $\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_2)$. Consider
-!!a{structure}~$\Struct M$. We need to show that the conclusion is
-valid, i.e., if $\Sat{M}{\eq[t_1][t_2]}$ and $\Sat{M}{\Gamma}$, then
+Suppose the last inference in !!a{derivation} is $=$. Then the premise
+is $\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_1)$ and the conclusion
+is $\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_2)$. Consider
+!!a{structure}~$\Struct M$. We need to show that the conclusion is
+valid, i.e., if $\Sat{M}{\eq[t_1][t_2]}$ and $\Sat{M}{\Gamma}$, then
 either $\Sat{M}{!C}$ for some $!C \in \Delta$ or $\Sat{M}{!A(t_2)}$.
 ```
 
@@ -2603,18 +2603,18 @@ $!C \in \Delta$، یا $\Sat{M}{!A(t_2)}$.
 
 منبع انگلیسی:
 ```latex
-By induction hypothesis, the premise is valid. This means that if
-$\Sat{M}{\eq[t_1][t_2]}$ and $\Sat{M}{\Gamma}$ either (a) for some $!C
-\in \Delta$, $\Sat{M}{!C}$ or (b) $\Sat{M}{!A(t_1)}$. In case (a) we
-are done. Consider case (b).  Let $s$ be a variable assignment with
-$s(x) = \Value{t_1}{M}$.  By \olref[syn][ass]{prop:sentence-sat-true},
-$\Sat{M}{!A(t_1)}[s]$. Since $\varAssign{s}{s}{x}$, by
-\olref[syn][ext]{prop:ext-formulas}, $\Sat{M}{!A(x)}[s]$. since
-$\Sat{M}{\eq[t_1][t_2]}$, we have $\Value{t_1}{M} = \Value{t_2}{M}$,
-and hence $s(x) = \Value{t_2}{M}$.  By applying
-\olref[syn][ext]{prop:ext-formulas} again, we also have
-$\Sat{M}{!A(t_2)}[s]$.  By \olref[syn][ass]{prop:sentence-sat-true},
-$\Sat{M}{!A(t_2)}$.
+By induction hypothesis, the premise is valid. This means that if
+$\Sat{M}{\eq[t_1][t_2]}$ and $\Sat{M}{\Gamma}$ either (a) for some $!C
+\in \Delta$, $\Sat{M}{!C}$ or (b) $\Sat{M}{!A(t_1)}$. In case (a) we
+are done. Consider case (b).  Let $s$ be a variable assignment with
+$s(x) = \Value{t_1}{M}$.  By \olref[syn][ass]{prop:sentence-sat-true},
+$\Sat{M}{!A(t_1)}[s]$. Since $\varAssign{s}{s}{x}$, by
+\olref[syn][ext]{prop:ext-formulas}, $\Sat{M}{!A(x)}[s]$. since
+$\Sat{M}{\eq[t_1][t_2]}$, we have $\Value{t_1}{M} = \Value{t_2}{M}$,
+and hence $s(x) = \Value{t_2}{M}$.  By applying
+\olref[syn][ext]{prop:ext-formulas} again, we also have
+$\Sat{M}{!A(t_2)}[s]$.  By \olref[syn][ass]{prop:sentence-sat-true},
+$\Sat{M}{!A(t_2)}$.
 \end{proof}
 ```
 

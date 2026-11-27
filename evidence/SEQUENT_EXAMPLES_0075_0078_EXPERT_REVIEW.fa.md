@@ -446,24 +446,24 @@ $\lnot !A, \Gamma_0 \Sequent \quad$ وجود دارند. عبارت زیر
 
 اصلاح مستندِ منبع/رونویسی؛ نه پیشنهاد افزودن محتوا
 در مثال سوم هدف از آغاز نقیض A یا نقیض B است. اعمال عطف چپ فقط A∧B را به A یا B تبدیل می‌کند و حق حذف نفی B از جملهٔ دیگر را ندارد. هر دو درختِ مجاور همان نفی را دارند؛ دو وقوعِ نثر منبع و فارسی نفی را انداخته‌اند.
-منبع تثبیت‌شده: `!A,
-\lnot !A \lor !B \Sequent \quad`؛ صورت بررسی‌شده برای تطبیق: `!A,
+منبع تثبیت‌شده: `!A,
+\lnot !A \lor !B \Sequent \quad`؛ صورت بررسی‌شده برای تطبیق: `!A,
 \lnot !A \lor \lnot !B \Sequent \quad`. متن منبع دست‌نخورده نگه داشته شده است؛ جدول پیش و پس از اصلاح، تفاوت خوانندهٔ جاری و پیشنهاد را مشخص می‌کند.
 
 ### تفاوت مستند با فرمول منبع: OLP-0075
 
 اصلاح مستندِ منبع/رونویسی؛ نه پیشنهاد افزودن محتوا
 در مثال سوم هدف از آغاز نقیض A یا نقیض B است. اعمال عطف چپ فقط A∧B را به A یا B تبدیل می‌کند و حق حذف نفی B از جملهٔ دیگر را ندارد. هر دو درختِ مجاور همان نفی را دارند؛ دو وقوعِ نثر منبع و فارسی نفی را انداخته‌اند.
-منبع تثبیت‌شده: `!B, \lnot !A
-\lor !B \Sequent \quad`؛ صورت بررسی‌شده برای تطبیق: `!B, \lnot !A
+منبع تثبیت‌شده: `!B, \lnot !A
+\lor !B \Sequent \quad`؛ صورت بررسی‌شده برای تطبیق: `!B, \lnot !A
 \lor \lnot !B \Sequent \quad`. متن منبع دست‌نخورده نگه داشته شده است؛ جدول پیش و پس از اصلاح، تفاوت خوانندهٔ جاری و پیشنهاد را مشخص می‌کند.
 
 ### اصلاح صریح ارجاع منبع: OLP-0075
 
 اصلاح مستندِ منبع/رونویسی؛ نه پیشنهاد افزودن محتوا
 این گام A و ¬A∨B را در مقدم جابه‌جا می‌کند؛ نام قاعده باید تبادل چپ باشد. چهار وقوع در فارسی از قبل درست بوده‌اند؛ کار تازه شمرده نمی‌شوند.
-ارجاع منبع: `\RightLabel{\RightR{\Exchange}}
-\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $`؛ ارجاع اصلاح‌شده: `\RightLabel{\LeftR{\Exchange}}
+ارجاع منبع: `\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $`؛ ارجاع اصلاح‌شده: `\RightLabel{\LeftR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $`. این تفاوت ثبت شده است؛ ادعای یکسان‌ماندن همهٔ ارجاع‌ها نمی‌شود.
 
 ### محل ادغام اصلاح‌ها: OLP-0076
@@ -482,10 +482,10 @@ $\lnot !A, \Gamma_0 \Sequent \quad$ وجود دارند. عبارت زیر
 
 اصلاح مستندِ منبع/رونویسی؛ نه پیشنهاد افزودن محتوا
 Γ در قضیه مجموعهٔ دلخواه است، اما طبق تعریف ۰۰۷۰ دو طرف رشته متناهی‌اند و طبق ۰۰۷۷ رابطهٔ اشتقاق از Γ با شاهد Γ0 متناهی تعریف می‌شود. نوشتن Γ⇒A برای Γ دلخواه در دو بند برهان از این قرارداد بیرون است. Γ0⊆Γ و گواه متناهی را صریح می‌کنیم؛ همان دو قاعده و همان نتیجه حفظ می‌شوند. در جهت عکس اگر ¬A در شاهد نبود، تضعیف آن را وارد می‌کند.
-منبع تثبیت‌شده: `\begin{proof}
-First suppose $\Gamma \Proves !A$, i.e., there is
-!!a{derivation}~$\pi_0$ of $\Gamma \Sequent !A$. By adding a
-$\LeftR{\lnot}$ rule, we obtain !!a{derivation} of~$\lnot !A, \Gamma
+منبع تثبیت‌شده: `\begin{proof}
+First suppose $\Gamma \Proves !A$, i.e., there is
+!!a{derivation}~$\pi_0$ of $\Gamma \Sequent !A$. By adding a
+$\LeftR{\lnot}$ rule, we obtain !!a{derivation} of~$\lnot !A, \Gamma
 \Sequent \quad$, i.e., $\Gamma \cup \{\lnot !A\}$ is inconsistent.`؛ صورت بررسی‌شده برای تطبیق: `\begin{proof}
 First suppose $\Gamma \Proves !A$. There is a finite subset
 $\Gamma_0 \subseteq \Gamma$ and !!a{derivation}~$\pi_0$ of
@@ -497,19 +497,19 @@ $\LeftR{\lnot}$ rule, we obtain !!a{derivation} of~$\lnot !A, \Gamma_0
 
 اصلاح مستندِ منبع/رونویسی؛ نه پیشنهاد افزودن محتوا
 Γ در قضیه مجموعهٔ دلخواه است، اما طبق تعریف ۰۰۷۰ دو طرف رشته متناهی‌اند و طبق ۰۰۷۷ رابطهٔ اشتقاق از Γ با شاهد Γ0 متناهی تعریف می‌شود. نوشتن Γ⇒A برای Γ دلخواه در دو بند برهان از این قرارداد بیرون است. Γ0⊆Γ و گواه متناهی را صریح می‌کنیم؛ همان دو قاعده و همان نتیجه حفظ می‌شوند. در جهت عکس اگر ¬A در شاهد نبود، تضعیف آن را وارد می‌کند.
-منبع تثبیت‌شده: `If $\Gamma \cup \{\lnot !A\}$ is inconsistent, there is
-!!a{derivation}~$\pi_1$ of $\lnot !A, \Gamma \Sequent \quad$. The
-following is !!a{derivation} of $\Gamma \Sequent !A$:
-\begin{prooftree}
-  \Axiom$!A \fCenter !A$
-  \RightLabel{\RightR{\lnot}}
-  \UnaryInf$\fCenter !A, \lnot !A$
-  \AxiomC{}
-  \RightLabel{$\pi_1$}
-  \Deduce$\lnot !A, \Gamma \fCenter$
-  \RightLabel{\Cut}
-  \BinaryInf$\Gamma \fCenter !A$
-\end{prooftree}
+منبع تثبیت‌شده: `If $\Gamma \cup \{\lnot !A\}$ is inconsistent, there is
+!!a{derivation}~$\pi_1$ of $\lnot !A, \Gamma \Sequent \quad$. The
+following is !!a{derivation} of $\Gamma \Sequent !A$:
+\begin{prooftree}
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\fCenter !A, \lnot !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\lnot !A, \Gamma \fCenter$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma \fCenter !A$
+\end{prooftree}
 \end{proof}`؛ صورت بررسی‌شده برای تطبیق: `If $\Gamma \cup \{\lnot !A\}$ is inconsistent, there is a finite
 subset $\Gamma_0 \subseteq \Gamma$ and !!a{derivation}~$\pi_1$ of
 $\lnot !A, \Gamma_0 \Sequent \quad$. The following is
@@ -537,8 +537,8 @@ Thus $\Gamma \Proves !A$.
 
 منبع انگلیسی:
 ```latex
-\iftag{FOL}
-      {\olfileid{fol}{seq}{pro}}
+\iftag{FOL}
+      {\olfileid{fol}{seq}{pro}}
       {\olfileid{pl}{seq}{pro}}
 ```
 
@@ -581,7 +581,7 @@ Thus $\Gamma \Proves !A$.
 
 منبع انگلیسی:
 ```latex
-\begin{ex}
+\begin{ex}
 Give an $\Log{LK}$-!!{derivation} for the sequent $!A \land !B \Sequent !A$.
 ```
 
@@ -604,36 +604,36 @@ $!A \land !B \Sequent !A$ به دست دهید.
 
 منبع انگلیسی:
 ```latex
-We begin by writing the desired end-sequent at the bottom of the
-!!{derivation}.
-\begin{prooftree}
-\AxiomC{}
-\UnaryInf$!A\land !B \fCenter !A$
-\end{prooftree}
-Next, we need to figure out what kind of inference could have a lower
-sequent of this form. This could be a structural rule, but it is a
-good idea to start by looking for a logical rule. The only logical
-connective occurring in the lower sequent is $\land$,
-so we're looking for an $\land$ rule, and since the $\land$ symbol
-occurs in the antecedent, we're looking at the \LeftR{\land}
-rule.
-\begin{prooftree}
-\AxiomC{}
-\RightLabel{\LeftR{\land}}
-\UnaryInf$!A\land !B \fCenter !A$
-\end{prooftree}
-There are two options for what could have been the upper sequent of
-the \LeftR{\land} inference: we could have an upper sequent of $!A
-\Sequent !A$, or of $!B \Sequent !A$. Clearly, $!A \Sequent !A$ is an
-initial sequent (which is a good thing), while $!B \Sequent !A$ is not
-derivable in general. We fill in the upper sequent:
-\begin{prooftree}
-\Axiom$!A \fCenter !A$
-\RightLabel{\LeftR{\land}}
-\UnaryInf$!A\land !B \fCenter !A$
-\end{prooftree}
-We now have a correct $\Log{LK}$-!!{derivation} of the sequent $!A
-\land !B \Sequent !A$.
+We begin by writing the desired end-sequent at the bottom of the
+!!{derivation}.
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$!A\land !B \fCenter !A$
+\end{prooftree}
+Next, we need to figure out what kind of inference could have a lower
+sequent of this form. This could be a structural rule, but it is a
+good idea to start by looking for a logical rule. The only logical
+connective occurring in the lower sequent is $\land$,
+so we're looking for an $\land$ rule, and since the $\land$ symbol
+occurs in the antecedent, we're looking at the \LeftR{\land}
+rule.
+\begin{prooftree}
+\AxiomC{}
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A\land !B \fCenter !A$
+\end{prooftree}
+There are two options for what could have been the upper sequent of
+the \LeftR{\land} inference: we could have an upper sequent of $!A
+\Sequent !A$, or of $!B \Sequent !A$. Clearly, $!A \Sequent !A$ is an
+initial sequent (which is a good thing), while $!B \Sequent !A$ is not
+derivable in general. We fill in the upper sequent:
+\begin{prooftree}
+\Axiom$!A \fCenter !A$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A\land !B \fCenter !A$
+\end{prooftree}
+We now have a correct $\Log{LK}$-!!{derivation} of the sequent $!A
+\land !B \Sequent !A$.
 \end{ex}
 ```
 
@@ -681,8 +681,8 @@ $!A \land !B \Sequent !A$ داریم.
 
 منبع انگلیسی:
 ```latex
-\begin{ex}
-Give an $\Log{LK}$-!!{derivation} for the sequent $\lnot !A \lor !B
+\begin{ex}
+Give an $\Log{LK}$-!!{derivation} for the sequent $\lnot !A \lor !B
 \Sequent !A \lif !B$.
 ```
 
@@ -705,26 +705,26 @@ $\lnot !A \lor !B \Sequent !A \lif !B$ به دست دهید.
 
 منبع انگلیسی:
 ```latex
-Begin by writing the desired end-sequent at the bottom of the !!{derivation}.
-\begin{prooftree}
-\AxiomC{}
-\UnaryInf$\lnot !A \lor !B \fCenter !A \lif !B$
-\end{prooftree}
-To find a logical rule that could give us this end-sequent, we look at
-the logical connectives in the end-sequent: $\lnot$, $\lor$, and
-$\lif$. We only care at the moment about $\lor$ and $\lif$ because
-they are !!{main operator}s of !!{sentence}s in the end-sequent,
-while $\lnot$ is inside the scope of another connective, so we will
-take care of it later. Our options for logical rules for the final
-inference are therefore the \LeftR{\lor} rule and the \RightR{\lif}
-rule. We could pick either rule, really, but let's pick the \RightR{\lif}
-rule (if for no reason other than it allows us to put off
-splitting into two branches). According to the form of \RightR{\lif}
-inferences which can yield the lower sequent, this must look like:
-\begin{prooftree}
-\AxiomC{}
-\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
-\RightLabel{\RightR{\lif}} \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
+Begin by writing the desired end-sequent at the bottom of the !!{derivation}.
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lnot !A \lor !B \fCenter !A \lif !B$
+\end{prooftree}
+To find a logical rule that could give us this end-sequent, we look at
+the logical connectives in the end-sequent: $\lnot$, $\lor$, and
+$\lif$. We only care at the moment about $\lor$ and $\lif$ because
+they are !!{main operator}s of !!{sentence}s in the end-sequent,
+while $\lnot$ is inside the scope of another connective, so we will
+take care of it later. Our options for logical rules for the final
+inference are therefore the \LeftR{\lor} rule and the \RightR{\lif}
+rule. We could pick either rule, really, but let's pick the \RightR{\lif}
+rule (if for no reason other than it allows us to put off
+splitting into two branches). According to the form of \RightR{\lif}
+inferences which can yield the lower sequent, this must look like:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\RightLabel{\RightR{\lif}} \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
 \end{prooftree}
 ```
 
@@ -765,38 +765,38 @@ inferences which can yield the lower sequent, this must look like:
 
 منبع انگلیسی:
 ```latex
-If we move $\lnot !A \lor !B$ to the outside of the antecedent, we can
-apply the \LeftR{\lor} rule. According to the schema, this must split
-into two upper sequents as follows:
-\begin{prooftree}
-\AxiomC{}
-\UnaryInf$\lnot !A, !A \fCenter !B$
-\AxiomC{}
-\UnaryInf$!B, !A \fCenter !B$
-\RightLabel{\LeftR{\lor}}
-\BinaryInf$ \lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\RightR{\Exchange}}
-\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
-\RightLabel{\RightR{\lif}}
-\UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
-\end{prooftree}
-Remember that we are trying to wind our way up to initial sequents; we
-seem to be pretty close!{} The right branch is just one weakening and
-one exchange away from an initial sequent and then it is done:
-\begin{prooftree}
-\AxiomC{}
-\UnaryInf$\lnot !A, !A \fCenter !B$
-\Axiom$!B \fCenter !B$
-\RightLabel{\LeftR{\Weakening}}
-\UnaryInf$!A, !B \fCenter !B$
-\RightLabel{\LeftR{\Exchange}}
-\UnaryInf$!B, !A \fCenter !B$
-\RightLabel{\LeftR{\lor}}
-\BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\RightR{\Exchange}}
-\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
-\RightLabel{\RightR{\lif}}
-\UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
+If we move $\lnot !A \lor !B$ to the outside of the antecedent, we can
+apply the \LeftR{\lor} rule. According to the schema, this must split
+into two upper sequents as follows:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lnot !A, !A \fCenter !B$
+\AxiomC{}
+\UnaryInf$!B, !A \fCenter !B$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$ \lnot !A \lor !B, !A \fCenter !B $
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
+\end{prooftree}
+Remember that we are trying to wind our way up to initial sequents; we
+seem to be pretty close!{} The right branch is just one weakening and
+one exchange away from an initial sequent and then it is done:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lnot !A, !A \fCenter !B$
+\Axiom$!B \fCenter !B$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!A, !B \fCenter !B$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!B, !A \fCenter !B$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
 \end{prooftree}
 ```
 
@@ -849,48 +849,48 @@ one exchange away from an initial sequent and then it is done:
 
 منبع انگلیسی:
 ```latex
-Now looking at the left branch, the only logical connective in any
-!!{sentence} is the $\lnot$ symbol in the antecedent !!{sentence}s, so
-we're looking at an instance of the \LeftR{\lnot} rule.
-\begin{prooftree}
-\AxiomC{}
-\UnaryInf$ !A \fCenter !B, !A$
-\RightLabel{\LeftR{\lnot}}
-\UnaryInf$\lnot !A, !A \fCenter !B$
-\Axiom$!B \fCenter !B$
-\RightLabel{\LeftR{\Weakening}}
-\UnaryInf$!A, !B \fCenter !B$
-\RightLabel{\LeftR{\Exchange}}
-\UnaryInf$!B, !A \fCenter !B$
-\RightLabel{\LeftR{\lor}}
-\BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\RightR{\Exchange}}
-\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
-\RightLabel{\RightR{\lif}}
-\UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
-\end{prooftree}
-Similarly to how we finished off the right branch, we are just one
-weakening and one exchange away from finishing off this left branch as well.
-\begin{prooftree}
-\Axiom$!A \fCenter !A$
-\RightLabel{\RightR{\Weakening}}
-\UnaryInf$ !A \fCenter !A, !B$
-\RightLabel{\RightR{\Exchange}}
-\UnaryInf$ !A \fCenter !B, !A$
-\RightLabel{\LeftR{\lnot}}
-\UnaryInf$\lnot !A, !A \fCenter !B$
-\Axiom$!B \fCenter !B$
-\RightLabel{\LeftR{\Weakening}}
-\UnaryInf$!A, !B \fCenter !B$
-\RightLabel{\LeftR{\Exchange}}
-\UnaryInf$!B, !A \fCenter !B$
-\RightLabel{\LeftR{\lor}}
-\BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\RightR{\Exchange}}
-\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
-\RightLabel{\RightR{\lif}}
-\UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
-\end{prooftree}
+Now looking at the left branch, the only logical connective in any
+!!{sentence} is the $\lnot$ symbol in the antecedent !!{sentence}s, so
+we're looking at an instance of the \LeftR{\lnot} rule.
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ !A \fCenter !B, !A$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A, !A \fCenter !B$
+\Axiom$!B \fCenter !B$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!A, !B \fCenter !B$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!B, !A \fCenter !B$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
+\end{prooftree}
+Similarly to how we finished off the right branch, we are just one
+weakening and one exchange away from finishing off this left branch as well.
+\begin{prooftree}
+\Axiom$!A \fCenter !A$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$ !A \fCenter !A, !B$
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ !A \fCenter !B, !A$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A, !A \fCenter !B$
+\Axiom$!B \fCenter !B$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!A, !B \fCenter !B$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!B, !A \fCenter !B$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
+\end{prooftree}
 \end{ex}
 ```
 
@@ -953,8 +953,8 @@ weakening and one exchange away from finishing off this left branch as well.
 
 منبع انگلیسی:
 ```latex
-\begin{ex}
-Give an $\Log{LK}$-!!{derivation} of the sequent $\lnot !A \lor \lnot !B
+\begin{ex}
+Give an $\Log{LK}$-!!{derivation} of the sequent $\lnot !A \lor \lnot !B
 \Sequent \lnot (!A \land !B)$
 ```
 
@@ -978,63 +978,63 @@ $\lnot !A \lor \lnot !B \Sequent \lnot (!A \land !B)$ به دست دهید.
 
 منبع انگلیسی:
 ```latex
-Using the techniques from above, we start by writing the desired
-end-sequent at the bottom.
-\begin{prooftree}
-\AxiomC{}
-\UnaryInf$ \lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B) $
-\end{prooftree}
-The available main connectives of !!{sentence}s in the end-sequent are
-the $\lor$ symbol and the $\lnot$ symbol. It would work to apply
-either the \LeftR{\lor} or the \RightR{\lnot} rule here, but we start
-with the \RightR{\lnot} rule because it avoids splitting up into two
-branches for a moment:
-\begin{prooftree}
-\AxiomC{}
-\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
-\RightLabel{\RightR{\lnot}}
-\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
-\end{prooftree}
-Now we have a choice of whether to look at the \LeftR{\land} or the
-\LeftR{\lor} rule. Let's see what happens when we apply the \LeftR{\land}
-rule: we have a choice to start with either the sequent $!A,
-\lnot !A \lor !B \Sequent \quad$ or the sequent $!B, \lnot !A
-\lor !B \Sequent \quad$. Since the !!{derivation} is symmetric with
-regards to $!A$ and $!B$, let's go with the former:
-\begin{prooftree}
-\AxiomC{}
-\UnaryInf$!A, \lnot !A \lor \lnot !B \fCenter $
-\RightLabel{\LeftR{\land}}
-\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
-\RightLabel{\RightR{\lnot}}
-\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
-\end{prooftree}
-Continuing to fill in the !!{derivation}, we see that we run into a problem:
-\begin{prooftree}
-\Axiom$!A \fCenter !A$
-\RightLabel{\LeftR{\lnot}}
-\UnaryInf$ \lnot !A, !A \fCenter$
-\AxiomC{}
-\RightLabel{?}
-\UnaryInf$!A \fCenter !B$
-\RightLabel{\LeftR{\lnot}}
-\UnaryInf$ \lnot !B, !A \fCenter$
-\RightLabel{\LeftR{\lor}}
-\BinaryInf$\lnot !A \lor \lnot !B, !A \fCenter $
-\RightLabel{\LeftR{\Exchange}}
-\UnaryInf$!A, \lnot !A \lor \lnot !B \fCenter $
-\RightLabel{\LeftR{\land}}
-\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
-\RightLabel{\RightR{\lnot}}
-\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
-\end{prooftree}
-The top of the right branch cannot be reduced any further, and it
-cannot be brought by way of structural inferences to an initial
-sequent, so this is not the right path to take. So clearly, it was a
-mistake to apply the \LeftR{\land} rule above. Going back to what we
-had before and carrying out the \LeftR{\lor} rule instead, we get
-\begin{prooftree}
-\AxiomC{}
+Using the techniques from above, we start by writing the desired
+end-sequent at the bottom.
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ \lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B) $
+\end{prooftree}
+The available main connectives of !!{sentence}s in the end-sequent are
+the $\lor$ symbol and the $\lnot$ symbol. It would work to apply
+either the \LeftR{\lor} or the \RightR{\lnot} rule here, but we start
+with the \RightR{\lnot} rule because it avoids splitting up into two
+branches for a moment:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
+\end{prooftree}
+Now we have a choice of whether to look at the \LeftR{\land} or the
+\LeftR{\lor} rule. Let's see what happens when we apply the \LeftR{\land}
+rule: we have a choice to start with either the sequent $!A,
+\lnot !A \lor !B \Sequent \quad$ or the sequent $!B, \lnot !A
+\lor !B \Sequent \quad$. Since the !!{derivation} is symmetric with
+regards to $!A$ and $!B$, let's go with the former:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$!A, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
+\end{prooftree}
+Continuing to fill in the !!{derivation}, we see that we run into a problem:
+\begin{prooftree}
+\Axiom$!A \fCenter !A$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$ \lnot !A, !A \fCenter$
+\AxiomC{}
+\RightLabel{?}
+\UnaryInf$!A \fCenter !B$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$ \lnot !B, !A \fCenter$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor \lnot !B, !A \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!A, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
+\end{prooftree}
+The top of the right branch cannot be reduced any further, and it
+cannot be brought by way of structural inferences to an initial
+sequent, so this is not the right path to take. So clearly, it was a
+mistake to apply the \LeftR{\land} rule above. Going back to what we
+had before and carrying out the \LeftR{\lor} rule instead, we get
+\begin{prooftree}
+\AxiomC{}
 \UnaryInf$\lnot !A, !A \land !B \fCenter $
 ```
 
@@ -1111,7 +1111,7 @@ $!B, \lnot !A \lor \lnot !B \Sequent \quad$ آغاز کنیم. چون !!{derivat
 
 منبع انگلیسی:
 ```latex
-\AxiomC{}
+\AxiomC{}
 \UnaryInf$\lnot !B, !A \land !B \fCenter $
 ```
 
@@ -1133,19 +1133,19 @@ $!B, \lnot !A \lor \lnot !B \Sequent \quad$ آغاز کنیم. چون !!{derivat
 
 منبع انگلیسی:
 ```latex
-\RightLabel{\LeftR{\lor}}
-\BinaryInf$\lnot !A \lor \lnot !B, !A \land !B \fCenter $
-\RightLabel{\LeftR{\Exchange}}
-\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
-\RightLabel{\RightR{\lnot}}
-\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
-\end{prooftree}
-Completing each branch as we've done before, we get
-\begin{prooftree}
-\Axiom$ !A \fCenter!A$
-\RightLabel{\LeftR{\land}}
-\UnaryInf$!A \land !B \fCenter !A$
-\RightLabel{\LeftR{\lnot}}
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor \lnot !B, !A \land !B \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
+\end{prooftree}
+Completing each branch as we've done before, we get
+\begin{prooftree}
+\Axiom$ !A \fCenter!A$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A \land !B \fCenter !A$
+\RightLabel{\LeftR{\lnot}}
 \UnaryInf$\lnot !A, !A \land !B \fCenter $
 ```
 
@@ -1179,10 +1179,10 @@ Completing each branch as we've done before, we get
 
 منبع انگلیسی:
 ```latex
-\Axiom$ !B \fCenter !B$
-\RightLabel{\LeftR{\land}}
-\UnaryInf$!A \land !B \fCenter !B$
-\RightLabel{\LeftR{\lnot}}
+\Axiom$ !B \fCenter !B$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A \land !B \fCenter !B$
+\RightLabel{\LeftR{\lnot}}
 \UnaryInf$\lnot !B, !A \land !B \fCenter $
 ```
 
@@ -1207,15 +1207,15 @@ Completing each branch as we've done before, we get
 
 منبع انگلیسی:
 ```latex
-\RightLabel{\LeftR{\lor}}
-\BinaryInf$\lnot !A \lor \lnot !B, !A \land !B \fCenter $
-\RightLabel{\LeftR{\Exchange}}
-\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
-\RightLabel{\RightR{\lnot}}
-\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
-\end{prooftree}
-(We could have carried out the $\land$ rules lower than the $\lnot$
-rules in these steps and still obtained a correct !!{derivation}).
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor \lnot !B, !A \land !B \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
+\end{prooftree}
+(We could have carried out the $\land$ rules lower than the $\lnot$
+rules in these steps and still obtained a correct !!{derivation}).
 \end{ex}
 ```
 
@@ -1246,52 +1246,52 @@ $\lnot$ اعمال کنیم و باز هم !!{derivation} درستی به دست
 
 منبع انگلیسی:
 ```latex
-\begin{ex}
-So far we haven't used the contraction rule, but it is sometimes
-required. Here's an example where that happens.  Suppose we want to
-prove $\quad \Sequent !A \lor \lnot !A$. Applying $\RightR{\lor}$
-backwards would give us one of these two !!{derivation}s:
-\begin{prooftree}
-\AxiomC{}
-\UnaryInf$ \fCenter !A$
-\RightLabel{\RightR{\lor}}
-\UnaryInf$ \fCenter !A \lor \lnot !A$
-\DisplayProof\qquad\bottomAlignProof
-\AxiomC{}
-\UnaryInf$!A \fCenter $
-\RightLabel{\RightR{\lnot}}
-\UnaryInf$ \fCenter \lnot !A$
-\RightLabel{\RightR{\lor}}
-\UnaryInf$ \fCenter !A \lor \lnot !A$
-\end{prooftree}
-Neither of these of course ends in an initial sequent.  The trick is
-to realize that the contraction rule allows us to combine two copies
-of !!a{sentence} into one---and when we're searching for a proof,
-i.e., going from bottom to top, we can keep a copy of $!A \lor \lnot
-!A$ in the premise, e.g.,
-\begin{prooftree}
-\AxiomC{}
-\UnaryInf$ \fCenter !A \lor \lnot !A, !A$
-\RightLabel{\RightR{\lor}}
-\UnaryInf$ \fCenter !A \lor \lnot !A, !A \lor \lnot !A$
-\RightLabel{\RightR{\Contraction}}
-\UnaryInf$ \fCenter !A \lor \lnot !A$
-\end{prooftree}
-Now we can apply $\RightR{\lor}$ a second time, and also get~$\lnot
-!A$, which leads to a complete !!{derivation}.
-\begin{prooftree}
-\Axiom$!A \fCenter !A$
-\RightLabel{\RightR{\lnot}}
-\UnaryInf$\fCenter !A, \lnot !A$
-\RightLabel{\RightR{\lor}}
-\UnaryInf$\fCenter !A, !A \lor \lnot !A$
-\RightLabel{\RightR{\Exchange}}
-\UnaryInf$ \fCenter !A \lor \lnot !A, !A$
-\RightLabel{\RightR{\lor}}
-\UnaryInf$ \fCenter !A \lor \lnot !A, !A \lor \lnot !A$
-\RightLabel{\RightR{\Contraction}}
-\UnaryInf$ \fCenter !A \lor \lnot !A$
-\end{prooftree}
+\begin{ex}
+So far we haven't used the contraction rule, but it is sometimes
+required. Here's an example where that happens.  Suppose we want to
+prove $\quad \Sequent !A \lor \lnot !A$. Applying $\RightR{\lor}$
+backwards would give us one of these two !!{derivation}s:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ \fCenter !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$ \fCenter !A \lor \lnot !A$
+\DisplayProof\qquad\bottomAlignProof
+\AxiomC{}
+\UnaryInf$!A \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \fCenter \lnot !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$ \fCenter !A \lor \lnot !A$
+\end{prooftree}
+Neither of these of course ends in an initial sequent.  The trick is
+to realize that the contraction rule allows us to combine two copies
+of !!a{sentence} into one---and when we're searching for a proof,
+i.e., going from bottom to top, we can keep a copy of $!A \lor \lnot
+!A$ in the premise, e.g.,
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ \fCenter !A \lor \lnot !A, !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$ \fCenter !A \lor \lnot !A, !A \lor \lnot !A$
+\RightLabel{\RightR{\Contraction}}
+\UnaryInf$ \fCenter !A \lor \lnot !A$
+\end{prooftree}
+Now we can apply $\RightR{\lor}$ a second time, and also get~$\lnot
+!A$, which leads to a complete !!{derivation}.
+\begin{prooftree}
+\Axiom$!A \fCenter !A$
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\fCenter !A, \lnot !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$\fCenter !A, !A \lor \lnot !A$
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ \fCenter !A \lor \lnot !A, !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$ \fCenter !A \lor \lnot !A, !A \lor \lnot !A$
+\RightLabel{\RightR{\Contraction}}
+\UnaryInf$ \fCenter !A \lor \lnot !A$
+\end{prooftree}
 \end{ex}
 ```
 
@@ -1359,14 +1359,14 @@ $\RightR{\lor}$ یکی از !!{derivation}s زیر را به ما می‌دهد:
 
 منبع انگلیسی:
 ```latex
-\begin{prob}
-Give !!{derivation}s of the following sequents:
-\begin{enumerate}
-\item $!A \land (!B \land !C) \Sequent (!A \land !B) \land !C$.
-\item $!A \lor (!B \lor !C) \Sequent (!A \lor !B) \lor !C$.
-\item $!A \lif (!B \lif !C) \Sequent !B \lif (!A \lif !C)$.
-\item $!A \Sequent \lnot\lnot !A$.
-\end{enumerate}
+\begin{prob}
+Give !!{derivation}s of the following sequents:
+\begin{enumerate}
+\item $!A \land (!B \land !C) \Sequent (!A \land !B) \land !C$.
+\item $!A \lor (!B \lor !C) \Sequent (!A \lor !B) \lor !C$.
+\item $!A \lif (!B \lif !C) \Sequent !B \lif (!A \lif !C)$.
+\item $!A \Sequent \lnot\lnot !A$.
+\end{enumerate}
 \end{prob}
 ```
 
@@ -1396,22 +1396,22 @@ Give !!{derivation}s of the following sequents:
 
 منبع انگلیسی:
 ```latex
-\begin{prob}
-Give !!{derivation}s of the following sequents:
-\begin{enumerate}
-\item $(!A \lor !B) \lif !C \Sequent !A \lif !C$.
-\item $(!A \lif !C) \land (!B \lif !C) \Sequent (!A \lor !B) \lif !C$.
-\item $\Sequent \lnot(!A \land \lnot !A)$.
-\item $!B \lif !A \Sequent \lnot !A \lif \lnot !B$.
-\item $\Sequent (!A \lif \lnot !A) \lif \lnot !A$.
-\item $\Sequent \lnot(!A \lif !B) \lif \lnot !B$.
-\item $!A \lif !C \Sequent \lnot (!A \land \lnot !C)$.
-\item $!A \land \lnot !C \Sequent \lnot (!A \lif !C)$.
-\item $!A \lor !B, \lnot !B \Sequent !A$.
-\item $\lnot !A \lor \lnot !B \Sequent \lnot(!A \land !B)$.
-\item $\Sequent (\lnot !A \land \lnot !B) \lif\lnot(!A \lor !B)$.
-\item $\Sequent \lnot(!A \lor !B) \lif (\lnot !A \land \lnot !B)$.
-\end{enumerate}
+\begin{prob}
+Give !!{derivation}s of the following sequents:
+\begin{enumerate}
+\item $(!A \lor !B) \lif !C \Sequent !A \lif !C$.
+\item $(!A \lif !C) \land (!B \lif !C) \Sequent (!A \lor !B) \lif !C$.
+\item $\Sequent \lnot(!A \land \lnot !A)$.
+\item $!B \lif !A \Sequent \lnot !A \lif \lnot !B$.
+\item $\Sequent (!A \lif \lnot !A) \lif \lnot !A$.
+\item $\Sequent \lnot(!A \lif !B) \lif \lnot !B$.
+\item $!A \lif !C \Sequent \lnot (!A \land \lnot !C)$.
+\item $!A \land \lnot !C \Sequent \lnot (!A \lif !C)$.
+\item $!A \lor !B, \lnot !B \Sequent !A$.
+\item $\lnot !A \lor \lnot !B \Sequent \lnot(!A \land !B)$.
+\item $\Sequent (\lnot !A \land \lnot !B) \lif\lnot(!A \lor !B)$.
+\item $\Sequent \lnot(!A \lor !B) \lif (\lnot !A \land \lnot !B)$.
+\end{enumerate}
 \end{prob}
 ```
 
@@ -1449,21 +1449,21 @@ Give !!{derivation}s of the following sequents:
 
 منبع انگلیسی:
 ```latex
-\begin{prob}
-Give !!{derivation}s of the following sequents:
-\begin{enumerate}
-\item $\lnot(!A \lif !B) \Sequent !A$.
-\item $\lnot(!A \land !B) \Sequent \lnot !A \lor \lnot !B$.
-\item $!A \lif !B \Sequent \lnot !A \lor !B$.
-\item $\Sequent \lnot \lnot !A \lif !A$.
-\item $!A \lif !B, \lnot !A \lif !B \Sequent !B$.
-\item $(!A \land !B) \lif !C \Sequent (!A \lif !C) \lor (!B \lif !C)$.
-\item $(!A \lif !B) \lif !A \Sequent !A$.
-\item $\Sequent (!A \lif !B) \lor (!B \lif !C)$.
-\end{enumerate}
-(These all require the $\RightR{\Contraction}$~rule.)
-\end{prob}
-\end{document}
+\begin{prob}
+Give !!{derivation}s of the following sequents:
+\begin{enumerate}
+\item $\lnot(!A \lif !B) \Sequent !A$.
+\item $\lnot(!A \land !B) \Sequent \lnot !A \lor \lnot !B$.
+\item $!A \lif !B \Sequent \lnot !A \lor !B$.
+\item $\Sequent \lnot \lnot !A \lif !A$.
+\item $!A \lif !B, \lnot !A \lif !B \Sequent !B$.
+\item $(!A \land !B) \lif !C \Sequent (!A \lif !C) \lor (!B \lif !C)$.
+\item $(!A \lif !B) \lif !A \Sequent !A$.
+\item $\Sequent (!A \lif !B) \lor (!B \lif !C)$.
+\end{enumerate}
+(These all require the $\RightR{\Contraction}$~rule.)
+\end{prob}
+\end{document}
 
 ```
 
@@ -1539,8 +1539,8 @@ Give !!{derivation}s of the following sequents:
 
 منبع انگلیسی:
 ```latex
-\begin{ex}
-Give an $\Log{LK}$-!!{derivation} of the sequent $\lexists[x][\lnot !A(x)]
+\begin{ex}
+Give an $\Log{LK}$-!!{derivation} of the sequent $\lexists[x][\lnot !A(x)]
 \Sequent \lnot \lforall[x][!A(x)]$.
 ```
 
@@ -1564,18 +1564,18 @@ $\lexists[x][\lnot !A(x)] \Sequent \lnot \lforall[x][!A(x)]$ به دست دهی�
 
 منبع انگلیسی:
 ```latex
-When dealing with quantifiers, we have to make sure not to violate the
-eigenvariable condition, and sometimes this requires us to play around
-with the order of carrying out certain inferences. In general, it
-helps to try and take care of rules subject to the eigenvariable
-condition first (they will be lower down in the finished proof). Also,
-it is a good idea to try and look ahead and try to guess what the
-initial sequent might look like. In our case, it will have to be
-something like $!A(a) \Sequent !A(a)$. That means that when we are
-``reversing'' the quantifier rules, we will have to pick the same
-term---what we will call $a$---for both the $\lforall$ and the
-$\lexists$ rule. If we picked different terms for each rule, we would
-end up with something like $!A(a) \Sequent !A(b)$, which, of course,
+When dealing with quantifiers, we have to make sure not to violate the
+eigenvariable condition, and sometimes this requires us to play around
+with the order of carrying out certain inferences. In general, it
+helps to try and take care of rules subject to the eigenvariable
+condition first (they will be lower down in the finished proof). Also,
+it is a good idea to try and look ahead and try to guess what the
+initial sequent might look like. In our case, it will have to be
+something like $!A(a) \Sequent !A(a)$. That means that when we are
+``reversing'' the quantifier rules, we will have to pick the same
+term---what we will call $a$---for both the $\lforall$ and the
+$\lexists$ rule. If we picked different terms for each rule, we would
+end up with something like $!A(a) \Sequent !A(b)$, which, of course,
 is not derivable.
 ```
 
@@ -1605,58 +1605,58 @@ $!A(a) \Sequent !A(b)$ می‌رسیدیم که در حالت کلی اشتقا�
 
 منبع انگلیسی:
 ```latex
-Starting as usual, we write
-\begin{prooftree}
-\AxiomC{}
-\UnaryInf$\lexists[x][\lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
-\end{prooftree}
-We could either carry out the \LeftR{\exists} rule or the \RightR{\lnot}
-rule. Since the \LeftR{\exists} rule is subject to the eigenvariable
-condition, it's a good idea to take care of it sooner rather than
-later, so we'll do that one first.
-\begin{prooftree}
-\AxiomC{}
-\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x][!A(x)]$
-\RightLabel{\LeftR{\lexists}}
-\UnaryInf$ \lexists[x][\lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
-\end{prooftree}
-Applying the \LeftR{\lnot} and \RightR{\lnot} rules backwards, we get
-\begin{prooftree}
-\AxiomC{}
-\UnaryInf$\lforall[x][!A(x)] \fCenter !A(a)$
-\RightLabel{\LeftR{\lnot}}
-\UnaryInf$\lnot !A(a), \lforall[x][!A(x)] \fCenter $
-\RightLabel{\LeftR{\Exchange}}
-\UnaryInf$\lforall[x][!A(x)], \lnot !A(a) \fCenter $
-\RightLabel{\RightR{\lnot}}
-\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x] !A(x)$
-\RightLabel{\LeftR{\lexists}}
-\UnaryInf$ \lexists[x] \lnot !A(x) \fCenter \lnot \lforall[x] !A(x)$
-\end{prooftree}
-At this point, our only option is to carry out the \LeftR{\forall}
-rule. Since this rule is not subject to the eigenvariable restriction,
-we're in the clear. Remember, we want to try and obtain an initial
-sequent (of the form $!A(a) \Sequent !A(a)$), so we should choose $a$
-as our argument for $!A$ when we apply the rule.
-\begin{prooftree}
-\Axiom$!A(a) \fCenter !A(a)$
-\RightLabel{\LeftR{\lforall}}
-\UnaryInf$\lforall[x][!A(x)] \fCenter !A(a)$
-\RightLabel{\LeftR{\lnot}}
-\UnaryInf$\lnot !A(a), \lforall[x][!A(x)] \fCenter $
-\RightLabel{\LeftR{\Exchange}}
-\UnaryInf$\lforall[x][!A(x)], \lnot !A(a) \fCenter $
-\RightLabel{\RightR{\lnot}}
-\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x][!A(x)]$
-\RightLabel{\LeftR{\lexists}}
-\UnaryInf$ \lexists[x][ \lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
-\end{prooftree}
-It is important, especially when dealing with quantifiers, to double
-check at this point that the eigenvariable condition has not been
-violated. Since the only rule we applied that is subject to the
-eigenvariable condition was \LeftR{\exists}, and the eigenvariable~$a$
-does not occur in its lower sequent (the end-sequent), this is a
-correct !!{derivation}.
+Starting as usual, we write
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lexists[x][\lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree}
+We could either carry out the \LeftR{\exists} rule or the \RightR{\lnot}
+rule. Since the \LeftR{\exists} rule is subject to the eigenvariable
+condition, it's a good idea to take care of it sooner rather than
+later, so we'll do that one first.
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x][!A(x)]$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x][\lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree}
+Applying the \LeftR{\lnot} and \RightR{\lnot} rules backwards, we get
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lforall[x][!A(x)] \fCenter !A(a)$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A(a), \lforall[x][!A(x)] \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\lforall[x][!A(x)], \lnot !A(a) \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x] !A(x)$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x] \lnot !A(x) \fCenter \lnot \lforall[x] !A(x)$
+\end{prooftree}
+At this point, our only option is to carry out the \LeftR{\forall}
+rule. Since this rule is not subject to the eigenvariable restriction,
+we're in the clear. Remember, we want to try and obtain an initial
+sequent (of the form $!A(a) \Sequent !A(a)$), so we should choose $a$
+as our argument for $!A$ when we apply the rule.
+\begin{prooftree}
+\Axiom$!A(a) \fCenter !A(a)$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$\lforall[x][!A(x)] \fCenter !A(a)$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A(a), \lforall[x][!A(x)] \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\lforall[x][!A(x)], \lnot !A(a) \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x][!A(x)]$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x][ \lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree}
+It is important, especially when dealing with quantifiers, to double
+check at this point that the eigenvariable condition has not been
+violated. Since the only rule we applied that is subject to the
+eigenvariable condition was \LeftR{\exists}, and the eigenvariable~$a$
+does not occur in its lower sequent (the end-sequent), this is a
+correct !!{derivation}.
 \end{ex}
 ```
 
@@ -1727,19 +1727,19 @@ correct !!{derivation}.
 
 منبع انگلیسی:
 ```latex
-\begin{prob}
-Give !!{derivation}s of the following sequents:
-\begin{enumerate}
-\item $\Sequent (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) \lif
-\lforall[z][(!A(z) \land !B(z))]$.
-\item $\Sequent (\lexists[x][!A(x)] \lor \lexists[y][!B(y)]) \lif
-\lexists[z][(!A(z) \lor !B(z))]$.
-\item $\lforall[x][(!A(x) \lif !B)] \Sequent \lexists[y][!A(y)] \lif !B$.
-\item $\lforall[x][\lnot !A(x)] \Sequent \lnot\lexists[x][!A(x)]$.
-\item $\Sequent \lnot\lexists[x][!A(x)] \lif \lforall[x][\lnot !A(x)]$.
-\item $\Sequent \lnot\lexists[x][\lforall[y][((!A(x,y) \lif \lnot
-!A(y,y)) \land (\lnot !A(y,y) \lif !A(x,y)))]]$.
-\end{enumerate}
+\begin{prob}
+Give !!{derivation}s of the following sequents:
+\begin{enumerate}
+\item $\Sequent (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) \lif
+\lforall[z][(!A(z) \land !B(z))]$.
+\item $\Sequent (\lexists[x][!A(x)] \lor \lexists[y][!B(y)]) \lif
+\lexists[z][(!A(z) \lor !B(z))]$.
+\item $\lforall[x][(!A(x) \lif !B)] \Sequent \lexists[y][!A(y)] \lif !B$.
+\item $\lforall[x][\lnot !A(x)] \Sequent \lnot\lexists[x][!A(x)]$.
+\item $\Sequent \lnot\lexists[x][!A(x)] \lif \lforall[x][\lnot !A(x)]$.
+\item $\Sequent \lnot\lexists[x][\lforall[y][((!A(x,y) \lif \lnot
+!A(y,y)) \land (\lnot !A(y,y) \lif !A(x,y)))]]$.
+\end{enumerate}
 \end{prob}
 ```
 
@@ -1774,14 +1774,14 @@ Give !!{derivation}s of the following sequents:
 
 منبع انگلیسی:
 ```latex
-\begin{prob}
-Give !!{derivation}s of the following sequents:
-\begin{enumerate}
-\item $\Sequent \lnot\lforall[x][!A(x)] \lif \lexists[x][\lnot!A(x)]$.
-\item $(\lforall[x][!A(x)] \lif !B) \Sequent \lexists[y][(!A(y) \lif !B)]$.
-\item $\Sequent \lexists[x][(!A(x) \lif \lforall[y][!A(y)])]$.
-\end{enumerate}
-(These all require the $\RightR{\Contraction}$~rule.)
+\begin{prob}
+Give !!{derivation}s of the following sequents:
+\begin{enumerate}
+\item $\Sequent \lnot\lforall[x][!A(x)] \lif \lexists[x][\lnot!A(x)]$.
+\item $(\lforall[x][!A(x)] \lif !B) \Sequent \lexists[y][(!A(y) \lif !B)]$.
+\item $\Sequent \lexists[x][(!A(x) \lif \lforall[y][!A(y)])]$.
+\end{enumerate}
+(These all require the $\RightR{\Contraction}$~rule.)
 \end{prob}
 ```
 
@@ -1810,9 +1810,9 @@ Give !!{derivation}s of the following sequents:
 
 منبع انگلیسی:
 ```latex
-\begin{editorial}
-  This section collects the definitions of the provability relation and
-  consistency for natural deduction.
+\begin{editorial}
+  This section collects the definitions of the provability relation and
+  consistency for natural deduction.
 \end{editorial}
 ```
 
@@ -1836,8 +1836,8 @@ Give !!{derivation}s of the following sequents:
 
 منبع انگلیسی:
 ```latex
-\iftag{FOL}
-      {\olfileid{fol}{seq}{ptn}}
+\iftag{FOL}
+      {\olfileid{fol}{seq}{ptn}}
       {\olfileid{pl}{seq}{ptn}}
 ```
 
@@ -1882,14 +1882,14 @@ Give !!{derivation}s of the following sequents:
 
 منبع انگلیسی:
 ```latex
-\begin{explain}
-Just as we've defined a number of important semantic notions
-(validity, entailment, satisfiability), we now define corresponding
-\emph{proof-theoretic notions}.  These are not defined by appeal to
-satisfaction of !!{sentence}s in !!{structure}s, but by appeal to the
-!!{derivability} or !!{nonderivability} of certain sequents.  It was
-an important discovery that these notions coincide.  That they do is
-the content of the \emph{soundness} and \emph{completeness theorem}.
+\begin{explain}
+Just as we've defined a number of important semantic notions
+(validity, entailment, satisfiability), we now define corresponding
+\emph{proof-theoretic notions}.  These are not defined by appeal to
+satisfaction of !!{sentence}s in !!{structure}s, but by appeal to the
+!!{derivability} or !!{nonderivability} of certain sequents.  It was
+an important discovery that these notions coincide.  That they do is
+the content of the \emph{soundness} and \emph{completeness theorem}.
 \end{explain}
 ```
 
@@ -1918,10 +1918,10 @@ the content of the \emph{soundness} and \emph{completeness theorem}.
 
 منبع انگلیسی:
 ```latex
-\begin{defn}[Theorems]
-!!^a{sentence}~$!A$ is a \emph{theorem} if there is !!a{derivation}
-in~$\Log{LK}$ of the sequent $\quad \Sequent !A$.  We write $\Proves
-!A$ if $!A$ is a theorem and $\Proves/ !A$ if it is not.
+\begin{defn}[Theorems]
+!!^a{sentence}~$!A$ is a \emph{theorem} if there is !!a{derivation}
+in~$\Log{LK}$ of the sequent $\quad \Sequent !A$.  We write $\Proves
+!A$ if $!A$ is a theorem and $\Proves/ !A$ if it is not.
 \end{defn}
 ```
 
@@ -1947,13 +1947,13 @@ $\Proves/ !A$ می‌نویسیم.
 
 منبع انگلیسی:
 ```latex
-\begin{defn}[!!^{derivability}]
-!!^a{sentence}~$!A$ is \emph{!!{derivable} from} a set of
-!!{sentence}s~$\Gamma$, $\Gamma \Proves !A$, iff there is a
-finite subset~$\Gamma_0 \subseteq \Gamma$ and a sequence $\Gamma_0'$
-of the !!{sentence}s in~$\Gamma_0$ such that $\Log{LK}$ !!{derive}s
-$\Gamma_0' \Sequent !A$.  If $!A$ is not !!{derivable} from $\Gamma$
-we write $\Gamma \Proves/ !A$.
+\begin{defn}[!!^{derivability}]
+!!^a{sentence}~$!A$ is \emph{!!{derivable} from} a set of
+!!{sentence}s~$\Gamma$, $\Gamma \Proves !A$, iff there is a
+finite subset~$\Gamma_0 \subseteq \Gamma$ and a sequence $\Gamma_0'$
+of the !!{sentence}s in~$\Gamma_0$ such that $\Log{LK}$ !!{derive}s
+$\Gamma_0' \Sequent !A$.  If $!A$ is not !!{derivable} from $\Gamma$
+we write $\Gamma \Proves/ !A$.
 \end{defn}
 ```
 
@@ -1984,28 +1984,28 @@ $\Gamma_0'$ از !!{sentence}s موجود در~$\Gamma_0$ وجود داشته ب
 
 منبع انگلیسی:
 ```latex
-Because of the contraction, weakening, and exchange rules, the order
-and number of !!{sentence}s in~$\Gamma_0'$ does not matter: if a
-sequent $\Gamma_0' \Sequent !A$ is !!{derivable}, then so is
-$\Gamma_0'' \Sequent !A$ for any $\Gamma_0''$ that contains the same
-!!{sentence}s as~$\Gamma_0'$.  For instance, if $\Gamma_0 = \{!B, !C\}$
-then both $\Gamma_0' = \tuple{!B, !B, !C}$ and $\Gamma_0'' =
-\tuple{!C, !C, !B}$ are sequences containing just the !!{sentence}s
-in~$\Gamma_0$. If a sequent containing one is !!{derivable}, so is the
-other, e.g.:
-\begin{prooftree}
-  \AxiomC{}
-  \Deduce$!B, !B, !C \fCenter !A$
-  \RightLabel{\LeftR{\Contraction}}
-  \UnaryInf$!B, !C \fCenter !A$
-  \RightLabel{\LeftR{\Exchange}}
-  \UnaryInf$!C, !B \fCenter !A$
-  \RightLabel{\LeftR{\Weakening}}
-  \UnaryInf$!C, !C, !B \fCenter !A$
-\end{prooftree}
-From now on we'll say that if $\Gamma_0$ is a finite set of
-!!{sentence}s then $\Gamma_0 \Sequent !A$ is any sequent where the
-antecedent is a sequence of !!{sentence}s in~$\Gamma_0$ and tacitly include
+Because of the contraction, weakening, and exchange rules, the order
+and number of !!{sentence}s in~$\Gamma_0'$ does not matter: if a
+sequent $\Gamma_0' \Sequent !A$ is !!{derivable}, then so is
+$\Gamma_0'' \Sequent !A$ for any $\Gamma_0''$ that contains the same
+!!{sentence}s as~$\Gamma_0'$.  For instance, if $\Gamma_0 = \{!B, !C\}$
+then both $\Gamma_0' = \tuple{!B, !B, !C}$ and $\Gamma_0'' =
+\tuple{!C, !C, !B}$ are sequences containing just the !!{sentence}s
+in~$\Gamma_0$. If a sequent containing one is !!{derivable}, so is the
+other, e.g.:
+\begin{prooftree}
+  \AxiomC{}
+  \Deduce$!B, !B, !C \fCenter !A$
+  \RightLabel{\LeftR{\Contraction}}
+  \UnaryInf$!B, !C \fCenter !A$
+  \RightLabel{\LeftR{\Exchange}}
+  \UnaryInf$!C, !B \fCenter !A$
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!C, !C, !B \fCenter !A$
+\end{prooftree}
+From now on we'll say that if $\Gamma_0$ is a finite set of
+!!{sentence}s then $\Gamma_0 \Sequent !A$ is any sequent where the
+antecedent is a sequence of !!{sentence}s in~$\Gamma_0$ and tacitly include
 contractions, exchanges, and weakenings if necessary.
 ```
 
@@ -2050,13 +2050,13 @@ $\Gamma_0'' = \tuple{!C, !C, !B}$ توالی‌هایی‌اند که دقیقا
 
 منبع انگلیسی:
 ```latex
-\begin{defn}[Consistency]
-A set of sentences~$\Gamma$ is \emph{inconsistent} iff there is a
-finite subset~$\Gamma_0 \subseteq \Gamma$ such that $\Log{LK}$
-!!{derive}s $\Gamma_0 \Sequent \quad$. If $\Gamma$ is not
-inconsistent, i.e., if for every finite $\Gamma_0 \subseteq \Gamma$,
-$\Log{LK}$ does not !!{derive} $\Gamma_0 \Sequent \quad$, we say it is
-\emph{consistent}.
+\begin{defn}[Consistency]
+A set of sentences~$\Gamma$ is \emph{inconsistent} iff there is a
+finite subset~$\Gamma_0 \subseteq \Gamma$ such that $\Log{LK}$
+!!{derive}s $\Gamma_0 \Sequent \quad$. If $\Gamma$ is not
+inconsistent, i.e., if for every finite $\Gamma_0 \subseteq \Gamma$,
+$\Log{LK}$ does not !!{derive} $\Gamma_0 \Sequent \quad$, we say it is
+\emph{consistent}.
 \end{defn}
 ```
 
@@ -2086,9 +2086,9 @@ $\Gamma_0 \Sequent \quad$ را !!{derive} نکند، می‌گوییم
 
 منبع انگلیسی:
 ```latex
-\begin{prop}[Reflexivity]
-\ollabel{prop:reflexivity}
-If $!A \in \Gamma$, then $\Gamma \Proves !A$.
+\begin{prop}[Reflexivity]
+\ollabel{prop:reflexivity}
+If $!A \in \Gamma$, then $\Gamma \Proves !A$.
 \end{prop}
 ```
 
@@ -2112,9 +2112,9 @@ If $!A \in \Gamma$, then $\Gamma \Proves !A$.
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-The initial sequent $!A \Sequent !A$ is !!{derivable}, and $\{!A\}
-\subseteq \Gamma$.
+\begin{proof}
+The initial sequent $!A \Sequent !A$ is !!{derivable}, and $\{!A\}
+\subseteq \Gamma$.
 \end{proof}
 ```
 
@@ -2139,10 +2139,10 @@ $\{!A\} \subseteq \Gamma$.
 
 منبع انگلیسی:
 ```latex
-\begin{prop}[Monotonicity]
-\ollabel{prop:monotonicity}
-If $\Gamma \subseteq \Delta$ and $\Gamma \Proves !A$, then $\Delta
-\Proves !A$.
+\begin{prop}[Monotonicity]
+\ollabel{prop:monotonicity}
+If $\Gamma \subseteq \Delta$ and $\Gamma \Proves !A$, then $\Delta
+\Proves !A$.
 \end{prop}
 ```
 
@@ -2167,12 +2167,12 @@ $\Delta \Proves !A$.
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-Suppose $\Gamma \Proves !A$, i.e., there is a finite $\Gamma_0
-\subseteq \Gamma$ such that $\Gamma_0 \Sequent !A$ is
-!!{derivable}. Since $\Gamma \subseteq \Delta$, then $\Gamma_0$ is
-also a finite subset of~$\Delta$. The !!{derivation} of $\Gamma_0
-\Sequent !A$ thus also shows $\Delta \Proves !A$.
+\begin{proof}
+Suppose $\Gamma \Proves !A$, i.e., there is a finite $\Gamma_0
+\subseteq \Gamma$ such that $\Gamma_0 \Sequent !A$ is
+!!{derivable}. Since $\Gamma \subseteq \Delta$, then $\Gamma_0$ is
+also a finite subset of~$\Delta$. The !!{derivation} of $\Gamma_0
+\Sequent !A$ thus also shows $\Delta \Proves !A$.
 \end{proof}
 ```
 
@@ -2199,10 +2199,10 @@ $\Gamma_0 \Sequent !A$ همچنین $\Delta \Proves !A$ را نشان می‌د�
 
 منبع انگلیسی:
 ```latex
-\begin{prop}[Transitivity]
-\ollabel{prop:transitivity}
-If $\Gamma \Proves !A$ and $\{!A\} \cup \Delta \Proves
-!B$, then $\Gamma \cup \Delta \Proves !B$.
+\begin{prop}[Transitivity]
+\ollabel{prop:transitivity}
+If $\Gamma \Proves !A$ and $\{!A\} \cup \Delta \Proves
+!B$, then $\Gamma \cup \Delta \Proves !B$.
 \end{prop}
 ```
 
@@ -2227,24 +2227,24 @@ $\Gamma \cup \Delta \Proves !B$.
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-If $\Gamma \Proves !A$, there is a finite $\Gamma_0 \subseteq \Gamma$
-and !!a{derivation}~$\pi_0$ of $\Gamma_0 \Sequent !A$.  If $\{!A\}
-\cup \Delta \Proves !B$, then for some finite subset $\Delta_0
-\subseteq \Delta$, there is !!a{derivation}~$\pi_1$ of $!A, \Delta_0
-\Sequent !B$. Consider the following !!{derivation}:
-\begin{prooftree}
-  \AxiomC{}
-  \RightLabel{$\pi_0$}
-  \Deduce$\Gamma_0 \fCenter !A$
-  \AxiomC{}
-  \RightLabel{$\pi_1$}
-  \Deduce$!A, \Delta_0 \fCenter !B$
-  \RightLabel{\Cut}
-  \BinaryInf$\Gamma_0, \Delta_0 \fCenter !B$
-\end{prooftree}
-Since $\Gamma_0 \cup \Delta_0 \subseteq \Gamma \cup \Delta$, this
-shows $\Gamma \cup \Delta \Proves !B$.
+\begin{proof}
+If $\Gamma \Proves !A$, there is a finite $\Gamma_0 \subseteq \Gamma$
+and !!a{derivation}~$\pi_0$ of $\Gamma_0 \Sequent !A$.  If $\{!A\}
+\cup \Delta \Proves !B$, then for some finite subset $\Delta_0
+\subseteq \Delta$, there is !!a{derivation}~$\pi_1$ of $!A, \Delta_0
+\Sequent !B$. Consider the following !!{derivation}:
+\begin{prooftree}
+  \AxiomC{}
+  \RightLabel{$\pi_0$}
+  \Deduce$\Gamma_0 \fCenter !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!A, \Delta_0 \fCenter !B$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma_0, \Delta_0 \fCenter !B$
+\end{prooftree}
+Since $\Gamma_0 \cup \Delta_0 \subseteq \Gamma \cup \Delta$, this
+shows $\Gamma \cup \Delta \Proves !B$.
 \end{proof}
 ```
 
@@ -2285,9 +2285,9 @@ $!A, \Delta_0 \Sequent !B$ وجود دارد. !!{derivation} زیر را در ن
 
 منبع انگلیسی:
 ```latex
-Note that this means that in particular if $\Gamma \Proves !A$ and $!A
-\Proves !B$, then $\Gamma \Proves !B$. It follows also that if $!A_1,
-\dots, !A_n \Proves !B$ and $\Gamma \Proves !A_i$ for each~$i$, then
+Note that this means that in particular if $\Gamma \Proves !A$ and $!A
+\Proves !B$, then $\Gamma \Proves !B$. It follows also that if $!A_1,
+\dots, !A_n \Proves !B$ and $\Gamma \Proves !A_i$ for each~$i$, then
 $\Gamma \Proves !B$.
 ```
 
@@ -2311,10 +2311,10 @@ $!A \Proves !B$، آنگاه $\Gamma \Proves !B$. همچنین نتیجه می�
 
 منبع انگلیسی:
 ```latex
-\begin{prop}
-\ollabel{prop:incons}
-$\Gamma$ is inconsistent iff $\Gamma \Proves {!A}$ for every
-  sentence~$!A$.
+\begin{prop}
+\ollabel{prop:incons}
+$\Gamma$ is inconsistent iff $\Gamma \Proves {!A}$ for every
+  sentence~$!A$.
 \end{prop}
 ```
 
@@ -2339,8 +2339,8 @@ $\Gamma$ ناسازگار است اگر و تنها اگر $\Gamma \Proves {!A}$
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-Exercise.
+\begin{proof}
+Exercise.
 \end{proof}
 ```
 
@@ -2364,8 +2364,8 @@ Exercise.
 
 منبع انگلیسی:
 ```latex
-\begin{prob}
-Prove \olref[fol][seq][ptn]{prop:incons}
+\begin{prob}
+Prove \olref[fol][seq][ptn]{prop:incons}
 \end{prob}
 ```
 
@@ -2389,14 +2389,14 @@ Prove \olref[fol][seq][ptn]{prop:incons}
 
 منبع انگلیسی:
 ```latex
-\begin{prop}[Compactness]
-  \ollabel{prop:proves-compact}
-  \begin{enumerate}
-  \item If $\Gamma \Proves !A$ then there is a finite subset $\Gamma_0
-    \subseteq \Gamma$ such that $\Gamma_0 \Proves !A$.
-  \item If every finite subset of~$\Gamma$ is
-    consistent, then $\Gamma$ is consistent.
-  \end{enumerate}
+\begin{prop}[Compactness]
+  \ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item If $\Gamma \Proves !A$ then there is a finite subset $\Gamma_0
+    \subseteq \Gamma$ such that $\Gamma_0 \Proves !A$.
+  \item If every finite subset of~$\Gamma$ is
+    consistent, then $\Gamma$ is consistent.
+  \end{enumerate}
 \end{prop}
 ```
 
@@ -2425,17 +2425,17 @@ Prove \olref[fol][seq][ptn]{prop:incons}
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-  \begin{enumerate}
-    \item If $\Gamma \Proves !A$, then there is a finite subset
-      $\Gamma_0 \subseteq \Gamma$ such that the sequent $\Gamma_0
-      \Sequent !A$ has !!a{derivation}. Consequently, $\Gamma_0
-      \Proves !A$.
-    \item If $\Gamma$ is inconsistent, there is a finite
-      subset~$\Gamma_0 \subseteq \Gamma$ such that $\Log{LK}$
-      !!{derive}s $\Gamma_0 \Sequent \quad$. But then $\Gamma_0$ is a
-      finite subset of~$\Gamma$ that is inconsistent.
-  \end{enumerate}
+\begin{proof}
+  \begin{enumerate}
+    \item If $\Gamma \Proves !A$, then there is a finite subset
+      $\Gamma_0 \subseteq \Gamma$ such that the sequent $\Gamma_0
+      \Sequent !A$ has !!a{derivation}. Consequently, $\Gamma_0
+      \Proves !A$.
+    \item If $\Gamma$ is inconsistent, there is a finite
+      subset~$\Gamma_0 \subseteq \Gamma$ such that $\Log{LK}$
+      !!{derive}s $\Gamma_0 \Sequent \quad$. But then $\Gamma_0$ is a
+      finite subset of~$\Gamma$ that is inconsistent.
+  \end{enumerate}
 \end{proof}
 ```
 
@@ -2467,8 +2467,8 @@ Prove \olref[fol][seq][ptn]{prop:incons}
 
 منبع انگلیسی:
 ```latex
-\iftag{FOL}
-      {\olfileid{fol}{seq}{prv}}
+\iftag{FOL}
+      {\olfileid{fol}{seq}{prv}}
       {\olfileid{pl}{seq}{prv}}
 ```
 
@@ -2511,8 +2511,8 @@ Prove \olref[fol][seq][ptn]{prop:incons}
 
 منبع انگلیسی:
 ```latex
-We will now establish a number of properties of the !!{derivability}
-relation.  They are independently interesting, but each will play a
+We will now establish a number of properties of the !!{derivability}
+relation.  They are independently interesting, but each will play a
 role in the proof of the completeness theorem.
 ```
 
@@ -2535,9 +2535,9 @@ role in the proof of the completeness theorem.
 
 منبع انگلیسی:
 ```latex
-\begin{prop}\ollabel{prop:provability-contr}
-  If $\Gamma \Proves !A$ and $\Gamma \cup \{!A\}$ is
-  inconsistent, then $\Gamma$ is inconsistent.
+\begin{prop}\ollabel{prop:provability-contr}
+  If $\Gamma \Proves !A$ and $\Gamma \cup \{!A\}$ is
+  inconsistent, then $\Gamma$ is inconsistent.
 \end{prop}
 ```
 
@@ -2561,21 +2561,21 @@ role in the proof of the completeness theorem.
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-There are finite $\Gamma_0$ and $\Gamma_1 \subseteq \Gamma$ such that
-$\Log{LK}$ !!{derive}s $\Gamma_0 \Sequent !A$ and $!A, \Gamma_1
-\Sequent \quad$.  Let the $\Log{LK}$-!!{derivation} of $\Gamma_0 \Sequent
-!A$ be~$\pi_0$ and the $\Log{LK}$-!!{derivation} of $\Gamma_1, !A
-\Sequent \quad$ be~$\pi_1$. We can then !!{derive}
-\begin{prooftree}
-\AxiomC{}
-\RightLabel{$\pi_0$}
-\Deduce$ \Gamma_0 \fCenter !A $
-\AxiomC{}
-\RightLabel{$\pi_1$}
-\Deduce$!A, \Gamma_1 \fCenter $
-\RightLabel{\Cut}
-\BinaryInf$ \Gamma_0,\Gamma_1 \fCenter $
+\begin{proof}
+There are finite $\Gamma_0$ and $\Gamma_1 \subseteq \Gamma$ such that
+$\Log{LK}$ !!{derive}s $\Gamma_0 \Sequent !A$ and $!A, \Gamma_1
+\Sequent \quad$.  Let the $\Log{LK}$-!!{derivation} of $\Gamma_0 \Sequent
+!A$ be~$\pi_0$ and the $\Log{LK}$-!!{derivation} of $\Gamma_1, !A
+\Sequent \quad$ be~$\pi_1$. We can then !!{derive}
+\begin{prooftree}
+\AxiomC{}
+\RightLabel{$\pi_0$}
+\Deduce$ \Gamma_0 \fCenter !A $
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!A, \Gamma_1 \fCenter $
+\RightLabel{\Cut}
+\BinaryInf$ \Gamma_0,\Gamma_1 \fCenter $
 \end{prooftree}
 ```
 
@@ -2612,8 +2612,8 @@ $\Log{LK}$-!!{derivation} برای $\Gamma_0 \Sequent !A$ همان~$\pi_0$
 
 منبع انگلیسی:
 ```latex
-Since $\Gamma_0 \subseteq \Gamma$ and $\Gamma_1 \subseteq \Gamma$,
-$\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, hence $\Gamma$~is inconsistent.
+Since $\Gamma_0 \subseteq \Gamma$ and $\Gamma_1 \subseteq \Gamma$,
+$\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, hence $\Gamma$~is inconsistent.
 \end{proof}
 ```
 
@@ -2636,9 +2636,9 @@ $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$؛ پس $\Gamma$~ناسازگار اس�
 
 منبع انگلیسی:
 ```latex
-\begin{prop}
-\ollabel{prop:prov-incons}
-$\Gamma \Proves !A$ iff $\Gamma \cup \{\lnot !A\}$ is inconsistent.
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$ iff $\Gamma \cup \{\lnot !A\}$ is inconsistent.
 \end{prop}
 ```
 
@@ -2663,10 +2663,10 @@ $\Gamma \cup \{\lnot !A\}$ ناسازگار باشد.
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-First suppose $\Gamma \Proves !A$, i.e., there is
-!!a{derivation}~$\pi_0$ of $\Gamma \Sequent !A$. By adding a
-$\LeftR{\lnot}$ rule, we obtain !!a{derivation} of~$\lnot !A, \Gamma
+\begin{proof}
+First suppose $\Gamma \Proves !A$, i.e., there is
+!!a{derivation}~$\pi_0$ of $\Gamma \Sequent !A$. By adding a
+$\LeftR{\lnot}$ rule, we obtain !!a{derivation} of~$\lnot !A, \Gamma
 \Sequent \quad$, i.e., $\Gamma \cup \{\lnot !A\}$ is inconsistent.
 ```
 
@@ -2692,19 +2692,19 @@ $\LeftR{\lnot}$، !!a{derivation} برای~$\lnot !A, \Gamma_0
 
 منبع انگلیسی:
 ```latex
-If $\Gamma \cup \{\lnot !A\}$ is inconsistent, there is
-!!a{derivation}~$\pi_1$ of $\lnot !A, \Gamma \Sequent \quad$. The
-following is !!a{derivation} of $\Gamma \Sequent !A$:
-\begin{prooftree}
-  \Axiom$!A \fCenter !A$
-  \RightLabel{\RightR{\lnot}}
-  \UnaryInf$\fCenter !A, \lnot !A$
-  \AxiomC{}
-  \RightLabel{$\pi_1$}
-  \Deduce$\lnot !A, \Gamma \fCenter$
-  \RightLabel{\Cut}
-  \BinaryInf$\Gamma \fCenter !A$
-\end{prooftree}
+If $\Gamma \cup \{\lnot !A\}$ is inconsistent, there is
+!!a{derivation}~$\pi_1$ of $\lnot !A, \Gamma \Sequent \quad$. The
+following is !!a{derivation} of $\Gamma \Sequent !A$:
+\begin{prooftree}
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\fCenter !A, \lnot !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\lnot !A, \Gamma \fCenter$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma \fCenter !A$
+\end{prooftree}
 \end{proof}
 ```
 
@@ -2740,8 +2740,8 @@ $\lnot !A, \Gamma_0 \Sequent \quad$ وجود دارند. عبارت زیر
 
 منبع انگلیسی:
 ```latex
-\begin{prob}
-Prove that $\Gamma \Proves \lnot !A$ iff $\Gamma \cup \{!A\}$ is inconsistent.
+\begin{prob}
+Prove that $\Gamma \Proves \lnot !A$ iff $\Gamma \cup \{!A\}$ is inconsistent.
 \end{prob}
 ```
 
@@ -2765,9 +2765,9 @@ $\Gamma \cup \{!A\}$ ناسازگار باشد.
 
 منبع انگلیسی:
 ```latex
-\begin{prop}\ollabel{prop:explicit-inc}
-  If $\Gamma \Proves !A$ and $\lnot !A \in \Gamma$, then $\Gamma$ is
-  inconsistent.
+\begin{prop}\ollabel{prop:explicit-inc}
+  If $\Gamma \Proves !A$ and $\lnot !A \in \Gamma$, then $\Gamma$ is
+  inconsistent.
 \end{prop}
 ```
 
@@ -2791,24 +2791,24 @@ $\Gamma \cup \{!A\}$ ناسازگار باشد.
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-  Suppose $\Gamma \Proves !A$ and $\lnot !A \in \Gamma$.  Then there
-  is !!a{derivation}~$\pi$ of a sequent $\Gamma_0 \Sequent !A$. The
-  sequent $\lnot !A, \Gamma_0 \Sequent \quad$ is also !!{derivable}:
-  \begin{prooftree}
-    \AxiomC{}
-    \RightLabel{$\pi$}
-    \Deduce$\Gamma_0 \fCenter !A$
-    \Axiom$!A \fCenter !A$
-    \RightLabel{\LeftR{\lnot}}
-    \UnaryInf$\lnot !A, !A \fCenter$
-    \RightLabel{\LeftR{\Exchange}}
-    \UnaryInf$!A, \lnot !A \fCenter$
-    \RightLabel{\Cut}
-    \BinaryInf$\Gamma_0, \lnot !A \fCenter$
-  \end{prooftree}
-  Since $\lnot !A \in \Gamma$ and $\Gamma_0 \subseteq \Gamma$, this
-  shows that $\Gamma$ is inconsistent.
+\begin{proof}
+  Suppose $\Gamma \Proves !A$ and $\lnot !A \in \Gamma$.  Then there
+  is !!a{derivation}~$\pi$ of a sequent $\Gamma_0 \Sequent !A$. The
+  sequent $\lnot !A, \Gamma_0 \Sequent \quad$ is also !!{derivable}:
+  \begin{prooftree}
+    \AxiomC{}
+    \RightLabel{$\pi$}
+    \Deduce$\Gamma_0 \fCenter !A$
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\LeftR{\lnot}}
+    \UnaryInf$\lnot !A, !A \fCenter$
+    \RightLabel{\LeftR{\Exchange}}
+    \UnaryInf$!A, \lnot !A \fCenter$
+    \RightLabel{\Cut}
+    \BinaryInf$\Gamma_0, \lnot !A \fCenter$
+  \end{prooftree}
+  Since $\lnot !A \in \Gamma$ and $\Gamma_0 \subseteq \Gamma$, this
+  shows that $\Gamma$ is inconsistent.
 \end{proof}
 ```
 
@@ -2848,9 +2848,9 @@ $\Gamma \cup \{!A\}$ ناسازگار باشد.
 
 منبع انگلیسی:
 ```latex
-\begin{prop}\ollabel{prop:provability-exhaustive}
-  If $\Gamma \cup \{!A\}$ and $\Gamma \cup \{\lnot !A\}$ are both
-  inconsistent, then $\Gamma$ is inconsistent.
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  If $\Gamma \cup \{!A\}$ and $\Gamma \cup \{\lnot !A\}$ are both
+  inconsistent, then $\Gamma$ is inconsistent.
 \end{prop}
 ```
 
@@ -2874,26 +2874,26 @@ $\Gamma \cup \{!A\}$ ناسازگار باشد.
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-There are finite sets $\Gamma_0 \subseteq \Gamma$ and $\Gamma_1
-\subseteq \Gamma$ and $\Log{LK}$-!!{derivation}s $\pi_0$ and $\pi_1$
-of $!A, \Gamma_0 \Sequent \quad$ and $\lnot !A, \Gamma_1 \Sequent
-\quad$, respectively. We can then !!{derive}
-\begin{prooftree}
-\AxiomC{}
-\RightLabel{$\pi_0$}
-\Deduce$ !A, \Gamma_0 \fCenter $
-\RightLabel{\RightR{\lnot}}
-\UnaryInf$ \Gamma_0 \fCenter \lnot !A$
-\AxiomC{}
-\RightLabel{$\pi_1$}
-\Deduce$\lnot !A, \Gamma_1 \fCenter  $
-\RightLabel{\Cut}
-\BinaryInf$ \Gamma_0, \Gamma_1 \fCenter $
-\end{prooftree}
-Since $\Gamma_0 \subseteq \Gamma$ and $\Gamma_1 \subseteq \Gamma$,
-$\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$. Hence $\Gamma$ is
-inconsistent.
+\begin{proof}
+There are finite sets $\Gamma_0 \subseteq \Gamma$ and $\Gamma_1
+\subseteq \Gamma$ and $\Log{LK}$-!!{derivation}s $\pi_0$ and $\pi_1$
+of $!A, \Gamma_0 \Sequent \quad$ and $\lnot !A, \Gamma_1 \Sequent
+\quad$, respectively. We can then !!{derive}
+\begin{prooftree}
+\AxiomC{}
+\RightLabel{$\pi_0$}
+\Deduce$ !A, \Gamma_0 \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \Gamma_0 \fCenter \lnot !A$
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\lnot !A, \Gamma_1 \fCenter  $
+\RightLabel{\Cut}
+\BinaryInf$ \Gamma_0, \Gamma_1 \fCenter $
+\end{prooftree}
+Since $\Gamma_0 \subseteq \Gamma$ and $\Gamma_1 \subseteq \Gamma$,
+$\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$. Hence $\Gamma$ is
+inconsistent.
 \end{proof}
 ```
 

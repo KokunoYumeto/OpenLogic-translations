@@ -769,8 +769,8 @@ $!D$ و $!B$ همان~$!C$ خواهد بود.
 
 منبع انگلیسی:
 ```latex
-\iftag{FOL}
-      {\olchapter{fol}{seq}{The Sequent Calculus}}
+\iftag{FOL}
+      {\olchapter{fol}{seq}{The Sequent Calculus}}
       {\olchapter{pl}{seq}{The Sequent Calculus}}
 ```
 
@@ -794,11 +794,11 @@ $!D$ و $!B$ همان~$!C$ خواهد بود.
 
 منبع انگلیسی:
 ```latex
-\begin{editorial}
-  This chapter presents Gentzen's standard sequent calculus LK for
-  classical first-order logic.  It could use more examples and
-  exercises. To include or exclude material relevant to the sequent
-  calculus as a proof system, use the ``prfLK'' tag.
+\begin{editorial}
+  This chapter presents Gentzen's standard sequent calculus LK for
+  classical first-order logic.  It could use more examples and
+  exercises. To include or exclude material relevant to the sequent
+  calculus as a proof system, use the ``prfLK'' tag.
 \end{editorial}
 ```
 
@@ -864,8 +864,8 @@ $!D$ و $!B$ همان~$!C$ خواهد بود.
 
 منبع انگلیسی:
 ```latex
-\iftag{FOL}{%
-  \olimport{quantifier-rules}
+\iftag{FOL}{%
+  \olimport{quantifier-rules}
 }{}
 ```
 
@@ -948,8 +948,8 @@ $!D$ و $!B$ همان~$!C$ خواهد بود.
 
 منبع انگلیسی:
 ```latex
-\iftag{FOL}{%
-  \olimport{proving-things-quant}
+\iftag{FOL}{%
+  \olimport{proving-things-quant}
 }{}
 ```
 
@@ -1032,8 +1032,8 @@ $!D$ و $!B$ همان~$!C$ خواهد بود.
 
 منبع انگلیسی:
 ```latex
-\iftag{FOL}{%
-  \olimport{provability-quantifiers}
+\iftag{FOL}{%
+  \olimport{provability-quantifiers}
 }{}
 ```
 
@@ -1076,9 +1076,9 @@ $!D$ و $!B$ همان~$!C$ خواهد بود.
 
 منبع انگلیسی:
 ```latex
-\iftag{FOL}{%
-  \olimport{identity}
-  \olimport{soundness-identity}
+\iftag{FOL}{%
+  \olimport{identity}
+  \olimport{soundness-identity}
 }{}
 ```
 
@@ -1122,8 +1122,8 @@ $!D$ و $!B$ همان~$!C$ خواهد بود.
 
 منبع انگلیسی:
 ```latex
-\iftag{FOL}
-      {\olfileid{fol}{seq}{rul}}
+\iftag{FOL}
+      {\olfileid{fol}{seq}{rul}}
       {\olfileid{pl}{seq}{rul}}
 ```
 
@@ -1167,7 +1167,7 @@ $!D$ و $!B$ همان~$!C$ خواهد بود.
 
 منبع انگلیسی:
 ```latex
-For the following, let $\Gamma, \Delta, \Pi, \Lambda$ represent finite
+For the following, let $\Gamma, \Delta, \Pi, \Lambda$ represent finite
 sequences of !!{sentence}s.
 ```
 
@@ -1190,14 +1190,14 @@ sequences of !!{sentence}s.
 
 منبع انگلیسی:
 ```latex
-\begin{defn}[Sequent]
-A \emph{sequent} is an expression of the form
-\[
-\Gamma \Sequent \Delta
-\]
-where $\Gamma$ and $\Delta$ are finite (possibly empty) sequences of
-!!{sentence}s of the language $\Lang L$. $\Gamma$ is called the
-\emph{antecedent}, while $\Delta$ is the \emph{succedent}.
+\begin{defn}[Sequent]
+A \emph{sequent} is an expression of the form
+\[
+\Gamma \Sequent \Delta
+\]
+where $\Gamma$ and $\Delta$ are finite (possibly empty) sequences of
+!!{sentence}s of the language $\Lang L$. $\Gamma$ is called the
+\emph{antecedent}, while $\Delta$ is the \emph{succedent}.
 \end{defn}
 ```
 
@@ -1226,22 +1226,22 @@ $\Delta$ را \emph{تالی} می‌نامند.
 
 منبع انگلیسی:
 ```latex
-\begin{explain}
-The intuitive idea behind a sequent is: if all of the !!{sentence}s in
-the antecedent hold, then at least one of the !!{sentence}s in the
-succedent holds. That is, if $\Gamma = \tuple{!A_1, \dots, !A_m}$ and
-$\Delta = \tuple{!B_1, \dots, !B_n}$, then $\Gamma \Sequent \Delta$
-holds iff
-\[
-(!A_1 \land \cdots \land !A_m) \lif (!B_1 \lor \cdots \lor
-!B_n)
-\]
-holds. There are two special cases: where $\Gamma$ is empty and when
-$\Delta$~is empty. When $\Gamma$ is empty, i.e., $m = 0$, $\quad
-\Sequent \Delta$ holds iff $!B_1 \lor \dots \lor !B_n$ holds. When
-$\Delta$ is empty, i.e., $n = 0$, $\Gamma \Sequent \quad$ holds iff
-$\lnot(!A_1 \land \dots \land !A_m)$ does.  We say a sequent is valid
-iff the corresponding !!{sentence} is valid.
+\begin{explain}
+The intuitive idea behind a sequent is: if all of the !!{sentence}s in
+the antecedent hold, then at least one of the !!{sentence}s in the
+succedent holds. That is, if $\Gamma = \tuple{!A_1, \dots, !A_m}$ and
+$\Delta = \tuple{!B_1, \dots, !B_n}$, then $\Gamma \Sequent \Delta$
+holds iff
+\[
+(!A_1 \land \cdots \land !A_m) \lif (!B_1 \lor \cdots \lor
+!B_n)
+\]
+holds. There are two special cases: where $\Gamma$ is empty and when
+$\Delta$~is empty. When $\Gamma$ is empty, i.e., $m = 0$, $\quad
+\Sequent \Delta$ holds iff $!B_1 \lor \dots \lor !B_n$ holds. When
+$\Delta$ is empty, i.e., $n = 0$, $\Gamma \Sequent \quad$ holds iff
+$\lnot(!A_1 \land \dots \land !A_m)$ does.  We say a sequent is valid
+iff the corresponding !!{sentence} is valid.
 \end{explain}
 ```
 
@@ -1280,10 +1280,10 @@ $\lnot(!A_1 \land \dots \land !A_m)$ برقرار باشد. می‌گوییم ی
 
 منبع انگلیسی:
 ```latex
-If $\Gamma$ is a sequence of !!{sentence}s, we write $\Gamma, !A$ for
-the result of appending $!A$ to the right end of~$\Gamma$ (and $!A,
-\Gamma$ for the result of appending $!A$ to the left end
-of~$\Gamma$). If $\Delta$ is a sequence of !!{sentence}s also, then $\Gamma,
+If $\Gamma$ is a sequence of !!{sentence}s, we write $\Gamma, !A$ for
+the result of appending $!A$ to the right end of~$\Gamma$ (and $!A,
+\Gamma$ for the result of appending $!A$ to the left end
+of~$\Gamma$). If $\Delta$ is a sequence of !!{sentence}s also, then $\Gamma,
 \Delta$ is the concatenation of the two sequences.
 ```
 
@@ -1307,15 +1307,15 @@ of~$\Gamma$). If $\Delta$ is a sequence of !!{sentence}s also, then $\Gamma,
 
 منبع انگلیسی:
 ```latex
-\begin{defn}[Initial Sequent]
-An \emph{initial sequent} is a sequent
-\iftag{prvFalse,prvTrue}{of one of the following forms:
-  \begin{enumerate}
-    \item $!A \Sequent !A$
-    \tagitem{prvTrue}{$\quad \Sequent \ltrue$}{}
-    \tagitem{prvFalse}{$\lfalse \Sequent \quad$}{}
-  \end{enumerate}}
-{of the form $!A \Sequent !A$} for any !!{sentence} $!A$ in the language.
+\begin{defn}[Initial Sequent]
+An \emph{initial sequent} is a sequent
+\iftag{prvFalse,prvTrue}{of one of the following forms:
+  \begin{enumerate}
+    \item $!A \Sequent !A$
+    \tagitem{prvTrue}{$\quad \Sequent \ltrue$}{}
+    \tagitem{prvFalse}{$\lfalse \Sequent \quad$}{}
+  \end{enumerate}}
+{of the form $!A \Sequent !A$} for any !!{sentence} $!A$ in the language.
 \end{defn}
 ```
 
@@ -1345,15 +1345,15 @@ An \emph{initial sequent} is a sequent
 
 منبع انگلیسی:
 ```latex
-!!^{derivation}s in the sequent calculus are certain trees of
-sequents, where the topmost sequents are initial sequents, and if a
-sequent stands below one or two other sequents, it must follow
-correctly by a rule of inference.  The rules for $\Log{LK}$ are
-divided into two main types: \emph{logical} rules and
-\emph{structural} rules.  The logical rules are named for the !!{main
-  operator} of the !!{sentence} containing $!A$ and/or $!B$ in the
-lower sequent. Each one comes in two versions, one for inferring a
-sequent with the !!{sentence} containing the !!{operator} on the left,
+!!^{derivation}s in the sequent calculus are certain trees of
+sequents, where the topmost sequents are initial sequents, and if a
+sequent stands below one or two other sequents, it must follow
+correctly by a rule of inference.  The rules for $\Log{LK}$ are
+divided into two main types: \emph{logical} rules and
+\emph{structural} rules.  The logical rules are named for the !!{main
+  operator} of the !!{sentence} containing $!A$ and/or $!B$ in the
+lower sequent. Each one comes in two versions, one for inferring a
+sequent with the !!{sentence} containing the !!{operator} on the left,
 and one with the !!{sentence} on the right.
 ```
 
@@ -1382,8 +1382,8 @@ and one with the !!{sentence} on the right.
 
 منبع انگلیسی:
 ```latex
-\iftag{FOL}
-      {\olfileid{fol}{seq}{prl}}
+\iftag{FOL}
+      {\olfileid{fol}{seq}{prl}}
       {\olfileid{pl}{seq}{prl}}
 ```
 
@@ -1446,16 +1446,16 @@ and one with the !!{sentence} on the right.
 
 منبع انگلیسی:
 ```latex
-\begin{defish}
-\Axiom$ \Gamma \fCenter \Delta, !A $
-\RightLabel{\LeftR{\lnot}}
-\UnaryInf$ \lnot !A, \Gamma \fCenter \Delta$
-\DisplayProof
-\hfill
-\Axiom$!A, \Gamma \fCenter \Delta$
-\RightLabel{\RightR{\lnot}}
-\UnaryInf$ \Gamma \fCenter \Delta, \lnot !A $
-\DisplayProof
+\begin{defish}
+\Axiom$ \Gamma \fCenter \Delta, !A $
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$ \lnot !A, \Gamma \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$!A, \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \Gamma \fCenter \Delta, \lnot !A $
+\DisplayProof
 \end{defish}
 ```
 
@@ -1506,24 +1506,24 @@ and one with the !!{sentence} on the right.
 
 منبع انگلیسی:
 ```latex
-\begin{defish}\noindent
-\begin{tabular}{l}
-\Axiom$ !A, \Gamma \fCenter \Delta$
-\RightLabel{\LeftR{\land}}
-\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
-\DisplayProof
-\\[3ex]
-\Axiom$!B, \Gamma \fCenter \Delta$
-\RightLabel{\LeftR{\land}}
-\UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
-\DisplayProof
-\end{tabular}
-\hfill
-\Axiom$\Gamma \fCenter \Delta, !A$
-\Axiom$ \Gamma \fCenter \Delta, !B$
-\RightLabel{\RightR{\land}}
-\BinaryInf$ \Gamma \fCenter \Delta, !A \land !B $
-\DisplayProof
+\begin{defish}\noindent
+\begin{tabular}{l}
+\Axiom$ !A, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\\[3ex]
+\Axiom$!B, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\end{tabular}
+\hfill
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$ \Gamma \fCenter \Delta, !B$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ \Gamma \fCenter \Delta, !A \land !B $
+\DisplayProof
 \end{defish}
 ```
 
@@ -1582,24 +1582,24 @@ and one with the !!{sentence} on the right.
 
 منبع انگلیسی:
 ```latex
-\begin{defish}
-\Axiom$!A, \Gamma \fCenter \Delta$
-\Axiom$!B, \Gamma \fCenter \Delta$
-\RightLabel{\LeftR{\lor}}
-\BinaryInf$!A \lor !B, \Gamma \fCenter \Delta$
-\DisplayProof
-\hfill
-\begin{tabular}{r}
-\Axiom$\Gamma \fCenter \Delta, !A$
-\RightLabel{\RightR{\lor}}
-\UnaryInf$ \Gamma \fCenter \Delta, !A \lor !B$
-\DisplayProof
-\\[3ex]
-\Axiom$ \Gamma \fCenter \Delta, !B$
-\RightLabel{\RightR{\lor}}
-\UnaryInf$ \Gamma \fCenter \Delta, !A \lor !B$
-\DisplayProof
-\end{tabular}
+\begin{defish}
+\Axiom$!A, \Gamma \fCenter \Delta$
+\Axiom$!B, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$!A \lor !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\hfill
+\begin{tabular}{r}
+\Axiom$\Gamma \fCenter \Delta, !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A \lor !B$
+\DisplayProof
+\\[3ex]
+\Axiom$ \Gamma \fCenter \Delta, !B$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A \lor !B$
+\DisplayProof
+\end{tabular}
 \end{defish}
 ```
 
@@ -1658,17 +1658,17 @@ and one with the !!{sentence} on the right.
 
 منبع انگلیسی:
 ```latex
-\begin{defish}
-\Axiom$ \Gamma \fCenter \Delta, !A$
-\Axiom$ !B, \Pi \fCenter \Lambda$
-\RightLabel{\LeftR{\lif}}
-\BinaryInf$ !A \lif !B, \Gamma, \Pi \fCenter \Delta, \Lambda$
-\DisplayProof
-\hfill
-\Axiom$ !A, \Gamma \fCenter \Delta, !B$
-\RightLabel{\RightR{\lif}}
-\UnaryInf$ \Gamma \fCenter \Delta, !A \lif !B $
-\DisplayProof
+\begin{defish}
+\Axiom$ \Gamma \fCenter \Delta, !A$
+\Axiom$ !B, \Pi \fCenter \Lambda$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$ !A \lif !B, \Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\hfill
+\Axiom$ !A, \Gamma \fCenter \Delta, !B$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A \lif !B $
+\DisplayProof
 \end{defish}
 ```
 
@@ -1760,16 +1760,16 @@ and one with the !!{sentence} on the right.
 
 منبع انگلیسی:
 ```latex
-\begin{defish}
-\Axiom$ !A(t), \Gamma \fCenter \Delta$
-\RightLabel{\LeftR{\lforall}}
-\UnaryInf$ \lforall[x][!A(x)],\Gamma \fCenter \Delta$
-\DisplayProof
-\hfill
-\Axiom$ \Gamma \fCenter \Delta, !A(a) $
-\RightLabel{\RightR{\lforall}}
-\UnaryInf$ \Gamma \fCenter \Delta, \lforall[x][!A(x)]$
-\DisplayProof
+\begin{defish}
+\Axiom$ !A(t), \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$ \lforall[x][!A(x)],\Gamma \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta, !A(a) $
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$ \Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+\DisplayProof
 \end{defish}
 ```
 
@@ -1801,11 +1801,11 @@ t بدون متغیر است؛ a ثابت است و در هیچ جای رشته�
 
 منبع انگلیسی:
 ```latex
-In \LeftR{\lforall}, $t$ is a closed term (i.e., one without
-variables). In \RightR{\lforall}, $a$~is !!a{constant} which must not
-occur anywhere in the lower sequent of the \RightR{\lforall} rule. We
-call $a$ the \emph{eigenvariable} of the \RightR{\forall}
-inference.\footnote{We use the term ``eigenvariable'' even though $a$
+In \LeftR{\lforall}, $t$ is a closed term (i.e., one without
+variables). In \RightR{\lforall}, $a$~is !!a{constant} which must not
+occur anywhere in the lower sequent of the \RightR{\lforall} rule. We
+call $a$ the \emph{eigenvariable} of the \RightR{\forall}
+inference.\footnote{We use the term ``eigenvariable'' even though $a$
 in the above rule is !!a{constant}. This has historical reasons.}
 ```
 
@@ -1851,16 +1851,16 @@ in the above rule is !!a{constant}. This has historical reasons.}
 
 منبع انگلیسی:
 ```latex
-\begin{defish}
-\Axiom$ !A(a), \Gamma \fCenter \Delta $
-\RightLabel{\LeftR{\lexists}}
-\UnaryInf$ \lexists[x][!A(x)], \Gamma \fCenter \Delta$
-\DisplayProof
-\hfill
-\Axiom$ \Gamma \fCenter \Delta, !A(t) $
-\RightLabel{\RightR{\lexists}}
-\UnaryInf$ \Gamma \fCenter \Delta, \lexists[x][!A(x)]$
-\DisplayProof
+\begin{defish}
+\Axiom$ !A(a), \Gamma \fCenter \Delta $
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x][!A(x)], \Gamma \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta, !A(t) $
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$ \Gamma \fCenter \Delta, \lexists[x][!A(x)]$
+\DisplayProof
 \end{defish}
 ```
 
@@ -1892,8 +1892,8 @@ in the above rule is !!a{constant}. This has historical reasons.}
 
 منبع انگلیسی:
 ```latex
-Again, $t$~is a closed term, and $a$~is !!a{constant} which does not
-occur in the lower sequent of the \LeftR{\lexists} rule. We call $a$
+Again, $t$~is a closed term, and $a$~is !!a{constant} which does not
+occur in the lower sequent of the \LeftR{\lexists} rule. We call $a$
 the \emph{eigenvariable} of the \LeftR{\lexists} inference.
 ```
 
@@ -1917,8 +1917,8 @@ the \emph{eigenvariable} of the \LeftR{\lexists} inference.
 
 منبع انگلیسی:
 ```latex
-The condition that an eigenvariable not occur in the lower sequent of
-the \RightR{\lforall} or \LeftR{\lexists} inference is called the
+The condition that an eigenvariable not occur in the lower sequent of
+the \RightR{\lforall} or \LeftR{\lexists} inference is called the
 \emph{eigenvariable condition}.
 ```
 
@@ -1941,27 +1941,27 @@ the \RightR{\lforall} or \LeftR{\lexists} inference is called the
 
 منبع انگلیسی:
 ```latex
-\begin{explain}
-Recall the convention that when $!A$ is !!a{formula} with the
-!!{variable}~$x$ free, we indicate this by writing~$!A(x)$. In the
-same context, $!A(t)$ then is short for~$\Subst{!A}{t}{x}$. So we
-could also write the \RightR{\lexists} rule as:
-\begin{prooftree}
-  \Axiom$\Gamma \fCenter \Delta, \Subst{!A}{t}{x}$
-  \RightLabel{\RightR{\lexists}}
-  \UnaryInf$\Gamma \fCenter \Delta, \lexists[x][!A]$
-\end{prooftree}
-Note that $t$ may already occur in~$!A$, e.g., $!A$~might
-be~$\Atom{\Obj P}{t,x}$. Thus, inferring $\Gamma \Sequent \Delta,
-\lexists[x][\Atom{\Obj P}{t,x}]$ from~$\Gamma \Sequent \Delta,
-\Atom{\Obj P}{t,t}$ is a correct application
-of~\RightR{\lexists}---you may ``replace'' one or more, and not
-necessarily all, occurrences of~$t$ in the premise by the bound
-!!{variable}~$x$. However, the eigenvariable conditions in
-\RightR{\lforall} and~\LeftR{\lexists} require that the
-!!{constant}~$a$ does not occur in~$!A$. So, you cannot correctly
-infer $\Gamma \Sequent \Delta, \lforall[x][\Atom{\Obj P}{a,x}]$ from
-$\Gamma \Sequent \Delta, \Atom{\Obj P}{a,a}$ using~$\RightR{\lforall}$.
+\begin{explain}
+Recall the convention that when $!A$ is !!a{formula} with the
+!!{variable}~$x$ free, we indicate this by writing~$!A(x)$. In the
+same context, $!A(t)$ then is short for~$\Subst{!A}{t}{x}$. So we
+could also write the \RightR{\lexists} rule as:
+\begin{prooftree}
+  \Axiom$\Gamma \fCenter \Delta, \Subst{!A}{t}{x}$
+  \RightLabel{\RightR{\lexists}}
+  \UnaryInf$\Gamma \fCenter \Delta, \lexists[x][!A]$
+\end{prooftree}
+Note that $t$ may already occur in~$!A$, e.g., $!A$~might
+be~$\Atom{\Obj P}{t,x}$. Thus, inferring $\Gamma \Sequent \Delta,
+\lexists[x][\Atom{\Obj P}{t,x}]$ from~$\Gamma \Sequent \Delta,
+\Atom{\Obj P}{t,t}$ is a correct application
+of~\RightR{\lexists}---you may ``replace'' one or more, and not
+necessarily all, occurrences of~$t$ in the premise by the bound
+!!{variable}~$x$. However, the eigenvariable conditions in
+\RightR{\lforall} and~\LeftR{\lexists} require that the
+!!{constant}~$a$ does not occur in~$!A$. So, you cannot correctly
+infer $\Gamma \Sequent \Delta, \lforall[x][\Atom{\Obj P}{a,x}]$ from
+$\Gamma \Sequent \Delta, \Atom{\Obj P}{a,a}$ using~$\RightR{\lforall}$.
 \end{explain}
 ```
 
@@ -2004,29 +2004,29 @@ $\Gamma \Sequent \Delta, \lexists[x][\Atom{\Obj P}{t,x}]$ از
 
 منبع انگلیسی:
 ```latex
-\begin{explain}
-In \RightR{\lexists} and \LeftR{\lforall} there are no restrictions on
-the term~$t$. On the other hand, in the \LeftR{\lexists} and
-\RightR{\lforall} rules, the eigenvariable condition requires that the
-!!{constant}~$a$ does not occur anywhere outside of~$!A(a)$ in the
-upper sequent. It is necessary to ensure that the system is sound,
-i.e., only !!{derive}s sequents that are valid. Without this
-condition, the following would be allowed:
-\begin{prooftree}
-  \Axiom$!A(a) \fCenter !A(a)$
-  \RightLabel{*\LeftR{\lexists}}
-  \UnaryInf$\lexists[x][!A(x)] \fCenter !A(a)$
-  \RightLabel{\RightR{\lforall}}
-  \UnaryInf$\lexists[x][!A(x)] \fCenter \lforall[x][!A(x)]$
-  \DisplayProof\bottomAlignProof
-  \qquad
-  \Axiom$!A(a) \fCenter !A(a)$
-  \RightLabel{*\RightR{\lforall}}
-  \UnaryInf$!A(a) \fCenter \lforall[x][!A(x)]$
-  \RightLabel{\LeftR{\lexists}}
-  \UnaryInf$\lexists[x][!A(x)] \fCenter \lforall[x][!A(x)]$
-\end{prooftree}
-However, $\lexists[x][!A(x)] \Sequent \lforall[x][!A(x)]$ is not valid.
+\begin{explain}
+In \RightR{\lexists} and \LeftR{\lforall} there are no restrictions on
+the term~$t$. On the other hand, in the \LeftR{\lexists} and
+\RightR{\lforall} rules, the eigenvariable condition requires that the
+!!{constant}~$a$ does not occur anywhere outside of~$!A(a)$ in the
+upper sequent. It is necessary to ensure that the system is sound,
+i.e., only !!{derive}s sequents that are valid. Without this
+condition, the following would be allowed:
+\begin{prooftree}
+  \Axiom$!A(a) \fCenter !A(a)$
+  \RightLabel{*\LeftR{\lexists}}
+  \UnaryInf$\lexists[x][!A(x)] \fCenter !A(a)$
+  \RightLabel{\RightR{\lforall}}
+  \UnaryInf$\lexists[x][!A(x)] \fCenter \lforall[x][!A(x)]$
+  \DisplayProof\bottomAlignProof
+  \qquad
+  \Axiom$!A(a) \fCenter !A(a)$
+  \RightLabel{*\RightR{\lforall}}
+  \UnaryInf$!A(a) \fCenter \lforall[x][!A(x)]$
+  \RightLabel{\LeftR{\lexists}}
+  \UnaryInf$\lexists[x][!A(x)] \fCenter \lforall[x][!A(x)]$
+\end{prooftree}
+However, $\lexists[x][!A(x)] \Sequent \lforall[x][!A(x)]$ is not valid.
 \end{explain}
 ```
 
@@ -2069,8 +2069,8 @@ However, $\lexists[x][!A(x)] \Sequent \lforall[x][!A(x)]$ is not valid.
 
 منبع انگلیسی:
 ```latex
-\iftag{FOL}
-      {\olfileid{fol}{seq}{srl}}
+\iftag{FOL}
+      {\olfileid{fol}{seq}{srl}}
       {\olfileid{pl}{seq}{srl}}
 ```
 
@@ -2114,12 +2114,12 @@ However, $\lexists[x][!A(x)] \Sequent \lforall[x][!A(x)]$ is not valid.
 
 منبع انگلیسی:
 ```latex
-We also need a few rules that allow us to rearrange !!{sentence}s in
-the left and right side of a sequent.  Since the logical rules require
-that the !!{sentence}s in the premise which the rule acts upon stand
-either to the far left or to the far right, we need an ``exchange''
-rule that allows us to move !!{sentence}s to the right position.  It's
-also important sometimes to be able to combine two identical
+We also need a few rules that allow us to rearrange !!{sentence}s in
+the left and right side of a sequent.  Since the logical rules require
+that the !!{sentence}s in the premise which the rule acts upon stand
+either to the far left or to the far right, we need an ``exchange''
+rule that allows us to move !!{sentence}s to the right position.  It's
+also important sometimes to be able to combine two identical
 !!{sentence}s into one, and to add !!a{sentence} on either side.
 ```
 
@@ -2167,16 +2167,16 @@ also important sometimes to be able to combine two identical
 
 منبع انگلیسی:
 ```latex
-\begin{defish}
-\Axiom$ \Gamma \fCenter \Delta $
-\RightLabel{\LeftR{\Weakening}}
-\UnaryInf$ !A, \Gamma \fCenter \Delta$
-\DisplayProof
-\hfill
-\Axiom$ \Gamma \fCenter \Delta$
-\RightLabel{\RightR{\Weakening}}
-\UnaryInf$ \Gamma \fCenter \Delta, !A$
-\DisplayProof
+\begin{defish}
+\Axiom$ \Gamma \fCenter \Delta $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !A, \Gamma \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A$
+\DisplayProof
 \end{defish}
 ```
 
@@ -2228,16 +2228,16 @@ also important sometimes to be able to combine two identical
 
 منبع انگلیسی:
 ```latex
-\begin{defish}
-\Axiom$ !A, !A, \Gamma \fCenter \Delta $
-\RightLabel{\LeftR{\Contraction}}
-\UnaryInf$ !A, \Gamma \fCenter \Delta$
-\DisplayProof
-\hfill
-\Axiom$ \Gamma \fCenter \Delta, !A, !A$
-\RightLabel{\RightR{\Contraction}}
-\UnaryInf$ \Gamma \fCenter \Delta, !A$
-\DisplayProof
+\begin{defish}
+\Axiom$ !A, !A, \Gamma \fCenter \Delta $
+\RightLabel{\LeftR{\Contraction}}
+\UnaryInf$ !A, \Gamma \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta, !A, !A$
+\RightLabel{\RightR{\Contraction}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A$
+\DisplayProof
 \end{defish}
 ```
 
@@ -2289,16 +2289,16 @@ Gamma/Pi و Delta/Lambda زمینه‌های قبل/بعد را حفظ می‌ک
 
 منبع انگلیسی:
 ```latex
-\begin{defish}
-\Axiom$ \Gamma, !A, !B, \Pi \fCenter \Delta $
-\RightLabel{\LeftR{\Exchange}}
-\UnaryInf$ \Gamma, !B, !A, \Pi \fCenter \Delta$
-\DisplayProof
-\hfill
-\Axiom$ \Gamma \fCenter \Delta, !A, !B, \Lambda$
-\RightLabel{\RightR{\Exchange}}
-\UnaryInf$ \Gamma \fCenter \Delta, !B, !A, \Lambda$
-\DisplayProof
+\begin{defish}
+\Axiom$ \Gamma, !A, !B, \Pi \fCenter \Delta $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ \Gamma, !B, !A, \Pi \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta, !A, !B, \Lambda$
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ \Gamma \fCenter \Delta, !B, !A, \Lambda$
+\DisplayProof
 \end{defish}
 ```
 
@@ -2330,7 +2330,7 @@ Gamma/Pi و Delta/Lambda زمینه‌های قبل/بعد را حفظ می‌ک
 
 منبع انگلیسی:
 ```latex
-A series of weakening, contraction, and exchange inferences will often
+A series of weakening, contraction, and exchange inferences will often
 be indicated by double inference lines.
 ```
 
@@ -2353,16 +2353,16 @@ be indicated by double inference lines.
 
 منبع انگلیسی:
 ```latex
-The following rule, called ``cut,'' is not strictly speaking
-necessary, but makes it a lot easier to reuse and combine !!{derivation}s.
-\begin{defish}
-\[
-\Axiom$ \Gamma \fCenter \Delta, !A$
-\Axiom$ !A, \Pi \fCenter \Lambda $
-\RightLabel{\Cut}
-\BinaryInf$ \Gamma, \Pi \fCenter \Delta, \Lambda$
-\DisplayProof
-\]
+The following rule, called ``cut,'' is not strictly speaking
+necessary, but makes it a lot easier to reuse and combine !!{derivation}s.
+\begin{defish}
+\[
+\Axiom$ \Gamma \fCenter \Delta, !A$
+\Axiom$ !A, \Pi \fCenter \Lambda $
+\RightLabel{\Cut}
+\BinaryInf$ \Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
 \end{defish}
 ```
 
@@ -2393,8 +2393,8 @@ necessary, but makes it a lot easier to reuse and combine !!{derivation}s.
 
 منبع انگلیسی:
 ```latex
-\iftag{FOL}
-      {\olfileid{fol}{seq}{der}}
+\iftag{FOL}
+      {\olfileid{fol}{seq}{der}}
       {\olfileid{pl}{seq}{der}}
 ```
 
@@ -2437,12 +2437,12 @@ necessary, but makes it a lot easier to reuse and combine !!{derivation}s.
 
 منبع انگلیسی:
 ```latex
-\begin{explain}
-We've said what an initial sequent looks like, and we've given the
-rules of inference.  !!^{derivation}s in the sequent calculus are
-inductively generated from these: each !!{derivation} either is an
-initial sequent on its own, or consists of one or two !!{derivation}s
-followed by an inference.
+\begin{explain}
+We've said what an initial sequent looks like, and we've given the
+rules of inference.  !!^{derivation}s in the sequent calculus are
+inductively generated from these: each !!{derivation} either is an
+initial sequent on its own, or consists of one or two !!{derivation}s
+followed by an inference.
 \end{explain}
 ```
 
@@ -2468,18 +2468,18 @@ followed by an inference.
 
 منبع انگلیسی:
 ```latex
-\begin{defn}[$\Log{LK}$ !!{derivation}]
-An \emph{$\Log{LK}$-!!{derivation}} of a sequent~$S$ is a finite tree
-of sequents satisfying the following conditions:
-\begin{enumerate}
-\item The topmost sequents of the tree are initial sequents.
-\item The bottommost sequent of the tree is~$S$.
-\item Every sequent in the tree except $S$ is a premise of a correct
-  application of an inference rule whose conclusion stands directly
-  below that sequent in the tree.
-\end{enumerate}
-We then say that $S$ is the \emph{end-sequent} of the !!{derivation} and
-that $S$ is \emph{!!{derivable} in $\Log{LK}$} (or $\Log{LK}$-!!{derivable}).
+\begin{defn}[$\Log{LK}$ !!{derivation}]
+An \emph{$\Log{LK}$-!!{derivation}} of a sequent~$S$ is a finite tree
+of sequents satisfying the following conditions:
+\begin{enumerate}
+\item The topmost sequents of the tree are initial sequents.
+\item The bottommost sequent of the tree is~$S$.
+\item Every sequent in the tree except $S$ is a premise of a correct
+  application of an inference rule whose conclusion stands directly
+  below that sequent in the tree.
+\end{enumerate}
+We then say that $S$ is the \emph{end-sequent} of the !!{derivation} and
+that $S$ is \emph{!!{derivable} in $\Log{LK}$} (or $\Log{LK}$-!!{derivable}).
 \end{defn}
 ```
 
@@ -2512,88 +2512,88 @@ $\Log{LK}$-!!{derivable}).
 
 منبع انگلیسی:
 ```latex
-\begin{ex}
-Every initial sequent, e.g., $!C \Sequent !C$ is !!a{derivation}. We
-can obtain a new !!{derivation} from this by applying, say, the
-$\LeftR{\Weakening}$ rule,
-\begin{prooftree}
-\Axiom$ \Gamma \fCenter \Delta $
-\RightLabel{\LeftR{\Weakening}}
-\UnaryInf$ !A, \Gamma \fCenter \Delta$
-\end{prooftree}
-The rule, however, is meant to be general: we can replace the $!A$ in
-the rule with any !!{sentence}, e.g., also with~$!D$. If the premise
-matches our initial sequent $!C \Sequent !C$, that means that both
-$\Gamma$ and $\Delta$ are just~$!C$, and the conclusion would then be
-$!D, !C \Sequent !C$. So, the following is !!a{derivation}:
-\begin{prooftree}
-\Axiom$ !C \fCenter !C $
-\RightLabel{\LeftR{\Weakening}}
-\UnaryInf$ !D, !C \fCenter !C$
-\end{prooftree}
-We can now apply another rule, say $\LeftR{\Exchange}$, which allows
-us to switch two !!{sentence}s on the left. So, the following is also
-a correct !!{derivation}:
-\begin{prooftree}
-\Axiom$ !C \fCenter !C $
-\RightLabel{\LeftR{\Weakening}}
-\UnaryInf$ !D, !C \fCenter !C$
-\RightLabel{\LeftR{\Exchange}}
-\UnaryInf$ !C, !D \fCenter !C$
-\end{prooftree}
-In this application of the rule, which was given as
-\begin{prooftree}
-\Axiom$ \Gamma, !A, !B, \Pi \fCenter \Delta $
-\RightLabel{\LeftR{\Exchange}}
-\UnaryInf$ \Gamma, !B, !A, \Pi \fCenter \Delta,$
-\end{prooftree}
-both $\Gamma$ and $\Pi$ were empty, $\Delta$ is $!C$, and the roles of
-$!A$ and $!B$ are played by $!D$ and~$!C$, respectively. In much the
-same way, we also see that
-\begin{prooftree}
-\Axiom$ !D \fCenter !D $
-\RightLabel{\LeftR{\Weakening}}
-\UnaryInf$ !C, !D \fCenter !D$
-\end{prooftree}
-is !!a{derivation}. Now we can take these two !!{derivation}s, and combine
-them using $\RightR{\land}$. That rule was
-\begin{prooftree}
-\Axiom$\Gamma \fCenter \Delta, !A$
-\Axiom$ \Gamma \fCenter \Delta, !B$
-\RightLabel{\RightR{\land}}
-\BinaryInf$ \Gamma \fCenter \Delta, !A \land !B $
-\end{prooftree}
-In our case, the premises must match the last sequents of the
-!!{derivation}s ending in the premises. That means that $\Gamma$ is
-$!C, !D$, $\Delta$ is empty, $!A$ is $!C$ and $!B$ is $!D$. So the
-conclusion, if the inference should be correct, is $!C, !D \Sequent !C
-\land !D$.
-\begin{prooftree}
-\Axiom$ !C \fCenter !C $
-\RightLabel{\LeftR{\Weakening}}
-\UnaryInf$ !D, !C \fCenter !C$
-\RightLabel{\LeftR{\Exchange}}
-\UnaryInf$ !C, !D \fCenter !C$
-\Axiom$ !D \fCenter !D $
-\RightLabel{\LeftR{\Weakening}}
-\UnaryInf$ !C, !D \fCenter !D$
-\RightLabel{\RightR{\land}}
-\BinaryInf$ !C, !D \fCenter !C \land !D $
-\end{prooftree}
-Of course, we can also reverse the premises, then $!A$
-would be $!D$ and $!B$ would be~$!C$. 
-\begin{prooftree}
-\Axiom$ !D \fCenter !D $
-\RightLabel{\LeftR{\Weakening}}
-\UnaryInf$ !C, !D \fCenter !D$
-\Axiom$ !C \fCenter !C $
-\RightLabel{\LeftR{\Weakening}}
-\UnaryInf$ !D, !C \fCenter !C$
-\RightLabel{\LeftR{\Exchange}}
-\UnaryInf$ !C, !D \fCenter !C$
-\RightLabel{\RightR{\land}}
-\BinaryInf$ !C, !D \fCenter !D \land !C $
-\end{prooftree}
+\begin{ex}
+Every initial sequent, e.g., $!C \Sequent !C$ is !!a{derivation}. We
+can obtain a new !!{derivation} from this by applying, say, the
+$\LeftR{\Weakening}$ rule,
+\begin{prooftree}
+\Axiom$ \Gamma \fCenter \Delta $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !A, \Gamma \fCenter \Delta$
+\end{prooftree}
+The rule, however, is meant to be general: we can replace the $!A$ in
+the rule with any !!{sentence}, e.g., also with~$!D$. If the premise
+matches our initial sequent $!C \Sequent !C$, that means that both
+$\Gamma$ and $\Delta$ are just~$!C$, and the conclusion would then be
+$!D, !C \Sequent !C$. So, the following is !!a{derivation}:
+\begin{prooftree}
+\Axiom$ !C \fCenter !C $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !D, !C \fCenter !C$
+\end{prooftree}
+We can now apply another rule, say $\LeftR{\Exchange}$, which allows
+us to switch two !!{sentence}s on the left. So, the following is also
+a correct !!{derivation}:
+\begin{prooftree}
+\Axiom$ !C \fCenter !C $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !D, !C \fCenter !C$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !C, !D \fCenter !C$
+\end{prooftree}
+In this application of the rule, which was given as
+\begin{prooftree}
+\Axiom$ \Gamma, !A, !B, \Pi \fCenter \Delta $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ \Gamma, !B, !A, \Pi \fCenter \Delta,$
+\end{prooftree}
+both $\Gamma$ and $\Pi$ were empty, $\Delta$ is $!C$, and the roles of
+$!A$ and $!B$ are played by $!D$ and~$!C$, respectively. In much the
+same way, we also see that
+\begin{prooftree}
+\Axiom$ !D \fCenter !D $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !C, !D \fCenter !D$
+\end{prooftree}
+is !!a{derivation}. Now we can take these two !!{derivation}s, and combine
+them using $\RightR{\land}$. That rule was
+\begin{prooftree}
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$ \Gamma \fCenter \Delta, !B$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ \Gamma \fCenter \Delta, !A \land !B $
+\end{prooftree}
+In our case, the premises must match the last sequents of the
+!!{derivation}s ending in the premises. That means that $\Gamma$ is
+$!C, !D$, $\Delta$ is empty, $!A$ is $!C$ and $!B$ is $!D$. So the
+conclusion, if the inference should be correct, is $!C, !D \Sequent !C
+\land !D$.
+\begin{prooftree}
+\Axiom$ !C \fCenter !C $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !D, !C \fCenter !C$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !C, !D \fCenter !C$
+\Axiom$ !D \fCenter !D $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !C, !D \fCenter !D$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ !C, !D \fCenter !C \land !D $
+\end{prooftree}
+Of course, we can also reverse the premises, then $!A$
+would be $!D$ and $!B$ would be~$!C$. 
+\begin{prooftree}
+\Axiom$ !D \fCenter !D $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !C, !D \fCenter !D$
+\Axiom$ !C \fCenter !C $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !D, !C \fCenter !C$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !C, !D \fCenter !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ !C, !D \fCenter !D \land !C $
+\end{prooftree}
 \end{ex}
 ```
 

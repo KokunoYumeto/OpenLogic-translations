@@ -136,8 +136,8 @@
 
 یکسان‌سازی نماد همانی نحوی که از قبل در فارسی وجود داشت؛ نه تغییر قضیه و نه اصلاح تازه
 منبع در همین جمله همان فرمول ساخته‌شده از دو جزء را معرفی می‌کند. متن فارسی از ماکروی همانی نحویِ به‌کاررفته در تعریف و حالت‌های مجاور استفاده می‌کند؛ معنای برابری دو رشته حفظ است. اختلاف خام مخفی نشده است.
-صورت منبع: `$!A \equiv
-(!A_j \land !A_k)$`؛ صورت معادل برای مقایسه: `$!A \ident
+صورت منبع: `$!A \equiv
+(!A_j \land !A_k)$`؛ صورت معادل برای مقایسه: `$!A \ident
 (!A_j \land !A_k)$`. شاهد اصلی تغییر نکرده است.
 
 ### محل ادغام اصلاح‌ها: OLP-0061
@@ -200,11 +200,11 @@
 
 منبع انگلیسی:
 ```latex
-Defining !!{formula}s via an inductive definition, and the
-complementary technique of proving properties of !!{formula}s via
-induction, is an elegant and efficient approach. However, it can
-also be useful to consider a more bottom-up, step-by-step approach
-to the construction of !!{formula}s, which we do here using the
+Defining !!{formula}s via an inductive definition, and the
+complementary technique of proving properties of !!{formula}s via
+induction, is an elegant and efficient approach. However, it can
+also be useful to consider a more bottom-up, step-by-step approach
+to the construction of !!{formula}s, which we do here using the
 notion of a \emph{formation sequence}.
 ```
 
@@ -228,20 +228,20 @@ notion of a \emph{formation sequence}.
 
 منبع انگلیسی:
 ```latex
-\begin{defn}[Formation sequences for formulas]
-\ollabel{defn:fseq-frm}
-A finite sequence $\tuple{!A_0,\dotsc,!A_n}$ of strings of
-symbols from the language~$\Lang L_0$ is a \emph{formation
-sequence} for $!A$ if $!A \ident !A_n$ and for all $i \leq n$,
-either $!A_i$ is an atomic formula or there exist $j,k < i$
-such that one of the following holds:
-\begin{enumerate}
-    \tagitem{prvNot}{$!A_i \ident \lnot !A_j$.}{}%
-    \tagitem{prvAnd}{$!A_i \ident (!A_j \land !A_k)$.}{}%
-    \tagitem{prvOr}{$!A_i \ident (!A_j \lor !A_k)$.}{}%
-    \tagitem{prvIf}{$!A_i \ident (!A_j \lif !A_k)$.}{}%
-    \tagitem{prvIff}{$!A_i \ident (!A_j \liff !A_k)$.}{}%
-\end{enumerate}
+\begin{defn}[Formation sequences for formulas]
+\ollabel{defn:fseq-frm}
+A finite sequence $\tuple{!A_0,\dotsc,!A_n}$ of strings of
+symbols from the language~$\Lang L_0$ is a \emph{formation
+sequence} for $!A$ if $!A \ident !A_n$ and for all $i \leq n$,
+either $!A_i$ is an atomic formula or there exist $j,k < i$
+such that one of the following holds:
+\begin{enumerate}
+    \tagitem{prvNot}{$!A_i \ident \lnot !A_j$.}{}%
+    \tagitem{prvAnd}{$!A_i \ident (!A_j \land !A_k)$.}{}%
+    \tagitem{prvOr}{$!A_i \ident (!A_j \lor !A_k)$.}{}%
+    \tagitem{prvIf}{$!A_i \ident (!A_j \lif !A_k)$.}{}%
+    \tagitem{prvIff}{$!A_i \ident (!A_j \liff !A_k)$.}{}%
+\end{enumerate}
 \end{defn}
 ```
 
@@ -276,31 +276,31 @@ $j,k < i$ وجود داشته باشند، به‌گونه‌ای که یکی ا
 
 منبع انگلیسی:
 ```latex
-\begin{ex}
-\[
-\tuple{
-    \Obj p_0,
-    \Obj p_1,
-    (\Obj p_1 \land \Obj p_0),
-    \lnot (\Obj p_1 \land \Obj p_0)
-}
-\]
-is a formation sequence of
-$\lnot (\Obj p_1 \land \Obj p_0)$, as is
-\[
-\tuple{
-    \Obj p_0,
-    \Obj p_1,
-    \Obj p_0,
-    (\Obj p_1 \land \Obj p_0),
-    (\Obj p_0 \lif \Obj p_1),
-    \lnot (\Obj p_1 \land \Obj p_0)
-}.
-\]
-%
-As can be seen from the second example, formation sequences
-may contain `junk': formulas which are redundant or do not
-contribute to the construction.
+\begin{ex}
+\[
+\tuple{
+    \Obj p_0,
+    \Obj p_1,
+    (\Obj p_1 \land \Obj p_0),
+    \lnot (\Obj p_1 \land \Obj p_0)
+}
+\]
+is a formation sequence of
+$\lnot (\Obj p_1 \land \Obj p_0)$, as is
+\[
+\tuple{
+    \Obj p_0,
+    \Obj p_1,
+    \Obj p_0,
+    (\Obj p_1 \land \Obj p_0),
+    (\Obj p_0 \lif \Obj p_1),
+    \lnot (\Obj p_1 \land \Obj p_0)
+}.
+\]
+%
+As can be seen from the second example, formation sequences
+may contain `junk': formulas which are redundant or do not
+contribute to the construction.
 \end{ex}
 ```
 
@@ -345,9 +345,9 @@ $\lnot (\Obj p_1 \land \Obj p_0)$ است؛ دنبالهٔ زیر نیز چنین
 
 منبع انگلیسی:
 ```latex
-\begin{prop}
-\ollabel{prop:formed}
-Every !!{formula}~$!A$ in~$\Frm[L_0]$ has a formation sequence.
+\begin{prop}
+\ollabel{prop:formed}
+Every !!{formula}~$!A$ in~$\Frm[L_0]$ has a formation sequence.
 \end{prop}
 ```
 
@@ -371,33 +371,33 @@ Every !!{formula}~$!A$ in~$\Frm[L_0]$ has a formation sequence.
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-Suppose $!A$ is atomic. Then the sequence~$\tuple{!A}$ is a
-formation sequence for~$!A$.
-%
-Now suppose that $!B$ and~$!C$ have formation sequences
-$\tuple{!B_0,\dotsc,!B_n}$ and $\tuple{!C_0,\dotsc,!C_m}$
-respectively.
-%
-\begin{enumerate}
-  \tagitem{prvNot}{If $!A \ident \lnot !B$,
-      then $\tuple{!B_0,\dotsc,!B_n,\lnot !B_n}$
-      is a formation sequence for~$!A$.}{}
-  \tagitem{prvAnd}{If $!A \ident (!B \land !C)$,
-      then $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \land !C_m)}$
-      is a formation sequence for~$!A$.}{}
-  \tagitem{prvOr}{If $!A \ident (!B \lor !C)$,
-      then $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lor !C_m)}$
-      is a formation sequence for~$!A$.}{}
-  \tagitem{prvIf}{If $!A \ident (!B \lif !C)$,
-      then $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lif !C_m)}$
-      is a formation sequence for~$!A$.}{}
-  \tagitem{prvIff}{If $!A \ident (!B \liff !C)$,
-      then $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \liff !C_m)}$
-      is a formation sequence for~$!A$.}{}
-\end{enumerate}
-By the principle of induction on !!{formula}s,
-every !!{formula} has a formation sequence.
+\begin{proof}
+Suppose $!A$ is atomic. Then the sequence~$\tuple{!A}$ is a
+formation sequence for~$!A$.
+%
+Now suppose that $!B$ and~$!C$ have formation sequences
+$\tuple{!B_0,\dotsc,!B_n}$ and $\tuple{!C_0,\dotsc,!C_m}$
+respectively.
+%
+\begin{enumerate}
+  \tagitem{prvNot}{If $!A \ident \lnot !B$,
+      then $\tuple{!B_0,\dotsc,!B_n,\lnot !B_n}$
+      is a formation sequence for~$!A$.}{}
+  \tagitem{prvAnd}{If $!A \ident (!B \land !C)$,
+      then $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \land !C_m)}$
+      is a formation sequence for~$!A$.}{}
+  \tagitem{prvOr}{If $!A \ident (!B \lor !C)$,
+      then $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lor !C_m)}$
+      is a formation sequence for~$!A$.}{}
+  \tagitem{prvIf}{If $!A \ident (!B \lif !C)$,
+      then $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lif !C_m)}$
+      is a formation sequence for~$!A$.}{}
+  \tagitem{prvIff}{If $!A \ident (!B \liff !C)$,
+      then $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \liff !C_m)}$
+      is a formation sequence for~$!A$.}{}
+\end{enumerate}
+By the principle of induction on !!{formula}s,
+every !!{formula} has a formation sequence.
 \end{proof}
 ```
 
@@ -444,10 +444,10 @@ $\tuple{!B_0,\dotsc,!B_n}$ و $\tuple{!C_0,\dotsc,!C_m}$ باشند.
 
 منبع انگلیسی:
 ```latex
-We can also prove the converse. This is important because it shows
-that our two ways of defining formulas are equivalent: they give
-the same results. It also means that we can prove theorems about
-formulas by using ordinary induction on the length of formation
+We can also prove the converse. This is important because it shows
+that our two ways of defining formulas are equivalent: they give
+the same results. It also means that we can prove theorems about
+formulas by using ordinary induction on the length of formation
 sequences.
 ```
 
@@ -471,11 +471,11 @@ sequences.
 
 منبع انگلیسی:
 ```latex
-\begin{lem}
-\ollabel{lem:fseq-init}
-Suppose that $\tuple{!A_0,\dotsc,!A_n}$ is a formation sequence
-for~$!A_n$, and that $k \leq n$. Then $\tuple{!A_0,\dotsc,!A_k}$
-is a formation sequence for~$!A_k$.
+\begin{lem}
+\ollabel{lem:fseq-init}
+Suppose that $\tuple{!A_0,\dotsc,!A_n}$ is a formation sequence
+for~$!A_n$, and that $k \leq n$. Then $\tuple{!A_0,\dotsc,!A_k}$
+is a formation sequence for~$!A_k$.
 \end{lem}
 ```
 
@@ -501,8 +501,8 @@ $k \leq n$. آنگاه $\tuple{!A_0,\dotsc,!A_k}$ دنبالهٔ ساختی
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-Exercise.
+\begin{proof}
+Exercise.
 \end{proof}
 ```
 
@@ -525,10 +525,10 @@ Exercise.
 
 منبع انگلیسی:
 ```latex
-\begin{thm}
-\ollabel{thm:fseq-frm-equiv}
-$\Frm[L_0]$ is the set of all strings of symbols
-in the language~$\Lang L_0$ with a formation sequence.
+\begin{thm}
+\ollabel{thm:fseq-frm-equiv}
+$\Frm[L_0]$ is the set of all strings of symbols
+in the language~$\Lang L_0$ with a formation sequence.
 \end{thm}
 ```
 
@@ -553,10 +553,10 @@ F با شرط داشتن دنباله تعریف شده، شمول اثبات‌
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-Let $F$ be the set of all strings of symbols in the
-language~$\Lang L_0$ that have a formation sequence.
-We have seen in \olref[pl][syn][fseq]{prop:formed} that
+\begin{proof}
+Let $F$ be the set of all strings of symbols in the
+language~$\Lang L_0$ that have a formation sequence.
+We have seen in \olref[pl][syn][fseq]{prop:formed} that
 $\Frm[L_0] \subseteq F$, so now we prove the converse.
 ```
 
@@ -581,31 +581,31 @@ $\Frm[L_0] \subseteq F$؛ پس اکنون شمول عکس را اثبات می�
 
 منبع انگلیسی:
 ```latex
-Suppose $!A$ has a formation sequence $\tuple{!A_0,\dotsc,!A_n}$.
-We prove that $!A \in \Frm[L_0]$ by strong induction on~$n$.
-Our induction hypothesis is that every string of symbols with a
-formation sequence of length $m < n$ is in~$\Frm[L_0]$.
-By the definition of a formation sequence, either $!A_n$ is
-atomic or there must exist $j,k < n$ such that one of the
-following is the case:
-\begin{enumerate}
-    \tagitem{prvNot}{$!A_n \ident \lnot !A_j$.}{}%
-    \tagitem{prvAnd}{$!A_n \ident (!A_j \land !A_k)$.}{}%
-    \tagitem{prvOr}{$!A_n \ident (!A_j \lor !A_k)$.}{}%
-    \tagitem{prvIf}{$!A_n \ident (!A_j \lif !A_k)$.}{}%
-    \tagitem{prvIff}{$!A_n \ident (!A_j \liff !A_k)$.}{}%
-\end{enumerate}
-Now we reason by cases. If $!A_n$ is atomic then
-$!A_n \in \Frm[L_0]$. Suppose instead that $!A \equiv
-(!A_j \land !A_k)$. By \olref[pl][syn][fseq]{lem:fseq-init},
-$\tuple{!A_0,\dotsc,!A_j}$ and $\tuple{!A_0,\dotsc,!A_k}$ are
-formation sequences for $!A_j$ and~$!A_k$ respectively. Since
-these are proper initial subsequences of the formation sequence
-for~$!A$, they both have length less than~$n$. Therefore by
-the induction hypothesis, $!A_j$ and~$!A_k$ are in~$\Frm[L_0]$,
-and so by the definition of !!a{formula}, so is
-$(!A_j \land !A_k)$. The other cases follow by parallel
-reasoning.
+Suppose $!A$ has a formation sequence $\tuple{!A_0,\dotsc,!A_n}$.
+We prove that $!A \in \Frm[L_0]$ by strong induction on~$n$.
+Our induction hypothesis is that every string of symbols with a
+formation sequence of length $m < n$ is in~$\Frm[L_0]$.
+By the definition of a formation sequence, either $!A_n$ is
+atomic or there must exist $j,k < n$ such that one of the
+following is the case:
+\begin{enumerate}
+    \tagitem{prvNot}{$!A_n \ident \lnot !A_j$.}{}%
+    \tagitem{prvAnd}{$!A_n \ident (!A_j \land !A_k)$.}{}%
+    \tagitem{prvOr}{$!A_n \ident (!A_j \lor !A_k)$.}{}%
+    \tagitem{prvIf}{$!A_n \ident (!A_j \lif !A_k)$.}{}%
+    \tagitem{prvIff}{$!A_n \ident (!A_j \liff !A_k)$.}{}%
+\end{enumerate}
+Now we reason by cases. If $!A_n$ is atomic then
+$!A_n \in \Frm[L_0]$. Suppose instead that $!A \equiv
+(!A_j \land !A_k)$. By \olref[pl][syn][fseq]{lem:fseq-init},
+$\tuple{!A_0,\dotsc,!A_j}$ and $\tuple{!A_0,\dotsc,!A_k}$ are
+formation sequences for $!A_j$ and~$!A_k$ respectively. Since
+these are proper initial subsequences of the formation sequence
+for~$!A$, they both have length less than~$n$. Therefore by
+the induction hypothesis, $!A_j$ and~$!A_k$ are in~$\Frm[L_0]$,
+and so by the definition of !!a{formula}, so is
+$(!A_j \land !A_k)$. The other cases follow by parallel
+reasoning.
 \end{proof}
 ```
 
@@ -691,12 +691,12 @@ $(!A_j \land !A_k)$ نیز چنین است. حالت‌های دیگر با اس
 
 منبع انگلیسی:
 ```latex
-\begin{defn}[!!^{valuation}s]
-Let $\{\True, \False\}$ be the set of the two truth values, ``true''
-and ``false.'' A \emph{!!{valuation}} for $\Lang{L_0}$ is a
-function~$\pAssign{v}$ assigning either $\True$ or $\False$ to the
-!!{propositional variable}s of the language, i.e., $\pAssign{v} \colon
-\PVar \to \{\True, \False \}$.
+\begin{defn}[!!^{valuation}s]
+Let $\{\True, \False\}$ be the set of the two truth values, ``true''
+and ``false.'' A \emph{!!{valuation}} for $\Lang{L_0}$ is a
+function~$\pAssign{v}$ assigning either $\True$ or $\False$ to the
+!!{propositional variable}s of the language, i.e., $\pAssign{v} \colon
+\PVar \to \{\True, \False \}$.
 \end{defn}
 ```
 
@@ -725,42 +725,42 @@ function~$\pAssign{v}$ assigning either $\True$ or $\False$ to the
 
 منبع انگلیسی:
 ```latex
-\begin{defn}
-  Given !!a{valuation}~$\pAssign{v}$, define the evaluation function
-  $\pValue{v} \colon \Frm[L_0] \to \{\True, \False \}$ inductively by:
-  \begin{align*}
-    \iftag{prvFalse}{\pValue{v}(\lfalse) & = \False; \\}{}
-    \iftag{prvTrue}{\pValue{v}(\ltrue) & = \True; \\}{}
-    \pValue{v}(\Obj p_n) & = \pAssign{v}(\Obj p_n); \\
-    \iftag{prvNot}{\pValue{v}(\lnot !A) & = \begin{cases}
-        \True & \text{if } \pValue{v}(!A) = \False;\\
-        \False & \text{otherwise.}
-      \end{cases} \\ }{}
-    \iftag{prvAnd}{\pValue{v}(!A \land !B) & = \begin{cases}
-        \True &
-        \text{if $\pValue{v}(!A) = \True$ and $\pValue{v}(!B) = \True$;}\\
-        \False &
-        \text{if $\pValue{v}(!A) = \False$ or $\pValue{v}(!B) = \False$}.
-      \end{cases}\\}{}
-    \iftag{prvOr}{\pValue{v}(!A \lor !B) & = \begin{cases}
-        \True &
-        \text{if $\pValue{v}(!A) = \True$ or $\pValue{v}(!B) = \True$;}\\
-        \False &
-        \text{if $\pValue{v}(!A) = \False$ and $\pValue{v}(!B) = \False$}.
-      \end{cases}\\}{}
-    \iftag{prvIf}{\pValue{v}(!A \lif !B) & = \begin{cases}
-        \True &
-        \text{if $\pValue{v}(!A) = \False$ or $\pValue{v}(!B) = \True$;}\\
-        \False &
-        \text{if $\pValue{v}(!A) = \True$ and $\pValue{v}(!B) = \False$}.
-      \end{cases}\\}{}
-    \iftag{prvIff}{\pValue{v}(!A \liff !B) & = \begin{cases}
-        \True &
-        \text{if $\pValue{v}(!A) = \pValue{v}(!B)$;}\\
-        \False &
-        \text{if $\pValue{v}(!A) \neq \pValue{v}(!B)$}.
-      \end{cases}}{}
-\end{align*}
+\begin{defn}
+  Given !!a{valuation}~$\pAssign{v}$, define the evaluation function
+  $\pValue{v} \colon \Frm[L_0] \to \{\True, \False \}$ inductively by:
+  \begin{align*}
+    \iftag{prvFalse}{\pValue{v}(\lfalse) & = \False; \\}{}
+    \iftag{prvTrue}{\pValue{v}(\ltrue) & = \True; \\}{}
+    \pValue{v}(\Obj p_n) & = \pAssign{v}(\Obj p_n); \\
+    \iftag{prvNot}{\pValue{v}(\lnot !A) & = \begin{cases}
+        \True & \text{if } \pValue{v}(!A) = \False;\\
+        \False & \text{otherwise.}
+      \end{cases} \\ }{}
+    \iftag{prvAnd}{\pValue{v}(!A \land !B) & = \begin{cases}
+        \True &
+        \text{if $\pValue{v}(!A) = \True$ and $\pValue{v}(!B) = \True$;}\\
+        \False &
+        \text{if $\pValue{v}(!A) = \False$ or $\pValue{v}(!B) = \False$}.
+      \end{cases}\\}{}
+    \iftag{prvOr}{\pValue{v}(!A \lor !B) & = \begin{cases}
+        \True &
+        \text{if $\pValue{v}(!A) = \True$ or $\pValue{v}(!B) = \True$;}\\
+        \False &
+        \text{if $\pValue{v}(!A) = \False$ and $\pValue{v}(!B) = \False$}.
+      \end{cases}\\}{}
+    \iftag{prvIf}{\pValue{v}(!A \lif !B) & = \begin{cases}
+        \True &
+        \text{if $\pValue{v}(!A) = \False$ or $\pValue{v}(!B) = \True$;}\\
+        \False &
+        \text{if $\pValue{v}(!A) = \True$ and $\pValue{v}(!B) = \False$}.
+      \end{cases}\\}{}
+    \iftag{prvIff}{\pValue{v}(!A \liff !B) & = \begin{cases}
+        \True &
+        \text{if $\pValue{v}(!A) = \pValue{v}(!B)$;}\\
+        \False &
+        \text{if $\pValue{v}(!A) \neq \pValue{v}(!B)$}.
+      \end{cases}}{}
+\end{align*}
 \end{defn}
 ```
 
@@ -818,64 +818,64 @@ function~$\pAssign{v}$ assigning either $\True$ or $\False$ to the
 
 منبع انگلیسی:
 ```latex
-\begin{explain}
-The clauses correspond to the following truth tables:
-\begin{center}
-\iftag{prvNot}{
-  \begin{tabular}{|c||c|} \hline
-    $!A$ & $ \lnot !A$ \\
-    \hline \hline
-    $\True$ & $\False$ \\
-    $\False$ & $\True$ \\
-    \hline
-  \end{tabular}
-}{}
-\iftag{prvAnd}{
-  \begin{tabular}{|cc||c|} \hline
-    $!A$ & $!B$ & $!A \land !B$ \\
-    \hline \hline
-    $\True$ & $\True$ & $\True$ \\
-    $\True$ & $\False$ & $\False$ \\
-    $\False$ & $\True$ & $\False$ \\
-    $\False$ & $\False$ & $\False$ \\
-    \hline
-  \end{tabular}
-}{}
-\iftag{prvOr}{
-  \begin{tabular}{|cc||c|} \hline
-    $!A$ & $!B$ & $!A \lor !B$ \\
-    \hline \hline
-    $\True$ & $\True$ & $\True$ \\
-    $\True$ & $\False$ & $\True$ \\
-    $\False$ & $\True$ & $\True$ \\
-    $\False$ & $\False$ & $\False$ \\
-    \hline
-  \end{tabular}
-}{}%
-\iftag{notprvNot,notprvAnd,notprvOr,notprvIf}{}{\\[1em]}
-\iftag{prvIf}{
-  \begin{tabular}{|cc||c|} \hline
-    $!A$ & $!B$ & $!A \lif !B$ \\
-    \hline \hline
-    $\True$ & $\True$ & $\True$ \\
-    $\True$ & $\False$ & $\False$ \\
-    $\False$ & $\True$ & $\True$ \\
-    $\False$ & $\False$ & $\True$ \\
-    \hline
-  \end{tabular}
-}{}
-\iftag{prvIff}{
-  \begin{tabular}{|cc||c|} \hline
-    $!A$ & $!B$ & $!A \liff !B$ \\
-    \hline \hline
-    $\True$ & $\True$ & $\True$ \\
-    $\True$ & $\False$ & $\False$ \\
-    $\False$ & $\True$ & $\False$ \\
-    $\False$ & $\False$ & $\True$ \\
-    \hline
-  \end{tabular}
-}{}
-\end{center}
+\begin{explain}
+The clauses correspond to the following truth tables:
+\begin{center}
+\iftag{prvNot}{
+  \begin{tabular}{|c||c|} \hline
+    $!A$ & $ \lnot !A$ \\
+    \hline \hline
+    $\True$ & $\False$ \\
+    $\False$ & $\True$ \\
+    \hline
+  \end{tabular}
+}{}
+\iftag{prvAnd}{
+  \begin{tabular}{|cc||c|} \hline
+    $!A$ & $!B$ & $!A \land !B$ \\
+    \hline \hline
+    $\True$ & $\True$ & $\True$ \\
+    $\True$ & $\False$ & $\False$ \\
+    $\False$ & $\True$ & $\False$ \\
+    $\False$ & $\False$ & $\False$ \\
+    \hline
+  \end{tabular}
+}{}
+\iftag{prvOr}{
+  \begin{tabular}{|cc||c|} \hline
+    $!A$ & $!B$ & $!A \lor !B$ \\
+    \hline \hline
+    $\True$ & $\True$ & $\True$ \\
+    $\True$ & $\False$ & $\True$ \\
+    $\False$ & $\True$ & $\True$ \\
+    $\False$ & $\False$ & $\False$ \\
+    \hline
+  \end{tabular}
+}{}%
+\iftag{notprvNot,notprvAnd,notprvOr,notprvIf}{}{\\[1em]}
+\iftag{prvIf}{
+  \begin{tabular}{|cc||c|} \hline
+    $!A$ & $!B$ & $!A \lif !B$ \\
+    \hline \hline
+    $\True$ & $\True$ & $\True$ \\
+    $\True$ & $\False$ & $\False$ \\
+    $\False$ & $\True$ & $\True$ \\
+    $\False$ & $\False$ & $\True$ \\
+    \hline
+  \end{tabular}
+}{}
+\iftag{prvIff}{
+  \begin{tabular}{|cc||c|} \hline
+    $!A$ & $!B$ & $!A \liff !B$ \\
+    \hline \hline
+    $\True$ & $\True$ & $\True$ \\
+    $\True$ & $\False$ & $\False$ \\
+    $\False$ & $\True$ & $\False$ \\
+    $\False$ & $\False$ & $\True$ \\
+    \hline
+  \end{tabular}
+}{}
+\end{center}
 \end{explain}
 ```
 
@@ -955,18 +955,18 @@ The clauses correspond to the following truth tables:
 
 منبع انگلیسی:
 ```latex
-\begin{prob}
-Consider adding to $\Lang{L_0}$ a ternary connective $\diamondsuit$
-with evaluation given by
-\begin{gather*}
-  \pValue{v}(\diamondsuit( !A , !B , !C ) ) = \begin{cases}
-    \pValue{v}( !B ) &
-    \text{if $\pValue{v}(!A) = \True$;}\\
-    \pValue{v}( !C ) &
-    \text{if $\pValue{v}(!A) = \False $}.
-  \end{cases}
-\end{gather*}
-Write down the truth table for this connective.
+\begin{prob}
+Consider adding to $\Lang{L_0}$ a ternary connective $\diamondsuit$
+with evaluation given by
+\begin{gather*}
+  \pValue{v}(\diamondsuit( !A , !B , !C ) ) = \begin{cases}
+    \pValue{v}( !B ) &
+    \text{if $\pValue{v}(!A) = \True$;}\\
+    \pValue{v}( !C ) &
+    \text{if $\pValue{v}(!A) = \False $}.
+  \end{cases}
+\end{gather*}
+Write down the truth table for this connective.
 \end{prob}
 ```
 
@@ -1000,13 +1000,13 @@ Write down the truth table for this connective.
 
 منبع انگلیسی:
 ```latex
-\begin{thm}[Local Determination]
-\ollabel{thm:LocalDetermination} Suppose that $\pAssign{v_1}$ and
-$\pAssign{v_2}$ are !!{valuation}s that agree on the !!{propositional
-variable}s occurring in $!A$, i.e., $\pAssign{v_1}(\Obj p_n) =
-\pAssign{v_2}(\Obj p_n)$ whenever $\Obj p_n$ occurs in some
-!!{formula}~$!A$. Then $\pValue{v_1}$ and $\pValue{v_2}$ also agree
-on~$!A$, i.e., $\pValue{v_1}(!A) = \pValue{v_2}(!A)$.
+\begin{thm}[Local Determination]
+\ollabel{thm:LocalDetermination} Suppose that $\pAssign{v_1}$ and
+$\pAssign{v_2}$ are !!{valuation}s that agree on the !!{propositional
+variable}s occurring in $!A$, i.e., $\pAssign{v_1}(\Obj p_n) =
+\pAssign{v_2}(\Obj p_n)$ whenever $\Obj p_n$ occurs in some
+!!{formula}~$!A$. Then $\pValue{v_1}$ and $\pValue{v_2}$ also agree
+on~$!A$, i.e., $\pValue{v_1}(!A) = \pValue{v_2}(!A)$.
 \end{thm}
 ```
 
@@ -1034,8 +1034,8 @@ variable}s رخ‌داده در $!A$ توافق دارند؛ یعنی $\pAssign{
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-By induction on $!A$.
+\begin{proof}
+By induction on $!A$.
 \end{proof}
 ```
 
@@ -1058,13 +1058,13 @@ By induction on $!A$.
 
 منبع انگلیسی:
 ```latex
-\begin{defn}[Satisfaction]
-\ollabel{defn:satisfaction} We can inductively define the notion of
-  \emph{satisfaction of !!a{formula}~$!A$ by
-  !!a{valuation}~$\pAssign{v}$}, $\pSat{v}{!A}$, as follows.
-  (We write $\pSat/{v}{!A}$ to mean ``not $\pSat{v}{!A}$.'')
-\begin{enumerate}
-\tagitem{prvFalse}{%
+\begin{defn}[Satisfaction]
+\ollabel{defn:satisfaction} We can inductively define the notion of
+  \emph{satisfaction of !!a{formula}~$!A$ by
+  !!a{valuation}~$\pAssign{v}$}, $\pSat{v}{!A}$, as follows.
+  (We write $\pSat/{v}{!A}$ to mean ``not $\pSat{v}{!A}$.'')
+\begin{enumerate}
+\tagitem{prvFalse}{%
   \indcase{!A}{\lfalse}{$\pSat/{v}{\indfrm}$.}}{}
 ```
 
@@ -1094,7 +1094,7 @@ By induction on $!A$.
 
 منبع انگلیسی:
 ```latex
-\tagitem{prvTrue}{%
+\tagitem{prvTrue}{%
   \indcase{!A}{\ltrue}{$\pSat{v}{\indfrm}$.}}{}
 ```
 
@@ -1116,7 +1116,7 @@ By induction on $!A$.
 
 منبع انگلیسی:
 ```latex
-\item \indcase{!A}{\Obj p_i}{$\pSat{v}{\indfrm}$
+\item \indcase{!A}{\Obj p_i}{$\pSat{v}{\indfrm}$
   iff $\pAssign{v}(\Obj p_i) = \True$.}
 ```
 
@@ -1138,8 +1138,8 @@ By induction on $!A$.
 
 منبع انگلیسی:
 ```latex
-\tagitem{prvNot}{%
-  \indcase{!A}{\lnot !B}{$\pSat{v}{\indfrm}$ iff
+\tagitem{prvNot}{%
+  \indcase{!A}{\lnot !B}{$\pSat{v}{\indfrm}$ iff
     $\pSat/{v}{!B}$.}}{}
 ```
 
@@ -1162,8 +1162,8 @@ By induction on $!A$.
 
 منبع انگلیسی:
 ```latex
-\tagitem{prvAnd}{%
-  \indcase{!A}{(!B \land !C)}{$\pSat{v}{\indfrm}$ iff $\pSat{v}{!B}$
+\tagitem{prvAnd}{%
+  \indcase{!A}{(!B \land !C)}{$\pSat{v}{\indfrm}$ iff $\pSat{v}{!B}$
     and $\pSat{v}{!C}$.}}{}
 ```
 
@@ -1186,8 +1186,8 @@ By induction on $!A$.
 
 منبع انگلیسی:
 ```latex
-\tagitem{prvOr}{%
-  \indcase{!A}{(!B \lor !C)}{$\pSat{v}{\indfrm}$ iff
+\tagitem{prvOr}{%
+  \indcase{!A}{(!B \lor !C)}{$\pSat{v}{\indfrm}$ iff
     $\pSat{v}{!B}$ or $\pSat{v}{!C}$ (or both).}}{}
 ```
 
@@ -1210,8 +1210,8 @@ By induction on $!A$.
 
 منبع انگلیسی:
 ```latex
-\tagitem{prvIf}{%
-  \indcase{!A}{(!B \lif !C)}{$\pSat{v}{\indfrm}$ iff $\pSat/{v}{!B}$
+\tagitem{prvIf}{%
+  \indcase{!A}{(!B \lif !C)}{$\pSat{v}{\indfrm}$ iff $\pSat/{v}{!B}$
     or $\pSat{v}{!C}$ (or both).}}{}
 ```
 
@@ -1234,13 +1234,13 @@ By induction on $!A$.
 
 منبع انگلیسی:
 ```latex
-\tagitem{prvIff}{%
-  \indcase{!A}{(!B \liff !C)}{$\pSat{v}{\indfrm}$ iff either both
-    $\pSat{v}{!B}$ and $\pSat{v}{!C}$, or neither $\pSat{v}{!B}$
-    nor $\pSat{v}{!C}$.}}{}
-\end{enumerate}
-If $\Gamma$ is a set of !!{formula}s, $\pSat{v}{\Gamma}$ iff
-$\pSat{v}{!A}$ for every~$!A \in \Gamma$.
+\tagitem{prvIff}{%
+  \indcase{!A}{(!B \liff !C)}{$\pSat{v}{\indfrm}$ iff either both
+    $\pSat{v}{!B}$ and $\pSat{v}{!C}$, or neither $\pSat{v}{!B}$
+    nor $\pSat{v}{!C}$.}}{}
+\end{enumerate}
+If $\Gamma$ is a set of !!{formula}s, $\pSat{v}{\Gamma}$ iff
+$\pSat{v}{!A}$ for every~$!A \in \Gamma$.
 \end{defn}
 ```
 
@@ -1268,8 +1268,8 @@ $\pSat{v}{!A}$ for every~$!A \in \Gamma$.
 
 منبع انگلیسی:
 ```latex
-\begin{prop}\ollabel{prop:sat-value}
-  $\pSat{v}{!A}$ iff $\pValue{v}(!A) = \True$.
+\begin{prop}\ollabel{prop:sat-value}
+  $\pSat{v}{!A}$ iff $\pValue{v}(!A) = \True$.
 \end{prop}
 ```
 
@@ -1292,8 +1292,8 @@ $\pSat{v}{!A}$ for every~$!A \in \Gamma$.
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-  By induction on~$!A$.
+\begin{proof}
+  By induction on~$!A$.
 \end{proof}
 ```
 
@@ -1316,8 +1316,8 @@ $\pSat{v}{!A}$ for every~$!A \in \Gamma$.
 
 منبع انگلیسی:
 ```latex
-\begin{prob}
-  Prove \olref[pl][syn][val]{prop:sat-value}
+\begin{prob}
+  Prove \olref[pl][syn][val]{prop:sat-value}
 \end{prob}
 ```
 
@@ -1401,23 +1401,23 @@ We define the following semantic notions:
 
 منبع انگلیسی:
 ```latex
-\begin{defn} 
-\begin{enumerate}
-\item !!^a{formula}~$!A$ is \emph{satisfiable} if for
-  some~$\pAssign{v}$, $\pSat{v}{!A}$; it is
-  \emph{unsatisfiable} if for no $\pAssign{v}$, $\pSat{v}{!A}$;
-\item !!^a{formula}~$!A$ is a \emph{tautology} if $\pSat{v}{!A}$ for
-  all !!{valuation}s~$\pAssign{v}$;
-\item !!^a{formula}~$!A$ is \emph{contingent} if it is satisfiable but
-  not a tautology;
-\item If $\Gamma$ is a set of !!{formula}s, $\Gamma \Entails !A$ (``$\Gamma$
-  entails $!A$'') if and only if $\pSat{v}{!A}$ for every
-  !!{valuation}~$\pAssign{v}$ for which $\pSat{v}{\Gamma}$.
-\item If $\Gamma$ is a set of !!{formula}s, $\Gamma$ is
-  \emph{satisfiable} if there is !!a{valuation}~$\pAssign{v}$ for which
-  $\pSat{v}{\Gamma}$, and $\Gamma$ is
-  \emph{unsatisfiable} otherwise.
-\end{enumerate} 
+\begin{defn} 
+\begin{enumerate}
+\item !!^a{formula}~$!A$ is \emph{satisfiable} if for
+  some~$\pAssign{v}$, $\pSat{v}{!A}$; it is
+  \emph{unsatisfiable} if for no $\pAssign{v}$, $\pSat{v}{!A}$;
+\item !!^a{formula}~$!A$ is a \emph{tautology} if $\pSat{v}{!A}$ for
+  all !!{valuation}s~$\pAssign{v}$;
+\item !!^a{formula}~$!A$ is \emph{contingent} if it is satisfiable but
+  not a tautology;
+\item If $\Gamma$ is a set of !!{formula}s, $\Gamma \Entails !A$ (``$\Gamma$
+  entails $!A$'') if and only if $\pSat{v}{!A}$ for every
+  !!{valuation}~$\pAssign{v}$ for which $\pSat{v}{\Gamma}$.
+\item If $\Gamma$ is a set of !!{formula}s, $\Gamma$ is
+  \emph{satisfiable} if there is !!a{valuation}~$\pAssign{v}$ for which
+  $\pSat{v}{\Gamma}$, and $\Gamma$ is
+  \emph{unsatisfiable} otherwise.
+\end{enumerate} 
 \end{defn}
 ```
 
@@ -1458,15 +1458,15 @@ We define the following semantic notions:
 
 منبع انگلیسی:
 ```latex
-\begin{prob} 
- For each of the following four !!{formula}s determine whether it
- is (a)~satisfiable, (b)~tautology, and (c)~contingent.
-\begin{enumerate}
-  \item \( ( \Obj p_0 \lif ( \lnot \Obj p_1 \lif \lnot \Obj p_0 ) ) \).
-  \item \( ( ( \Obj p_0 \land \lnot \Obj p_1 ) \lif ( \lnot \Obj p_0 \land \Obj p_2 )) \liff ( ( \Obj p_2 \lif \Obj p_0 ) \lif ( \Obj p_0 \lif \Obj p_1 )) \).
-  \item \( ( \Obj p_0 \liff \Obj p_1 ) \lif ( \Obj p_2 \liff \lnot \Obj p_1 ) \).
-  \item \( (( \Obj p_0 \liff ( \lnot \Obj p_1 \land \Obj p_2 )) \lor ( \Obj p_2 \lif ( \Obj p_0 \liff \Obj p_1 ))) \).
-\end{enumerate}
+\begin{prob} 
+ For each of the following four !!{formula}s determine whether it
+ is (a)~satisfiable, (b)~tautology, and (c)~contingent.
+\begin{enumerate}
+  \item \( ( \Obj p_0 \lif ( \lnot \Obj p_1 \lif \lnot \Obj p_0 ) ) \).
+  \item \( ( ( \Obj p_0 \land \lnot \Obj p_1 ) \lif ( \lnot \Obj p_0 \land \Obj p_2 )) \liff ( ( \Obj p_2 \lif \Obj p_0 ) \lif ( \Obj p_0 \lif \Obj p_1 )) \).
+  \item \( ( \Obj p_0 \liff \Obj p_1 ) \lif ( \Obj p_2 \liff \lnot \Obj p_1 ) \).
+  \item \( (( \Obj p_0 \liff ( \lnot \Obj p_1 \land \Obj p_2 )) \lor ( \Obj p_2 \lif ( \Obj p_0 \liff \Obj p_1 ))) \).
+\end{enumerate}
 \end{prob}
 ```
 
@@ -1498,21 +1498,21 @@ We define the following semantic notions:
 
 منبع انگلیسی:
 ```latex
-\begin{prop}
-\ollabel{prop:semanticalfacts} 
-\begin{enumerate} 
-\item $!A$ is a tautology if and only if
-  $\emptyset \Entails !A$; 
-\item If $\Gamma \Entails !A$ and $\Gamma \Entails !A \lif !B$ then
-  $\Gamma \Entails !B$;
-\item If $\Gamma$ is satisfiable then every finite subset of $\Gamma$
-  is also satisfiable; 
-\item \ollabel{def:monotonicity} Monotonicity: if $\Gamma \subseteq \Delta$
-  and $\Gamma \Entails !A$ then also $\Delta \Entails !A$;
-\item \ollabel{def:Cut} Transitivity: if $\Gamma \Entails !A$ and
-  $\Delta \cup \{ !A\} \Entails !B$ then $\Gamma \cup \Delta \Entails
-  !B$.
-\end{enumerate}
+\begin{prop}
+\ollabel{prop:semanticalfacts} 
+\begin{enumerate} 
+\item $!A$ is a tautology if and only if
+  $\emptyset \Entails !A$; 
+\item If $\Gamma \Entails !A$ and $\Gamma \Entails !A \lif !B$ then
+  $\Gamma \Entails !B$;
+\item If $\Gamma$ is satisfiable then every finite subset of $\Gamma$
+  is also satisfiable; 
+\item \ollabel{def:monotonicity} Monotonicity: if $\Gamma \subseteq \Delta$
+  and $\Gamma \Entails !A$ then also $\Delta \Entails !A$;
+\item \ollabel{def:Cut} Transitivity: if $\Gamma \Entails !A$ and
+  $\Delta \cup \{ !A\} \Entails !B$ then $\Gamma \cup \Delta \Entails
+  !B$.
+\end{enumerate}
 \end{prop}
 ```
 
@@ -1548,8 +1548,8 @@ We define the following semantic notions:
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-Exercise.
+\begin{proof}
+Exercise.
 \end{proof}
 ```
 
@@ -1572,8 +1572,8 @@ Exercise.
 
 منبع انگلیسی:
 ```latex
-\begin{prob}
-Prove \olref[pl][syn][sem]{prop:semanticalfacts}
+\begin{prob}
+Prove \olref[pl][syn][sem]{prop:semanticalfacts}
 \end{prob}
 ```
 
@@ -1596,9 +1596,9 @@ Prove \olref[pl][syn][sem]{prop:semanticalfacts}
 
 منبع انگلیسی:
 ```latex
-\begin{prop}\ollabel{prop:entails-unsat}
-  $\Gamma \Entails !A$ if and only if $\Gamma \cup \{\lnot !A\}$
-  is unsatisfiable.
+\begin{prop}\ollabel{prop:entails-unsat}
+  $\Gamma \Entails !A$ if and only if $\Gamma \cup \{\lnot !A\}$
+  is unsatisfiable.
 \end{prop}
 ```
 
@@ -1622,8 +1622,8 @@ Prove \olref[pl][syn][sem]{prop:semanticalfacts}
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-Exercise.
+\begin{proof}
+Exercise.
 \end{proof}
 ```
 
@@ -1646,8 +1646,8 @@ Exercise.
 
 منبع انگلیسی:
 ```latex
-\begin{prob}
-Prove \olref[pl][syn][sem]{prop:entails-unsat}
+\begin{prob}
+Prove \olref[pl][syn][sem]{prop:entails-unsat}
 \end{prob}
 ```
 
@@ -1671,9 +1671,9 @@ Prove \olref[pl][syn][sem]{prop:entails-unsat}
 
 منبع انگلیسی:
 ```latex
-\begin{thm}[Semantic Deduction Theorem]
-  \ollabel{thm:sem-deduction} $\Gamma \Entails !A \lif !B$ if and only
-  if $\Gamma \cup \{!A\} \Entails !B$.
+\begin{thm}[Semantic Deduction Theorem]
+  \ollabel{thm:sem-deduction} $\Gamma \Entails !A \lif !B$ if and only
+  if $\Gamma \cup \{!A\} \Entails !B$.
 \end{thm}
 ```
 
@@ -1697,8 +1697,8 @@ Prove \olref[pl][syn][sem]{prop:entails-unsat}
 
 منبع انگلیسی:
 ```latex
-\begin{proof}
-Exercise.
+\begin{proof}
+Exercise.
 \end{proof}
 ```
 
@@ -1721,8 +1721,8 @@ Exercise.
 
 منبع انگلیسی:
 ```latex
-\begin{prob}
-Prove \olref[pl][syn][sem]{thm:sem-deduction}
+\begin{prob}
+Prove \olref[pl][syn][sem]{thm:sem-deduction}
 \end{prob}
 ```
 

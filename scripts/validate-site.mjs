@@ -143,6 +143,15 @@ if (punjabi?.release_tag === "v0.2.0") {
   for (const item of punjabi.ordered_downloads) check(currentLinkBytes.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes && file.matches && file.anonymous), "Punjabi download not in current public receipt");
   check(script.includes("orderedDownloads.forEach"), "Renderer must preserve edition download order");
 }
+if (punjabi?.release_tag === "v0.3.1") {
+  // 28 Nov 2026: v0.3.1 (13 Nov) holds all 722 units in every format; anonymous readback of all eight release files.
+  const punjabi031 = JSON.parse(await read(punjabi.evidence.current_format_readback));
+  check(punjabi031.files.length === 8 && punjabi031.files.every(file => file.anonymous && file.matches), "Punjabi v0.3.1 needs eight anonymous release-file matches");
+  check(punjabi031.source_package_translation_units === 722 && punjabi.source_units_translated === 722 && punjabi.standalone_reader_units === 722, "Punjabi v0.3.1: 722 translated units in every reader");
+  check(punjabi.ordered_downloads.every(item => punjabi031.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes)), "Punjabi v0.3.1 downloads must match the readback");
+  check(punjabi.readers.filter(item => item.format === "PDF").length === 2 && punjabi.readers.some(item => item.format === "EPUB" && item.source_units === 722), "Punjabi v0.3.1 needs both PDFs and the 722-unit EPUB");
+  check(punjabi.public_source_checkpoint_commit === punjabi031.tag_commit, "Punjabi source link must be the v0.3.1 tag commit");
+}
 check(french?.language_tag === "fr", "French catalogue entry missing");
 if (french?.release_tag === "v0.1.0-ensembles") {
   check(french.source_units_translated === 7 && french.standalone_reader_units === 7, "French v0.1.0 contains exactly 7/722 units");

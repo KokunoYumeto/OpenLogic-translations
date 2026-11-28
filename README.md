@@ -97,7 +97,7 @@ These links identify the published release for each work and language. The langu
 | Punjabi (Pakistan, Shahmukhi) | [v0.3.1](https://github.com/KokunoYumeto/OpenLogic-pnb-Arab-PK/releases/tag/v0.3.1) | 2026-11-13 |
 | Basa Jawa (aksara Latin) | [v0.3.2](https://github.com/KokunoYumeto/OpenLogic-jv-Latn-ID/releases/tag/v0.3.2) | 2026-11-14 |
 | ગુજરાતી | [full-edition-v1.3.0](https://github.com/KokunoYumeto/OpenLogic-gu-Gujr-IN/releases/tag/full-edition-v1.3.0) | 2026-11-27 |
-| मराठी | [complete-2026-11-17](https://github.com/KokunoYumeto/OpenLogic-mr-Deva-IN/releases/tag/complete-2026-11-17) | 2026-11-17 |
+| मराठी | [complete-revised-2026-11-28](https://github.com/KokunoYumeto/OpenLogic-mr-Deva-IN/releases/tag/complete-revised-2026-11-28) | 2026-11-28 |
 | বাংলা (ভারত) | [v1.0.1-corrected-edition](https://github.com/KokunoYumeto/OpenLogic-bn-Beng-IN/releases/tag/v1.0.1-corrected-edition) | 2026-10-01 |
 | پښتو (پاکستان) | [v1.0.0](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases/tag/v1.0.0) | 2026-11-13 |
 | தமிழ் (இந்தியா) | [v1.1.1-complete-722](https://github.com/KokunoYumeto/OpenLogic-ta-Taml-IN/releases/tag/v1.1.1-complete-722) | 2026-09-28 |

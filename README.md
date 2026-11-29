@@ -91,14 +91,14 @@ These links identify the published release for each work and language. The langu
 | Bahasa Indonesia | [id-olp-0722-20260814](https://github.com/KokunoYumeto/OpenLogic-id/releases/tag/id-olp-0722-20260814) | 2026-08-14 |
 | Mainland Simplified Chinese | [ZH-OLP-PUB-0006](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/tag/ZH-OLP-PUB-0006) | 2026-10-25 |
 | Türkçe | [tr-olp-0722-reader-frontmatter-correction-20260905](https://github.com/KokunoYumeto/OpenLogic-tr/releases/tag/tr-olp-0722-reader-frontmatter-correction-20260905) | 2026-09-05 |
-| Español | [v2026-09-25-reader722-r2](https://github.com/KokunoYumeto/OpenLogic-es/releases/tag/v2026-09-25-reader722-r2) | 2026-09-25 |
+| Español | [v2026-11-29-reader722-v2](https://github.com/KokunoYumeto/OpenLogic-es/releases/tag/v2026-11-29-reader722-v2) | 2026-11-29 |
 | Português brasileiro | [v2026-09-25-reader722-r2](https://github.com/KokunoYumeto/OpenLogic-pt-BR/releases/tag/v2026-09-25-reader722-r2) | 2026-09-25 |
 | Canon-first Inter-Turkic | [v2.2.0](https://github.com/KokunoYumeto/canon-first-turkic-interlanguage-openlogic/releases/tag/v2.2.0) | 2026-08-31 |
 | Punjabi (Pakistan, Shahmukhi) | [v0.3.1](https://github.com/KokunoYumeto/OpenLogic-pnb-Arab-PK/releases/tag/v0.3.1) | 2026-11-13 |
 | Basa Jawa (aksara Latin) | [v0.3.2](https://github.com/KokunoYumeto/OpenLogic-jv-Latn-ID/releases/tag/v0.3.2) | 2026-11-14 |
 | ગુજરાતી | [full-edition-v1.3.0](https://github.com/KokunoYumeto/OpenLogic-gu-Gujr-IN/releases/tag/full-edition-v1.3.0) | 2026-11-27 |
 | मराठी | [complete-revised-2026-11-28](https://github.com/KokunoYumeto/OpenLogic-mr-Deva-IN/releases/tag/complete-revised-2026-11-28) | 2026-11-28 |
-| বাংলা (ভারত) | [v1.0.1-corrected-edition](https://github.com/KokunoYumeto/OpenLogic-bn-Beng-IN/releases/tag/v1.0.1-corrected-edition) | 2026-10-01 |
+| বাংলা (ভারত) | [complete-revised-2026-11-29](https://github.com/KokunoYumeto/OpenLogic-bn-Beng-IN/releases/tag/complete-revised-2026-11-29) | 2026-11-29 |
 | پښتو (پاکستان) | [v1.0.0](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases/tag/v1.0.0) | 2026-11-13 |
 | தமிழ் (இந்தியா) | [v1.1.1-complete-722](https://github.com/KokunoYumeto/OpenLogic-ta-Taml-IN/releases/tag/v1.1.1-complete-722) | 2026-09-28 |
 | తెలుగు | [v1.1.0-full-olp0722](https://github.com/KokunoYumeto/OpenLogic-te-Telu-IN/releases/tag/v1.1.0-full-olp0722) | 2026-11-28 |

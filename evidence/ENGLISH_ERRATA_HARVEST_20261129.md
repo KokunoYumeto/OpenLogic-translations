@@ -26,8 +26,13 @@ Build check (`open-logic-complete.tex`, latexmk with pdfLaTeX, MiKTeX), before a
 1,123 and 1,137 pages; errors 0 and 0; undefined references 0 and
 0; overfull boxes 437 and 455 (over 2 pt: 360 and 374). Some of
 the corrections rewrite proofs and definitions at length, and their new formulas are set wider than the page in about
-forty places (the widest 196 pt, in the parameterization of Hilbert's curve): these line breaks are to be fixed before
-the corrections are offered upstream.
+forty places (the widest 196 pt, in the parameterization of Hilbert's curve). The new ones of 10 pt and more were fixed
+before the corrections went upstream (seven commits, one per part); three lines the book already had stay
+wider than before (12.3, 12.3 and 40.0 pt, named in their pull requests). After them: 1,137 pages, no errors or undefined references; 440 overfull boxes against 466 on upstream master (359 against 390 over 2 pt), the widest the 77.5 pt line master has in identity.tex.
+
+## Upstream
+
+On 29 November 2026 the 154 commits (the French review, the harvest and the line breaks) went to OpenLogicProject/OpenLogic as ten pull requests, one per part of the book: [#451](https://github.com/OpenLogicProject/OpenLogic/pull/451), [#452](https://github.com/OpenLogicProject/OpenLogic/pull/452), [#453](https://github.com/OpenLogicProject/OpenLogic/pull/453), [#454](https://github.com/OpenLogicProject/OpenLogic/pull/454), [#455](https://github.com/OpenLogicProject/OpenLogic/pull/455), [#456](https://github.com/OpenLogicProject/OpenLogic/pull/456), [#457](https://github.com/OpenLogicProject/OpenLogic/pull/457), [#458](https://github.com/OpenLogicProject/OpenLogic/pull/458), [#459](https://github.com/OpenLogicProject/OpenLogic/pull/459), [#460](https://github.com/OpenLogicProject/OpenLogic/pull/460). What happens to each commit is kept in [UPSTREAM_PRS_20261129.tsv](UPSTREAM_PRS_20261129.tsv).
 
 ## Files
 

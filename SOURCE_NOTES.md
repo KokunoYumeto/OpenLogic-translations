@@ -1,5 +1,9 @@
 # Shared English source notes
 
+## Errata harvest — 29 November 2026
+
+[Every record of errors in the English that the translations left](evidence/ENGLISH_ERRATA_HARVEST_20261129.md), classified against 2e19d095: 2,817 issues, of which 1,265 are errors still in the English, corrected in [80 commits](https://github.com/KokunoYumeto/OpenLogic/compare/5985442...bbdc723) on the branch `translation-findings-harvest-20261129` of KokunoYumeto/OpenLogic ([the table](evidence/ENGLISH_ERRATA_HARVEST_20261129.tsv), [the patches](evidence/ENGLISH_ERRATA_HARVEST_PATCHES_20261129.tsv)). AI-produced (GPT-6 Astra, ChatGPT Pro mode); no human has reviewed it.
+
 ## Cardinal arithmetic and choice — 30 September 2026
 
 [Eight-report adjudication](evidence/SET_THEORY_SOURCE_REVIEW_20260930.md), [machine-readable findings](evidence/SET_THEORY_SOURCE_REVIEW_20260930.json), and [three local fixes](evidence/SET_THEORY_SOURCE_REVIEW_20260930.patch). Seven findings are supported; six already have Tamil aliases. The shared OLSTH-024 / TA-STH-041 malformed-formula claim is withdrawn: actual macro expansion gives an ordinary equinumerosity chain. The patch covers only the positive-exponent condition, sequence-definition referent and Hartogs carrier; separate proof-scope repairs are explained in the report. No additional upstream issue/comment was submitted. Review: OpenAI Codex — GPT-6 Astra, Ultra effort; no human review claimed.

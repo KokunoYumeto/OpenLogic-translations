@@ -738,7 +738,8 @@ const dutchPublication = JSON.parse(await read('evidence/DUTCH_READERS160_PUBLIC
 // Checks of the 30 Sep card stay bound to the files they checked; the card is on the release of 30 Nov 2026 since that day.
 const arabic = JSON.parse(await read('evidence/ARABIC_20260930_CATALOGUE_SNAPSHOT_20261130.json'));
 const arabicLive = catalogue.editions.find(item => item.id === 'openlogic-ar');
-if (arabicLive.release_tag === 'ar-openlogic-english-sync-20261130') {
+if (['ar-openlogic-english-sync-20261130', 'ar-openlogic-english-errata-20261130'].includes(arabicLive.release_tag)) {
+  // 30 Nov 2026: the day's second release (three older English errata, two displays re-set) has the same files and pages.
   // 30 Nov 2026: International and Machrek with the English changes of 30 Nov (PDF, cumulative LaTeX, sources);
   // the EPUBs and the Classical text were not rebuilt and stay offered, their groups saying so.
   const arSync = JSON.parse(await read(arabicLive.evidence.current_format_readback));
@@ -931,6 +932,14 @@ if (["v1.1.0", "v1.1.1"].includes(pashtoLive.release_tag)) {
   check(pashtoLive.readers[0].pages === 910 && pashtoLive.standalone_reader_units === 722 && pashtoLive.source_units_translated === 722, "Pashto v1.1.0: 722 units in the PDF");
   check(pashtoLive.supplementary_downloads.flatMap(group => group.downloads).some(item => item.format === "EPUB" && item.source_units === 722 && item.url.includes("/v1.0.0/")), "Pashto v1.1.0 keeps v1.0.0's 722-unit EPUB offered");
   check(pashtoLive.public_source_checkpoint.commit === ps110.tag_commit && pashtoLive.metadata_language === "ps-Arab-PK", "Pashto v1.1.0: source checkpoint at the tag commit");
+}
+if (pashtoLive.release_tag === "v1.1.2") {
+  // 30 Nov 2026: v1.1.2 adds the EPUB with the text of v1.1.1; the PDF and its LaTeX are v1.1.1's.
+  const ps112 = JSON.parse(await read(pashtoLive.evidence.current_format_readback));
+  check(ps112.files.length === 5 && ps112.files.every(file => file.anonymous && file.matches && file.zip_crc_ok !== false), "Pashto v1.1.2 needs five anonymous release-file matches");
+  check(pashtoLive.ordered_downloads.map(item => item.format).join(",") === "PDF,TEX,ZIP,EPUB" && pashtoLive.ordered_downloads.every(item => ps112.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes)), "Pashto v1.1.2 downloads must match the readback");
+  check(pashtoLive.readers[0].pages === 910 && pashtoLive.standalone_reader_units === 722 && pashtoLive.source_units_translated === 722 && pashtoLive.epub_reader_units === 722, "Pashto v1.1.2: 722 units in the PDF and the EPUB");
+  check(pashtoLive.public_source_checkpoint.commit === ps112.tag_commit && pashtoLive.metadata_language === "ps-Arab-PK", "Pashto v1.1.2: source checkpoint at the tag commit");
 }
 check(pashtoComplete.release_tag === "v1.0.0" && pashtoComplete.standalone_reader_units === 722 && pashtoComplete.source_units_translated === 722, "Current Pashto catalogue retains complete reader scope");
 for (const item of pashtoComplete.ordered_downloads) check(currentLinkBytes.files.some(f=>f.url===item.url && f.sha256===item.sha256 && f.bytes===item.bytes && f.matches && f.anonymous), "Current Pashto download must match its anonymous receipt");

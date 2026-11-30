@@ -35,7 +35,8 @@ for (const edition of catalogue.editions.filter(item=>item.metadata_sources)) {
 // release of 30 Nov 2026 since that day (its PDFs carry the English changes and the two Cauchy corrections).
 const indonesianSourceEdition = JSON.parse(await read("evidence/INDONESIAN_20260814_CATALOGUE_SNAPSHOT_20261130.json"));
 const indonesianLive = catalogue.editions.find(item => item.id === "openlogic-id");
-if (indonesianLive.release_tag === "id-olp-0722-sync-20261130") {
+if (["id-olp-0722-sync-20261130", "id-olp-0722-english-errata-20261130"].includes(indonesianLive.release_tag)) {
+  // 30 Nov 2026: the day's second release (the six older English errata) has the same files, pages and links.
   const idSync = JSON.parse(await read(indonesianLive.evidence.current_format_readback));
   check(idSync.files.length === 9 && idSync.files.every(file => file.anonymous && file.matches && file.zip_crc_ok !== false), "Indonesian sync release needs nine anonymous release-file matches");
   check(indonesianLive.ordered_downloads.map(item => item.format).join(",") === "PDF,TEX,ZIP" && indonesianLive.ordered_downloads.every(item => idSync.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes)), "Indonesian sync downloads must match the readback");
@@ -156,7 +157,8 @@ if (punjabi?.release_tag === "v0.2.0") {
   for (const item of punjabi.ordered_downloads) check(currentLinkBytes.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes && file.matches && file.anonymous), "Punjabi download not in current public receipt");
   check(script.includes("orderedDownloads.forEach"), "Renderer must preserve edition download order");
 }
-if (punjabi?.release_tag === "v0.4.0") {
+if (["v0.4.0", "v0.4.1"].includes(punjabi?.release_tag)) {
+  // 30 Nov 2026: the day's second release (the six older English errata) has the same files, pages and links.
   // 30 Nov 2026: v0.4.0 carries the English changes of 30 Nov in both PDFs and their LaTeX; its EPUB and offline HTML
   // were not rebuilt, so v0.3.1's 722-unit EPUB and HTML stay offered as supplementary downloads.
   const punjabi040 = JSON.parse(await read(punjabi.evidence.current_format_readback));
@@ -360,7 +362,8 @@ check(taUnifiedAudit.source_archive.manifest_hashes_verified===1574 && taUnified
 check(taUnifiedAudit.source_replay.new_component_tex_rebuild.status==="not-run-slot-unavailable" && taUnifiedAudit.manager_whole_language_certification===false, "Tamil audit limits must remain honest");
 check(taUnified.metadata_language==="ta-IN" && taUnified.ordered_downloads.every(x=>/[\u0B80-\u0BFF]/.test(x.download_label)) && taUnified.version_doi==="10.5281/zenodo.23025099", "Tamil local-language access and exact DOI");
 const taLive = catalogue.editions.find(item => item.id === "openlogic-ta-taml-in");
-if (taLive.release_tag === "v1.2.0-complete-722") {
+if (["v1.2.0-complete-722", "v1.2.1-complete-722"].includes(taLive.release_tag)) {
+  // 30 Nov 2026: the day's second release (the six older English errata) has the same files, pages and links.
   // 30 Nov 2026: v1.2.0 carries the English changes of 30 Nov in the complete PDF, its LaTeX and source ZIP and the
   // two-volume PDFs; the EPUBs were not rebuilt, so v1.1.1's stay offered as the earlier text.
   const ta120 = JSON.parse(await read(taLive.evidence.current_format_readback));
@@ -918,7 +921,8 @@ const textbooks = JSON.parse(await read("catalogue/textbooks.json"));
 // Historical v1.0.0 checks stay bound to the files they checked; the card is on v1.1.0 since 30 Nov 2026.
 const pashtoComplete = JSON.parse(await read("evidence/PASHTO_V100_CATALOGUE_SNAPSHOT_20261130.json"));
 const pashtoLive = catalogue.editions.find(item => item.id === "openlogic-ps-arab-pk");
-if (pashtoLive.release_tag === "v1.1.0") {
+if (["v1.1.0", "v1.1.1"].includes(pashtoLive.release_tag)) {
+  // 30 Nov 2026: the day's second release (the six older English errata) has the same files, pages and links.
   // 30 Nov 2026: v1.1.0 carries the English changes of 30 Nov in the PDF, its LaTeX and the source ZIP; the EPUB was
   // not rebuilt, so v1.0.0's stays offered as the earlier text.
   const ps110 = JSON.parse(await read(pashtoLive.evidence.current_format_readback));

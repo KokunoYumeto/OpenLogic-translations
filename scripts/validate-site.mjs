@@ -335,7 +335,8 @@ for (const item of tamil722.ordered_downloads) check(tamil722Audit.files.filter(
 check(!tamil722.readers.some(item => item.format === "EPUB") && tamil722.epub_status === "in-progress-not-published", "Tamil unpublished EPUB must not be advertised as available");
 check(tamil722.metadata_language === "ta-IN" && tamil722.ordered_downloads.every(item => /[\u0B80-\u0BFF]/.test(item.download_label)), "Tamil entry and download labels must be localized");
 check(tamil722.limitations.some(item => item.includes("tamil-complete.pdf") && item.includes("tamil-source-companion.pdf")), "Tamil offline PDF filename workaround must remain visible until repaired");
-const taUnified = catalogue.editions.find(item => item.id === "openlogic-ta-taml-in");
+// Historical v1.1.1 checks stay bound to the files they checked; the card is on v1.2.0 since 30 Nov 2026.
+const taUnified = JSON.parse(await read("evidence/TAMIL_V111_CATALOGUE_SNAPSHOT_20261130.json"));
 const taUnifiedAudit = JSON.parse(await read("evidence/TAMIL722_UNIFIED_AUDIT_20260929.json"));
 check(["source_units_translated","standalone_reader_units","pdf_reader_units","epub_reader_units","zenodo_reader_units"].every(k=>taUnified[k]===722), "Tamil standalone PDF/EPUB722 scope");
 check(taUnified.ordered_downloads.map(x=>x.format).join(",")==="PDF,TEX,ZIP,EPUB", "Tamil direct cumulative source ordering");
@@ -345,6 +346,19 @@ check(taUnifiedAudit.pdf.failures.length===0 && taUnifiedAudit.pdf.annotation_ac
 check(taUnifiedAudit.source_archive.manifest_hashes_verified===1574 && taUnifiedAudit.source_archive.frozen_hashes_verified===722 && taUnifiedAudit.source_archive.target_hashes_verified===722 && taUnifiedAudit.cumulative_tex.exact_component_unit_blocks===722, "Tamil complete editable source identity");
 check(taUnifiedAudit.source_replay.new_component_tex_rebuild.status==="not-run-slot-unavailable" && taUnifiedAudit.manager_whole_language_certification===false, "Tamil audit limits must remain honest");
 check(taUnified.metadata_language==="ta-IN" && taUnified.ordered_downloads.every(x=>/[\u0B80-\u0BFF]/.test(x.download_label)) && taUnified.version_doi==="10.5281/zenodo.23025099", "Tamil local-language access and exact DOI");
+const taLive = catalogue.editions.find(item => item.id === "openlogic-ta-taml-in");
+if (taLive.release_tag === "v1.2.0-complete-722") {
+  // 30 Nov 2026: v1.2.0 carries the English changes of 30 Nov in the complete PDF, its LaTeX and source ZIP and the
+  // two-volume PDFs; the EPUBs were not rebuilt, so v1.1.1's stay offered as the earlier text.
+  const ta120 = JSON.parse(await read(taLive.evidence.current_format_readback));
+  check(ta120.files.length === 7 && ta120.files.every(file => file.anonymous && file.matches && file.zip_crc_ok !== false), "Tamil v1.2.0 needs seven anonymous release-file matches");
+  check(taLive.ordered_downloads.map(item => item.format).join(",") === "PDF,TEX,ZIP", "Tamil v1.2.0: PDF, direct cumulative LaTeX, source ZIP");
+  check(taLive.ordered_downloads.every(item => ta120.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes)), "Tamil v1.2.0 downloads must match the readback");
+  check(taLive.readers[0].pages === 1246 && ["source_units_translated","standalone_reader_units","pdf_reader_units"].every(key => taLive[key] === 722), "Tamil v1.2.0: 722 units in the complete PDF");
+  check(taLive.supplementary_downloads[1].downloads.filter(item => item.format !== "EPUB").every(item => ta120.files.some(file => file.url === item.url && file.sha256 === item.sha256)), "Tamil v1.2.0 two-volume PDFs and LaTeX must match the readback");
+  check(taLive.supplementary_downloads.flatMap(group => group.downloads).some(item => item.format === "EPUB" && item.source_units === 722 && item.url.includes("/v1.1.1-complete-722/")), "Tamil v1.2.0 keeps v1.1.1's 722-unit EPUB offered");
+  check(taLive.public_source_checkpoint.commit === ta120.tag_commit && taLive.metadata_language === "ta-IN" && taLive.ordered_downloads.every(item => /[஀-௿]/.test(item.download_label)), "Tamil v1.2.0: source checkpoint at the tag commit, Tamil labels");
+}
 const newDelivery = JSON.parse(await read("evidence/PASHTO_BENGALI_PUBLIC_DELIVERY_20260919.json"));
 const sourceProgress = JSON.parse(await read("evidence/SOURCE_PROGRESS_TE270_MR163_20260919.json"));
 check(sourceProgress.source_readbacks.length === 26 && sourceProgress.source_readbacks.every(file => file.match), "Telugu/Marathi source readbacks must all match");

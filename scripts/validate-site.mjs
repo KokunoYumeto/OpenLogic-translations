@@ -31,7 +31,20 @@ for (const edition of catalogue.editions.filter(item=>item.metadata_sources)) {
   for(const file of edition.ordered_downloads||[])check(product?.assets.some(asset=>asset.name===file.name && asset.url===file.url && asset.bytes===file.bytes && asset.sha256===file.sha256), `${edition.id}: current reader download must match its verified release manifest`);
   check(edition.products.every(item=>item.all_gates_pass===item.gates.every(g=>g.status==='pass')), `${edition.id}: preserve failed and unperformed checks`);
 }
-const indonesianSourceEdition = catalogue.editions.find(item => item.id === "openlogic-id");
+// Historical checks of the 14 Oct reflowable card stay bound to the files they checked; the card is on the sync
+// release of 30 Nov 2026 since that day (its PDFs carry the English changes and the two Cauchy corrections).
+const indonesianSourceEdition = JSON.parse(await read("evidence/INDONESIAN_20260814_CATALOGUE_SNAPSHOT_20261130.json"));
+const indonesianLive = catalogue.editions.find(item => item.id === "openlogic-id");
+if (indonesianLive.release_tag === "id-olp-0722-sync-20261130") {
+  const idSync = JSON.parse(await read(indonesianLive.evidence.current_format_readback));
+  check(idSync.files.length === 9 && idSync.files.every(file => file.anonymous && file.matches && file.zip_crc_ok !== false), "Indonesian sync release needs nine anonymous release-file matches");
+  check(indonesianLive.ordered_downloads.map(item => item.format).join(",") === "PDF,TEX,ZIP" && indonesianLive.ordered_downloads.every(item => idSync.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes)), "Indonesian sync downloads must match the readback");
+  check(indonesianLive.readers[0].pages === 1275 && indonesianLive.source_units_translated === 722, "Indonesian sync: 722 units in the standalone PDF");
+  check(indonesianLive.supplementary_downloads[0].downloads.every(item => idSync.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes)), "Indonesian main and supplement PDFs must match the readback");
+  const reflowable = indonesianLive.supplementary_downloads.find(group => group.downloads.some(item => item.format === "HTML"));
+  check(reflowable && reflowable.downloads.some(item => item.format === "EPUB" && item.url.includes("/id-olp-0722-20260814/")), "Indonesian sync keeps the reflowable HTML/EPUB of 14 Oct offered");
+  check(indonesianLive.public_source_checkpoint.commit === idSync.tag_commit && indonesianLive.metadata_language === "id" && indonesianLive.ui_labels.source_zip === "Sumber ZIP", "Indonesian sync: source checkpoint at the tag commit, localized labels");
+}
 const indonesianSourceAudit = JSON.parse(await read(indonesianSourceEdition.evidence.source_preservation_readback));
 const indonesianHistorical = indonesianSourceEdition.supplementary_downloads.find(x => x.title === "PDF historis dan sumbernya").downloads;
 check(indonesianHistorical.map(x => x.format).join(",") === "PDF,TEX,ZIP", "Historical Indonesian PDF must retain its exact paired TEX/full ZIP");

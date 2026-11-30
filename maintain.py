@@ -244,8 +244,12 @@ def unit_packet(cache, old, new, change, edition, get, unit_map, indexes, term_r
                 grouped_hits.append({"termbase_record": number, "matched_english": hits})
     issues=[]
     if content_unit(change["before"]) and edition.get("content"):
-        target_path=edition["content"]+"/"+change["before"].removeprefix("content/")
-        target=get(target_path,True)
+        # an edition whose sources moved (locale layout) keeps the earlier places in content_before
+        for base in [edition["content"], *edition.get("content_before", [])]:
+            target_path=base+"/"+change["before"].removeprefix("content/")
+            target=get(target_path,True)
+            if target is not None:
+                break
         if target is not None:
             (packet/"current-target.tex").write_bytes(target)
             files["current_target"]={"path":target_path,"sha256":sha(target)}

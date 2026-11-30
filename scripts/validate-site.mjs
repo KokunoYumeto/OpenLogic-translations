@@ -283,7 +283,11 @@ check(gu270Checks.status === 'PASS' && gu270Checks.inventory_entries === 1612 &&
 check(gu270Canon.segment_id === 'OLP-0273-B023' && gu270Canon.canon.length === 3 && gu270Canon.canon.every(x => x.passage_matches_original_html), 'Gujarati bounded canon replay must match the actual scholarly originals');
 const jv = catalogue.editions.find(item => item.id === "openlogic-jv-latn-id");
 check(jv.products?.some(item=>item.tag===jv.release_tag && item.reader_units===722) && jv.source_units_translated === 722 && jv.standalone_reader_units === 722, "Javanese current reader must cover 722 source units in its verified manifest");
-check(jv.ordered_downloads.map(item => item.format).join(",") === "PDF,TEX,ZIP,EPUB", "Javanese current formats require the reader and its editable sources");
+// An EPUB is a current download only when the selected release's verified manifest carries one (v0.4.1 has none:
+// its v0.3.1 EPUB predates that release's text and stays a supplementary download of the earlier releases).
+const jvProduct = jv.products?.find(item => item.tag === jv.release_tag);
+const jvCurrentEpub = jvProduct?.assets.some(item => item.format === "EPUB");
+check(jv.ordered_downloads.map(item => item.format).join(",") === (jvCurrentEpub ? "PDF,TEX,ZIP,EPUB" : "PDF,TEX,ZIP"), "Javanese current formats require the reader and its editable sources, and the EPUB when the selected release has one");
 const jvPdf = jv.ordered_downloads[0];
 const jvZip = jv.ordered_downloads.find(item => item.format === "ZIP");
 check(jvPdf.pages > 0 && jvZip.bytes > 0, "Javanese current PDF and source archive need concrete scope and file size");
@@ -292,7 +296,9 @@ check(jv030Assets.some(item=>item.format==='PDF' && item.pages===967 && item.byt
 check(jv030Assets.some(item=>item.format==='ZIP' && item.bytes===7091846 && item.sha256==='f499e715382677b64fcbd2449ef6f025a6f6e61fb4426b937c273b3f063c9338'), 'Historical Javanese v0.3.0 sources must remain available');
 check(jv.evidence.previous_complete_release.evidence.package_manifest_entries_replayed === 1513 && jv.evidence.previous_complete_release.evidence.paired_unit_hashes_replayed === 1444, "Historical Javanese package replay retains its exact scope");
 check(jv.evidence.paired_unit_hashes_replayed === 1444 && !jv.evidence.manager_full_semantic_rereview, "Current Javanese source pairing must not imply full semantic certification");
-check(jv.readers.some(item => item.format === "EPUB" && item.source_units === 722) && jv.direct_cumulative_source?.source_units === 722, "Current Javanese EPUB and direct cumulative LaTeX must be exposed");
+const jvEpub722InReaders = jv.readers.some(item => item.format === "EPUB" && item.source_units === 722);
+const jvEpub722Earlier = jv.supplementary_downloads.flatMap(group => group.downloads).some(item => item.format === "EPUB" && item.source_units === 722);
+check((jvCurrentEpub ? jvEpub722InReaders : !jvEpub722InReaders && jvEpub722Earlier) && jv.direct_cumulative_source?.source_units === 722, "The Javanese 722-unit EPUB (current, or an earlier release's as a supplementary download) and the direct cumulative LaTeX must be exposed");
 check(jv.epub_coverage_note.includes("722") && jv.epub_coverage_note.includes("24") && !jv.status.includes("full-epub-pending"), "Full EPUB must remain distinct from historical partial downloads");
 const jvHistorical = jv.supplementary_downloads[0].downloads;
 check(jvHistorical.map(item => item.format).join(",") === "PDF,TEX,ZIP,EPUB" && jvHistorical.every(item => item.url.includes("/v0.2.0/")), "Javanese historical downloads must stay available separately");
@@ -838,8 +844,13 @@ const retainedFormatAssets=assetRecords(catalogue.editions.filter(e=>['openlogic
 for(const file of currentFormats.files)check(file.matches && file.anonymous && retainedFormatAssets.some(asset=>asset.url===file.url && asset.bytes===file.bytes && asset.sha256===file.sha256), 'Earlier Javanese/Gujarati anonymous reader-byte evidence must retain a matching download');
 for (const id of ["openlogic-jv-latn-id", "openlogic-gu-gujr-in"]) {
   const edition = catalogue.editions.find(item => item.id === id);
-  check(edition.ordered_downloads.map(x=>x.format).join(",") === "PDF,TEX,ZIP,EPUB", id + ": complete format order");
-  check(edition.epub_reader_units === 722 && !edition.status.includes("full-epub-pending"), id + ": full EPUB availability");
+  // The EPUB is a current download when the selected release's verified manifest has one; otherwise the full EPUB of an
+  // earlier release must remain offered among the supplementary downloads (Javanese v0.4.1, 30 Nov 2026).
+  const selected = edition.products?.find(item => item.tag === edition.release_tag);
+  const currentEpub = !selected || selected.assets.some(item => item.format === "EPUB");
+  const earlierFullEpub = (edition.supplementary_downloads || []).flatMap(group => group.downloads).some(item => item.format === "EPUB" && item.source_units === 722);
+  check(edition.ordered_downloads.map(x=>x.format).join(",") === (currentEpub ? "PDF,TEX,ZIP,EPUB" : "PDF,TEX,ZIP"), id + ": complete format order");
+  check(edition.epub_reader_units === 722 && !edition.status.includes("full-epub-pending") && (currentEpub || earlierFullEpub), id + ": full EPUB availability");
 }
 const textbooks = JSON.parse(await read("catalogue/textbooks.json"));
 const pashtoComplete = catalogue.editions.find(item => item.id === "openlogic-ps-arab-pk");

@@ -143,6 +143,17 @@ if (punjabi?.release_tag === "v0.2.0") {
   for (const item of punjabi.ordered_downloads) check(currentLinkBytes.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes && file.matches && file.anonymous), "Punjabi download not in current public receipt");
   check(script.includes("orderedDownloads.forEach"), "Renderer must preserve edition download order");
 }
+if (punjabi?.release_tag === "v0.4.0") {
+  // 30 Nov 2026: v0.4.0 carries the English changes of 30 Nov in both PDFs and their LaTeX; its EPUB and offline HTML
+  // were not rebuilt, so v0.3.1's 722-unit EPUB and HTML stay offered as supplementary downloads.
+  const punjabi040 = JSON.parse(await read(punjabi.evidence.current_format_readback));
+  check(punjabi040.files.length === 6 && punjabi040.files.every(file => file.anonymous && file.matches && file.zip_crc_ok !== false), "Punjabi v0.4.0 needs six anonymous release-file matches");
+  check(punjabi040.source_package_translation_units === 722 && punjabi.source_units_translated === 722 && punjabi.standalone_reader_units === 722, "Punjabi v0.4.0: 722 translated units in every reader");
+  check(punjabi.ordered_downloads.every(item => punjabi040.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes)), "Punjabi v0.4.0 downloads must match the readback");
+  check(punjabi.readers.filter(item => item.format === "PDF").length === 2, "Punjabi v0.4.0 needs both PDFs");
+  check((punjabi.supplementary_downloads || []).flatMap(group => group.downloads).some(item => item.format === "EPUB" && item.source_units === 722 && item.url.includes("/v0.3.1/")), "Punjabi v0.4.0 keeps v0.3.1's 722-unit EPUB offered");
+  check(punjabi.public_source_checkpoint_commit === punjabi040.tag_commit, "Punjabi source link must be the v0.4.0 tag commit");
+}
 if (punjabi?.release_tag === "v0.3.1") {
   // 28 Nov 2026: v0.3.1 (13 Nov) holds all 722 units in every format; anonymous readback of all eight release files.
   const punjabi031 = JSON.parse(await read(punjabi.evidence.current_format_readback));
@@ -240,6 +251,17 @@ if (french.release_tag === "v1.0.0") {
   check(french.readers.some(item => item.format === "EPUB" && item.source_units === 717), "French v1.0.0: the 717-unit EPUB");
   for (const item of french.ordered_downloads) check(french100.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes && file.matches), "French v1.0.0: download lacks matching byte evidence");
   check(french100.files.find(file => file.name === "openlogic-fr.pdf")?.pages === french.readers.find(item => item.format === "PDF")?.pages, "French v1.0.0: PDF page count must match its readback");
+}
+if (french.release_tag === "v1.1.0") {
+  // 30 Nov 2026: v1.1.0 carries the English changes of 30 Nov (upstream 2e19d095 and the corrections proposed upstream);
+  // the same reader plan as v1.0.0 (722 units in the sources, 717 in the PDF and EPUB).
+  const french110 = JSON.parse(await read("evidence/CURRENT_FR_V110_FORMATS_20261130.json"));
+  check(french110.files.length === 3 && french110.files.every(file => file.anonymous && file.matches && file.zip_crc_ok !== false), "French v1.1.0 needs three anonymous release-file matches");
+  check(french.source_units_translated === 722 && french.standalone_reader_units === 717, "French v1.1.0: 722 source units, 717 in the reader");
+  check(french.ordered_downloads.map(item => item.format).join(",") === "PDF,EPUB,ZIP", "French v1.1.0: PDF, EPUB, then the source ZIP");
+  check(french.readers.some(item => item.format === "EPUB" && item.source_units === 717), "French v1.1.0: the 717-unit EPUB");
+  for (const item of french.ordered_downloads) check(french110.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes && file.matches), "French v1.1.0: download lacks matching byte evidence");
+  check(french110.files.find(file => file.name === "openlogic-fr.pdf")?.pages === french.readers.find(item => item.format === "PDF")?.pages, "French v1.1.0: PDF page count must match its readback");
 }
 check(frGuDelivery.files.length === 22 && frGuDelivery.files.every(file => file.matches), "French/Gujarati need all22 anonymous release-file checks");
 for (const [id, units] of [...(french111Current ? [["openlogic-fr",111]] : []),["openlogic-gu-gujr-in",270]]) {

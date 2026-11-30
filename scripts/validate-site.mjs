@@ -732,7 +732,20 @@ check(gu199Checks.direct_fulltext_matches_download && gu199Checks.fulltext_unres
 
 const dutchSourcePublication = JSON.parse(await read('evidence/DUTCH_PAIRED160_SOURCE_PUBLIC_20260926.json'));
 const dutchPublication = JSON.parse(await read('evidence/DUTCH_READERS160_PUBLIC_20260927.json'));
-const arabic = catalogue.editions.find(item => item.id === 'openlogic-ar');
+// Checks of the 30 Sep card stay bound to the files they checked; the card is on the release of 30 Nov 2026 since that day.
+const arabic = JSON.parse(await read('evidence/ARABIC_20260930_CATALOGUE_SNAPSHOT_20261130.json'));
+const arabicLive = catalogue.editions.find(item => item.id === 'openlogic-ar');
+if (arabicLive.release_tag === 'ar-openlogic-english-sync-20261130') {
+  // 30 Nov 2026: International and Machrek with the English changes of 30 Nov (PDF, cumulative LaTeX, sources);
+  // the EPUBs and the Classical text were not rebuilt and stay offered, their groups saying so.
+  const arSync = JSON.parse(await read(arabicLive.evidence.current_format_readback));
+  check(arSync.files.length === 6 && arSync.files.every(file => file.anonymous && file.matches && file.zip_crc_ok !== false), 'Arabic sync release needs six anonymous release-file matches');
+  check(arabicLive.ordered_downloads.map(item => item.format).join(',') === 'PDF,TEX,ZIP' && arabicLive.ordered_downloads.every(item => arSync.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes)), 'Arabic sync downloads must match the readback');
+  check(arabicLive.readers[0].pages === 1177 && arabicLive.readers[0].source_units === 722, 'Arabic sync: 722 units in the International PDF');
+  check(arabicLive.supplementary_downloads[1].downloads.filter(item => /^0[345]_/.test(item.name)).every(item => arSync.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes)), 'Arabic Machrek files must match the readback');
+  check(arabicLive.supplementary_downloads.flatMap(group => group.downloads).filter(item => item.format === 'EPUB' && item.source_units === 722).length >= 3, 'Arabic sync keeps the three 722-unit EPUBs offered');
+  check(arabicLive.public_source_checkpoint.commit === arSync.tag_commit && arabicLive.metadata_language === 'ar' && arabicLive.ui_labels.downloads === 'التنزيلات', 'Arabic sync: source checkpoint at the tag commit, localized labels');
+}
 const arPublic = JSON.parse(await read('evidence/ARABIC_COMPLETE_EPUB_PUBLIC_20260926.json'));
 const arEpubSuccessor = JSON.parse(await read(arabic.evidence.epub_provenance_correction));
 const arCorrectedEpub = JSON.parse(await read(arabic.evidence.corrected_epubs));

@@ -29,7 +29,8 @@
       "classical-fixed-name-repair-verified",
       "msa-quantifier-corrected-pdfs-verified",
       "msa-quantifier-corrected-epubs-verified",
-      "english-sync-20261130"
+      "english-sync-20261130",
+      "epubs-and-classical-20261201"
     ],
     "readers": [
       {
@@ -206,7 +207,8 @@
       "corrected_epubs": "evidence/ARABIC_CORRECTED_EPUB_PUBLIC_20260930.json"
     },
     "limitations": [
-      "تحديث 30 نوفمبر 2026: نُقلت تغييرات النص الإنجليزي (المراجعة 2e19d095 و154 تصحيحًا اقتُرحت على المشروع) إلى القارئين المعياريين بملفاتهما (PDF وLaTeX والمصادر). لم تُبنَ الطبعة التراثية ولا كتب EPUB من جديد. ثم صُحِّحت في القارئين ثلاثة أخطاء أقدم في النص الإنجليزي، وأُصلحت في البناء الصيغتان المعروضتان اللتان كانتا تتجاوزان حافة الصفحة. وما زالت فيهما سطور أعرض من عرض النص موروثة من بناء 30 سبتمبر (29 سطرًا في الدولي و33 في المشرقي بأكثر من نقطتين، أوسعها 42 نقطة).",
+      "تحديث 30 نوفمبر 2026: نُقلت تغييرات النص الإنجليزي (المراجعة 2e19d095 و154 تصحيحًا اقتُرحت على المشروع) إلى القارئين المعياريين بملفاتهما (PDF وLaTeX والمصادر). وفي 1 ديسمبر 2026 أُعيد بناء الطبعة التراثية وكتب EPUB الثلاثة على هذا النص. ثم صُحِّحت في القارئين ثلاثة أخطاء أقدم في النص الإنجليزي، وأُصلحت في البناء الصيغتان المعروضتان اللتان كانتا تتجاوزان حافة الصفحة. وما زالت فيهما سطور أعرض من عرض النص موروثة من بناء 30 سبتمبر (29 سطرًا في الدولي و33 في المشرقي بأكثر من نقطتين، أوسعها 42 نقطة).",
+      "إصدار 1 ديسمبر 2026: تحديث كتب EPUB الثلاثة وبناء التراثية على نص 30 نوفمبر: GPT-6 Astra Pro (OpenAI)، وضع ChatGPT Pro؛ واتجاه الأسماء اللاتينية في EPUB التراثي (828 موضعًا) والفحص والنشر: Claude Opus 5.5 (Anthropic)، جهد max. سبعون ملاحظة على النص العربي نفسه لم تُعالَج بعد، وهي مسجلة في المستودع (evidence/epubs-classical-20261201/TEXT_FINDINGS.tsv). لا مراجعة بشرية شاملة.",
       "صُحّح اتجاه الأسماء اللاتينية وخرائط Unicode في PDF التراثي الصادر في ٢٨ سبتمبر. طابقت الملفات على GitHub وZenodo، وفُحصت مواضع len وVal وPA وCut وG1c وG3c بصريًا في الصفحات ٣٣ و٤٠٤ و١٠٤٤. تبقى النسخة السابقة محفوظة مع خللها الموثق؛ ولا يُدّعى تدقيق لغوي شامل جديد.",
       "هذه فحوص تغطية ومصادر وروابط وإعادة بناء؛ لا تثبت صحة كل اختيار لغوي.",
       "إيصالات الناشر تسجل EPUBCheck 5.3.0 وAce 1.4.6؛ لم يُعَد تشغيل الأداتين في فحص الفهرس هذا.",
@@ -291,159 +293,140 @@
     "supplementary_downloads": [
       {
         "title": "EPUB — الفصحى المعاصرة بالترميز الدولي",
-        "note": "تضم EPUB الآن تصحيحي شروط المكمّمات. يأتي ملف LaTeX التراكمي المباشر ثم الحزمة الكاملة، التي تضم XHTML وMathML والخطوط وبرنامج إعادة البناء؛ تبقى مصادر PDF متاحة على حدة. كتب EPUB لم تُبنَ من جديد في تحديث 30 نوفمبر 2026، فهي على النص السابق.",
+        "note": "كتاب EPUB على نص 30 نوفمبر 2026، بُني في 1 ديسمبر 2026. ملف LaTeX هو ملف القارئ الدولي المطابق له في النص، وتضم حزمة المصادر الكتب الثلاثة ببرنامج إعادة بنائها. EPUBCheck 5.3.0: لا خطأ ولا تحذير. مصادر PDF متاحة على حدة.",
         "downloads": [
           {
-            "name": "20_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex",
+            "name": "01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex",
             "format": "TEX",
-            "bytes": 4026031,
-            "sha256": "cd57a37eab6d89308b1ba844f6c3a6ba630f46cec04cd4e61f25cc4fd17ae3c7",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-epub-quantifier-corrections-20260930/20_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex",
+            "bytes": 4092350,
+            "sha256": "de7ad3e883dc940e7b06f5304dee741af18fe470b05404560a343e41aa7d6939",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex",
             "download_label": "LaTeX كامل — الترميز الدولي"
           },
           {
-            "name": "29_OPENLOGIC_ar_R3_COMPLETE_EPUB_SOURCE_AND_QA.zip",
+            "name": "29_OPENLOGIC_ar_R3_COMPLETE_EPUB_SOURCE_AND_QA_20261201.zip",
             "format": "ZIP",
-            "bytes": 35148175,
-            "sha256": "81f8a0865b19a9bcd7f0ddfa40f03a000a0febbac339ea2deaeedcb85b05f937",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-epub-quantifier-corrections-20260930/29_OPENLOGIC_ar_R3_COMPLETE_EPUB_SOURCE_AND_QA.zip",
+            "bytes": 26924711,
+            "sha256": "2c126eab763a5e92a23ca7003c03fd92f60e58a4ad9cd88227b72775a8c0ab5a",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/29_OPENLOGIC_ar_R3_COMPLETE_EPUB_SOURCE_AND_QA_20261201.zip",
             "download_label": "المصادر الكاملة للنسخ الثلاث وإعادة بناء EPUB"
           },
           {
             "name": "22_OpenLogic-Arabic-Complete-722-international.epub",
             "format": "EPUB",
-            "bytes": 4596430,
-            "sha256": "e030847fb71a9c2d3289c5a4985af743916fcede4d5a2332d4f09a2dc193ab7c",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-epub-quantifier-corrections-20260930/22_OpenLogic-Arabic-Complete-722-international.epub",
+            "bytes": 4696111,
+            "sha256": "8d54327369ac3822cab2b09eda9969950e63e907efe6f594aec59799676e7a4a",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/22_OpenLogic-Arabic-Complete-722-international.epub",
             "download_label": "EPUB كامل — الفصحى المعاصرة — الترميز الدولي",
             "profile": "international",
             "source_units": 722,
-            "scope_kind": "complete",
-            "mirror_doi": "10.5281/zenodo.23062351"
+            "scope_kind": "complete"
           }
         ]
       },
       {
         "title": "الفصحى المعاصرة — ترميز المشرق",
-        "note": "النص نفسه بالفصحى المعاصرة؛ أرقام الصيغ في PDF عربية هندية، وأرقام الصفحات والفصول دولية. الصيغ مرتبة من اليسار إلى اليمين. تضم نسختا PDF وEPUB الآن تصحيحي شروط المكمّمات، مع مصادر كل بناء. ملفات PDF وLaTeX والمصادر هنا من إصدار 30 نوفمبر 2026؛ وكتاب EPUB لم تُبنَ من جديد في تحديث 30 نوفمبر 2026، فهي على النص السابق.",
+        "note": "النص نفسه بالفصحى المعاصرة؛ أرقام الصيغ في PDF عربية هندية، وأرقام الصفحات والفصول دولية. الصيغ مرتبة من اليسار إلى اليمين. ملفات PDF وLaTeX والمصادر من 30 نوفمبر 2026، وكتاب EPUB على النص نفسه من 1 ديسمبر 2026، مع مصادر كل بناء.",
         "downloads": [
           {
             "name": "03_OPENLOGIC_ar_R3_MSA_MACHREK.pdf",
             "format": "PDF",
-            "bytes": 10621162,
-            "sha256": "55a0733dc9ed9e8de2817ad38c2c0e8baf592ceb51d87a0551cc7248554e6cc0",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-current-msa-and-review-20260930/03_OPENLOGIC_ar_R3_MSA_MACHREK.pdf",
+            "bytes": 10763460,
+            "sha256": "8ea25a9a56d393bf8ba398579d9dcd0fa7f1e2a5ee5c11700cc8743771a5af87",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/03_OPENLOGIC_ar_R3_MSA_MACHREK.pdf",
             "download_label": "PDF كامل — الفصحى المعاصرة — ترميز المشرق",
+            "pages": 1178,
             "profile": "machrek",
-            "pages": 1166,
             "source_units": 722,
             "scope_kind": "complete"
           },
           {
             "name": "04_OPENLOGIC_ar_R3_MSA_MACHREK.tex",
             "format": "TEX",
-            "bytes": 4025896,
-            "sha256": "63f755fa29eff4a5e7de057412b3553615d0610ec011e7a446ffff7385254469",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-current-msa-and-review-20260930/04_OPENLOGIC_ar_R3_MSA_MACHREK.tex",
+            "bytes": 4092215,
+            "sha256": "2b2893109bd93b11bcdb2b1f30f95b78049a388b462f52baf369f5f086f10158",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/04_OPENLOGIC_ar_R3_MSA_MACHREK.tex",
             "download_label": "LaTeX الكامل المطابق لملف PDF"
           },
           {
             "name": "05_OPENLOGIC_ar_R3_MSA_MACHREK_SOURCES.zip",
             "format": "ZIP",
-            "bytes": 15608523,
-            "sha256": "300ccca3bd808f8a98fc41bb9116b29a3428fdc37c96dff589eb24306e5989c0",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-current-msa-and-review-20260930/05_OPENLOGIC_ar_R3_MSA_MACHREK_SOURCES.zip",
+            "bytes": 19967102,
+            "sha256": "fe78e199130b3d36f06d684c6a4ed45580f1100e4e6b91ff7ea119596f50be6e",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/05_OPENLOGIC_ar_R3_MSA_MACHREK_SOURCES.zip",
             "download_label": "مصادر PDF كاملة وإرشادات البناء"
           },
           {
-            "name": "23_OPENLOGIC_ar_R3_MSA_MACHREK.tex",
-            "format": "TEX",
-            "bytes": 4025896,
-            "sha256": "63f755fa29eff4a5e7de057412b3553615d0610ec011e7a446ffff7385254469",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-epub-quantifier-corrections-20260930/23_OPENLOGIC_ar_R3_MSA_MACHREK.tex",
-            "download_label": "LaTeX كامل"
-          },
-          {
-            "name": "29_OPENLOGIC_ar_R3_COMPLETE_EPUB_SOURCE_AND_QA.zip",
+            "name": "29_OPENLOGIC_ar_R3_COMPLETE_EPUB_SOURCE_AND_QA_20261201.zip",
             "format": "ZIP",
-            "bytes": 35148175,
-            "sha256": "81f8a0865b19a9bcd7f0ddfa40f03a000a0febbac339ea2deaeedcb85b05f937",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-epub-quantifier-corrections-20260930/29_OPENLOGIC_ar_R3_COMPLETE_EPUB_SOURCE_AND_QA.zip",
+            "bytes": 26924711,
+            "sha256": "2c126eab763a5e92a23ca7003c03fd92f60e58a4ad9cd88227b72775a8c0ab5a",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/29_OPENLOGIC_ar_R3_COMPLETE_EPUB_SOURCE_AND_QA_20261201.zip",
             "download_label": "المصادر الكاملة — تشمل النسخ الثلاث"
           },
           {
             "name": "25_OpenLogic-Arabic-Complete-722-machrek.epub",
             "format": "EPUB",
-            "bytes": 4601683,
-            "sha256": "ae5e7a31aa26a603d0704b1fa4a3ebc7d6f816a24b53a4fcd0269ed193c4a643",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-epub-quantifier-corrections-20260930/25_OpenLogic-Arabic-Complete-722-machrek.epub",
+            "bytes": 4701241,
+            "sha256": "b6be482c4f079f83cd1df91bea6fe4ff8c79b09dfdbdf85c722cf954c09cfe66",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/25_OpenLogic-Arabic-Complete-722-machrek.epub",
             "download_label": "EPUB كامل — الفصحى المعاصرة — ترميز المشرق",
             "profile": "machrek",
             "source_units": 722,
-            "scope_kind": "complete",
-            "mirror_doi": "10.5281/zenodo.23062351"
+            "scope_kind": "complete"
           }
         ]
       },
       {
         "title": "الصياغة العربية التراثية — الترميز الشرقي",
-        "note": "PDF مصحح لاتجاه الأسماء اللاتينية وخرائط Unicode، مع LaTeX تراكمي مطابق وحزمة مصادر كاملة. هذه معالجة عرض محددة، لا إعادة تدقيق لغوي للكتاب كله. لكل من PDF وEPUB مصدره المطابق، وتبقى الطبعة السابقة متاحة في قسم الملفات المحفوظة. الطبعة التراثية لم تُبنَ من جديد في تحديث 30 نوفمبر 2026، فهي على النص السابق.",
+        "note": "الطبعة التراثية على نص 30 نوفمبر 2026، أُعيد بناؤها في 1 ديسمبر 2026: PDF من 1162 صفحة (642 وحدة في القارئ و80 في الملحق)، وLaTeX التراكمي المطابق وحزمة المصادر وكتاب EPUB. في EPUB صارت الأسماء اللاتينية داخل الصيغ تُقرأ من اليسار إلى اليمين، وكانت تظهر معكوسة. ليست هذه إعادة تدقيق لغوي للكتاب كله، وتبقى الطبعات السابقة في قسم الملفات المحفوظة.",
         "downloads": [
           {
             "name": "00-CLASSICAL-01_OPENLOGIC_ar_R3_READER.pdf",
             "format": "PDF",
-            "bytes": 10596682,
-            "sha256": "edd34a88488b9aa204546866ec3204d096b7dd6bdf42c53c1ee16edae683467a",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-classical-eastern-rtl-fn-unicode-20260928/00-CLASSICAL-01_OPENLOGIC_ar_R3_READER.pdf",
-            "download_label": "PDF كامل — الصياغة التراثية — تصحيح اتجاه الأسماء اللاتينية",
+            "bytes": 10555121,
+            "sha256": "f07b8e32c953cb027f3938eae0e944811dde01a08c5e727f5d65505c35896e7a",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00-CLASSICAL-01_OPENLOGIC_ar_R3_READER.pdf",
+            "download_label": "PDF كامل — الصياغة التراثية",
+            "pages": 1162,
             "profile": "classical",
-            "pages": 1145,
             "source_units": 722,
             "scope_kind": "complete"
           },
           {
             "name": "00-CLASSICAL-02_OPENLOGIC_ar_R3_CUMULATIVE.tex",
             "format": "TEX",
-            "bytes": 5438319,
-            "sha256": "f37b3ecffd8e208147506c4c6fd42292b3fba2f57bb0b3d1812bfeb934813c0c",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-classical-eastern-rtl-fn-unicode-20260928/00-CLASSICAL-02_OPENLOGIC_ar_R3_CUMULATIVE.tex",
+            "bytes": 5520534,
+            "sha256": "baedba8c21a9c1d602be2f47b32ff906b46113b0a15bc71363f7e99d1734d934",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00-CLASSICAL-02_OPENLOGIC_ar_R3_CUMULATIVE.tex",
             "download_label": "LaTeX الكامل المطابق لملف PDF"
           },
           {
             "name": "00-CLASSICAL-03_OPENLOGIC_ar_R3_SOURCES.zip",
             "format": "ZIP",
-            "bytes": 105044797,
-            "sha256": "c7ea1bd94bbc68fbc6d2f8739068cc9bee3019d7ae80e7a729e980c927c63759",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-classical-eastern-rtl-fn-unicode-20260928/00-CLASSICAL-03_OPENLOGIC_ar_R3_SOURCES.zip",
+            "bytes": 13949063,
+            "sha256": "97be0c570a5c84213d0b883bbb04f51021c7048e20095696fece222f19d5560d",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00-CLASSICAL-03_OPENLOGIC_ar_R3_SOURCES.zip",
             "download_label": "مصادر PDF كاملة وإرشادات البناء"
           },
           {
-            "name": "26_OPENLOGIC_ar_R3_CLASSICAL_EASTERN_RTL.tex",
-            "format": "TEX",
-            "bytes": 5436668,
-            "sha256": "4bdab0a1e946b299cf5d3eb0b484094db60302e235e814b08ad5b35bb5cafe0a",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-epub-provenance-correction-20260930/26_OPENLOGIC_ar_R3_CLASSICAL_EASTERN_RTL.tex",
-            "download_label": "LaTeX كامل"
-          },
-          {
-            "name": "29_OPENLOGIC_ar_R3_COMPLETE_EPUB_SOURCE_AND_QA.zip",
+            "name": "29_OPENLOGIC_ar_R3_COMPLETE_EPUB_SOURCE_AND_QA_20261201.zip",
             "format": "ZIP",
-            "bytes": 34565044,
-            "sha256": "317e3912a4a1aaf3e9754010cb0d78560a26a7422cbb40e0ee2edd9df45ec5df",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-epub-provenance-correction-20260930/29_OPENLOGIC_ar_R3_COMPLETE_EPUB_SOURCE_AND_QA.zip",
+            "bytes": 26924711,
+            "sha256": "2c126eab763a5e92a23ca7003c03fd92f60e58a4ad9cd88227b72775a8c0ab5a",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/29_OPENLOGIC_ar_R3_COMPLETE_EPUB_SOURCE_AND_QA_20261201.zip",
             "download_label": "المصادر الكاملة — تشمل النسخ الثلاث"
           },
           {
             "name": "28_OpenLogic-Arabic-Complete-722-classical.epub",
             "format": "EPUB",
-            "bytes": 5084887,
-            "sha256": "3b1c3696d0597e16a6a372dedefa17083f274a1719072515c21b646556a1842b",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-epub-provenance-correction-20260930/28_OpenLogic-Arabic-Complete-722-classical.epub",
+            "bytes": 5211256,
+            "sha256": "0c20f1a922f35aac21d01d27464b69fa0f2eedf2139f9c21f2b177470bc35070",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/28_OpenLogic-Arabic-Complete-722-classical.epub",
             "download_label": "EPUB كامل — الصياغة العربية التراثية — الترميز الشرقي",
             "profile": "classical",
             "source_units": 722,
-            "scope_kind": "complete",
-            "mirror_doi": "10.5281/zenodo.23050173"
+            "scope_kind": "complete"
           }
         ]
       },
@@ -589,25 +572,37 @@
           {
             "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-olp-0722-epub-provenance-correction-20260930",
             "download_label": "EPUB السابق ومصادره — قبل نقل تصحيحي شروط المكمّمات"
+          },
+          {
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-english-errata-20261130",
+            "download_label": "القارئان المعياريان — إصدار 30 نوفمبر 2026 (الملفات نفسها في الإصدار الحالي)"
+          },
+          {
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-olp-0722-epub-quantifier-corrections-20260930",
+            "download_label": "كتب EPUB السابقة ومصادرها — نص 30 سبتمبر 2026"
+          },
+          {
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-olp-0722-classical-eastern-rtl-fn-unicode-20260928",
+            "download_label": "الطبعة التراثية السابقة (PDF) — 28 سبتمبر 2026"
           }
         ]
       }
     ],
     "download_summary": "اختر الترميز والسجل اللغوي؛ PDF ثم LaTeX المطابق ثم مصادره الكاملة. تتاح ملفات EPUB ومصادرها ودليل المراجعة في الأقسام القابلة للفتح.",
-    "epub_release_tag": "ar-olp-0722-epub-quantifier-corrections-20260930",
+    "epub_release_tag": "ar-openlogic-epubs-classical-20261201",
     "reviewable_decisions": 1095,
     "review_index_complete": true,
     "human_review_complete": false,
     "pdf_version_doi": "10.5281/zenodo.23060802",
     "epub_version_doi": "10.5281/zenodo.23062351",
-    "epub_source_text_date": "2026-09-30",
+    "epub_source_text_date": "2026-11-30",
     "review_release_tag": "ar-openlogic-current-msa-and-review-20260930",
     "previous_readable_review_release_tag": "ar-openlogic-translation-review-readable-20260930",
     "previous_function_review_release_tag": "ar-openlogic-function-definitions-review-20260930",
     "previous_msa_release_tag": "ar-olp-0722-current-msa-pdf-sync-20260924",
     "previous_context_review_release_tag": "ar-openlogic-context-and-proof-review-20260930",
     "classical_pdf_version_doi": "10.5281/zenodo.23004225",
-    "classical_epub_source_text_date": "2026-09-25",
+    "classical_epub_source_text_date": "2026-11-30",
     "previous_epub_release_tag": "ar-olp-0722-epub-provenance-correction-20260930",
     "release_date": "2026-09-30T12:40:47Z",
     "release_facts": {
@@ -780,18 +775,18 @@
         }
       ]
     },
-    "previous_public_release": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-english-sync-20261130",
+    "previous_public_release": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-english-errata-20261130",
     "public_source_checkpoint": {
-      "commit": "40d9e538adfdf808c5941eb811a4ea4e359d0d5c",
+      "commit": "f2171d2c6e0f93daffa6554c05eced69d000d934",
       "units": 722,
-      "evidence": "evidence/CURRENT_AR_ERRATA20261130_FORMATS.json",
+      "evidence": "evidence/CURRENT_AR_EPUBS_CLASSICAL20261201_FORMATS.json",
       "scope": "published-full-source-package"
     },
-    "source_public_commit": "40d9e538adfdf808c5941eb811a4ea4e359d0d5c"
+    "source_public_commit": "f2171d2c6e0f93daffa6554c05eced69d000d934"
   },
   "release_discovery": "accepted-only",
   "release_selection": {
-    "tag": "ar-openlogic-english-errata-20261130",
+    "tag": "ar-openlogic-epubs-classical-20261201",
     "assets": [
       {
         "name": "00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf",
@@ -826,8 +821,8 @@
         "bytes": 10763460,
         "sha256": "8ea25a9a56d393bf8ba398579d9dcd0fa7f1e2a5ee5c11700cc8743771a5af87",
         "download_label": "PDF كامل — الفصحى المعاصرة — ترميز المشرق",
-        "profile": "machrek",
         "pages": 1178,
+        "profile": "machrek",
         "source_units": 722,
         "scope_kind": "complete"
       },
@@ -844,10 +839,65 @@
         "bytes": 19967102,
         "sha256": "fe78e199130b3d36f06d684c6a4ed45580f1100e4e6b91ff7ea119596f50be6e",
         "download_label": "مصادر PDF كاملة وإرشادات البناء"
+      },
+      {
+        "name": "25_OpenLogic-Arabic-Complete-722-machrek.epub",
+        "format": "EPUB",
+        "bytes": 4701241,
+        "sha256": "b6be482c4f079f83cd1df91bea6fe4ff8c79b09dfdbdf85c722cf954c09cfe66",
+        "download_label": "EPUB كامل — الفصحى المعاصرة — ترميز المشرق",
+        "profile": "machrek",
+        "source_units": 722,
+        "scope_kind": "complete"
+      },
+      {
+        "name": "00-CLASSICAL-01_OPENLOGIC_ar_R3_READER.pdf",
+        "format": "PDF",
+        "bytes": 10555121,
+        "sha256": "f07b8e32c953cb027f3938eae0e944811dde01a08c5e727f5d65505c35896e7a",
+        "download_label": "PDF كامل — الصياغة التراثية",
+        "pages": 1162,
+        "profile": "classical",
+        "source_units": 722,
+        "scope_kind": "complete"
+      },
+      {
+        "name": "00-CLASSICAL-02_OPENLOGIC_ar_R3_CUMULATIVE.tex",
+        "format": "TEX",
+        "bytes": 5520534,
+        "sha256": "baedba8c21a9c1d602be2f47b32ff906b46113b0a15bc71363f7e99d1734d934",
+        "download_label": "LaTeX الكامل المطابق لملف PDF"
+      },
+      {
+        "name": "00-CLASSICAL-03_OPENLOGIC_ar_R3_SOURCES.zip",
+        "format": "ZIP",
+        "bytes": 13949063,
+        "sha256": "97be0c570a5c84213d0b883bbb04f51021c7048e20095696fece222f19d5560d",
+        "download_label": "مصادر PDF كاملة وإرشادات البناء"
+      },
+      {
+        "name": "28_OpenLogic-Arabic-Complete-722-classical.epub",
+        "format": "EPUB",
+        "bytes": 5211256,
+        "sha256": "0c20f1a922f35aac21d01d27464b69fa0f2eedf2139f9c21f2b177470bc35070",
+        "download_label": "EPUB كامل — الصياغة العربية التراثية — الترميز الشرقي",
+        "profile": "classical",
+        "source_units": 722,
+        "scope_kind": "complete"
+      },
+      {
+        "name": "22_OpenLogic-Arabic-Complete-722-international.epub",
+        "format": "EPUB",
+        "bytes": 4696111,
+        "sha256": "8d54327369ac3822cab2b09eda9969950e63e907efe6f594aec59799676e7a4a",
+        "download_label": "EPUB كامل — الفصحى المعاصرة — الترميز الدولي",
+        "profile": "international",
+        "source_units": 722,
+        "scope_kind": "complete"
       }
     ],
-    "readback": "evidence/CURRENT_AR_ERRATA20261130_FORMATS.json",
-    "epub_coverage_note": "ثلاثة كتب EPUB كاملة التغطية، ٧٢٢ وحدة لكل كتاب، مع مصادر كل بناء، على النص السابق لتحديث 30 نوفمبر 2026 (لم تُبنَ من جديد)؛ تضم نسختاها المعياريتان تصحيحي شروط المكمّمات الصادرين في ٣٠ سبتمبر. بقي EPUB التراثي ومصدره بلا تغيير.",
+    "readback": "evidence/CURRENT_AR_EPUBS_CLASSICAL20261201_FORMATS.json",
+    "epub_coverage_note": "ثلاثة كتب EPUB كاملة التغطية، ٧٢٢ وحدة لكل كتاب، على نص 30 نوفمبر 2026 (بُنيت في 1 ديسمبر 2026)، مع مصادر كل بناء؛ EPUBCheck 5.3.0: لا خطأ ولا تحذير. ليست شهادة لغوية شاملة أو موافقة بشرية.",
     "profiles": [
       "الفصحى المعاصرة: النص نفسه بالترميز الدولي أو بأرقام المشرق العربية الشرقية.",
       "الصياغة التراثية سجلّ لغوي مستقل، وليست تبديلًا للأرقام وحدها.",

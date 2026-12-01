@@ -43,7 +43,12 @@ if (["id-olp-0722-sync-20261130", "id-olp-0722-english-errata-20261130"].include
   check(indonesianLive.readers[0].pages === 1275 && indonesianLive.source_units_translated === 722, "Indonesian sync: 722 units in the standalone PDF");
   check(indonesianLive.supplementary_downloads[0].downloads.every(item => idSync.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes)), "Indonesian main and supplement PDFs must match the readback");
   const reflowable = indonesianLive.supplementary_downloads.find(group => group.downloads.some(item => item.format === "HTML"));
-  check(reflowable && reflowable.downloads.some(item => item.format === "EPUB" && item.url.includes("/id-olp-0722-20260814/")), "Indonesian sync keeps the reflowable HTML/EPUB of 14 Oct offered");
+  // 1 Dec 2026: the HTML and EPUB rebuilt on the text of 30 Nov, with the hosted HTML equal to the release's 09d.
+  const idReflow = JSON.parse(await read(indonesianLive.evidence.reflowable_current_readback));
+  check(idReflow.files.length === 5 && idReflow.files.every(file => file.anonymous && file.matches && file.zip_crc_ok !== false), "Indonesian reflowable release needs five anonymous release-file matches");
+  check(reflowable && reflowable.downloads.filter(item => item.format !== "HTML").length === 3 && reflowable.downloads.filter(item => item.format !== "HTML").every(item => idReflow.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes)), "Indonesian HTML/EPUB files must match the readback");
+  check(idReflow.hosted_html.files.length === 124 && idReflow.files.some(file => file.name === idReflow.hosted_html.from && file.sha256 === idReflow.hosted_html.from_sha256), "Indonesian hosted HTML must come from the release's HTML ZIP");
+  for (const item of idReflow.hosted_html.files) check(createHash("sha256").update(await readFile(resolve(root,"readers/id-722",item.name))).digest("hex") === item.sha256, "Indonesian online reader differs from the release's HTML: " + item.name);
   check(indonesianLive.public_source_checkpoint.commit === idSync.tag_commit && indonesianLive.metadata_language === "id" && indonesianLive.ui_labels.source_zip === "Sumber ZIP", "Indonesian sync: source checkpoint at the tag commit, localized labels");
 }
 const indonesianSourceAudit = JSON.parse(await read(indonesianSourceEdition.evidence.source_preservation_readback));
@@ -53,7 +58,7 @@ check(indonesianSourceEdition.ordered_downloads.map(x => x.format).join(",") ===
 const indonesianExport = JSON.parse(await read(indonesianSourceEdition.evidence.reflowable_readback));
 check(indonesianExport.cakupan.unit_unik === 722 && indonesianExport.cakupan.berkas_native === 771 && indonesianExport.pemeriksaan.reproduksi_bita_identik && indonesianExport.pemeriksaan.pesan_epubcheck === 0, "Indonesian export must preserve all sources and reproduce the validated EPUB");
 for (const item of indonesianSourceEdition.ordered_downloads.filter(x => x.format !== "HTML")) check(indonesianExport.public_downloads.some(x => x.url === item.url && x.bytes === item.bytes && x.sha256 === item.sha256 && x.status === "PASS"), "Every Indonesian reflowable download needs anonymous byte verification");
-for (const item of indonesianExport.html_files) check(createHash("sha256").update(await readFile(resolve(root,"readers/id-722",item.name))).digest("hex") === item.sha256, "Indonesian online reader differs from validated export: " + item.name);
+// The hosted files of 14 Oct were replaced on 1 Dec 2026 by those of the release of that day (checked above); the export of 14 Oct stays in its release.
 check(indonesianSourceAudit.cakupan.unit_unik === 722 && indonesianSourceAudit.cakupan.berkas_native === 771 && indonesianSourceAudit.source_zip_members === 786, "Indonesian source preservation needs actual coverage and package replay");
 check(indonesianSourceAudit.pemeriksaan.teks_1255_halaman_sama && indonesianSourceAudit.pemeriksaan.semua_tujuan_tautan_sama && indonesianSourceAudit.pemeriksaan.jumlah_tautan === 3359, "Indonesian reconstruction must preserve complete text and navigation");
 for (const item of indonesianHistorical.slice(1)) check(indonesianSourceAudit.public_downloads.some(x => x.url === item.url && x.bytes === item.bytes && x.sha256 === item.sha256 && x.status === "PASS"), "Indonesian historical source links need anonymous byte readback");
@@ -156,6 +161,14 @@ if (punjabi?.release_tag === "v0.2.0") {
   check(punjabiFiles.length === 13 && punjabiFiles.every(file => file.matches), "Punjabi intake needs eleven Zenodo files and two GitHub masters verified");
   for (const item of punjabi.ordered_downloads) check(currentLinkBytes.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes && file.matches && file.anonymous), "Punjabi download not in current public receipt");
   check(script.includes("orderedDownloads.forEach"), "Renderer must preserve edition download order");
+}
+if (punjabi?.release_tag === "v0.4.2") {
+  // 1 Dec 2026: v0.4.2 adds the EPUB and the offline HTML with the text of v0.4.1; the PDFs and their LaTeX are v0.4.1's.
+  const pnb042 = JSON.parse(await read(punjabi.evidence.current_format_readback));
+  const inPnb = item => pnb042.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes);
+  check(pnb042.files.length === 9 && pnb042.files.every(file => file.anonymous && file.matches && file.zip_crc_ok !== false), "Punjabi v0.4.2 needs nine anonymous release-file matches");
+  check(punjabi.ordered_downloads.map(item => item.format).join(",") === "PDF,PDF,TEX,TEX,ZIP,EPUB,HTML" && punjabi.ordered_downloads.every(inPnb), "Punjabi v0.4.2 downloads must match the readback");
+  check(punjabi.readers[0].pages === 1317 && punjabi.readers[1].pages === 1018 && punjabi.standalone_reader_units === 722 && punjabi.source_units_translated === 722 && punjabi.epub_reader_units === 722, "Punjabi v0.4.2: 722 units in the PDFs and the EPUB");
 }
 if (["v0.4.0", "v0.4.1"].includes(punjabi?.release_tag)) {
   // 30 Nov 2026: the day's second release (the six older English errata) has the same files, pages and links.
@@ -337,7 +350,7 @@ const jvEpub722InReaders = jv.readers.some(item => item.format === "EPUB" && ite
 const jvEpub722Earlier = jv.supplementary_downloads.flatMap(group => group.downloads).some(item => item.format === "EPUB" && item.source_units === 722);
 check((jvCurrentEpub ? jvEpub722InReaders : !jvEpub722InReaders && jvEpub722Earlier) && jv.direct_cumulative_source?.source_units === 722, "The Javanese 722-unit EPUB (current, or an earlier release's as a supplementary download) and the direct cumulative LaTeX must be exposed");
 check(jv.epub_coverage_note.includes("722") && jv.epub_coverage_note.includes("24") && !jv.status.includes("full-epub-pending"), "Full EPUB must remain distinct from historical partial downloads");
-const jvHistorical = jv.supplementary_downloads[0].downloads;
+const jvHistorical = jv.supplementary_downloads.find(group => group.downloads.some(item => item.url.includes("/v0.2.0/")))?.downloads || [];
 check(jvHistorical.map(item => item.format).join(",") === "PDF,TEX,ZIP,EPUB" && jvHistorical.every(item => item.url.includes("/v0.2.0/")), "Javanese historical downloads must stay available separately");
 check(jvHistorical.find(item => item.format === "EPUB").source_units === 24, "The historical Javanese EPUB is a 24-unit edition");
 check(jv.metadata_language === "jv-Latn-ID" && jv.ui_labels.details === "Ragam lan watesan" && jv.evidence.manager_public_readback === jv.release, "Javanese navigation must remain localized and reach the current edition");
@@ -374,6 +387,16 @@ if (["v1.2.0-complete-722", "v1.2.1-complete-722"].includes(taLive.release_tag))
   check(taLive.supplementary_downloads[1].downloads.filter(item => item.format !== "EPUB").every(item => ta120.files.some(file => file.url === item.url && file.sha256 === item.sha256)), "Tamil v1.2.0 two-volume PDFs and LaTeX must match the readback");
   check(taLive.supplementary_downloads.flatMap(group => group.downloads).some(item => item.format === "EPUB" && item.source_units === 722 && item.url.includes("/v1.1.1-complete-722/")), "Tamil v1.2.0 keeps v1.1.1's 722-unit EPUB offered");
   check(taLive.public_source_checkpoint.commit === ta120.tag_commit && taLive.metadata_language === "ta-IN" && taLive.ordered_downloads.every(item => /[஀-௿]/.test(item.download_label)), "Tamil v1.2.0: source checkpoint at the tag commit, Tamil labels");
+}
+if (taLive.release_tag === "v1.2.2-complete-722") {
+  // 1 Dec 2026: v1.2.2 adds the three EPUBs with the text of v1.2.1 and title pages that name the update of 30 Nov.
+  const ta122 = JSON.parse(await read(taLive.evidence.current_format_readback));
+  const inTa = item => ta122.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes);
+  check(ta122.files.length === 11 && ta122.files.every(file => file.anonymous && file.matches && file.zip_crc_ok !== false), "Tamil v1.2.2 needs eleven anonymous release-file matches");
+  check(taLive.ordered_downloads.map(item => item.format).join(",") === "PDF,TEX,ZIP,EPUB" && taLive.ordered_downloads.every(inTa), "Tamil v1.2.2 downloads must match the readback");
+  check(taLive.readers[0].pages === 1246 && ["source_units_translated","standalone_reader_units","pdf_reader_units","epub_reader_units"].every(key => taLive[key] === 722), "Tamil v1.2.2: 722 units in the PDF and the EPUB");
+  check(taLive.supplementary_downloads[1].downloads.every(inTa), "Tamil v1.2.2 two-volume PDFs, LaTeX and EPUBs must match the readback");
+  check(taLive.public_source_checkpoint.commit === ta122.tag_commit && taLive.metadata_language === "ta-IN" && taLive.ordered_downloads.every(item => /[\u0B80-\u0BFF]/.test(item.download_label)), "Tamil v1.2.2: source checkpoint at the tag commit, Tamil labels");
 }
 const newDelivery = JSON.parse(await read("evidence/PASHTO_BENGALI_PUBLIC_DELIVERY_20260919.json"));
 const sourceProgress = JSON.parse(await read("evidence/SOURCE_PROGRESS_TE270_MR163_20260919.json"));
@@ -749,6 +772,18 @@ if (['ar-openlogic-english-sync-20261130', 'ar-openlogic-english-errata-20261130
   check(arabicLive.supplementary_downloads[1].downloads.filter(item => /^0[345]_/.test(item.name)).every(item => arSync.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes)), 'Arabic Machrek files must match the readback');
   check(arabicLive.supplementary_downloads.flatMap(group => group.downloads).filter(item => item.format === 'EPUB' && item.source_units === 722).length >= 3, 'Arabic sync keeps the three 722-unit EPUBs offered');
   check(arabicLive.public_source_checkpoint.commit === arSync.tag_commit && arabicLive.metadata_language === 'ar' && arabicLive.ui_labels.downloads === 'التنزيلات', 'Arabic sync: source checkpoint at the tag commit, localized labels');
+}
+if (arabicLive.release_tag === 'ar-openlogic-epubs-classical-20261201') {
+  // 1 Dec 2026: all files of the three editions on the text of 30 Nov; the EPUBs and the Classical PDF are new, 00-05 unchanged.
+  const ar1201 = JSON.parse(await read(arabicLive.evidence.current_format_readback));
+  const inAr = item => ar1201.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes);
+  check(ar1201.files.length === 15 && ar1201.files.every(file => file.anonymous && file.matches && file.zip_crc_ok !== false), 'Arabic release of 1 Dec needs fifteen anonymous release-file matches');
+  check(arabicLive.ordered_downloads.map(item => item.format).join(',') === 'PDF,TEX,ZIP' && arabicLive.ordered_downloads.every(inAr), 'Arabic 1 Dec downloads must match the readback');
+  check(arabicLive.readers[0].pages === 1177 && arabicLive.readers[0].source_units === 722, 'Arabic 1 Dec: 722 units in the International PDF');
+  check(arabicLive.supplementary_downloads.slice(0, 3).flatMap(group => group.downloads).every(inAr), 'Arabic EPUB, Machrek and Classical files must match the readback');
+  check(arabicLive.supplementary_downloads.slice(0, 3).flatMap(group => group.downloads).filter(item => item.format === 'EPUB' && item.source_units === 722).length === 3, 'Arabic 1 Dec: three 722-unit EPUBs');
+  check(arabicLive.supplementary_downloads[2].downloads[0].pages === 1162, 'Arabic 1 Dec: the Classical PDF has 1162 pages');
+  check(arabicLive.public_source_checkpoint.commit === ar1201.tag_commit && arabicLive.metadata_language === 'ar' && arabicLive.ui_labels.downloads === 'التنزيلات', 'Arabic 1 Dec: source checkpoint at the tag commit, localized labels');
 }
 const arPublic = JSON.parse(await read('evidence/ARABIC_COMPLETE_EPUB_PUBLIC_20260926.json'));
 const arEpubSuccessor = JSON.parse(await read(arabic.evidence.epub_provenance_correction));

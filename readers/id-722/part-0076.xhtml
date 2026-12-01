@@ -5,26 +5,26 @@
 
 </div>
 <h2 class="native-numbered-heading" data-native-number="61" data-native-label="int:tab::chap" id="label-main-33332226f664a051cf48">61 Tableau Intuisionistik</h2>
-<div id="E02549" class="native-environment native-editorial" data-source-edition="main" data-source-prefix="udf:udf:udf" data-source-unit_id="OLP-0511" data-source-occurrence="563" data-source-chapter="61">
+<div id="E02552" class="native-environment native-editorial" data-source-edition="main" data-source-prefix="udf:udf:udf" data-source-unit_id="OLP-0511" data-source-occurrence="563" data-source-chapter="61">
 <p>Bab draf tentang tableau berprefiks untuk logika intuisionistik. Masih diperlukan lebih banyak contoh, bukti kelengkapan, dan pembahasan tentang cara menemukan model tandingan dari pencarian tableau tertutup yang tidak berhasil.</p>
 </div>
 <div id="source-OLP-0512-0564" class="source-unit" data-source-unit="OLP-0512" data-source-occurrence="564" data-source-path="source/main/openlogic/locale/id/content/intuitionistic-logic/tableaux/introduction.tex" data-source-sha256="5a0690dbcd66e622c2c43f43474960ed4df7af5536037e4b3f8ad4fe68cf82f4">
 
 </div>
 <h3 class="native-numbered-heading" data-native-number="61.1" data-native-label="int:tab:int:sec" id="label-main-eb59ac21059cf733e883">61.1 Pendahuluan</h3>
-<p>Tableau adalah pohon tertentu (yang bercabang ke bawah) dari formula bertanda, yakni pasangan yang terdiri atas tanda nilai kebenaran (<math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029326" dir="ltr" display="inline">
+<p>Tableau adalah pohon tertentu (yang bercabang ke bawah) dari formula bertanda, yakni pasangan yang terdiri atas tanda nilai kebenaran (<math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029740" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝕋</mi>
     </mrow>
   </mrow>
-</math> atau <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029327" dir="ltr" display="inline">
+</math> atau <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029741" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔽</mi>
     </mrow>
   </mrow>
-</math>) dan kalimat <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029328" display="block" dir="ltr">
+</math>) dan kalimat <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029742" display="block" dir="ltr">
   <mrow>
     <mrow>
       <mrow>
@@ -53,7 +53,7 @@
     <mi>φ</mi>
   </mrow>
   <mo>.</mo>
-</math> Suatu tableau dimulai dengan sejumlah <em>asumsi</em>. Setiap formula bertanda berikutnya dihasilkan dengan menerapkan salah satu aturan inferensi. Beberapa aturan inferensi menambahkan satu atau lebih formula bertanda pada suatu ujung pohon; aturan lainnya menambahkan dua ujung baru sehingga menghasilkan dua cabang. Aturan menghasilkan formula bertanda yang formula-nya kurang kompleks daripada formula dalam formula bertanda yang dikenai aturan tersebut. Jika suatu cabang memuat sekaligus <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029329" dir="ltr" display="inline">
+</math> Suatu tableau dimulai dengan sejumlah <em>asumsi</em>. Setiap formula bertanda berikutnya dihasilkan dengan menerapkan salah satu aturan inferensi. Beberapa aturan inferensi menambahkan satu atau lebih formula bertanda pada suatu ujung pohon; aturan lainnya menambahkan dua ujung baru sehingga menghasilkan dua cabang. Aturan menghasilkan formula bertanda yang formula-nya kurang kompleks daripada formula dalam formula bertanda yang dikenai aturan tersebut. Jika suatu cabang memuat sekaligus <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029743" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mrow>
@@ -67,7 +67,7 @@
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029330" dir="ltr" display="inline">
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029744" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mrow>
@@ -81,15 +81,15 @@
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math>, kita mengatakan bahwa cabang itu <em>tertutup</em>. Jika setiap cabang dalam tableau tertutup, seluruh tableau tersebut tertutup. Suatu tableau tertutup merupakan derivasi yang menunjukkan bahwa himpunan formula bertanda yang digunakan untuk memulai tableau tersebut tidak dapat dipenuhi. Hal ini dapat digunakan untuk mendefinisikan relasi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029331" dir="ltr" display="inline">
+</math>, kita mengatakan bahwa cabang itu <em>tertutup</em>. Jika setiap cabang dalam tableau tertutup, seluruh tableau tersebut tertutup. Suatu tableau tertutup merupakan derivasi yang menunjukkan bahwa himpunan formula bertanda yang digunakan untuk memulai tableau tersebut tidak dapat dipenuhi. Hal ini dapat digunakan untuk mendefinisikan relasi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029745" dir="ltr" display="inline">
   <mo>⊢</mo>
-</math>: <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029332" dir="ltr" display="inline">
+</math>: <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029746" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
   <mo>⊢</mo>
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math> jika dan hanya jika terdapat suatu himpunan berhingga <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029333" dir="ltr" display="inline">
+</math> jika dan hanya jika terdapat suatu himpunan berhingga <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029747" dir="ltr" display="inline">
   <msub>
     <mi mathvariant="normal">Γ</mi>
     <mn>0</mn>
@@ -114,7 +114,7 @@
   <mo fence="false" stretchy="false">}</mo>
   <mo>⊆</mo>
   <mi mathvariant="normal">Γ</mi>
-</math> sedemikian sehingga terdapat tableau tertutup untuk asumsi-asumsi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029334" display="block" dir="ltr">
+</math> sedemikian sehingga terdapat tableau tertutup untuk asumsi-asumsi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029748" display="block" dir="ltr">
   <mo fence="false" stretchy="false">{</mo>
   <mrow>
     <mrow>
@@ -168,21 +168,21 @@
   <mo fence="false" stretchy="false">}</mo>
   <mo>.</mo>
 </math></p>
-<p>Untuk logika intuisionistik, kita harus memperluas pengertian formula bertanda sekaligus menyesuaikan aturan-aturan bagi konektif. Selain tanda (<math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029335" dir="ltr" display="inline">
+<p>Untuk logika intuisionistik, kita harus memperluas pengertian formula bertanda sekaligus menyesuaikan aturan-aturan bagi konektif. Selain tanda (<math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029749" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝕋</mi>
     </mrow>
   </mrow>
-</math> atau <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029336" dir="ltr" display="inline">
+</math> atau <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029750" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔽</mi>
     </mrow>
   </mrow>
-</math>), formula dalam tableau intuisionistik juga mempunyai <em>prefiks</em> <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029337" dir="ltr" display="inline">
+</math>), formula dalam tableau intuisionistik juga mempunyai <em>prefiks</em> <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029751" dir="ltr" display="inline">
   <mi>σ</mi>
-</math>. Prefiks adalah barisan takkosong dari bilangan bulat positif, yakni <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029338" dir="ltr" display="inline">
+</math>. Prefiks adalah barisan takkosong dari bilangan bulat positif, yakni <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029752" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>∈</mo>
   <mo stretchy="false">(</mo>
@@ -200,39 +200,39 @@
   <mo fence="false" stretchy="false">{</mo>
   <mi mathvariant="normal">Λ</mi>
   <mo fence="false" stretchy="false">}</mo>
-</math>. Kita menuliskan prefiks semacam itu tanpa tanda <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029339" dir="ltr" display="inline">
+</math>. Kita menuliskan prefiks semacam itu tanpa tanda <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029753" dir="ltr" display="inline">
   <mo fence="false" stretchy="false">⟨</mo>
   <mtext> </mtext>
   <mo fence="false" stretchy="false">⟩</mo>
-</math> yang mengelilinginya, dan memisahkan anggota individual dengan tanda <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029340" dir="ltr" display="inline">
+</math> yang mengelilinginya, dan memisahkan anggota individual dengan tanda <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029754" dir="ltr" display="inline">
   <mo>.</mo>
-</math> alih-alih tanda <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029341" dir="ltr" display="inline">
+</math> alih-alih tanda <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029755" dir="ltr" display="inline">
   <mo>,</mo>
-</math>. Jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029342" dir="ltr" display="inline">
+</math>. Jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029756" dir="ltr" display="inline">
   <mi>σ</mi>
-</math> adalah suatu prefiks, maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029343" dir="ltr" display="inline">
+</math> adalah suatu prefiks, maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029757" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>.</mo>
   <mi>n</mi>
-</math> adalah <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029344" dir="ltr" display="inline">
+</math> adalah <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029758" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>⌢</mo>
   <mo fence="false" stretchy="false">⟨</mo>
   <mi>n</mi>
   <mo fence="false" stretchy="false">⟩</mo>
-</math>; misalnya, jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029345" dir="ltr" display="inline">
+</math>; misalnya, jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029759" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>=</mo>
   <mn>1.2</mn>
   <mn>.1</mn>
-</math>, maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029346" dir="ltr" display="inline">
+</math>, maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029760" dir="ltr" display="inline">
   <mi>σ</mi>
   <mn>.3</mn>
-</math> adalah <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029347" dir="ltr" display="inline">
+</math> adalah <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029761" dir="ltr" display="inline">
   <mn>1.2</mn>
   <mn>.1</mn>
   <mn>.3</mn>
-</math>. Jadi, sebagai contoh, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029348" display="block" dir="ltr">
+</math>. Jadi, sebagai contoh, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029762" display="block" dir="ltr">
   <mn>1.2</mn>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -265,22 +265,22 @@
   </mrow>
   <mo stretchy="false">)</mo>
 </math> adalah <em>formula bertanda berprefiks</em> (atau, singkatnya, <em>formula berprefiks</em>).</p>
-<p>Secara intuitif, prefiks menamai suatu dunia dalam model yang mungkin memenuhi formula pada suatu cabang tableau; dan jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029349" dir="ltr" display="inline">
+<p>Secara intuitif, prefiks menamai suatu dunia dalam model yang mungkin memenuhi formula pada suatu cabang tableau; dan jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029763" dir="ltr" display="inline">
   <mi>σ</mi>
-</math> menamai suatu dunia, maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029350" dir="ltr" display="inline">
+</math> menamai suatu dunia, maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029764" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>.</mo>
   <mi>n</mi>
-</math> menamai dunia yang terjangkau dari (dunia yang dinamai oleh) <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029351" dir="ltr" display="inline">
+</math> menamai dunia yang terjangkau dari (dunia yang dinamai oleh) <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029765" dir="ltr" display="inline">
   <mi>σ</mi>
 </math>.</p>
-<p>Dalam model intuisionistik, relasi keterjangkauan bersifat refleksif dan transitif. Dalam istilah prefiks, hal ini berarti bahwa <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029352" dir="ltr" display="inline">
+<p>Dalam model intuisionistik, relasi keterjangkauan bersifat refleksif dan transitif. Dalam istilah prefiks, hal ini berarti bahwa <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029766" dir="ltr" display="inline">
   <mi>σ</mi>
-</math> terjangkau dari <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029353" dir="ltr" display="inline">
+</math> terjangkau dari <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029767" dir="ltr" display="inline">
   <mi>σ</mi>
-</math> sendiri, begitu pula setiap prefiks yang memperpanjang <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029354" dir="ltr" display="inline">
+</math> sendiri, begitu pula setiap prefiks yang memperpanjang <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029768" dir="ltr" display="inline">
   <mi>σ</mi>
-</math>, yakni setiap prefiks berbentuk <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029355" dir="ltr" display="inline">
+</math>, yakni setiap prefiks berbentuk <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029769" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>.</mo>
   <msub>
@@ -294,28 +294,28 @@
     <mi>n</mi>
     <mi>k</mi>
   </msub>
-</math>. Mari kita perkenalkan notasi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029356" dir="ltr" display="inline">
+</math>. Mari kita perkenalkan notasi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029770" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>.</mo>
   <mo>∗</mo>
-</math> untuk menyatakan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029357" dir="ltr" display="inline">
+</math> untuk menyatakan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029771" dir="ltr" display="inline">
   <mi>σ</mi>
-</math> sendiri beserta setiap perluasannya. Dengan kata lain, prefiks-prefiks <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029358" dir="ltr" display="inline">
+</math> sendiri beserta setiap perluasannya. Dengan kata lain, prefiks-prefiks <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029772" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>.</mo>
   <mo>∗</mo>
-</math> adalah semua dan hanya prefiks yang terjangkau dari <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029359" dir="ltr" display="inline">
+</math> adalah semua dan hanya prefiks yang terjangkau dari <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029773" dir="ltr" display="inline">
   <mi>σ</mi>
 </math>.</p>
-<div id="source-OLP-0513-0565" class="source-unit" data-source-unit="OLP-0513" data-source-occurrence="565" data-source-path="source/main/openlogic/locale/id/content/intuitionistic-logic/tableaux/rules.tex" data-source-sha256="79d43d2549f457ec4b273c6f64e3b7cfd643917943be364958f96638bccb9dba">
+<div id="source-OLP-0513-0565" class="source-unit" data-source-unit="OLP-0513" data-source-occurrence="565" data-source-path="source/main/openlogic/locale/id/content/intuitionistic-logic/tableaux/rules.tex" data-source-sha256="7a42f1ad14653a4ffba36d39f1e44197e833a8ba3b5e4b1615b879d9167709a4">
 
 </div>
 <h3 class="native-numbered-heading" data-native-number="61.2" data-native-label="int:tab:rul:sec" id="label-main-a5a57c348df5c257c471">61.2 Aturan untuk Logika Intuisionistik</h3>
-<p>Aturan-aturan untuk konektif <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029360" dir="ltr" display="inline">
+<p>Aturan-aturan untuk konektif <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029774" dir="ltr" display="inline">
   <mo>∧</mo>
-</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029361" dir="ltr" display="inline">
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029775" dir="ltr" display="inline">
   <mo>∨</mo>
-</math> sama seperti aturan bagi tableau proposisional bertanda biasa, hanya dengan prefiks yang ditambahkan. Dalam setiap kasus, aturan yang diterapkan pada formula bertanda <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029362" dir="ltr" display="inline">
+</math> sama seperti aturan bagi tableau proposisional bertanda biasa, hanya dengan prefiks yang ditambahkan. Dalam setiap kasus, aturan yang diterapkan pada formula bertanda <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029776" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -329,9 +329,9 @@
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math> menghasilkan formula baru yang juga berprefiks <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029363" dir="ltr" display="inline">
+</math> menghasilkan formula baru yang juga berprefiks <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029777" dir="ltr" display="inline">
   <mi>σ</mi>
-</math>. Hal ini seharusnya jelas secara intuitif: misalnya, jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029364" dir="ltr" display="inline">
+</math>. Hal ini seharusnya jelas secara intuitif: misalnya, jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029778" dir="ltr" display="inline">
   <mrow>
     <mi>φ</mi>
   </mrow>
@@ -339,25 +339,25 @@
   <mrow>
     <mi>ψ</mi>
   </mrow>
-</math> benar pada (dunia yang dinamai oleh) <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029365" dir="ltr" display="inline">
+</math> benar pada (dunia yang dinamai oleh) <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029779" dir="ltr" display="inline">
   <mi>σ</mi>
-</math>, maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029366" dir="ltr" display="inline">
+</math>, maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029780" dir="ltr" display="inline">
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029367" dir="ltr" display="inline">
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029781" dir="ltr" display="inline">
   <mrow>
     <mi>ψ</mi>
   </mrow>
-</math> benar pada <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029368" dir="ltr" display="inline">
+</math> benar pada <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029782" dir="ltr" display="inline">
   <mi>σ</mi>
-</math> (dan bukan pada dunia lain). Kita menghimpun aturan untuk <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029369" dir="ltr" display="inline">
+</math>; aturan ini mempertahankan prefiks yang sama. Kita menghimpun aturan untuk <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029783" dir="ltr" display="inline">
   <mo>∧</mo>
-</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029370" dir="ltr" display="inline">
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029784" dir="ltr" display="inline">
   <mo>∨</mo>
 </math> dalam <span class="native-reference"><a href="#label-main-83785bfb48c241c4881d">Tabel 61.1</a></span>.</p>
 <figure id="FLOAT0051" class="native-float native-table-float" data-native-number="61.1" data-source-edition="main" data-source-prefix="int:tab:rul" data-source-unit_id="OLP-0513" data-source-occurrence="565" data-source-chapter="61">
-<p><a id="proof-view-0397" href="#proof-structure-0397" class="proof-structure-link" aria-label="Bentuk terstruktur derivasi 397">[struktur 397]</a><span class="proof-visual" aria-hidden="true"><math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029371" display="block" dir="ltr">
+<p><a id="proof-view-0397" href="#proof-structure-0397" class="proof-structure-link" aria-label="Bentuk terstruktur derivasi 397">[struktur 397]</a><span class="proof-visual" aria-hidden="true"><math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029785" display="block" dir="ltr">
   <mtable columnalign="center center" columnspacing="1em" rowspacing="1.26em 1.26em" columnlines="solid" rowlines="solid" frame="solid" style="border:0.06em solid currentColor;border:0.06em solid currentColor;border-collapse:collapse">
     <mtr>
       <mtd style="border-bottom:0.06em solid currentColor;border-right:0.06em solid currentColor;text-align:center;padding-left:0;padding-right:calc(1em / 2);padding-top:0;padding-bottom:calc(1.26em / 2);border-right:0.06em solid currentColor;border-bottom:0.06em solid currentColor">
@@ -814,25 +814,25 @@
 <div id="label-main-83785bfb48c241c4881d" class="native-anchor">
 
 </div>
-<figcaption><p><strong>Tabel 61.1.</strong> Aturan tableau berprefiks untuk <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029372" dir="ltr" display="inline">
+<figcaption><p><strong>Tabel 61.1.</strong> Aturan tableau berprefiks untuk <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029786" dir="ltr" display="inline">
   <mo>∧</mo>
-</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029373" dir="ltr" display="inline">
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029787" dir="ltr" display="inline">
   <mo>∨</mo>
 </math></p></figcaption>
 </figure>
-<p>Syarat penutupan serupa dengan syarat bagi tableau biasa, meskipun kita mensyaratkan agar bukan hanya formula, melainkan prefiksnya juga cocok. Sesungguhnya, kita dapat sedikit lebih longgar: dalam model intuisionistik, begitu formula menjadi benar, formula tersebut tetap benar. Karena itu, mustahil <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029374" dir="ltr" display="inline">
+<p>Syarat penutupan serupa dengan syarat bagi tableau biasa, meskipun kita mensyaratkan agar bukan hanya formula, melainkan prefiksnya juga cocok. Sesungguhnya, kita dapat sedikit lebih longgar: dalam model intuisionistik, begitu formula menjadi benar, formula tersebut tetap benar. Karena itu, mustahil <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029788" dir="ltr" display="inline">
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math> benar pada <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029375" dir="ltr" display="inline">
+</math> benar pada <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029789" dir="ltr" display="inline">
   <mi>σ</mi>
-</math> tetapi salah pada prefiks terjangkau <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029376" dir="ltr" display="inline">
+</math> tetapi salah pada prefiks terjangkau <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029790" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>.</mo>
   <mrow>
     <mo>∗</mo>
   </mrow>
-</math>. Jadi, suatu cabang tertutup jika memuat keduanya, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029377" display="block" dir="ltr">
+</math>. Jadi, suatu cabang tertutup jika memuat keduanya, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029791" display="block" dir="ltr">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -878,13 +878,13 @@
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math> untuk suatu prefiks <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029378" dir="ltr" display="inline">
+</math> untuk suatu prefiks <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029792" dir="ltr" display="inline">
   <mi>σ</mi>
-</math> dan formula <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029379" dir="ltr" display="inline">
+</math> dan formula <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029793" dir="ltr" display="inline">
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math>. Perhatikan bahwa jika tandanya dibalik, yakni jika cabang tersebut memuat <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029380" display="block" dir="ltr">
+</math>. Perhatikan bahwa jika tandanya dibalik, yakni jika cabang tersebut memuat <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029794" display="block" dir="ltr">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -931,10 +931,10 @@
     <mi>φ</mi>
   </mrow>
   <mo>,</mo>
-</math> cabang itu tertutup hanya jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029381" dir="ltr" display="inline">
+</math> cabang itu tertutup hanya jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029795" dir="ltr" display="inline">
   <mo>∗</mo>
 </math> adalah barisan kosong.</p>
-<p>Selain itu, suatu cabang tertutup jika memuat <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029382" dir="ltr" display="inline">
+<p>Selain itu, suatu cabang tertutup jika memuat <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029796" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -951,9 +951,9 @@
   </mstyle>
   <mi mathvariant="normal">⊥</mi>
 </math>.</p>
-<p>Aturan untuk menetapkan asumsi juga sama seperti aturan bagi tableau biasa, kecuali bahwa untuk asumsi kita selalu menggunakan prefiks <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029383" dir="ltr" display="inline">
+<p>Aturan untuk menetapkan asumsi juga sama seperti aturan bagi tableau biasa, kecuali bahwa untuk asumsi kita selalu menggunakan prefiks <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029797" dir="ltr" display="inline">
   <mn>1</mn>
-</math>. (Tidak penting prefiks mana yang kita gunakan, asalkan prefiks tersebut sama untuk semua asumsi.) Jadi, misalnya, kita mengatakan bahwa <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029384" display="block" dir="ltr">
+</math>. (Tidak penting prefiks mana yang kita gunakan, asalkan prefiks tersebut sama untuk semua asumsi.) Jadi, misalnya, kita mengatakan bahwa <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029798" display="block" dir="ltr">
   <msub>
     <mrow>
       <mi>ψ</mi>
@@ -973,7 +973,7 @@
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math> jika dan hanya jika terdapat tableau tertutup untuk asumsi-asumsi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029385" display="block" dir="ltr">
+</math> jika dan hanya jika terdapat tableau tertutup untuk asumsi-asumsi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029799" display="block" dir="ltr">
   <mn>1</mn>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -1037,11 +1037,11 @@
   </mrow>
   <mo>.</mo>
 </math></p>
-<p>Untuk kondisional <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029386" dir="ltr" display="inline">
+<p>Untuk kondisional <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029800" dir="ltr" display="inline">
   <mrow>
     <mo stretchy="false">→</mo>
   </mrow>
-</math>, aturannya berbeda dari kasus klasik dan modal. Aturan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029387" dir="ltr" display="inline">
+</math>, aturannya berbeda dari kasus klasik dan modal. Aturan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029801" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mrow>
@@ -1056,7 +1056,7 @@
       </mrow>
     </mrow>
   </mrow>
-</math> memperluas suatu cabang yang memuat <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029388" dir="ltr" display="inline">
+</math> memperluas suatu cabang yang memuat <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029802" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -1080,7 +1080,7 @@
   <mrow>
     <mi>ψ</mi>
   </mrow>
-</math> dengan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029389" dir="ltr" display="inline">
+</math> dengan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029803" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>.</mo>
   <mrow>
@@ -1102,7 +1102,7 @@
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029390" dir="ltr" display="inline">
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029804" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>.</mo>
   <mrow>
@@ -1124,21 +1124,21 @@
   <mrow>
     <mi>ψ</mi>
   </mrow>
-</math> pada dua cabang yang berbeda. Aturan ini hanya dapat diterapkan untuk prefiks <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029391" dir="ltr" display="inline">
+</math> pada dua cabang yang berbeda. Aturan ini hanya dapat diterapkan untuk prefiks <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029805" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>.</mo>
   <mrow>
     <mo>∗</mo>
   </mrow>
-</math> yang <em>sudah</em> muncul pada cabang tempat aturan tersebut diterapkan. Mari kita sebut prefiks semacam itu “sudah digunakan” (pada cabang tersebut). (Karena <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029392" dir="ltr" display="inline">
+</math> yang <em>sudah</em> muncul pada cabang tempat aturan tersebut diterapkan. Mari kita sebut prefiks semacam itu “sudah digunakan” (pada cabang tersebut). (Karena <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029806" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>.</mo>
   <mrow>
     <mo>∗</mo>
   </mrow>
-</math> mencakup <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029393" dir="ltr" display="inline">
+</math> mencakup <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029807" dir="ltr" display="inline">
   <mi>σ</mi>
-</math> sendiri, aturan itu selalu dapat diterapkan dengan menambahkan formula bertanda berprefiks <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029394" dir="ltr" display="inline">
+</math> sendiri, aturan itu selalu dapat diterapkan dengan menambahkan formula bertanda berprefiks <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029808" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -1156,7 +1156,7 @@
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029395" dir="ltr" display="inline">
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029809" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -1175,7 +1175,7 @@
     <mi>ψ</mi>
   </mrow>
 </math> pada cabang yang terpisah.)</p>
-<p>Aturan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029396" dir="ltr" display="inline">
+<p>Aturan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029810" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mrow>
@@ -1190,7 +1190,7 @@
       </mrow>
     </mrow>
   </mrow>
-</math> memperluas suatu cabang yang memuat <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029397" dir="ltr" display="inline">
+</math> memperluas suatu cabang yang memuat <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029811" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -1214,7 +1214,7 @@
   <mrow>
     <mi>ψ</mi>
   </mrow>
-</math> dengan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029398" dir="ltr" display="inline">
+</math> dengan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029812" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>.</mo>
   <mi>n</mi>
@@ -1234,7 +1234,7 @@
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029399" dir="ltr" display="inline">
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029813" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>.</mo>
   <mi>n</mi>
@@ -1254,19 +1254,19 @@
   <mrow>
     <mi>ψ</mi>
   </mrow>
-</math> pada cabang yang sama, dengan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029400" dir="ltr" display="inline">
+</math> pada cabang yang sama, dengan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029814" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>.</mo>
   <mi>n</mi>
 </math> sebagai prefiks yang baru pada cabang tersebut.</p>
-<p>Aturan untuk <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029401" dir="ltr" display="inline">
+<p>Aturan untuk <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029815" dir="ltr" display="inline">
   <mi mathvariant="normal">¬</mi>
-</math> didefinisikan secara analog (menggunakan definisi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029402" dir="ltr" display="inline">
+</math> didefinisikan secara analog (menggunakan definisi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029816" dir="ltr" display="inline">
   <mi mathvariant="normal">¬</mi>
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math> sebagai <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029403" dir="ltr" display="inline">
+</math> sebagai <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029817" dir="ltr" display="inline">
   <mrow>
     <mi>φ</mi>
   </mrow>
@@ -1277,7 +1277,7 @@
 </math>).</p>
 <p>Aturan-aturan tersebut diberikan dalam <span class="native-reference"><a href="#label-main-776a60d2a6193fb65e00">Tabel 61.2</a></span>.</p>
 <figure id="FLOAT0052" class="native-float native-table-float" data-native-number="61.2" data-source-edition="main" data-source-prefix="int:tab:rul" data-source-unit_id="OLP-0513" data-source-occurrence="565" data-source-chapter="61">
-<p><a id="proof-view-0398" href="#proof-structure-0398" class="proof-structure-link" aria-label="Bentuk terstruktur derivasi 398">[struktur 398]</a><span class="proof-visual" aria-hidden="true"><math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029404" display="block" dir="ltr">
+<p><a id="proof-view-0398" href="#proof-structure-0398" class="proof-structure-link" aria-label="Bentuk terstruktur derivasi 398">[struktur 398]</a><span class="proof-visual" aria-hidden="true"><math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029818" display="block" dir="ltr">
   <mtable columnalign="center center" columnspacing="1em" rowspacing="0.83em 0.4em 0.83em 0.4em" columnlines="solid" rowlines="none solid none" frame="solid" style="border:0.06em solid currentColor;border:0.06em solid currentColor;border-collapse:collapse">
     <mtr>
       <mtd style="border-right:0.06em solid currentColor;text-align:center;padding-left:0;padding-right:calc(1em / 2);padding-top:0;padding-bottom:calc(0.83em / 2);border-right:0.06em solid currentColor">
@@ -1741,21 +1741,21 @@
 <div id="label-main-776a60d2a6193fb65e00" class="native-anchor">
 
 </div>
-<figcaption><p><strong>Tabel 61.2.</strong> Aturan tableau berprefiks untuk <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029405" dir="ltr" display="inline">
+<figcaption><p><strong>Tabel 61.2.</strong> Aturan tableau berprefiks untuk <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029819" dir="ltr" display="inline">
   <mi mathvariant="normal">¬</mi>
-</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029406" dir="ltr" display="inline">
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029820" dir="ltr" display="inline">
   <mrow>
     <mo stretchy="false">→</mo>
   </mrow>
 </math></p></figcaption>
 </figure>
-<div id="source-OLP-0514-0566" class="source-unit" data-source-unit="OLP-0514" data-source-occurrence="566" data-source-path="source/main/openlogic/locale/id/content/intuitionistic-logic/tableaux/proofs.tex" data-source-sha256="432f46933c472d9e1769d0c1d29bc9f395ee084dfd886a3465f4a8fd56c13cca">
+<div id="source-OLP-0514-0566" class="source-unit" data-source-unit="OLP-0514" data-source-occurrence="566" data-source-path="source/main/openlogic/locale/id/content/intuitionistic-logic/tableaux/proofs.tex" data-source-sha256="2c0272d49ba1bf83315d9e30c164b5e99859b770a182100b739cc22261557044">
 
 </div>
 <h3 class="native-numbered-heading" data-native-number="61.3" data-native-label="int:tab:prf:sec" id="label-main-59386f4641862715c146">61.3 Tableau untuk Logika Intuisionistik</h3>
-<div id="E02550" class="native-environment native-ex" data-source-edition="main" data-source-prefix="int:tab:prf" data-source-unit_id="OLP-0514" data-source-occurrence="566" data-source-chapter="61" data-native-number="61.1">
+<div id="E02553" class="native-environment native-ex" data-source-edition="main" data-source-prefix="int:tab:prf" data-source-unit_id="OLP-0514" data-source-occurrence="566" data-source-chapter="61" data-native-number="61.1">
 <p><strong>Contoh 61.1.</strong></p>
-<p>Kita memberikan tableau tertutup yang menunjukkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029407" dir="ltr" display="inline">
+<p>Kita memberikan tableau tertutup yang menunjukkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029821" dir="ltr" display="inline">
   <mo stretchy="false">(</mo>
   <mrow>
     <mi>φ</mi>
@@ -2084,7 +2084,7 @@
     <mstyle scriptlevel="0">
       <mspace width="0.167em"/>
     </mstyle>
-    <mn>4</mn>
+    <mn>7</mn>
   </mrow>
 </math></span><div class="tableau-close" aria-label="Cabang tertutup">×</div></div></li><li data-source-node="9" data-source-line="8"><div class="tableau-node"><span class="tableau-line-number">8.</span> <math xmlns="http://www.w3.org/1998/Math/MathML" dir="ltr" display="inline">
   <mn>1.1</mn>
@@ -2120,7 +2120,7 @@
     <mstyle scriptlevel="0">
       <mspace width="0.167em"/>
     </mstyle>
-    <mn>4</mn>
+    <mn>7</mn>
   </mrow>
 </math></span><div class="tableau-close" aria-label="Cabang tertutup">×</div></div></li></ul></li><li data-source-node="10" data-source-line="7"><div class="tableau-node"><span class="tableau-line-number">7.</span> <math xmlns="http://www.w3.org/1998/Math/MathML" dir="ltr" display="inline">
   <mn>1.1</mn>
@@ -2162,12 +2162,12 @@
   </mrow>
 </math></span><div class="tableau-close" aria-label="Cabang tertutup">×</div></div></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></div>
 </div>
-<div id="source-OLP-0515-0567" class="source-unit" data-source-unit="OLP-0515" data-source-occurrence="567" data-source-path="source/main/openlogic/locale/id/content/intuitionistic-logic/tableaux/soundness.tex" data-source-sha256="05b9d3a8fa1737c30574afd80413c3352f996ce61d22c04423e6cbbf8f699e1e">
+<div id="source-OLP-0515-0567" class="source-unit" data-source-unit="OLP-0515" data-source-occurrence="567" data-source-path="source/main/openlogic/locale/id/content/intuitionistic-logic/tableaux/soundness.tex" data-source-sha256="a013a1f61a427f9c379ca72a6313628029aa9c49077fc7f18d9d0d2b7d26778a">
 
 </div>
 <h3 class="native-numbered-heading" data-native-number="61.4" data-native-label="int:tab:sou:sec" id="label-main-3dbb0e3173917a9cf884">61.4 Kesahihan Tableau Intuisionistik</h3>
-<div id="E02552" class="native-environment native-explain" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61">
-<p>Untuk menunjukkan bahwa tableau intuisionistik sahih, kita harus menunjukkan bahwa jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029412" display="block" dir="ltr">
+<div id="E02555" class="native-environment native-explain" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61">
+<p>Untuk menunjukkan bahwa tableau intuisionistik sahih, kita harus menunjukkan bahwa jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029826" display="block" dir="ltr">
   <mn>1</mn>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -2229,7 +2229,7 @@
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math> memiliki tableau tertutup, maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029413" dir="ltr" display="inline">
+</math> memiliki tableau tertutup, maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029827" dir="ltr" display="inline">
   <msub>
     <mrow>
       <mi>ψ</mi>
@@ -2249,15 +2249,15 @@
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math>. Lebih mudah untuk membuktikan kontraposisinya: jika untuk suatu <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029414" dir="ltr" display="inline">
+</math>. Lebih mudah untuk membuktikan kontraposisinya: jika untuk suatu <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029828" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
     </mrow>
   </mrow>
-</math> dan dunia <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029415" dir="ltr" display="inline">
+</math> dan dunia <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029829" dir="ltr" display="inline">
   <mi>w</mi>
-</math>, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029416" dir="ltr" display="inline">
+</math>, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029830" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -2272,13 +2272,13 @@
     </mrow>
     <mi>i</mi>
   </msub>
-</math> bagi semua <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029417" dir="ltr" display="inline">
+</math> bagi semua <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029831" dir="ltr" display="inline">
   <mi>i</mi>
   <mo>=</mo>
   <mn>1</mn>
-</math>, …, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029418" dir="ltr" display="inline">
+</math>, …, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029832" dir="ltr" display="inline">
   <mi>n</mi>
-</math>, tetapi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029419" dir="ltr" display="inline">
+</math>, tetapi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029833" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -2293,11 +2293,11 @@
 </math>, maka tidak ada tableau yang dapat tertutup. Model tandingan semacam itu menunjukkan bahwa asumsi-asumsi awal tableau dapat dipenuhi. Strategi buktinya ialah menunjukkan bahwa setiap kali semua formula bertanda berprefiks pada suatu cabang tableau dapat dipenuhi, penerapan aturan apa pun menghasilkan sekurang-kurangnya satu cabang yang telah diperluas dan juga dapat dipenuhi. Karena cabang tertutup tidak dapat dipenuhi, setiap tableau bagi suatu himpunan formula bertanda berprefiks yang dapat dipenuhi harus mempunyai sekurang-kurangnya satu cabang terbuka.</p>
 <p>Untuk menerapkan strategi ini dalam kasus intuisionistik, kita harus memperluas definisi “dapat dipenuhi” agar mencakup model relasional dan prefiks. Namun, setelah itu tersedia, buktinya langsung.</p>
 </div>
-<div id="E02553" class="native-environment native-defn" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61" data-native-number="61.2">
+<div id="E02556" class="native-environment native-defn" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61" data-native-number="61.2">
 <p><strong>Definisi 61.2.</strong></p>
-<p>Misalkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029420" dir="ltr" display="inline">
+<p>Misalkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029834" dir="ltr" display="inline">
   <mi>P</mi>
-</math> suatu himpunan prefiks, yakni <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029421" dir="ltr" display="inline">
+</math> suatu himpunan prefiks, yakni <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029835" dir="ltr" display="inline">
   <mi>P</mi>
   <mo>⊆</mo>
   <mo stretchy="false">(</mo>
@@ -2315,35 +2315,43 @@
   <mo fence="false" stretchy="false">{</mo>
   <mi mathvariant="normal">Λ</mi>
   <mo fence="false" stretchy="false">}</mo>
-</math>, dan misalkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029422" dir="ltr" display="inline">
+</math>, dan misalkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029836" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
     </mrow>
   </mrow>
-</math> suatu model. Fungsi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029423" dir="ltr" display="inline">
+</math> suatu model. Fungsi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029837" dir="ltr" display="inline">
   <mi>f</mi>
   <mo>:</mo>
   <mi>P</mi>
   <mo accent="false" stretchy="false">→</mo>
   <mi>W</mi>
-</math> adalah <em>interpretasi atas</em> <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029424" dir="ltr" display="inline">
+</math> adalah <em>interpretasi atas</em> <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029838" dir="ltr" display="inline">
   <mi>P</mi>
-</math> dalam <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029425" dir="ltr" display="inline">
+</math> dalam <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029839" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
     </mrow>
   </mrow>
-</math> jika, setiap kali <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029426" dir="ltr" display="inline">
+</math> jika, setiap kali <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029840" dir="ltr" display="inline">
   <mi>σ</mi>
-</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029427" dir="ltr" display="inline">
-  <mi>σ</mi>
-  <mo>.</mo>
-  <mi>n</mi>
-</math> keduanya berada dalam <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029428" dir="ltr" display="inline">
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029841" dir="ltr" display="inline">
+  <msup>
+    <mi>σ</mi>
+    <mo>′</mo>
+  </msup>
+</math> keduanya berada dalam <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029842" dir="ltr" display="inline">
   <mi>P</mi>
-</math>, berlaku <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029429" dir="ltr" display="inline">
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029843" dir="ltr" display="inline">
+  <msup>
+    <mi>σ</mi>
+    <mo>′</mo>
+  </msup>
+</math> memperpanjang <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029844" dir="ltr" display="inline">
+  <mi>σ</mi>
+</math>, berlaku <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029845" dir="ltr" display="inline">
   <mi>R</mi>
   <mi>f</mi>
   <mo stretchy="false">(</mo>
@@ -2351,22 +2359,23 @@
   <mo stretchy="false">)</mo>
   <mi>f</mi>
   <mo stretchy="false">(</mo>
-  <mi>σ</mi>
-  <mo>.</mo>
-  <mi>n</mi>
+  <msup>
+    <mi>σ</mi>
+    <mo>′</mo>
+  </msup>
   <mo stretchy="false">)</mo>
 </math>.</p>
-<p>Secara relatif terhadap interpretasi atas prefiks <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029430" dir="ltr" display="inline">
+<p>Secara relatif terhadap interpretasi atas prefiks <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029846" dir="ltr" display="inline">
   <mi>P</mi>
 </math>, kita dapat mendefinisikan:</p>
 <ol>
-<li><p><math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029431" dir="ltr" display="inline">
+<li><p><math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029847" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
     </mrow>
   </mrow>
-</math> memenuhi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029432" dir="ltr" display="inline">
+</math> memenuhi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029848" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -2384,7 +2393,7 @@
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math> jika dan hanya jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029433" dir="ltr" display="inline">
+</math> jika dan hanya jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029849" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -2400,13 +2409,13 @@
     <mi>φ</mi>
   </mrow>
 </math>.</p></li>
-<li><p><math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029434" dir="ltr" display="inline">
+<li><p><math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029850" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
     </mrow>
   </mrow>
-</math> memenuhi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029435" dir="ltr" display="inline">
+</math> memenuhi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029851" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -2424,7 +2433,7 @@
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math> jika dan hanya jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029436" dir="ltr" display="inline">
+</math> jika dan hanya jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029852" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -2442,36 +2451,17 @@
 </math>.</p></li>
 </ol>
 </div>
-<p>Perhatikan bahwa karena <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029437" dir="ltr" display="inline">
-  <mi>R</mi>
-</math> refleksif dan transitif, sedangkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029438" dir="ltr" display="inline">
+<p>Jadi, setiap kali <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029853" dir="ltr" display="inline">
+  <mi>σ</mi>
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029854" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>.</mo>
   <mrow>
     <mo>∗</mo>
   </mrow>
-</math> menyatakan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029439" dir="ltr" display="inline">
-  <mi>σ</mi>
-</math>, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029440" dir="ltr" display="inline">
-  <mi>σ</mi>
-  <mo>.</mo>
-  <msub>
-    <mi>n</mi>
-    <mn>1</mn>
-  </msub>
-</math>, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029441" dir="ltr" display="inline">
-  <mi>σ</mi>
-  <mo>.</mo>
-  <msub>
-    <mi>n</mi>
-    <mn>1</mn>
-  </msub>
-  <mo>.</mo>
-  <msub>
-    <mi>n</mi>
-    <mn>2</mn>
-  </msub>
-</math>, …, kita juga mempunyai <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029442" dir="ltr" display="inline">
+</math> berada dalam <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029855" dir="ltr" display="inline">
+  <mi>P</mi>
+</math>, berlaku <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029856" dir="ltr" display="inline">
   <mi>R</mi>
   <mi>f</mi>
   <mo stretchy="false">(</mo>
@@ -2485,40 +2475,42 @@
     <mo>∗</mo>
   </mrow>
   <mo stretchy="false">)</mo>
+</math>; kasus perpanjangan kosong juga mengikuti refleksivitas <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029857" dir="ltr" display="inline">
+  <mi>R</mi>
 </math>.</p>
-<div id="E02554" class="native-environment native-defn" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61" data-native-number="61.3">
+<div id="E02557" class="native-environment native-defn" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61" data-native-number="61.3">
 <p><strong>Definisi 61.3.</strong></p>
-<p>Misalkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029443" dir="ltr" display="inline">
+<p>Misalkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029858" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
-</math> suatu himpunan formula berprefiks, dan misalkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029444" dir="ltr" display="inline">
+</math> suatu himpunan formula berprefiks, dan misalkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029859" dir="ltr" display="inline">
   <mi>P</mi>
   <mo stretchy="false">(</mo>
   <mi mathvariant="normal">Γ</mi>
   <mo stretchy="false">)</mo>
-</math> himpunan prefiks yang muncul di dalamnya. Jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029445" dir="ltr" display="inline">
+</math> himpunan prefiks yang muncul di dalamnya. Jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029860" dir="ltr" display="inline">
   <mi>f</mi>
-</math> adalah interpretasi atas <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029446" dir="ltr" display="inline">
+</math> adalah interpretasi atas <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029861" dir="ltr" display="inline">
   <mi>P</mi>
   <mo stretchy="false">(</mo>
   <mi mathvariant="normal">Γ</mi>
   <mo stretchy="false">)</mo>
-</math> dalam <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029447" dir="ltr" display="inline">
+</math> dalam <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029862" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
     </mrow>
   </mrow>
-</math>, kita mengatakan bahwa <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029448" dir="ltr" display="inline">
+</math>, kita mengatakan bahwa <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029863" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
     </mrow>
   </mrow>
-</math> memenuhi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029449" dir="ltr" display="inline">
+</math> memenuhi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029864" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
-</math> terhadap <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029450" dir="ltr" display="inline">
+</math> terhadap <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029865" dir="ltr" display="inline">
   <mi>f</mi>
-</math>, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029451" dir="ltr" display="inline">
+</math>, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029866" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -2528,32 +2520,32 @@
   <mi>f</mi>
   <mo>⊩</mo>
   <mi mathvariant="normal">Γ</mi>
-</math>, jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029452" dir="ltr" display="inline">
+</math>, jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029867" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
     </mrow>
   </mrow>
-</math> memenuhi setiap formula berprefiks dalam <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029453" dir="ltr" display="inline">
+</math> memenuhi setiap formula berprefiks dalam <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029868" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
-</math> terhadap <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029454" dir="ltr" display="inline">
+</math> terhadap <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029869" dir="ltr" display="inline">
   <mi>f</mi>
-</math>. Himpunan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029455" dir="ltr" display="inline">
+</math>. Himpunan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029870" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
-</math> <em>dapat dipenuhi</em> jika dan hanya jika terdapat model <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029456" dir="ltr" display="inline">
+</math> <em>dapat dipenuhi</em> jika dan hanya jika terdapat model <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029871" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
     </mrow>
   </mrow>
-</math> dan interpretasi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029457" dir="ltr" display="inline">
+</math> dan interpretasi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029872" dir="ltr" display="inline">
   <mi>f</mi>
-</math> atas <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029458" dir="ltr" display="inline">
+</math> atas <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029873" dir="ltr" display="inline">
   <mi>P</mi>
   <mo stretchy="false">(</mo>
   <mi mathvariant="normal">Γ</mi>
   <mo stretchy="false">)</mo>
-</math> sedemikian sehingga <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029459" dir="ltr" display="inline">
+</math> sedemikian sehingga <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029874" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -2565,11 +2557,11 @@
   <mi mathvariant="normal">Γ</mi>
 </math>.</p>
 </div>
-<div id="E02555" class="native-environment native-prop" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61" data-native-number="61.4">
+<div id="E02558" class="native-environment native-prop" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61" data-native-number="61.4">
 <p><strong>Proposisi 61.4.</strong></p>
-<p>Jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029460" dir="ltr" display="inline">
+<p>Jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029875" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
-</math> memuat sekaligus <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029461" dir="ltr" display="inline">
+</math> memuat sekaligus <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029876" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -2587,7 +2579,7 @@
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029462" dir="ltr" display="inline">
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029877" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>.</mo>
   <mrow>
@@ -2609,15 +2601,15 @@
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math> untuk suatu formula <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029463" dir="ltr" display="inline">
+</math> untuk suatu formula <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029878" dir="ltr" display="inline">
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math> dan prefiks <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029464" dir="ltr" display="inline">
+</math> dan prefiks <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029879" dir="ltr" display="inline">
   <mi>σ</mi>
-</math>, atau jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029465" dir="ltr" display="inline">
+</math>, atau jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029880" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
-</math> memuat <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029466" dir="ltr" display="inline">
+</math> memuat <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029881" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -2633,13 +2625,13 @@
     <mspace width="0.278em"/>
   </mstyle>
   <mi mathvariant="normal">⊥</mi>
-</math>, maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029467" dir="ltr" display="inline">
+</math>, maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029882" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
 </math> tidak dapat dipenuhi.</p>
 </div>
-<div id="E02556" class="native-environment native-proof" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61" data-native-number="563">
+<div id="E02559" class="native-environment native-proof" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61" data-native-number="564">
 <p><strong>Bukti.</strong></p>
-<p>Karena selalu <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029468" dir="ltr" display="inline">
+<p>Karena selalu <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029883" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -2652,9 +2644,9 @@
   <mo stretchy="false">)</mo>
   <mo>⊮</mo>
   <mi mathvariant="normal">⊥</mi>
-</math>, suatu <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029469" dir="ltr" display="inline">
+</math>, suatu <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029884" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
-</math> yang memuat <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029470" dir="ltr" display="inline">
+</math> yang memuat <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029885" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -2671,20 +2663,20 @@
   </mstyle>
   <mi mathvariant="normal">⊥</mi>
 </math> tidak dapat dipenuhi.</p>
-<p>Juga tidak mungkin terdapat model <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029471" dir="ltr" display="inline">
+<p>Juga tidak mungkin terdapat model <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029886" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
     </mrow>
   </mrow>
-</math> dan interpretasi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029472" dir="ltr" display="inline">
+</math> dan interpretasi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029887" dir="ltr" display="inline">
   <mi>f</mi>
-</math> atas <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029473" dir="ltr" display="inline">
+</math> atas <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029888" dir="ltr" display="inline">
   <mi>P</mi>
   <mo stretchy="false">(</mo>
   <mi mathvariant="normal">Γ</mi>
   <mo stretchy="false">)</mo>
-</math> yang memenuhi kedua formula bertanda tersebut. Jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029474" dir="ltr" display="inline">
+</math> yang memenuhi kedua formula bertanda tersebut. Jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029889" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -2699,7 +2691,7 @@
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math>, maka menurut <span class="native-reference"><a href="part-0074.xhtml#label-main-de7b2992aa7c032acdc5">Proposisi 59.3</a></span>, karena <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029475" dir="ltr" display="inline">
+</math>, maka menurut <span class="native-reference"><a href="part-0074.xhtml#label-main-de7b2992aa7c032acdc5">Proposisi 59.3</a></span>, karena <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029890" dir="ltr" display="inline">
   <mi>R</mi>
   <mi>f</mi>
   <mo stretchy="false">(</mo>
@@ -2713,7 +2705,7 @@
     <mo>∗</mo>
   </mrow>
   <mo stretchy="false">)</mo>
-</math>, berlaku <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029476" dir="ltr" display="inline">
+</math>, berlaku <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029891" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -2732,7 +2724,7 @@
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math>. Jadi, kita tidak dapat mempunyai sekaligus <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029477" dir="ltr" display="inline">
+</math>. Jadi, kita tidak dapat mempunyai sekaligus <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029892" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -2747,7 +2739,7 @@
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029478" dir="ltr" display="inline">
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029893" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -2768,30 +2760,30 @@
   </mrow>
 </math>.</p>
 </div>
-<div id="E02557" class="native-environment native-thm" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61" data-native-number="61.5">
+<div id="E02560" class="native-environment native-thm" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61" data-native-number="61.5">
 <p><strong>Teorema 61.5.</strong></p>
 <p><strong>Kesahihan</strong></p>
 <div id="label-main-30e9736c97f59db71b91" class="native-anchor">
 
 </div>
-<p>Jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029479" dir="ltr" display="inline">
+<p>Jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029894" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
-</math> mempunyai tableau tertutup, maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029480" dir="ltr" display="inline">
+</math> mempunyai tableau tertutup, maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029895" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
 </math> tidak dapat dipenuhi.</p>
 </div>
-<div id="E02558" class="native-environment native-proof" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61" data-native-number="564">
+<div id="E02561" class="native-environment native-proof" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61" data-native-number="565">
 <p><strong>Bukti.</strong></p>
 <p>Kita menyebut suatu cabang tableau dapat dipenuhi jika dan hanya jika himpunan formula bertanda berprefiks pada cabang itu dapat dipenuhi, dan kita menyebut tableau dapat dipenuhi jika tableau tersebut memuat sekurang-kurangnya satu cabang yang dapat dipenuhi.</p>
-<p>Kita menunjukkan hal berikut: memperluas tableau yang dapat dipenuhi dengan salah satu aturan inferensi selalu menghasilkan tableau yang dapat dipenuhi. Hal ini akan membuktikan teorema tersebut: setiap tableau tertutup dihasilkan dengan menerapkan aturan-aturan inferensi pada tableau yang hanya terdiri atas asumsi-asumsi dari <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029481" dir="ltr" display="inline">
+<p>Kita menunjukkan hal berikut: memperluas tableau yang dapat dipenuhi dengan salah satu aturan inferensi selalu menghasilkan tableau yang dapat dipenuhi. Hal ini akan membuktikan teorema tersebut: setiap tableau tertutup dihasilkan dengan menerapkan aturan-aturan inferensi pada tableau yang hanya terdiri atas asumsi-asumsi dari <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029896" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
-</math>. Jadi, jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029482" dir="ltr" display="inline">
+</math>. Jadi, jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029897" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
 </math> dapat dipenuhi, setiap tableau untuknya juga dapat dipenuhi. Namun, tableau tertutup jelas tidak dapat dipenuhi, karena semua cabangnya tertutup dan cabang tertutup tidak dapat dipenuhi.</p>
 <p>Andaikan kita mempunyai tableau yang dapat dipenuhi, yakni tableau dengan sekurang-kurangnya satu cabang yang dapat dipenuhi. Penerapan suatu aturan inferensi entah menambahkan formula bertanda pada suatu cabang atau membelah suatu cabang menjadi dua. Jika tableau tersebut mempunyai cabang yang dapat dipenuhi dan tidak diperluas oleh penerapan aturan yang sedang dibahas, cabang itu tetap dapat dipenuhi dalam tableau yang telah diperluas; jadi, tableau yang telah diperluas dapat dipenuhi. Karena itu, kita hanya perlu membahas kasus ketika suatu aturan diterapkan pada cabang yang dapat dipenuhi.</p>
-<p>Misalkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029483" dir="ltr" display="inline">
+<p>Misalkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029898" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
-</math> adalah himpunan formula bertanda berprefiks pada cabang tersebut, dan misalkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029484" dir="ltr" display="inline">
+</math> adalah himpunan formula bertanda berprefiks pada cabang tersebut, dan misalkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029899" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -2807,11 +2799,11 @@
   </mrow>
   <mo>∈</mo>
   <mi mathvariant="normal">Γ</mi>
-</math> adalah formula bertanda yang dikenai aturan. Jika aturan tersebut tidak membelah cabang, kita harus menunjukkan bahwa cabang yang telah diperluas, yakni <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029485" dir="ltr" display="inline">
+</math> adalah formula bertanda yang dikenai aturan. Jika aturan tersebut tidak membelah cabang, kita harus menunjukkan bahwa cabang yang telah diperluas, yakni <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029900" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
 </math> bersama kesimpulan-kesimpulan aturan tersebut, masih dapat dipenuhi. Jika aturan tersebut membelah cabang, kita harus menunjukkan bahwa sekurang-kurangnya satu dari kedua cabang yang dihasilkan dapat dipenuhi.</p>
 <ol>
-<li><p>Cabang diperluas dengan menerapkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029486" dir="ltr" display="inline">
+<li><p>Cabang diperluas dengan menerapkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029901" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">¬</mi>
@@ -2824,7 +2816,7 @@
       </mrow>
     </mrow>
   </mrow>
-</math> pada <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029487" dir="ltr" display="inline">
+</math> pada <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029902" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -2845,7 +2837,7 @@
   </mrow>
   <mo>∈</mo>
   <mi mathvariant="normal">Γ</mi>
-</math>. Cabang yang telah diperluas kemudian memuat formula bertanda dalam <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029488" dir="ltr" display="inline">
+</math>. Cabang yang telah diperluas kemudian memuat formula bertanda dalam <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029903" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
   <mo>∪</mo>
   <mo fence="false" stretchy="false">{</mo>
@@ -2871,7 +2863,7 @@
     <mi>ψ</mi>
   </mrow>
   <mo fence="false" stretchy="false">}</mo>
-</math>. Andaikan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029489" dir="ltr" display="inline">
+</math>. Andaikan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029904" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -2881,7 +2873,7 @@
   <mi>f</mi>
   <mo>⊩</mo>
   <mi mathvariant="normal">Γ</mi>
-</math>. Khususnya, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029490" dir="ltr" display="inline">
+</math>. Khususnya, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029905" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -2897,7 +2889,7 @@
   <mrow>
     <mi>ψ</mi>
   </mrow>
-</math>. Maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029491" dir="ltr" display="inline">
+</math>. Maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029906" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -2909,16 +2901,16 @@
   <mrow>
     <mi>ψ</mi>
   </mrow>
-</math> bagi setiap <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029492" dir="ltr" display="inline">
+</math> bagi setiap <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029907" dir="ltr" display="inline">
   <mi>w</mi>
-</math> sedemikian sehingga <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029493" dir="ltr" display="inline">
+</math> sedemikian sehingga <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029908" dir="ltr" display="inline">
   <mi>R</mi>
   <mi>f</mi>
   <mo stretchy="false">(</mo>
   <mi>σ</mi>
   <mo stretchy="false">)</mo>
   <mi>w</mi>
-</math>, dan ini mencakup <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029494" dir="ltr" display="inline">
+</math>, dan ini mencakup <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029909" dir="ltr" display="inline">
   <mi>f</mi>
   <mo stretchy="false">(</mo>
   <mi>σ</mi>
@@ -2927,13 +2919,13 @@
     <mo>∗</mo>
   </mrow>
   <mo stretchy="false">)</mo>
-</math>. Jadi, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029495" dir="ltr" display="inline">
+</math>. Jadi, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029910" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
     </mrow>
   </mrow>
-</math> memenuhi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029496" dir="ltr" display="inline">
+</math> memenuhi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029911" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>.</mo>
   <mrow>
@@ -2955,10 +2947,10 @@
   <mrow>
     <mi>ψ</mi>
   </mrow>
-</math> terhadap <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029497" dir="ltr" display="inline">
+</math> terhadap <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029912" dir="ltr" display="inline">
   <mi>f</mi>
 </math>.</p></li>
-<li><p>Cabang diperluas dengan menerapkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029498" dir="ltr" display="inline">
+<li><p>Cabang diperluas dengan menerapkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029913" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">¬</mi>
@@ -2971,7 +2963,7 @@
       </mrow>
     </mrow>
   </mrow>
-</math> pada <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029499" dir="ltr" display="inline">
+</math> pada <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029914" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -2993,7 +2985,7 @@
   <mo>∈</mo>
   <mi mathvariant="normal">Γ</mi>
 </math>: Latihan.</p></li>
-<li><p>Cabang diperluas dengan menerapkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029500" dir="ltr" display="inline">
+<li><p>Cabang diperluas dengan menerapkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029915" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mo>∧</mo>
@@ -3006,7 +2998,7 @@
       </mrow>
     </mrow>
   </mrow>
-</math> pada <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029501" dir="ltr" display="inline">
+</math> pada <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029916" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -3030,7 +3022,7 @@
   </mrow>
   <mo>∈</mo>
   <mi mathvariant="normal">Γ</mi>
-</math>, yang menghasilkan dua formula bertanda baru pada cabang tersebut: <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029502" dir="ltr" display="inline">
+</math>, yang menghasilkan dua formula bertanda baru pada cabang tersebut: <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029917" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -3048,7 +3040,7 @@
   <mrow>
     <mi>ψ</mi>
   </mrow>
-</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029503" dir="ltr" display="inline">
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029918" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -3066,7 +3058,7 @@
   <mrow>
     <mi>χ</mi>
   </mrow>
-</math>. Andaikan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029504" dir="ltr" display="inline">
+</math>. Andaikan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029919" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -3076,7 +3068,7 @@
   <mi>f</mi>
   <mo>⊩</mo>
   <mi mathvariant="normal">Γ</mi>
-</math>, khususnya <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029505" dir="ltr" display="inline">
+</math>, khususnya <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029920" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -3095,7 +3087,7 @@
   <mrow>
     <mi>χ</mi>
   </mrow>
-</math>. Maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029506" dir="ltr" display="inline">
+</math>. Maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029921" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -3110,7 +3102,7 @@
   <mrow>
     <mi>ψ</mi>
   </mrow>
-</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029507" dir="ltr" display="inline">
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029922" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -3125,13 +3117,13 @@
   <mrow>
     <mi>χ</mi>
   </mrow>
-</math>. Ini berarti bahwa <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029508" dir="ltr" display="inline">
+</math>. Ini berarti bahwa <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029923" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
     </mrow>
   </mrow>
-</math> memenuhi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029509" dir="ltr" display="inline">
+</math> memenuhi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029924" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -3149,7 +3141,7 @@
   <mrow>
     <mi>ψ</mi>
   </mrow>
-</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029510" dir="ltr" display="inline">
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029925" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -3167,10 +3159,10 @@
   <mrow>
     <mi>χ</mi>
   </mrow>
-</math> sekaligus terhadap <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029511" dir="ltr" display="inline">
+</math> sekaligus terhadap <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029926" dir="ltr" display="inline">
   <mi>f</mi>
 </math>.</p></li>
-<li><p>Cabang diperluas dengan menerapkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029512" dir="ltr" display="inline">
+<li><p>Cabang diperluas dengan menerapkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029927" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mo>∨</mo>
@@ -3183,7 +3175,7 @@
       </mrow>
     </mrow>
   </mrow>
-</math> pada <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029513" dir="ltr" display="inline">
+</math> pada <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029928" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -3208,7 +3200,7 @@
   <mo>∈</mo>
   <mi mathvariant="normal">Γ</mi>
 </math>: Latihan.</p></li>
-<li><p>Cabang diperluas dengan menerapkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029514" dir="ltr" display="inline">
+<li><p>Cabang diperluas dengan menerapkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029929" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mrow>
@@ -3223,7 +3215,7 @@
       </mrow>
     </mrow>
   </mrow>
-</math> pada <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029515" dir="ltr" display="inline">
+</math> pada <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029930" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -3249,7 +3241,7 @@
   </mrow>
   <mo>∈</mo>
   <mi mathvariant="normal">Γ</mi>
-</math>. Penerapan ini menghasilkan dua formula bertanda baru pada cabang tersebut: <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029516" dir="ltr" display="inline">
+</math>. Penerapan ini menghasilkan dua formula bertanda baru pada cabang tersebut: <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029931" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>.</mo>
   <mi>n</mi>
@@ -3269,7 +3261,7 @@
   <mrow>
     <mi>ψ</mi>
   </mrow>
-</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029517" dir="ltr" display="inline">
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029932" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>.</mo>
   <mi>n</mi>
@@ -3289,11 +3281,11 @@
   <mrow>
     <mi>χ</mi>
   </mrow>
-</math>, dengan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029518" dir="ltr" display="inline">
+</math>, dengan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029933" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>.</mo>
   <mi>n</mi>
-</math> sebagai prefiks baru pada cabang, yakni <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029519" dir="ltr" display="inline">
+</math> sebagai prefiks baru pada cabang, yakni <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029934" dir="ltr" display="inline">
   <mi>σ</mi>
   <mo>.</mo>
   <mi>n</mi>
@@ -3303,22 +3295,22 @@
   <mi mathvariant="normal">Γ</mi>
   <mo stretchy="false">)</mo>
 </math>.</p>
-<p>Karena <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029520" dir="ltr" display="inline">
+<p>Karena <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029935" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
-</math> dapat dipenuhi, terdapat <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029521" dir="ltr" display="inline">
+</math> dapat dipenuhi, terdapat <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029936" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
     </mrow>
   </mrow>
-</math> dan interpretasi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029522" dir="ltr" display="inline">
+</math> dan interpretasi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029937" dir="ltr" display="inline">
   <mi>f</mi>
-</math> atas <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029523" dir="ltr" display="inline">
+</math> atas <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029938" dir="ltr" display="inline">
   <mi>P</mi>
   <mo stretchy="false">(</mo>
   <mi mathvariant="normal">Γ</mi>
   <mo stretchy="false">)</mo>
-</math> sedemikian sehingga <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029524" dir="ltr" display="inline">
+</math> sedemikian sehingga <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029939" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -3328,7 +3320,7 @@
   <mi>f</mi>
   <mo>⊩</mo>
   <mi mathvariant="normal">Γ</mi>
-</math>, khususnya <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029525" dir="ltr" display="inline">
+</math>, khususnya <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029940" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -3349,7 +3341,7 @@
   <mrow>
     <mi>χ</mi>
   </mrow>
-</math>. Kita harus menunjukkan bahwa <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029526" display="block" dir="ltr">
+</math>. Kita harus menunjukkan bahwa <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029941" display="block" dir="ltr">
   <mi mathvariant="normal">Γ</mi>
   <mo>∪</mo>
   <mo fence="false" stretchy="false">{</mo>
@@ -3393,7 +3385,7 @@
     <mi>χ</mi>
   </mrow>
   <mo fence="false" stretchy="false">}</mo>
-</math> dapat dipenuhi. Untuk itu, kita mendefinisikan suatu interpretasi atas <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029527" dir="ltr" display="inline">
+</math> dapat dipenuhi. Untuk itu, kita mendefinisikan suatu interpretasi atas <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029942" dir="ltr" display="inline">
   <mi>P</mi>
   <mo stretchy="false">(</mo>
   <mi mathvariant="normal">Γ</mi>
@@ -3405,7 +3397,7 @@
   <mi>n</mi>
   <mo fence="false" stretchy="false">}</mo>
 </math> sebagai berikut.</p>
-<p>Karena <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029528" dir="ltr" display="inline">
+<p>Karena <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029943" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -3426,18 +3418,18 @@
   <mrow>
     <mi>χ</mi>
   </mrow>
-</math>, terdapat suatu <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029529" dir="ltr" display="inline">
+</math>, terdapat suatu <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029944" dir="ltr" display="inline">
   <mi>w</mi>
   <mo>∈</mo>
   <mi>W</mi>
-</math> sedemikian sehingga <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029530" dir="ltr" display="inline">
+</math> sedemikian sehingga <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029945" dir="ltr" display="inline">
   <mi>R</mi>
   <mi>f</mi>
   <mo stretchy="false">(</mo>
   <mi>σ</mi>
   <mo stretchy="false">)</mo>
   <mi>w</mi>
-</math>, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029531" dir="ltr" display="inline">
+</math>, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029946" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -3449,7 +3441,7 @@
   <mrow>
     <mi>ψ</mi>
   </mrow>
-</math>, dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029532" dir="ltr" display="inline">
+</math>, dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029947" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -3461,14 +3453,14 @@
   <mrow>
     <mi>χ</mi>
   </mrow>
-</math>. Misalkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029533" dir="ltr" display="inline">
+</math>. Misalkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029948" dir="ltr" display="inline">
   <msup>
     <mi>f</mi>
     <mo>′</mo>
   </msup>
-</math> sama seperti <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029534" dir="ltr" display="inline">
+</math> sama seperti <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029949" dir="ltr" display="inline">
   <mi>f</mi>
-</math>, kecuali bahwa <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029535" dir="ltr" display="inline">
+</math>, kecuali bahwa <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029950" dir="ltr" display="inline">
   <msup>
     <mi>f</mi>
     <mo>′</mo>
@@ -3480,7 +3472,7 @@
   <mo stretchy="false">)</mo>
   <mo>=</mo>
   <mi>w</mi>
-</math>. Karena <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029536" dir="ltr" display="inline">
+</math>. Karena <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029951" dir="ltr" display="inline">
   <msup>
     <mi>f</mi>
     <mo>′</mo>
@@ -3493,14 +3485,14 @@
   <mo stretchy="false">(</mo>
   <mi>σ</mi>
   <mo stretchy="false">)</mo>
-</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029537" dir="ltr" display="inline">
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029952" dir="ltr" display="inline">
   <mi>R</mi>
   <mi>f</mi>
   <mo stretchy="false">(</mo>
   <mi>σ</mi>
   <mo stretchy="false">)</mo>
   <mi>w</mi>
-</math>, berlaku <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029538" dir="ltr" display="inline">
+</math>, berlaku <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029953" dir="ltr" display="inline">
   <mi>R</mi>
   <msup>
     <mi>f</mi>
@@ -3518,12 +3510,25 @@
   <mo>.</mo>
   <mi>n</mi>
   <mo stretchy="false">)</mo>
-</math>; jadi, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029539" dir="ltr" display="inline">
+</math>. Pada cabang yang dibangun dari prefiks awal bersama, setiap prefiks antara muncul. Karena <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029954" dir="ltr" display="inline">
+  <mi>σ</mi>
+  <mo>.</mo>
+  <mi>n</mi>
+</math> baru, tidak ada perpanjangannya dalam <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029955" dir="ltr" display="inline">
+  <mi>P</mi>
+  <mo stretchy="false">(</mo>
+  <mi mathvariant="normal">Γ</mi>
+  <mo stretchy="false">)</mo>
+</math>; para pendahulunya yang lama adalah pendahulu <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029956" dir="ltr" display="inline">
+  <mi>σ</mi>
+</math>. Transitivitas <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029957" dir="ltr" display="inline">
+  <mi>R</mi>
+</math> karena itu menunjukkan bahwa <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029958" dir="ltr" display="inline">
   <msup>
     <mi>f</mi>
     <mo>′</mo>
   </msup>
-</math> adalah interpretasi atas <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029540" dir="ltr" display="inline">
+</math> merupakan interpretasi atas <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029959" dir="ltr" display="inline">
   <mi>P</mi>
   <mo stretchy="false">(</mo>
   <mi mathvariant="normal">Γ</mi>
@@ -3534,7 +3539,7 @@
   <mo>.</mo>
   <mi>n</mi>
   <mo fence="false" stretchy="false">}</mo>
-</math>. Jelas <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029541" dir="ltr" display="inline">
+</math>. Jelas <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029960" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -3554,7 +3559,7 @@
   <mrow>
     <mi>ψ</mi>
   </mrow>
-</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029542" dir="ltr" display="inline">
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029961" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -3574,7 +3579,7 @@
   <mrow>
     <mi>χ</mi>
   </mrow>
-</math>. Karena <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029543" dir="ltr" display="inline">
+</math>. Karena <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029962" dir="ltr" display="inline">
   <mi>f</mi>
   <mo stretchy="false">(</mo>
   <msup>
@@ -3593,7 +3598,7 @@
     <mo>′</mo>
   </msup>
   <mo stretchy="false">)</mo>
-</math> untuk semua prefiks <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029544" dir="ltr" display="inline">
+</math> untuk semua prefiks <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029963" dir="ltr" display="inline">
   <msup>
     <mi>σ</mi>
     <mo>′</mo>
@@ -3603,7 +3608,7 @@
   <mo stretchy="false">(</mo>
   <mi mathvariant="normal">Γ</mi>
   <mo stretchy="false">)</mo>
-</math>, berlaku <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029545" dir="ltr" display="inline">
+</math>, berlaku <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029964" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -3616,7 +3621,7 @@
   </msup>
   <mo>⊩</mo>
   <mi mathvariant="normal">Γ</mi>
-</math>. Jadi, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029546" dir="ltr" display="inline">
+</math>. Jadi, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029965" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -3627,7 +3632,7 @@
     <mi>f</mi>
     <mo>′</mo>
   </msup>
-</math> memenuhi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029547" display="block" dir="ltr">
+</math> memenuhi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029966" display="block" dir="ltr">
   <mi mathvariant="normal">Γ</mi>
   <mo>∪</mo>
   <mo fence="false" stretchy="false">{</mo>
@@ -3676,7 +3681,7 @@
 </ol>
 <p>Sekarang mari kita bahas aturan-aturan yang membelah suatu cabang.</p>
 <ol>
-<li><p>Cabang diperluas dengan menerapkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029548" dir="ltr" display="inline">
+<li><p>Cabang diperluas dengan menerapkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029967" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mo>∧</mo>
@@ -3689,7 +3694,7 @@
       </mrow>
     </mrow>
   </mrow>
-</math> pada <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029549" dir="ltr" display="inline">
+</math> pada <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029968" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -3713,7 +3718,7 @@
   </mrow>
   <mo>∈</mo>
   <mi mathvariant="normal">Γ</mi>
-</math>, yang menghasilkan dua cabang: cabang kiri berlanjut melalui <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029550" dir="ltr" display="inline">
+</math>, yang menghasilkan dua cabang: cabang kiri berlanjut melalui <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029969" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -3731,7 +3736,7 @@
   <mrow>
     <mi>ψ</mi>
   </mrow>
-</math> dan cabang kanan melalui <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029551" dir="ltr" display="inline">
+</math> dan cabang kanan melalui <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029970" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -3749,7 +3754,7 @@
   <mrow>
     <mi>χ</mi>
   </mrow>
-</math>. Andaikan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029552" dir="ltr" display="inline">
+</math>. Andaikan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029971" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -3759,7 +3764,7 @@
   <mi>f</mi>
   <mo>⊩</mo>
   <mi mathvariant="normal">Γ</mi>
-</math>, khususnya <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029553" dir="ltr" display="inline">
+</math>, khususnya <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029972" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -3778,7 +3783,7 @@
   <mrow>
     <mi>χ</mi>
   </mrow>
-</math>. Maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029554" dir="ltr" display="inline">
+</math>. Maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029973" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -3793,7 +3798,7 @@
   <mrow>
     <mi>ψ</mi>
   </mrow>
-</math> atau <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029555" dir="ltr" display="inline">
+</math> atau <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029974" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -3808,7 +3813,7 @@
   <mrow>
     <mi>χ</mi>
   </mrow>
-</math>. Dalam kasus pertama, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029556" dir="ltr" display="inline">
+</math>. Dalam kasus pertama, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029975" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -3816,7 +3821,7 @@
   </mrow>
   <mo>,</mo>
   <mi>f</mi>
-</math> memenuhi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029557" dir="ltr" display="inline">
+</math> memenuhi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029976" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -3834,7 +3839,7 @@
   <mrow>
     <mi>ψ</mi>
   </mrow>
-</math>; dengan kata lain, cabang kiri dapat dipenuhi. Dalam kasus kedua, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029558" dir="ltr" display="inline">
+</math>; dengan kata lain, cabang kiri dapat dipenuhi. Dalam kasus kedua, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029977" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -3842,7 +3847,7 @@
   </mrow>
   <mo>,</mo>
   <mi>f</mi>
-</math> memenuhi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029559" dir="ltr" display="inline">
+</math> memenuhi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029978" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -3861,7 +3866,7 @@
     <mi>χ</mi>
   </mrow>
 </math>; dengan kata lain, cabang kanan dapat dipenuhi.</p></li>
-<li><p>Cabang diperluas dengan menerapkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029560" dir="ltr" display="inline">
+<li><p>Cabang diperluas dengan menerapkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029979" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mo>∨</mo>
@@ -3874,7 +3879,7 @@
       </mrow>
     </mrow>
   </mrow>
-</math> pada <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029561" dir="ltr" display="inline">
+</math> pada <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029980" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -3899,7 +3904,7 @@
   <mo>∈</mo>
   <mi mathvariant="normal">Γ</mi>
 </math>: Latihan.</p></li>
-<li><p>Cabang diperluas dengan menerapkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029562" dir="ltr" display="inline">
+<li><p>Cabang diperluas dengan menerapkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029981" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mrow>
@@ -3914,7 +3919,7 @@
       </mrow>
     </mrow>
   </mrow>
-</math> pada <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029563" dir="ltr" display="inline">
+</math> pada <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029982" dir="ltr" display="inline">
   <mi>σ</mi>
   <mstyle scriptlevel="0">
     <mspace width="0.167em"/>
@@ -3943,18 +3948,18 @@
 </math>: Latihan.</p></li>
 </ol>
 </div>
-<div id="E02560" class="native-environment native-cor" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61" data-native-number="61.6">
+<div id="E02563" class="native-environment native-cor" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61" data-native-number="61.6">
 <p><strong>Akibat 61.6.</strong></p>
 <div id="label-main-6d47de36307e5b4dea55" class="native-anchor">
 
 </div>
-<p>Jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029564" dir="ltr" display="inline">
+<p>Jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029983" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
   <mo>⊢</mo>
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math>, maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029565" dir="ltr" display="inline">
+</math>, maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029984" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
   <mo>⊨</mo>
   <mrow>
@@ -3962,22 +3967,22 @@
   </mrow>
 </math>.</p>
 </div>
-<div id="E02561" class="native-environment native-proof" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61" data-native-number="565">
+<div id="E02564" class="native-environment native-proof" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61" data-native-number="566">
 <p><strong>Bukti.</strong></p>
-<p>Jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029566" dir="ltr" display="inline">
+<p>Jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029985" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
   <mo>⊢</mo>
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math>, maka untuk suatu <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029567" dir="ltr" display="inline">
+</math>, maka untuk suatu <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029986" dir="ltr" display="inline">
   <msub>
     <mrow>
       <mi>ψ</mi>
     </mrow>
     <mn>1</mn>
   </msub>
-</math>, …, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029568" dir="ltr" display="inline">
+</math>, …, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029987" dir="ltr" display="inline">
   <msub>
     <mrow>
       <mi>ψ</mi>
@@ -3986,7 +3991,7 @@
   </msub>
   <mo>∈</mo>
   <mi mathvariant="normal">Γ</mi>
-</math>, himpunan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029569" dir="ltr" display="inline">
+</math>, himpunan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029988" dir="ltr" display="inline">
   <mi mathvariant="normal">Δ</mi>
   <mo>=</mo>
   <mo fence="false" stretchy="false">{</mo>
@@ -4052,21 +4057,21 @@
     <mi>n</mi>
   </msub>
   <mo fence="false" stretchy="false">}</mo>
-</math> mempunyai tableau tertutup. Kita hendak menunjukkan bahwa <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029570" dir="ltr" display="inline">
+</math> mempunyai tableau tertutup. Kita hendak menunjukkan bahwa <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029989" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
   <mo>⊨</mo>
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math>. Andaikan tidak demikian; maka untuk suatu <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029571" dir="ltr" display="inline">
+</math>. Andaikan tidak demikian; maka untuk suatu <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029990" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
     </mrow>
   </mrow>
-</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029572" dir="ltr" display="inline">
+</math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029991" dir="ltr" display="inline">
   <mi>w</mi>
-</math>, berlaku <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029573" dir="ltr" display="inline">
+</math>, berlaku <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029992" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -4081,13 +4086,13 @@
     </mrow>
     <mi>i</mi>
   </msub>
-</math> bagi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029574" dir="ltr" display="inline">
+</math> bagi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029993" dir="ltr" display="inline">
   <mi>i</mi>
   <mo>=</mo>
   <mn>1</mn>
-</math>, …, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029575" dir="ltr" display="inline">
+</math>, …, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029994" dir="ltr" display="inline">
   <mi>n</mi>
-</math>, tetapi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029576" dir="ltr" display="inline">
+</math>, tetapi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029995" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
@@ -4099,39 +4104,39 @@
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math>. Misalkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029577" dir="ltr" display="inline">
+</math>. Misalkan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029996" dir="ltr" display="inline">
   <mi>f</mi>
   <mo stretchy="false">(</mo>
   <mn>1</mn>
   <mo stretchy="false">)</mo>
   <mo>=</mo>
   <mi>w</mi>
-</math>; maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029578" dir="ltr" display="inline">
+</math>; maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029997" dir="ltr" display="inline">
   <mi>f</mi>
-</math> adalah interpretasi atas <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029579" dir="ltr" display="inline">
+</math> adalah interpretasi atas <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029998" dir="ltr" display="inline">
   <mi>P</mi>
   <mo stretchy="false">(</mo>
   <mi mathvariant="normal">Δ</mi>
   <mo stretchy="false">)</mo>
-</math> dalam <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029580" dir="ltr" display="inline">
+</math> dalam <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029999" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
     </mrow>
   </mrow>
-</math>, dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029581" dir="ltr" display="inline">
+</math>, dan <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M030000" dir="ltr" display="inline">
   <mrow>
     <mrow>
       <mi mathvariant="normal">𝔐</mi>
     </mrow>
   </mrow>
-</math> memenuhi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029582" dir="ltr" display="inline">
+</math> memenuhi <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M030001" dir="ltr" display="inline">
   <mi mathvariant="normal">Δ</mi>
-</math> terhadap <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029583" dir="ltr" display="inline">
+</math> terhadap <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M030002" dir="ltr" display="inline">
   <mi>f</mi>
-</math>. Namun, menurut <span class="native-reference"><a href="#label-main-30e9736c97f59db71b91">Teorema 61.5</a></span>, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029584" dir="ltr" display="inline">
+</math>. Namun, menurut <span class="native-reference"><a href="#label-main-30e9736c97f59db71b91">Teorema 61.5</a></span>, <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M030003" dir="ltr" display="inline">
   <mi mathvariant="normal">Δ</mi>
-</math> tidak dapat dipenuhi karena mempunyai tableau tertutup; ini suatu kontradiksi. Jadi, haruslah <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029585" dir="ltr" display="inline">
+</math> tidak dapat dipenuhi karena mempunyai tableau tertutup; ini suatu kontradiksi. Jadi, haruslah <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M030004" dir="ltr" display="inline">
   <mi mathvariant="normal">Γ</mi>
   <mo>⊨</mo>
   <mrow>
@@ -4139,28 +4144,28 @@
   </mrow>
 </math>.</p>
 </div>
-<div id="E02562" class="native-environment native-cor" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61" data-native-number="61.7">
+<div id="E02565" class="native-environment native-cor" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61" data-native-number="61.7">
 <p><strong>Akibat 61.7.</strong></p>
 <div id="label-main-d655e58c23c9d97ada95" class="native-anchor">
 
 </div>
-<p>Jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029586" dir="ltr" display="inline">
+<p>Jika <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M030005" dir="ltr" display="inline">
   <mo>⊢</mo>
   <mrow>
     <mi>φ</mi>
   </mrow>
-</math>, maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029587" dir="ltr" display="inline">
+</math>, maka <math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M030006" dir="ltr" display="inline">
   <mrow>
     <mi>φ</mi>
   </mrow>
 </math> benar dalam semua model.</p>
 </div>
 <h3 class="unnumbered native-problems-heading" data-native-chapter="61" id="exercises-main-61">Soal</h3>
-<div id="E02551" class="native-environment native-prob" data-source-edition="main" data-source-prefix="int:tab:prf" data-source-unit_id="OLP-0514" data-source-occurrence="566" data-source-chapter="61" data-native-number="61.1">
+<div id="E02554" class="native-environment native-prob" data-source-edition="main" data-source-prefix="int:tab:prf" data-source-unit_id="OLP-0514" data-source-occurrence="566" data-source-chapter="61" data-native-number="61.1">
 <p><strong>Soal 61.1.</strong></p>
 <p>Temukan tableau intuisionistik tertutup untuk menunjukkan hal-hal berikut:</p>
 <ol>
-<li><p><math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029408" dir="ltr" display="inline">
+<li><p><math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029822" dir="ltr" display="inline">
   <mo>⊢</mo>
   <mrow>
     <mi>φ</mi>
@@ -4180,7 +4185,7 @@
   </mrow>
   <mo stretchy="false">)</mo>
 </math></p></li>
-<li><p><math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029409" dir="ltr" display="inline">
+<li><p><math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029823" dir="ltr" display="inline">
   <mo>⊢</mo>
   <mi mathvariant="normal">¬</mi>
   <mo stretchy="false">(</mo>
@@ -4194,7 +4199,7 @@
   </mrow>
   <mo stretchy="false">)</mo>
 </math></p></li>
-<li><p><math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029410" dir="ltr" display="inline">
+<li><p><math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029824" dir="ltr" display="inline">
   <mrow>
     <mi>φ</mi>
   </mrow>
@@ -4229,7 +4234,7 @@
     <mi>χ</mi>
   </mrow>
 </math></p></li>
-<li><p><math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029411" dir="ltr" display="inline">
+<li><p><math xmlns="http://www.w3.org/1998/Math/MathML" data-source-math="M029825" dir="ltr" display="inline">
   <mi mathvariant="normal">¬</mi>
   <mrow>
     <mi>φ</mi>
@@ -4253,7 +4258,7 @@
 </math></p></li>
 </ol>
 </div>
-<div id="E02559" class="native-environment native-prob" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61" data-native-number="61.2">
+<div id="E02562" class="native-environment native-prob" data-source-edition="main" data-source-prefix="int:tab:sou" data-source-unit_id="OLP-0515" data-source-occurrence="567" data-source-chapter="61" data-native-number="61.2">
 <p><strong>Soal 61.2.</strong></p>
 <p>Lengkapi bukti <span class="native-reference"><a href="#label-main-30e9736c97f59db71b91">Teorema 61.5</a></span>.</p>
 </div>

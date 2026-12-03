@@ -4,7 +4,7 @@
 
 Translations of the Open Logic Project’s open-source mathematical logic texts, together with textbook editions that select and arrange those texts for a course. The original mathematics belongs to the Open Logic Project authors and contributors. Individual editions identify their human sources, AI translation authorship, licences and limits of review.
 
-**English — accessible / compatibility edition:** [read, listen and explore equations](https://kokunoyumeto.github.io/OpenLogic-translations/accessible/en/). This edition preserves the mathematical content and provides alternative ways to read it. Accessibility is shared infrastructure, distinct from translation into another language or register.
+**English — accessible / compatibility edition:** [read, listen and explore equations](https://kokunoyumeto.github.io/OpenLogic-translations/accessible/en/). This edition preserves the mathematical content and provides alternative ways to read it. Accessibility is shared infrastructure, distinct from translation into another language or register. It has not yet been tried by blind or visually impaired readers: if you use a screen reader or text-to-speech, or work on accessibility, we would be glad to hear what works and what does not, and we will build it in ([open an issue](https://github.com/KokunoYumeto/OpenLogic-translations/issues)).
 
 {{editions}}
 
@@ -35,5 +35,9 @@ The olpkit code is dedicated to the public domain under [CC0 1.0](olpkit/LICENSE
 
 <!-- releases:begin -->
 <!-- releases:end -->
+
+## Feedback, requests and commissions
+
+These editions are made by AI, and their maintainer does not speak most of their languages. Comments and corrections from readers of any edition, and from anyone who knows a language or a field better, are what make them work: please [open an issue](https://github.com/KokunoYumeto/OpenLogic-translations/issues) here or in the edition's repository. Requests for new editions, languages or formats are welcome too. This work is done unpaid, as far as computing time allows; if you would like a version of this or similar work made, we are glad to take it on as a commission, and support through [GitHub Sponsors](https://github.com/sponsors/KokunoYumeto) helps.
 
 Catalogue tooling produced by OpenAI Codex — GPT-6 Astra, Ultra effort. Translation authorship is stated by each edition; no human translation or review is implied.

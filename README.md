@@ -93,7 +93,7 @@ These links identify the published release for each work and language. The langu
 | Türkçe | [tr-olp-0722-english-errata-20261130](https://github.com/KokunoYumeto/OpenLogic-tr/releases/tag/tr-olp-0722-english-errata-20261130) | 2026-11-30 |
 | Español | [v2026-11-29-reader722-v2](https://github.com/KokunoYumeto/OpenLogic-es/releases/tag/v2026-11-29-reader722-v2) | 2026-11-29 |
 | Português brasileiro | [v2026-11-30-pedro-lima-completo](https://github.com/KokunoYumeto/OpenLogic-pt-BR/releases/tag/v2026-11-30-pedro-lima-completo) | 2026-11-30 |
-| Canon-first Inter-Turkic | [v2.2.0](https://github.com/KokunoYumeto/canon-first-turkic-interlanguage-openlogic/releases/tag/v2.2.0) | 2026-08-31 |
+| Canon-first Inter-Turkic | [v2.2.1](https://github.com/KokunoYumeto/canon-first-turkic-interlanguage-openlogic/releases/tag/v2.2.1) | 2026-12-03 |
 | Punjabi (Pakistan, Shahmukhi) | [v0.4.2](https://github.com/KokunoYumeto/OpenLogic-pnb-Arab-PK/releases/tag/v0.4.2) | 2026-12-01 |
 | Basa Jawa (aksara Latin) | [v0.4.3](https://github.com/KokunoYumeto/OpenLogic-jv-Latn-ID/releases/tag/v0.4.3) | 2026-12-01 |
 | ગુજરાતી | [full-edition-v1.4.1](https://github.com/KokunoYumeto/OpenLogic-gu-Gujr-IN/releases/tag/full-edition-v1.4.1) | 2026-11-30 |

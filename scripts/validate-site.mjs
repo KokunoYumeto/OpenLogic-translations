@@ -225,12 +225,27 @@ for (const [id, pages, bytes, sha256] of [
   check(edition?.current_local_configured_reader?.public_release_sync_verified === true, `${id}: public722 delivery required`);
   const delivery = romancePublic.editions[id];
   check(delivery.github.complete && delivery.zenodo.complete && delivery.source_units === 722, `${id}: both mirrors verified`);
-  check(edition.ordered_downloads.slice(0,3).map(x=>x.format).join(",") === "PDF,TEX,ZIP", `${id}: download order`);
-  for (const asset of edition.ordered_downloads) check(delivery.github.public_readback.some(f=>f.url===asset.url && f.bytes===asset.bytes && f.sha256===asset.sha256 && f.matches), `${id}: unmatched download`);
+  // The Spanish card is on its Open Logic 26.12 locale release since 6 Dec 2026. These two checks stay bound to the 25 Sep reader,
+  // whose files the card keeps offering as a supplementary group.
+  const romanceDownloads = id === "openlogic-es" && edition.release_tag === "v2026-12-06-olp-26.12" ? (edition.supplementary_downloads || []).find(group => group.title.includes("1140"))?.downloads || [] : edition.ordered_downloads;
+  check(romanceDownloads.slice(0,3).map(x=>x.format).join(",") === "PDF,TEX,ZIP", `${id}: download order`);
+  for (const asset of romanceDownloads) check(delivery.github.public_readback.some(f=>f.url===asset.url && f.bytes===asset.bytes && f.sha256===asset.sha256 && f.matches), `${id}: unmatched download`);
   check(delivery.zenodo.anonymous_public_readback.some(f=>f.sha256===sha256 && f.bytes===bytes && f.matches), `${id}: Zenodo PDF identity`);
   check(delivery.direct_tex_target_files === 722 && edition.public_reader_verification.source_archive_complete, `${id}: complete editable sources required`);
   check(intake?.loaded_target_files === 722 && intake.unloaded_target_paths === 0 && intake.missing_target_files === 0 && intake.ledger_hash_mismatches === 0 && intake.locale_skipped_files === 0, `${id}: exact local closure evidence failed`);
   check(intake?.reader_pages === pages && intake.reader_bytes === bytes && intake.reader_sha256 === sha256 && intake.visual_result.startsWith("PASS"), `${id}: catalogue identity must match the visually checked intake`);
+}
+// Cards on the Open Logic 26.12 locale releases of 6 Dec 2026: the complete PDF built from the edition repository placed at
+// OpenLogic/locale/<langid>, and that repository at the release as a ZIP, both read back anonymously; the files the cards offered
+// before stay offered as supplementary groups of their releases.
+for (const [id, tag, pages] of [["openlogic-es", "v2026-12-06-olp-26.12", 939], ["openlogic-id", "id-olp-0722-26.12-20261206", 957], ["openlogic-hi", "HI-OLP-PUB-0012", 833]]) {
+  const edition = catalogue.editions.find(item => item.id === id);
+  if (edition?.release_tag !== tag) continue;
+  const readback = JSON.parse(await read(edition.evidence.current_format_readback));
+  check(edition.ordered_downloads.map(x => x.format).join(",") === "PDF,ZIP", `${id}: the 26.12 locale release offers its PDF and repository ZIP`);
+  for (const asset of edition.ordered_downloads) check(readback.files.some(f => f.url === asset.url && f.bytes === asset.bytes && f.sha256 === asset.sha256 && f.anonymous && f.matches), `${id}: 26.12 download needs its anonymous readback`);
+  check(edition.readers[0].pages === pages && readback.book.units_included === 722 && readback.book.pages === pages && readback.files.some(f => f.name.endsWith(".zip") && f.zip_crc_ok), `${id}: the 26.12 book has 722 units and ${pages} pages`);
+  check((edition.supplementary_downloads || []).some(group => group.downloads.some(item => item.format === "PDF")), `${id}: the earlier complete PDF stays offered`);
 }
 const romance = catalogue.editions.find(item => item.id === "openlogic-romance-interlanguage");
 check(romance?.canon_admitted_units === 55 && romance.canon_pending_units === 667, "Romance admission snapshot must remain 55+667");

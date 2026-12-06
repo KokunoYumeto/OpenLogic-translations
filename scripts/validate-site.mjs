@@ -539,7 +539,11 @@ const bnProduct=bnComplete.products?.find(item=>item.tag===bnComplete.release_ta
 check(bnProduct?.source_units === 722 && bnComplete.version_doi === "10.5281/zenodo.23018795" && bnComplete.previous_complete_release_snapshot.release_tag === "v1.0.0-complete-edition", "Bengali current manifest and historical release identity");
 check(bnComplete.source_units_translated === 722 && bnComplete.standalone_reader_units === 722 && bnComplete.pdf_reader_units === 722 && bnComplete.html_reader_units === 722 && bnComplete.epub_reader_units === 722, "Bengali current complete format scopes");
 check(bnComplete.doi_history.some(item=>item.doi===bnComplete.version_doi) && bnComplete.zenodo_current_scope, "Bengali historical DOI identity and current availability must remain explicit");
-check(bnComplete.full_pdf_published && bnComplete.pertinent_pdf_exists && bnComplete.ordered_downloads.slice(0,3).map(x=>x.format).join(",") === "PDF,TEX,ZIP", "Bengali PDF/direct-LaTeX/source-ZIP order");
+// Since 6 Dec 2026 the card is on the Open Logic 26.12 locale release (PDF and repository ZIP); the combined LaTeX, HTML and
+// EPUB of the earlier releases stay offered as supplementary groups.
+const bnLocale2612 = bnComplete.release_tag === "complete-26.12-2026-12-06";
+const bnEarlier = (bnComplete.supplementary_downloads || []).flatMap(group => group.downloads);
+check(bnComplete.full_pdf_published && bnComplete.pertinent_pdf_exists && (bnLocale2612 ? bnComplete.ordered_downloads.map(x=>x.format).join(",") === "PDF,ZIP" && ["TEX", "HTML", "EPUB"].every(f => bnEarlier.some(item => item.format === f)) : bnComplete.ordered_downloads.slice(0,3).map(x=>x.format).join(",") === "PDF,TEX,ZIP"), "Bengali PDF/direct-LaTeX/source-ZIP order");
 check(bnCompleteEvidence.files.length === 14 && bnCompleteEvidence.files.every(x=>x.matches) && bnCompleteEvidence.public_inventory_unchanged, "Bengali historical complete edition retains its fourteen anonymous byte matches");
 for (const asset of bnComplete.previous_complete_release_snapshot.ordered_downloads) check(bnCompleteEvidence.files.some(x=>x.host === "github" && x.url === asset.url && x.bytes === asset.bytes && x.sha256 === asset.sha256 && x.matches), "Bengali historical download must retain its exact original byte evidence");
 check(bnCompleteEvidence.source_package.frozen_exact_local_matches === 722 && bnCompleteEvidence.source_package.target_exact_local_matches === 722 && bnCompleteEvidence.source_package.failures.length === 0 && bnCompleteEvidence.source_recheck.source_members === 1528, "Bengali final source package scope");
@@ -965,7 +969,11 @@ for (const id of ["openlogic-jv-latn-id", "openlogic-gu-gujr-in"]) {
   const selected = edition.products?.find(item => item.tag === edition.release_tag);
   const currentEpub = !selected || selected.assets.some(item => item.format === "EPUB");
   const earlierFullEpub = (edition.supplementary_downloads || []).flatMap(group => group.downloads).some(item => item.format === "EPUB" && item.source_units === 722);
-  check(edition.ordered_downloads.map(x=>x.format).join(",") === (currentEpub ? "PDF,TEX,ZIP,EPUB" : "PDF,TEX,ZIP"), id + ": complete format order");
+  // Gujarati v1.5.0 (6 Dec 2026) is the Open Logic 26.12 locale release: PDF and repository ZIP; the direct complete LaTeX and the
+  // full EPUB of v1.4.1 stay offered as a supplementary group.
+  const locale2612 = id === "openlogic-gu-gujr-in" && edition.release_tag === "full-edition-v1.5.0";
+  const earlierFormats = (edition.supplementary_downloads || []).flatMap(group => group.downloads);
+  check(edition.ordered_downloads.map(x=>x.format).join(",") === (locale2612 ? "PDF,ZIP" : currentEpub ? "PDF,TEX,ZIP,EPUB" : "PDF,TEX,ZIP") && (!locale2612 || earlierFormats.some(item => item.format === "TEX")), id + ": complete format order");
   check(edition.epub_reader_units === 722 && !edition.status.includes("full-epub-pending") && (currentEpub || earlierFullEpub), id + ": full EPUB availability");
 }
 const textbooks = JSON.parse(await read("catalogue/textbooks.json"));

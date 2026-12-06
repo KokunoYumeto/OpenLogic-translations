@@ -290,6 +290,7 @@ async function releases(check, {sources,base={},collect=false}={}) {
       edition.evidence.current_format_readback=promotion.readback;
       if (promotion.profiles) edition.profiles=promotion.profiles;
       if (promotion.coverage_basis) edition.coverage_basis=promotion.coverage_basis;
+      if (promotion.layout) edition.layout=promotion.layout;
       if (promotion.evidence) Object.assign(edition.evidence,promotion.evidence);
       if (promotion.historical_doi_label) edition.ui_labels.doi=promotion.historical_doi_label;
     }

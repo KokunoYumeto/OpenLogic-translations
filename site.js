@@ -72,6 +72,28 @@ function editionClass(edition) {
   return "research";
 }
 
+const CLASS_ORDER = { "complete": 0, "source-complete": 1, "partial": 2, "research": 3 };
+
+// The cards run from complete to not yet complete: complete readers first, and among them the editions whose current release is in
+// the common Open Logic locale layout (every check of the layout run passed); then complete sources, then work in progress and
+// research. Within a group the larger reader and source coverage comes first; otherwise the catalogue's own order is kept.
+function completenessOrder(list) {
+  const rank = edition => {
+    const state = editionClass(edition);
+    if (state === "complete") return typeof edition.layout === "string" && edition.layout.startsWith("openlogic-locale-") ? 0 : 1;
+    return 1 + CLASS_ORDER[state];
+  };
+  const count = value => (Number.isFinite(value) ? value : -1);
+  const source = edition => count(Number.isFinite(edition.source_units_translated) ? edition.source_units_translated : edition.source_units_preserved);
+  return list
+    .map((edition, index) => ({ edition, index }))
+    .sort((a, b) => rank(a.edition) - rank(b.edition)
+      || count(b.edition.standalone_reader_units) - count(a.edition.standalone_reader_units)
+      || source(b.edition) - source(a.edition)
+      || a.index - b.index)
+    .map(item => item.edition);
+}
+
 function classLabel(edition, state) {
   if (edition.status_label) return edition.status_label;
   if (edition.kind === "accessibility-infrastructure") return "Complete main book";
@@ -368,6 +390,7 @@ async function refreshCatalogue({ initial = false } = {}) {
     if (!Array.isArray(data.editions)) throw new Error("Catalogue has no editions array");
 
     const accessible = (data.infrastructure || []).filter(item => item.kind === "accessibility-infrastructure" && item.readers?.length);
+    data.editions = completenessOrder(data.editions);
     const displayedEditions = [...accessible, ...data.editions];
     const nextSignature = JSON.stringify(displayedEditions);
     if (nextSignature === catalogueSignature) return;

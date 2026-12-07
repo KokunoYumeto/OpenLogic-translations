@@ -352,7 +352,10 @@ check(jv.products?.some(item=>item.tag===jv.release_tag && item.reader_units===7
 // its v0.3.1 EPUB predates that release's text and stays a supplementary download of the earlier releases).
 const jvProduct = jv.products?.find(item => item.tag === jv.release_tag);
 const jvCurrentEpub = jvProduct?.assets.some(item => item.format === "EPUB");
-check(jv.ordered_downloads.map(item => item.format).join(",") === (jvCurrentEpub ? "PDF,TEX,ZIP,EPUB" : "PDF,TEX,ZIP"), "Javanese current formats require the reader and its editable sources, and the EPUB when the selected release has one");
+// v0.5.0 (7 Dec 2026) is the Open Logic 26.12 locale release: PDF and repository ZIP; the cumulative LaTeX of v0.4.2 and the
+// EPUB of v0.4.3 stay offered as supplementary groups.
+const jvLocale2612 = jv.release_tag === "v0.5.0";
+check(jv.ordered_downloads.map(item => item.format).join(",") === (jvLocale2612 ? "PDF,ZIP" : jvCurrentEpub ? "PDF,TEX,ZIP,EPUB" : "PDF,TEX,ZIP"), "Javanese current formats require the reader and its editable sources, and the EPUB when the selected release has one");
 const jvPdf = jv.ordered_downloads[0];
 const jvZip = jv.ordered_downloads.find(item => item.format === "ZIP");
 check(jvPdf.pages > 0 && jvZip.bytes > 0, "Javanese current PDF and source archive need concrete scope and file size");
@@ -363,7 +366,8 @@ check(jv.evidence.previous_complete_release.evidence.package_manifest_entries_re
 check(jv.evidence.paired_unit_hashes_replayed === 1444 && !jv.evidence.manager_full_semantic_rereview, "Current Javanese source pairing must not imply full semantic certification");
 const jvEpub722InReaders = jv.readers.some(item => item.format === "EPUB" && item.source_units === 722);
 const jvEpub722Earlier = jv.supplementary_downloads.flatMap(group => group.downloads).some(item => item.format === "EPUB" && item.source_units === 722);
-check((jvCurrentEpub ? jvEpub722InReaders : !jvEpub722InReaders && jvEpub722Earlier) && jv.direct_cumulative_source?.source_units === 722, "The Javanese 722-unit EPUB (current, or an earlier release's as a supplementary download) and the direct cumulative LaTeX must be exposed");
+const jvEarlierTex722 = jv.supplementary_downloads.flatMap(group => group.downloads).some(item => item.format === "TEX" && item.source_units === 722);
+check((jvCurrentEpub ? jvEpub722InReaders : !jvEpub722InReaders && jvEpub722Earlier) && (jvLocale2612 ? jvEarlierTex722 : jv.direct_cumulative_source?.source_units === 722), "The Javanese 722-unit EPUB (current, or an earlier release's as a supplementary download) and the direct cumulative LaTeX must be exposed");
 check(jv.epub_coverage_note.includes("722") && jv.epub_coverage_note.includes("24") && !jv.status.includes("full-epub-pending"), "Full EPUB must remain distinct from historical partial downloads");
 const jvHistorical = jv.supplementary_downloads.find(group => group.downloads.some(item => item.url.includes("/v0.2.0/")))?.downloads || [];
 check(jvHistorical.map(item => item.format).join(",") === "PDF,TEX,ZIP,EPUB" && jvHistorical.every(item => item.url.includes("/v0.2.0/")), "Javanese historical downloads must stay available separately");
@@ -971,7 +975,7 @@ for (const id of ["openlogic-jv-latn-id", "openlogic-gu-gujr-in"]) {
   const earlierFullEpub = (edition.supplementary_downloads || []).flatMap(group => group.downloads).some(item => item.format === "EPUB" && item.source_units === 722);
   // Gujarati v1.5.0 (6 Dec 2026) is the Open Logic 26.12 locale release: PDF and repository ZIP; the direct complete LaTeX and the
   // full EPUB of v1.4.1 stay offered as a supplementary group.
-  const locale2612 = id === "openlogic-gu-gujr-in" && edition.release_tag === "full-edition-v1.5.0";
+  const locale2612 = (id === "openlogic-gu-gujr-in" && edition.release_tag === "full-edition-v1.5.0") || (id === "openlogic-jv-latn-id" && edition.release_tag === "v0.5.0");
   const earlierFormats = (edition.supplementary_downloads || []).flatMap(group => group.downloads);
   check(edition.ordered_downloads.map(x=>x.format).join(",") === (locale2612 ? "PDF,ZIP" : currentEpub ? "PDF,TEX,ZIP,EPUB" : "PDF,TEX,ZIP") && (!locale2612 || earlierFormats.some(item => item.format === "TEX")), id + ": complete format order");
   check(edition.epub_reader_units === 722 && !edition.status.includes("full-epub-pending") && (currentEpub || earlierFullEpub), id + ": full EPUB availability");

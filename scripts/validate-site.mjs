@@ -225,9 +225,9 @@ for (const [id, pages, bytes, sha256] of [
   check(edition?.current_local_configured_reader?.public_release_sync_verified === true, `${id}: public722 delivery required`);
   const delivery = romancePublic.editions[id];
   check(delivery.github.complete && delivery.zenodo.complete && delivery.source_units === 722, `${id}: both mirrors verified`);
-  // The Spanish card is on its Open Logic 26.12 locale release since 6 Dec 2026. These two checks stay bound to the 25 Sep reader,
+  // The Spanish card is on its Open Logic a699128f locale release since 10 Dec 2026. These two checks stay bound to the 25 Sep reader,
   // whose files the card keeps offering as a supplementary group.
-  const romanceDownloads = id === "openlogic-es" && edition.release_tag === "v2026-12-06-olp-26.12" ? (edition.supplementary_downloads || []).find(group => group.title.includes("1140"))?.downloads || [] : edition.ordered_downloads;
+  const romanceDownloads = id === "openlogic-es" && edition.release_tag === "v2026-12-10-olp-a699128f" ? (edition.supplementary_downloads || []).find(group => group.title.includes("1140"))?.downloads || [] : edition.ordered_downloads;
   check(romanceDownloads.slice(0,3).map(x=>x.format).join(",") === "PDF,TEX,ZIP", `${id}: download order`);
   for (const asset of romanceDownloads) check(delivery.github.public_readback.some(f=>f.url===asset.url && f.bytes===asset.bytes && f.sha256===asset.sha256 && f.matches), `${id}: unmatched download`);
   check(delivery.zenodo.anonymous_public_readback.some(f=>f.sha256===sha256 && f.bytes===bytes && f.matches), `${id}: Zenodo PDF identity`);
@@ -238,7 +238,7 @@ for (const [id, pages, bytes, sha256] of [
 // Cards on the Open Logic 26.12 locale releases of 6 Dec 2026: the complete PDF built from the edition repository placed at
 // OpenLogic/locale/<langid>, and that repository at the release as a ZIP, both read back anonymously; the files the cards offered
 // before stay offered as supplementary groups of their releases.
-for (const [id, tag, pages] of [["openlogic-es", "v2026-12-06-olp-26.12", 939], ["openlogic-id", "id-olp-0722-26.12-20261206", 957], ["openlogic-hi", "HI-OLP-PUB-0012", 833], ["openlogic-zh-hans-cn", "ZH-OLP-PUB-0010", 801]]) {
+for (const [id, tag, pages] of [["openlogic-es", "v2026-12-10-olp-a699128f", 925], ["openlogic-id", "id-olp-0722-26.12-20261206", 957], ["openlogic-hi", "HI-OLP-PUB-0012", 833], ["openlogic-zh-hans-cn", "ZH-OLP-PUB-0010", 801]]) {
   const edition = catalogue.editions.find(item => item.id === id);
   if (edition?.release_tag !== tag) continue;
   const readback = JSON.parse(await read(edition.evidence.current_format_readback));
@@ -543,11 +543,11 @@ const bnProduct=bnComplete.products?.find(item=>item.tag===bnComplete.release_ta
 check(bnProduct?.source_units === 722 && bnComplete.version_doi === "10.5281/zenodo.23018795" && bnComplete.previous_complete_release_snapshot.release_tag === "v1.0.0-complete-edition", "Bengali current manifest and historical release identity");
 check(bnComplete.source_units_translated === 722 && bnComplete.standalone_reader_units === 722 && bnComplete.pdf_reader_units === 722 && bnComplete.html_reader_units === 722 && bnComplete.epub_reader_units === 722, "Bengali current complete format scopes");
 check(bnComplete.doi_history.some(item=>item.doi===bnComplete.version_doi) && bnComplete.zenodo_current_scope, "Bengali historical DOI identity and current availability must remain explicit");
-// Since 6 Dec 2026 the card is on the Open Logic 26.12 locale release (PDF and repository ZIP); the combined LaTeX, HTML and
-// EPUB of the earlier releases stay offered as supplementary groups.
-const bnLocale2612 = bnComplete.release_tag === "complete-26.12-2026-12-06";
+// Since 9 Dec 2026 the card is on the Open Logic a699128f locale release (PDF and repository ZIP, 826 pages); the 26.12 locale
+// release and the combined LaTeX, HTML and EPUB of the earlier releases stay offered as supplementary groups.
+const bnLocaleA699128f = bnComplete.release_tag === "complete-a699128f-2026-12-09";
 const bnEarlier = (bnComplete.supplementary_downloads || []).flatMap(group => group.downloads);
-check(bnComplete.full_pdf_published && bnComplete.pertinent_pdf_exists && (bnLocale2612 ? bnComplete.ordered_downloads.map(x=>x.format).join(",") === "PDF,ZIP" && ["TEX", "HTML", "EPUB"].every(f => bnEarlier.some(item => item.format === f)) : bnComplete.ordered_downloads.slice(0,3).map(x=>x.format).join(",") === "PDF,TEX,ZIP"), "Bengali PDF/direct-LaTeX/source-ZIP order");
+check(bnComplete.full_pdf_published && bnComplete.pertinent_pdf_exists && (bnLocaleA699128f ? bnComplete.ordered_downloads.map(x=>x.format).join(",") === "PDF,ZIP" && bnComplete.readers[0]?.pages === 826 && ["TEX", "HTML", "EPUB"].every(f => bnEarlier.some(item => item.format === f)) && bnEarlier.some(item => item.name === "openlogic-bn-Beng-IN-complete-26.12.pdf") : bnComplete.ordered_downloads.slice(0,3).map(x=>x.format).join(",") === "PDF,TEX,ZIP"), "Bengali PDF/direct-LaTeX/source-ZIP order");
 check(bnCompleteEvidence.files.length === 14 && bnCompleteEvidence.files.every(x=>x.matches) && bnCompleteEvidence.public_inventory_unchanged, "Bengali historical complete edition retains its fourteen anonymous byte matches");
 for (const asset of bnComplete.previous_complete_release_snapshot.ordered_downloads) check(bnCompleteEvidence.files.some(x=>x.host === "github" && x.url === asset.url && x.bytes === asset.bytes && x.sha256 === asset.sha256 && x.matches), "Bengali historical download must retain its exact original byte evidence");
 check(bnCompleteEvidence.source_package.frozen_exact_local_matches === 722 && bnCompleteEvidence.source_package.target_exact_local_matches === 722 && bnCompleteEvidence.source_package.failures.length === 0 && bnCompleteEvidence.source_recheck.source_members === 1528, "Bengali final source package scope");

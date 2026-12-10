@@ -18,7 +18,6 @@ export function editionTable(catalogue) {
     else if(e.repository)resources.push(link(e.ui_labels?.repository||'GitHub',e.repository));
     if(e.public_source_checkpoint_commit)resources.push(link('Source',`${e.repository}/tree/${e.public_source_checkpoint_commit}`));
     for(const item of e.related_editions||[])if(item.url)resources.push(link(item.label||item.name||item.title||'↗',item.url));
-    // No DOI links: the Zenodo records were withdrawn on 3 November 2026 (DOIs stay in the data as records).
     const scope=`${count(e.source_units_translated)} | ${count(e.standalone_reader_units)} | ${count(e.epub_reader_units)}`;
     return `| ${text(e.name)} | ${scope} | ${downloads.join(' · ')||'—'} | ${resources.join(' · ')||'—'} |`;
   });
@@ -39,7 +38,7 @@ export function fillTemplate(template, values) {
 // records as the reader cards rather than from historical commissioning notes.
 export function editionRouting(catalogue) {
   return {schema:'openlogic.edition-routing.v2',editions:catalogue.editions.map(e=>{
-    const keys=['id','name','language_tag','metadata_language','repository','release','release_tag','version_doi','concept_doi','source_units_translated','standalone_reader_units','epub_reader_units','total_source_units','profiles','status','limitations','evidence'];
+    const keys=['id','name','language_tag','metadata_language','repository','release','release_tag','source_units_translated','standalone_reader_units','epub_reader_units','total_source_units','profiles','status','limitations','evidence'];
     return Object.fromEntries(keys.filter(k=>Object.hasOwn(e,k)).map(k=>[k,structuredClone(e[k])]));
   })};
 }

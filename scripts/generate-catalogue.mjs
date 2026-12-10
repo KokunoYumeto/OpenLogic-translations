@@ -292,7 +292,6 @@ async function releases(check, {sources,base={},collect=false}={}) {
       if (promotion.coverage_basis) edition.coverage_basis=promotion.coverage_basis;
       if (promotion.layout) edition.layout=promotion.layout;
       if (promotion.evidence) Object.assign(edition.evidence,promotion.evidence);
-      if (promotion.historical_doi_label) edition.ui_labels.doi=promotion.historical_doi_label;
     }
     const selection=selectRelease(edition,list,{discovery:sources.witnesses.find(r=>r.id===edition.id).releaseDiscovery});
     if (edition.release && !selection.accepted) throw Error('Listed release missing from API: '+edition.id);

@@ -39,7 +39,7 @@ test('legacy input privacy is enforced and public routing retains exact coverage
   const f=fixture();
   const result=assembleLegacyCatalogue(f.registry,f.metadata,f.inputs);
   const route=editionRouting(result.catalogue).editions[0];
-  assert.equal(route.repository,f.edition.repository);assert.equal(route.version_doi,f.edition.version_doi);
+  assert.equal(route.repository,f.edition.repository);assert.equal(route.version_doi,undefined);assert.equal(route.concept_doi,undefined);
   assert.equal(route.source_units_translated,26);assert.equal(route.standalone_reader_units,7);
   assert.deepEqual(route.limitations,['Canon review remains open']);
   f.edition.owner_task_id='private';assert.throws(()=>assembleLegacyCatalogue(f.registry,f.metadata,f.inputs),/Private administrative/);

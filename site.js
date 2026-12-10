@@ -50,7 +50,6 @@ function safeLink(value) {
   if (!value) return null;
   try {
     const url = new URL(value, window.location.href);
-    // The Zenodo records of these editions were deleted in October 2026; do not render links to them.
     if (/(^|\.)zenodo\.org$/.test(url.hostname) || /^\/10\.5281\/zenodo\./i.test(url.pathname)) return null;
     return ["https:", "http:"].includes(url.protocol) ? url.href : null;
   } catch {

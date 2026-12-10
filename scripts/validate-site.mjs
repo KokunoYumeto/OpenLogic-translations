@@ -1,4 +1,4 @@
-import { readFile, stat } from "node:fs/promises";
+import { readFile, readdir, stat } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 import { checkPublicRecord } from './modern-catalogue.mjs';
@@ -88,7 +88,7 @@ const persianAudit = JSON.parse(await read(persian.evidence.manager_public_readb
 const persianMirror = JSON.parse(await read(persian.evidence.mirror_public_readback)).public_readback;
 const persianR10Audit = JSON.parse(await read(persian.evidence.retained_reflowable_readback));
 const persianGuide = await read(persian.reader_guide);
-check(persian.version_doi === persianMirror.version_doi && persianMirror.record_id === 23087813, "Persian current PDF needs exact R11 mirror evidence");
+check(persianMirror.record_id === 23087813, "Persian current PDF needs exact R11 mirror evidence");
 check(persianMirror.anonymous && persianMirror.all_assets_matched && persianMirror.files.length === 3 && persianMirror.files.every(f => f.github_matches && f.zenodo_matches && /^[0-9a-f]{64}$/.test(f.sha256)), "Persian R11 needs three files verified anonymously on both mirrors");
 check(script.includes('item.scope_kind === "sample"') && script.includes('"download-samples"') && script.includes('download.setAttribute("aria-label", fullLabel)'), "Compact downloads need separate samples and full accessible labels");
 check(persianGuide.includes('lang="fa-IR" dir="rtl"') && persianGuide.includes(persian.release) && persianGuide.includes(persian.evidence.manager_public_readback.split('/').pop()), "Persian guide must bind the current release and evidence");
@@ -104,7 +104,7 @@ const persianR11ReflowableAudit = JSON.parse(await read(persian.evidence.reflowa
 check(persianCurrentReflowable.map(x => x.format).join(',') === 'TEX,ZIP,EPUB,HTML' && persianCurrentReflowable.every(x => x.download_label.includes('R11')), 'Current Persian reflowable readers need direct LaTeX, full source ZIP and explicit R11 labels');
 check(persianR11ReflowableAudit.source_units === 722 && persianR11ReflowableAudit.reading_occurrences === 774 && persianR11ReflowableAudit.native_mathml === 42550 && persianR11ReflowableAudit.proof_svgs === 789 && persianR11ReflowableAudit.uncached_native_reproduction && persianR11ReflowableAudit.epubcheck.exit_code === 0 && persianR11ReflowableAudit.runtime.status === 'PASS', 'R11 reflowable evidence must bind native reconstruction, all math and runtime checks');
 for (const download of persianCurrentReflowable) check(persianR11ReflowableAudit.github_files.some(f => f.name === download.name && f.url === download.url && f.bytes === download.bytes && f.sha256 === download.sha256 && f.status === 'PASS'), 'Every R11 reflowable asset requires exact anonymous GitHub readback');
-check(persianR11ReflowableAudit.zenodo_new_files_mirrored === false && persian.evidence.reflowable_zenodo_mirrored === false && persianR11ReflowableAudit.full_linguistic_certification === false, 'Do not overclaim the pending R11 format mirror or linguistic audit');
+check(persianR11ReflowableAudit.zenodo_new_files_mirrored === false && persianR11ReflowableAudit.full_linguistic_certification === false, 'Do not overclaim the pending R11 format mirror or linguistic audit');
 const persianReflowable = persian.supplementary_downloads?.[2]?.downloads || [];
 check(persianReflowable.map(x => x.format).join(',') === 'EPUB,TEX,ZIP,HTML' && persianReflowable.every(x => x.download_label.includes("R10")), "Retained reflowable files must expose matched EPUB/TEX/ZIP/HTML and explicit R10 labels");
 check(persian.supplementary_downloads[2].note.includes("R11") && persian.public_assets.reflowable_revision === 'R11+sequent-reviewed-20261015' && persian.download_summary.includes("R11") && persianAudit.retained_reflowable.r11_corrections_integrated === false, "Retained historical R10 evidence must not be rewritten as R11 evidence");
@@ -123,17 +123,15 @@ for (const file of persianCorrected.online_files) check(file.status === 'PASS' &
 check(persianCorrected.online_files.length === 9 && persianCorrected.source_zip_entries === 5335 && persianCorrected.preserved_original_source_entries === 5315, 'Complete browser source must preserve all original source entries');
 for (const d of persianCorrectedDownloads.filter(x => x.format !== 'HTML')) check(persianCorrected.github_files.some(f => f.name === d.name && f.url === d.url && f.bytes === d.bytes && f.sha256 === d.sha256 && f.status === 'PASS'), 'Every corrected Persian download requires exact public readback');
 check(persianCorrectedDownloads.find(x => x.format === 'HTML').url === persianCorrected.online_url && persian.readers.some(x => x.format === 'HTML' && x.url === persianCorrected.online_url) && persian.related_editions.some(x => x.url === persianCorrected.online_url), 'Corrected online reader must be discoverable on the Persian card');
-check(persianCorrected.full_linguistic_certification === false && persianCorrected.zenodo_mirrored === false && persian.evidence.corrected_reflowable_zenodo_mirrored === false, 'Do not claim full linguistic review or an unpublished Zenodo mirror');
+check(persianCorrected.full_linguistic_certification === false && persianCorrected.zenodo_mirrored === false, 'Do not claim full linguistic review or an unpublished Zenodo mirror');
 const priorPersianCorrected = JSON.parse(await read(persian.evidence.previous_corrected_reflowable_readback));
 const priorPersianDownloads = persian.supplementary_downloads.find(g => g.title.includes('۱۴ اکتبر ۲۰۲۶')).downloads;
 for (const d of priorPersianDownloads.filter(d => d.format !== 'HTML')) check(priorPersianCorrected.github_files.some(f => f.name === d.name && f.url === d.url && f.sha256 === d.sha256), 'Preserve previously published corrected Persian downloads');
 const functionsChoices = JSON.parse(await read(persian.evidence.functions_choice_ledger));
 check(functionsChoices.reviewed_paragraphs === 46 && functionsChoices.choice_rules === 15 && functionsChoices.full_corpus_language_acceptance === false, 'Functions audit retains bounded canon-use claims');
 const persianSampleAudit = JSON.parse(await read(persian.evidence.retained_sample_readback));
-const persianSampleMirror = JSON.parse(await read(persian.evidence.retained_sample_mirror));
 for (const download of persian.ordered_downloads.filter(x => x.scope_kind === 'sample')) {
   check(persianSampleAudit.public_readback.files.some(f => f.url === download.url && f.bytes === download.bytes && f.sha256 === download.sha256 && f.matches), "Retained Persian sample must retain its original GitHub proof");
-  check(persianSampleMirror.files.some(f => f.github_name === download.name && f.bytes === download.bytes && f.sha256 === download.sha256 && f.matches), "Retained Persian sample must retain its original Zenodo proof");
 }
 check(persian.readers.some(x => x.format === 'EPUB' && x.scope_kind === 'complete' && x.source_units === 722 && x.download_label.includes("اصلاح‌شده")), "Persian needs a separately labelled complete corrected EPUB");
 check(persianAudit.full_linguistic_certification === false && persian.evidence.complete_linguistic_certification === false, "Persian structural coverage must not imply complete canon review");
@@ -560,9 +558,8 @@ const bnBeforeComplete = JSON.parse(await read("evidence/BN722_BEFORE_COMPLETE_2
 const bnComplete = catalogue.editions.find(item => item.id === "openlogic-bn-beng-in");
 const bnCompleteEvidence = JSON.parse(await read("evidence/BN722_COMPLETE_MANAGER_20260928.json"));
 const bnProduct=bnComplete.products?.find(item=>item.tag===bnComplete.release_tag);
-check(bnProduct?.source_units === 722 && bnComplete.version_doi === "10.5281/zenodo.23018795" && bnComplete.previous_complete_release_snapshot.release_tag === "v1.0.0-complete-edition", "Bengali current manifest and historical release identity");
+check(bnProduct?.source_units === 722 && bnComplete.previous_complete_release_snapshot.release_tag === "v1.0.0-complete-edition", "Bengali current manifest and historical release identity");
 check(bnComplete.source_units_translated === 722 && bnComplete.standalone_reader_units === 722 && bnComplete.pdf_reader_units === 722 && bnComplete.html_reader_units === 722 && bnComplete.epub_reader_units === 722, "Bengali current complete format scopes");
-check(bnComplete.doi_history.some(item=>item.doi===bnComplete.version_doi) && bnComplete.zenodo_current_scope, "Bengali historical DOI identity and current availability must remain explicit");
 // Since 9 Dec 2026 the card is on the Open Logic a699128f locale release (PDF and repository ZIP, 826 pages); the 26.12 locale
 // release and the combined LaTeX, HTML and EPUB of the earlier releases stay offered as supplementary groups.
 const bnLocaleA699128f = bnComplete.release_tag === "complete-a699128f-2026-12-10";
@@ -729,8 +726,8 @@ for (const [id, lane] of [["openlogic-bn-beng-in","bn"],["openlogic-ta-taml-in",
 }
 const teComplete = catalogue.editions.find(item=>item.id === "openlogic-te-telu-in");
 const teCompleteEvidence = JSON.parse(await read("evidence/TE722_COMPLETE_SOURCE_MANAGER_20260928.json"));
-check(teComplete.release_tag === "v2.0.0-olp-a699128f" && teComplete.previous_public_release.endsWith("/v1.0.1-full-olp0722") && teComplete.version_doi === "10.5281/zenodo.23019353", "Telugu complete release and preserved v1.0.1/Zenodo identity");
-check(["source_units_translated","standalone_reader_units","pdf_reader_units","html_reader_units","epub_reader_units","zenodo_reader_units"].every(k=>teComplete[k]===722), "Telugu full722 source and reader scopes");
+check(teComplete.release_tag === "v2.0.0-olp-a699128f" && teComplete.previous_public_release.endsWith("/v1.0.1-full-olp0722"), "Telugu complete release and preserved v1.0.1 identity");
+check(["source_units_translated","standalone_reader_units","pdf_reader_units","html_reader_units","epub_reader_units"].every(k=>teComplete[k]===722), "Telugu full722 source and reader scopes");
 check(teComplete.online_html_reader_units === 23 && teComplete.html_delivery_kind === "offline-ZIP" && teComplete.public_reader === teComplete.readers[0].url && teComplete.readers[0].format === "PDF", "Keep old23-unit online Telugu sample distinct");
 const tePrevDownloads = (teComplete.supplementary_downloads || []).find(g => g.title.includes("v1.0.1-full-olp0722"))?.downloads || [];
 check(teComplete.ordered_downloads.map(x=>x.format).join(",")==="PDF,ZIP" && tePrevDownloads.slice(0,3).map(x=>x.format).join(",")==="PDF,TEX,ZIP", "Telugu current PDF/ZIP and preserved historical v1.0.1 PDF/TEX/ZIP order");
@@ -904,7 +901,6 @@ check(arabic.pdf_version_doi === arMsa.doi && arabic.classical_pdf_version_doi =
 check(arabic.evidence.manager_public_readback === arabic.evidence.current_msa_pdf && arabic.evidence.epub_provenance_correction, 'Arabic card evidence must expose current PDFs and preserve EPUB evidence');
 check(arEpubSuccessor.files.length === 4 && arEpubSuccessor.source_replay.manifest_members_verified === 2485 && arEpubSuccessor.source_replay.matching_direct_source_assets.length === 6, 'Arabic EPUB successor needs four exact changed assets and complete editable sources');
 check(arabic.epub_source_text_date === '2026-09-30' && arabic.classical_epub_source_text_date === '2026-09-25' && arCorrectedEpub.full_linguistic_certification === false && arabic.epub_coverage_note.includes('إعادة فحص'), 'Arabic EPUB status must distinguish source dates and unfinished semantic review');
-check(arabic.evidence.latest_zenodo_record === `https://zenodo.org/records/${arCorrectedEpub.record_id}`, 'Arabic latest archive pointer must match the verified EPUB successor');
 check(!JSON.stringify(arabic.supplementary_downloads).includes('٢٩٧ ميغابايت'), 'Arabic source ZIP must not retain the obsolete 297 MB label');
 check(arabic.limitations.slice(0, 5).some(text => text.includes('GPT-6 Sol') && text.includes('GPT-6.1 Sol') && text.includes('Ultra')), 'Rendered Arabic limitations must attribute EPUB conversion and provenance correction separately');
 check(arabic.supplementary_downloads[4].downloads.some(d => d.url.endsWith(arPublic.release_tag)), 'Previous Arabic EPUB lineage must remain available');
@@ -923,11 +919,11 @@ for (const id of ['openlogic-nl-standard', 'openlogic-nl-gewone-mensentaal']) {
   const edition = catalogue.editions.find(item => item.id === id);
   check(edition.source_units_translated === 192 && edition.standalone_reader_units === 192, `${id}: published reader scope must remain 192/722`);
   const route = ownership.editions.find(item=>item.id===id);
-  check(route?.repository === edition.repository && route.release === edition.release && route.version_doi === edition.version_doi, `${id}: public routing lineage must match the edition catalogue`);
+  check(route?.repository === edition.repository && route.release === edition.release, `${id}: public routing lineage must match the edition catalogue`);
   check(route?.source_units_translated === 192 && route.standalone_reader_units === 192, `${id}: public routing must retain the actual partial reader coverage`);
   check(edition.profiles[0] === `${edition.standalone_reader_units} corresponderende broneenheden in twee registers`, `${id}: profile description must match published reader coverage`);
   check(edition.ordered_downloads.map(item => item.format).join(',') === 'TEX,ZIP,HTML,EPUB', `${id}: direct LaTeX, full source ZIP, online reader and EPUB required`);
-  check(edition.version_doi === dutchCurrent.zenodo.doi && edition.release === dutchCurrent.github.release, `${id}: public lineage mismatch`);
+  check(edition.release === dutchCurrent.github.release, `${id}: public lineage mismatch`);
   for (const asset of edition.ordered_downloads) {
     if (asset.format === 'HTML') check(dutchCurrent.html.some(item => item.url === asset.url && item.matches), `${id}: online-reader readback missing`);
     else for (const mirror of [dutchCurrent.github, dutchCurrent.zenodo]) check(mirror.files.some(item => item.name === asset.name && item.sha256 === asset.sha256 && item.bytes === asset.bytes && item.matches), `${id}: asset mirror identity missing`);
@@ -1074,6 +1070,49 @@ if (marathiTextbookSelection?.release_tag === marathiSLCR2 || marathiTextbook.re
   }
 }
 check(html.includes('id="textbooks"') && currentReadme.includes('<!-- textbooks:begin -->'), "Textbooks need visible separate entry points");
+const zenodoLinkOrDoi = /(?:zenodo\.org|10\.5281\/zenodo\.)/i;
+const forbiddenCatalogueKey = /^(?:version_doi|concept_doi|previous_version_doi|current_resolved_version_doi|review_version_doi|pdf_version_doi|epub_version_doi|classical_pdf_version_doi|mirror_doi|doi_history|historical_doi_label|zenodo_status|zenodo_reader_units|zenodo_current_scope|latest_zenodo_record|zenodo_record|previous_zenodo_record)$/i;
+function findForbiddenKeys(value, path = "") {
+  const hits = [];
+  if (Array.isArray(value)) value.forEach((item, i) => hits.push(...findForbiddenKeys(item, `${path}[${i}]`)));
+  else if (value && typeof value === "object") {
+    for (const [key, item] of Object.entries(value)) {
+      const next = path ? `${path}.${key}` : key;
+      if (forbiddenCatalogueKey.test(key)) hits.push(next);
+      hits.push(...findForbiddenKeys(item, next));
+    }
+  }
+  return hits;
+}
+for (const pubPath of [
+  "index.html",
+  "index.ps.html",
+  "README.md",
+  "MAINTAINING.md",
+  "catalogue/editions.json",
+  "catalogue/ownership.json",
+  "catalogue/release-selection.json",
+  "catalogue/catalogue-metadata.json",
+  "catalogue/candidate-editions.json"
+]) {
+  const txt = await read(pubPath);
+  check(!zenodoLinkOrDoi.test(txt), `${pubPath}: dead Zenodo link or DOI must be absent`);
+}
+for (const catPath of ["catalogue/editions.json", "catalogue/ownership.json", "catalogue/release-selection.json"]) {
+  const obj = JSON.parse(await read(catPath));
+  const badKeys = findForbiddenKeys(obj);
+  check(badKeys.length === 0, `${catPath}: forbidden Zenodo/DOI keys present (${badKeys.slice(0, 5).join(", ")})`);
+}
+const evidenceEntries = await readdir(resolve(root, "evidence"));
+for (const name of evidenceEntries) {
+  if (name.endsWith(".html")) {
+    const txt = await read(`evidence/${name}`);
+    check(!zenodoLinkOrDoi.test(txt), `evidence/${name}: dead Zenodo link or DOI must be absent`);
+  } else if (name.endsWith(".json")) {
+    const txt = await read(`evidence/${name}`);
+    check(!/https?:\/\/(?:(?:www\.)?zenodo\.org|doi\.org\/10\.5281\/zenodo\.)/i.test(txt), `evidence/${name}: dead Zenodo URL link must be absent`);
+  }
+}
 const result = {
   status: failures.length ? "FAIL" : "PASS",
   failures,

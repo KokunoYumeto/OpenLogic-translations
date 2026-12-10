@@ -238,7 +238,7 @@ for (const [id, pages, bytes, sha256] of [
 // Cards on the Open Logic 26.12 locale releases of 6 Dec 2026: the complete PDF built from the edition repository placed at
 // OpenLogic/locale/<langid>, and that repository at the release as a ZIP, both read back anonymously; the files the cards offered
 // before stay offered as supplementary groups of their releases.
-for (const [id, tag, pages] of [["openlogic-es", "v2026-12-10-olp-a699128f", 925], ["openlogic-ta-taml-in", "v2.0.0-olp-a699128f", 1121], ["openlogic-ta-taml-in", "v2.0.1-olp-a699128f", 1118], ["openlogic-tr", "tr-olp-0722-a699128f-20261210", 897], ["openlogic-id", "id-olp-0722-26.12-20261206", 957], ["openlogic-hi", "HI-OLP-PUB-0012", 833], ["openlogic-zh-hans-cn", "ZH-OLP-PUB-0010", 801]]) {
+for (const [id, tag, pages] of [["openlogic-es", "v2026-12-10-olp-a699128f", 925], ["openlogic-ta-taml-in", "v2.0.0-olp-a699128f", 1121], ["openlogic-ta-taml-in", "v2.0.1-olp-a699128f", 1118], ["openlogic-tr", "tr-olp-0722-a699128f-20261210", 897], ["openlogic-te-telu-in", "v2.0.0-olp-a699128f", 872], ["openlogic-id", "id-olp-0722-26.12-20261206", 957], ["openlogic-hi", "HI-OLP-PUB-0012", 833], ["openlogic-zh-hans-cn", "ZH-OLP-PUB-0010", 801]]) {
   const edition = catalogue.editions.find(item => item.id === id);
   if (edition?.release_tag !== tag) continue;
   const readback = JSON.parse(await read(edition.evidence.current_format_readback));
@@ -565,7 +565,7 @@ check(bnComplete.source_units_translated === 722 && bnComplete.standalone_reader
 check(bnComplete.doi_history.some(item=>item.doi===bnComplete.version_doi) && bnComplete.zenodo_current_scope, "Bengali historical DOI identity and current availability must remain explicit");
 // Since 9 Dec 2026 the card is on the Open Logic a699128f locale release (PDF and repository ZIP, 826 pages); the 26.12 locale
 // release and the combined LaTeX, HTML and EPUB of the earlier releases stay offered as supplementary groups.
-const bnLocaleA699128f = ["complete-a699128f-2026-12-09", "complete-a699128f-2026-12-10"].includes(bnComplete.release_tag);
+const bnLocaleA699128f = bnComplete.release_tag === "complete-a699128f-2026-12-10";
 const bnEarlier = (bnComplete.supplementary_downloads || []).flatMap(group => group.downloads);
 check(bnComplete.full_pdf_published && bnComplete.pertinent_pdf_exists && (bnLocaleA699128f ? bnComplete.ordered_downloads.map(x=>x.format).join(",") === "PDF,ZIP" && bnComplete.readers[0]?.pages === 826 && ["TEX", "HTML", "EPUB"].every(f => bnEarlier.some(item => item.format === f)) && bnEarlier.some(item => item.name === "openlogic-bn-Beng-IN-complete-26.12.pdf") : bnComplete.ordered_downloads.slice(0,3).map(x=>x.format).join(",") === "PDF,TEX,ZIP"), "Bengali PDF/direct-LaTeX/source-ZIP order");
 check(bnCompleteEvidence.files.length === 14 && bnCompleteEvidence.files.every(x=>x.matches) && bnCompleteEvidence.public_inventory_unchanged, "Bengali historical complete edition retains its fourteen anonymous byte matches");
@@ -729,12 +729,13 @@ for (const [id, lane] of [["openlogic-bn-beng-in","bn"],["openlogic-ta-taml-in",
 }
 const teComplete = catalogue.editions.find(item=>item.id === "openlogic-te-telu-in");
 const teCompleteEvidence = JSON.parse(await read("evidence/TE722_COMPLETE_SOURCE_MANAGER_20260928.json"));
-check(teComplete.release_tag === "v1.0.1-full-olp0722" && teComplete.version_doi === "10.5281/zenodo.23019353", "Telugu complete release/source-addendum identity");
+check(teComplete.release_tag === "v2.0.0-olp-a699128f" && teComplete.previous_public_release.endsWith("/v1.0.1-full-olp0722") && teComplete.version_doi === "10.5281/zenodo.23019353", "Telugu complete release and preserved v1.0.1/Zenodo identity");
 check(["source_units_translated","standalone_reader_units","pdf_reader_units","html_reader_units","epub_reader_units","zenodo_reader_units"].every(k=>teComplete[k]===722), "Telugu full722 source and reader scopes");
 check(teComplete.online_html_reader_units === 23 && teComplete.html_delivery_kind === "offline-ZIP" && teComplete.public_reader === teComplete.readers[0].url && teComplete.readers[0].format === "PDF", "Keep old23-unit online Telugu sample distinct");
-check(teComplete.ordered_downloads.slice(0,3).map(x=>x.format).join(",")==="PDF,TEX,ZIP", "Telugu complete reader/source order");
+const tePrevDownloads = (teComplete.supplementary_downloads || []).find(g => g.title.includes("v1.0.1-full-olp0722"))?.downloads || [];
+check(teComplete.ordered_downloads.map(x=>x.format).join(",")==="PDF,ZIP" && tePrevDownloads.slice(0,3).map(x=>x.format).join(",")==="PDF,TEX,ZIP", "Telugu current PDF/ZIP and preserved historical v1.0.1 PDF/TEX/ZIP order");
 check(teCompleteEvidence.files.length===4 && teCompleteEvidence.files.every(x=>x.matches) && teCompleteEvidence.retained_reader_readbacks.length===16 && teCompleteEvidence.retained_reader_readbacks.every(x=>x.matches) && teCompleteEvidence.inherited_zenodo_files_unchanged===28 && teCompleteEvidence.zenodo_files===30, "Telugu public source bytes and inherited preservation");
-for(const asset of teComplete.ordered_downloads) check([...teCompleteEvidence.files,...teCompleteEvidence.retained_reader_readbacks].some(x=>x.host==="github" && x.url===asset.url && x.bytes===asset.bytes && x.sha256===asset.sha256 && x.matches), "Telugu exact proven download");
+for(const asset of tePrevDownloads) check([...teCompleteEvidence.files,...teCompleteEvidence.retained_reader_readbacks].some(x=>x.host==="github" && x.url===asset.url && x.bytes===asset.bytes && x.sha256===asset.sha256 && x.matches), "Telugu historical v1.0.1 exact proven download");
 check(["source_files","target_files","body_spans"].every(k=>teCompleteEvidence.source_replay[k]===722) && teCompleteEvidence.source_replay.members===3328 && teCompleteEvidence.source_replay.figure_files===105 && teCompleteEvidence.source_replay.bad_crc_member===null && Object.values(teCompleteEvidence.source_replay.required_dependencies).every(Boolean) && teCompleteEvidence.failures.length===0, "Telugu complete editable source/dependencies");
 check(teCompleteEvidence.source_replay.direct_tex_is_pdf_build_driver===false && teCompleteEvidence.full_linguistic_certification===false && teComplete.evidence.review_localization_status==="identified-localization-defects-closed", "Preserve Telugu build-route and bounded review-closure limits");
 const teReviewCheck = JSON.parse(await read(teComplete.evidence.review_localization_check));

@@ -168,6 +168,19 @@ if (punjabi?.release_tag === "v0.4.2") {
   check(punjabi.ordered_downloads.map(item => item.format).join(",") === "PDF,PDF,TEX,TEX,ZIP,EPUB,HTML" && punjabi.ordered_downloads.every(inPnb), "Punjabi v0.4.2 downloads must match the readback");
   check(punjabi.readers[0].pages === 1317 && punjabi.readers[1].pages === 1018 && punjabi.standalone_reader_units === 722 && punjabi.source_units_translated === 722 && punjabi.epub_reader_units === 722, "Punjabi v0.4.2: 722 units in the PDFs and the EPUB");
 }
+// Punjabi on its Open Logic a699128f locale release: Nastaliq and Naskh PDFs built from the edition repository placed at
+// OpenLogic/locale/pnb, and that repository as a ZIP, all read back anonymously; the v0.4.2 files stay offered as a supplementary group.
+if (punjabi?.release_tag === "v0.5.0-olp-a699128f") {
+  const pnbLocale = JSON.parse(await read(punjabi.evidence.current_format_readback));
+  check(punjabi.layout === "openlogic-locale-26.12" && pnbLocale.layout === "openlogic-locale-26.12" && pnbLocale.tag === punjabi.release_tag && pnbLocale.tag_commit === punjabi.public_source_checkpoint_commit, "Punjabi 26.12 locale release identity");
+  check(punjabi.ordered_downloads.map(x => x.format).join(",") === "PDF,PDF,ZIP", "Punjabi 26.12 offers its Nastaliq PDF, Naskh PDF and repository ZIP");
+  for (const asset of punjabi.ordered_downloads) check(pnbLocale.files.some(f => f.url === asset.url && f.bytes === asset.bytes && f.sha256 === asset.sha256 && f.anonymous && f.matches), "Punjabi 26.12 download needs its anonymous readback");
+  check(pnbLocale.book.units_included === 722 && punjabi.readers[0].pages === pnbLocale.book.nastaliq_pages && punjabi.readers[1].pages === pnbLocale.book.naskh_pages && pnbLocale.files.some(f => f.name.endsWith(".zip") && f.zip_crc_ok), "Punjabi 26.12 PDFs: 722 units and their page counts");
+  const pnbPrevious = (punjabi.supplementary_downloads || []).find(g => g.title.includes("v0.4.2"))?.downloads || [];
+  const pnbPrevReadback = JSON.parse(await read(punjabi.evidence.previous_format_readback));
+  check(pnbPrevious.map(x => x.format).join(",") === "PDF,PDF,TEX,TEX,ZIP,EPUB,HTML" && pnbPrevious.every(item => pnbPrevReadback.files.some(f => f.url === item.url && f.sha256 === item.sha256 && f.bytes === item.bytes && f.matches)), "Punjabi v0.4.2 files stay offered with their readback");
+  check(punjabi.ai_disclosure.startsWith("AI-translated by ") && punjabi.ai_disclosure.endsWith("No independent human or native-speaker review is claimed.") && !/AI-assisted|Astra Pro|\(Ultra\)/.test([punjabi.ai_disclosure, ...punjabi.limitations].join(" ")), "Punjabi exact AI disclosure");
+}
 if (["v0.4.0", "v0.4.1"].includes(punjabi?.release_tag)) {
   // 30 Nov 2026: the day's second release (the six older English errata) has the same files, pages and links.
   // 30 Nov 2026: v0.4.0 carries the English changes of 30 Nov in both PDFs and their LaTeX; its EPUB and offline HTML

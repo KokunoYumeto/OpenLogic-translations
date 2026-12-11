@@ -249,7 +249,7 @@ for (const [id, pages, bytes, sha256] of [
 // Cards on the Open Logic 26.12 locale releases of 6 Dec 2026: the complete PDF built from the edition repository placed at
 // OpenLogic/locale/<langid>, and that repository at the release as a ZIP, both read back anonymously; the files the cards offered
 // before stay offered as supplementary groups of their releases.
-for (const [id, tag, pages] of [["openlogic-es", "v2026-12-10-olp-a699128f", 925], ["openlogic-es", "v2026-12-11-olp-a699128f", 925], ["openlogic-ta-taml-in", "v2.0.0-olp-a699128f", 1121], ["openlogic-ta-taml-in", "v2.0.1-olp-a699128f", 1118], ["openlogic-tr", "tr-olp-0722-a699128f-20261210", 897], ["openlogic-tr", "tr-olp-0722-a699128f-20261211", 897], ["openlogic-te-telu-in", "v2.0.0-olp-a699128f", 872], ["openlogic-te-telu-in", "v2.0.1-olp-a699128f", 872], ["openlogic-id", "id-olp-0722-26.12-20261206", 957], ["openlogic-hi", "HI-OLP-PUB-0012", 833], ["openlogic-zh-hans-cn", "ZH-OLP-PUB-0010", 801]]) {
+for (const [id, tag, pages] of [["openlogic-es", "v2026-12-10-olp-a699128f", 925], ["openlogic-es", "v2026-12-11-olp-a699128f", 925], ["openlogic-ta-taml-in", "v2.0.0-olp-a699128f", 1121], ["openlogic-ta-taml-in", "v2.0.1-olp-a699128f", 1118], ["openlogic-ta-taml-in", "v2.0.2-olp-a699128f", 1118], ["openlogic-tr", "tr-olp-0722-a699128f-20261210", 897], ["openlogic-tr", "tr-olp-0722-a699128f-20261211", 897], ["openlogic-te-telu-in", "v2.0.0-olp-a699128f", 872], ["openlogic-te-telu-in", "v2.0.1-olp-a699128f", 872], ["openlogic-id", "id-olp-0722-26.12-20261206", 957], ["openlogic-hi", "HI-OLP-PUB-0012", 833], ["openlogic-zh-hans-cn", "ZH-OLP-PUB-0010", 801]]) {
   const edition = catalogue.editions.find(item => item.id === id);
   if (edition?.release_tag !== tag) continue;
   const readback = JSON.parse(await read(edition.evidence.current_format_readback));
@@ -438,7 +438,7 @@ if (taLive.release_tag === "v2.0.0-olp-a699128f") {
   check(taLive.supplementary_downloads.flatMap(group => group.downloads).some(item => item.format === "EPUB" && item.source_units === 722 && item.url.includes("/v1.2.2-complete-722/")), "Tamil v2.0.0-olp-a699128f keeps v1.2.2's 722-unit EPUB offered");
   check(taLive.public_source_checkpoint.commit === ta200.tag_commit && taLive.metadata_language === "ta-IN" && taLive.ordered_downloads.every(item => /[\u0B80-\u0BFF]/.test(item.download_label)), "Tamil v2.0.0-olp-a699128f: source checkpoint at the tag commit, Tamil labels");
 }
-if (taLive.release_tag === "v2.0.1-olp-a699128f") {
+if (["v2.0.1-olp-a699128f", "v2.0.2-olp-a699128f"].includes(taLive.release_tag)) {
   // 10 Dec 2026: v2.0.1-olp-a699128f reverts 215 edits from proposals not accepted upstream, returning Tamil to accepted English a699128f (1,118-page PDF and repository ZIP); v1.2.2's 722-unit EPUB stays offered in supplementary_downloads.
   const ta201 = JSON.parse(await read(taLive.evidence.current_format_readback));
   const inTa201 = item => ta201.files.some(file => file.url === item.url && file.sha256 === item.sha256 && file.bytes === item.bytes && file.anonymous && file.matches);

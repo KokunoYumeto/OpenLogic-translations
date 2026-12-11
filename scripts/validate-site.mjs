@@ -249,7 +249,7 @@ for (const [id, pages, bytes, sha256] of [
 // Cards on the Open Logic 26.12 locale releases of 6 Dec 2026: the complete PDF built from the edition repository placed at
 // OpenLogic/locale/<langid>, and that repository at the release as a ZIP, both read back anonymously; the files the cards offered
 // before stay offered as supplementary groups of their releases.
-for (const [id, tag, pages] of [["openlogic-es", "v2026-12-10-olp-a699128f", 925], ["openlogic-ta-taml-in", "v2.0.0-olp-a699128f", 1121], ["openlogic-ta-taml-in", "v2.0.1-olp-a699128f", 1118], ["openlogic-tr", "tr-olp-0722-a699128f-20261210", 897], ["openlogic-te-telu-in", "v2.0.0-olp-a699128f", 872], ["openlogic-id", "id-olp-0722-26.12-20261206", 957], ["openlogic-hi", "HI-OLP-PUB-0012", 833], ["openlogic-zh-hans-cn", "ZH-OLP-PUB-0010", 801]]) {
+for (const [id, tag, pages] of [["openlogic-es", "v2026-12-10-olp-a699128f", 925], ["openlogic-ta-taml-in", "v2.0.0-olp-a699128f", 1121], ["openlogic-ta-taml-in", "v2.0.1-olp-a699128f", 1118], ["openlogic-tr", "tr-olp-0722-a699128f-20261210", 897], ["openlogic-tr", "tr-olp-0722-a699128f-20261211", 897], ["openlogic-te-telu-in", "v2.0.0-olp-a699128f", 872], ["openlogic-id", "id-olp-0722-26.12-20261206", 957], ["openlogic-hi", "HI-OLP-PUB-0012", 833], ["openlogic-zh-hans-cn", "ZH-OLP-PUB-0010", 801]]) {
   const edition = catalogue.editions.find(item => item.id === id);
   if (edition?.release_tag !== tag) continue;
   const readback = JSON.parse(await read(edition.evidence.current_format_readback));

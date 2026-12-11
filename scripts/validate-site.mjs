@@ -575,7 +575,7 @@ check(bnProduct?.source_units === 722 && bnComplete.previous_complete_release_sn
 check(bnComplete.source_units_translated === 722 && bnComplete.standalone_reader_units === 722 && bnComplete.pdf_reader_units === 722 && bnComplete.html_reader_units === 722 && bnComplete.epub_reader_units === 722, "Bengali current complete format scopes");
 // Since 9 Dec 2026 the card is on the Open Logic a699128f locale release (PDF and repository ZIP, 826 pages); the 26.12 locale
 // release and the combined LaTeX, HTML and EPUB of the earlier releases stay offered as supplementary groups.
-const bnLocaleA699128f = bnComplete.release_tag === "complete-a699128f-2026-12-10";
+const bnLocaleA699128f = bnComplete.release_tag === "complete-a699128f-2026-12-11";
 const bnEarlier = (bnComplete.supplementary_downloads || []).flatMap(group => group.downloads);
 check(bnComplete.full_pdf_published && bnComplete.pertinent_pdf_exists && (bnLocaleA699128f ? bnComplete.ordered_downloads.map(x=>x.format).join(",") === "PDF,ZIP" && bnComplete.readers[0]?.pages === 826 && ["TEX", "HTML", "EPUB"].every(f => bnEarlier.some(item => item.format === f)) && bnEarlier.some(item => item.name === "openlogic-bn-Beng-IN-complete-26.12.pdf") : bnComplete.ordered_downloads.slice(0,3).map(x=>x.format).join(",") === "PDF,TEX,ZIP"), "Bengali PDF/direct-LaTeX/source-ZIP order");
 check(bnCompleteEvidence.files.length === 14 && bnCompleteEvidence.files.every(x=>x.matches) && bnCompleteEvidence.public_inventory_unchanged, "Bengali historical complete edition retains its fourteen anonymous byte matches");

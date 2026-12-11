@@ -249,7 +249,7 @@ for (const [id, pages, bytes, sha256] of [
 // Cards on the Open Logic 26.12 locale releases of 6 Dec 2026: the complete PDF built from the edition repository placed at
 // OpenLogic/locale/<langid>, and that repository at the release as a ZIP, both read back anonymously; the files the cards offered
 // before stay offered as supplementary groups of their releases.
-for (const [id, tag, pages] of [["openlogic-es", "v2026-12-10-olp-a699128f", 925], ["openlogic-es", "v2026-12-11-olp-a699128f", 925], ["openlogic-ta-taml-in", "v2.0.0-olp-a699128f", 1121], ["openlogic-ta-taml-in", "v2.0.1-olp-a699128f", 1118], ["openlogic-tr", "tr-olp-0722-a699128f-20261210", 897], ["openlogic-tr", "tr-olp-0722-a699128f-20261211", 897], ["openlogic-te-telu-in", "v2.0.0-olp-a699128f", 872], ["openlogic-id", "id-olp-0722-26.12-20261206", 957], ["openlogic-hi", "HI-OLP-PUB-0012", 833], ["openlogic-zh-hans-cn", "ZH-OLP-PUB-0010", 801]]) {
+for (const [id, tag, pages] of [["openlogic-es", "v2026-12-10-olp-a699128f", 925], ["openlogic-es", "v2026-12-11-olp-a699128f", 925], ["openlogic-ta-taml-in", "v2.0.0-olp-a699128f", 1121], ["openlogic-ta-taml-in", "v2.0.1-olp-a699128f", 1118], ["openlogic-tr", "tr-olp-0722-a699128f-20261210", 897], ["openlogic-tr", "tr-olp-0722-a699128f-20261211", 897], ["openlogic-te-telu-in", "v2.0.0-olp-a699128f", 872], ["openlogic-te-telu-in", "v2.0.1-olp-a699128f", 872], ["openlogic-id", "id-olp-0722-26.12-20261206", 957], ["openlogic-hi", "HI-OLP-PUB-0012", 833], ["openlogic-zh-hans-cn", "ZH-OLP-PUB-0010", 801]]) {
   const edition = catalogue.editions.find(item => item.id === id);
   if (edition?.release_tag !== tag) continue;
   const readback = JSON.parse(await read(edition.evidence.current_format_readback));
@@ -739,7 +739,7 @@ for (const [id, lane] of [["openlogic-bn-beng-in","bn"],["openlogic-ta-taml-in",
 }
 const teComplete = catalogue.editions.find(item=>item.id === "openlogic-te-telu-in");
 const teCompleteEvidence = JSON.parse(await read("evidence/TE722_COMPLETE_SOURCE_MANAGER_20260928.json"));
-check(teComplete.release_tag === "v2.0.0-olp-a699128f" && teComplete.previous_public_release.endsWith("/v1.0.1-full-olp0722"), "Telugu complete release and preserved v1.0.1 identity");
+check(teComplete.release_tag === "v2.0.1-olp-a699128f" && teComplete.previous_public_release.endsWith("/v1.0.1-full-olp0722"), "Telugu complete release and preserved v1.0.1 identity");
 check(["source_units_translated","standalone_reader_units","pdf_reader_units","html_reader_units","epub_reader_units"].every(k=>teComplete[k]===722), "Telugu full722 source and reader scopes");
 check(teComplete.online_html_reader_units === 23 && teComplete.html_delivery_kind === "offline-ZIP" && teComplete.public_reader === teComplete.readers[0].url && teComplete.readers[0].format === "PDF", "Keep old23-unit online Telugu sample distinct");
 const tePrevDownloads = (teComplete.supplementary_downloads || []).find(g => g.title.includes("v1.0.1-full-olp0722"))?.downloads || [];

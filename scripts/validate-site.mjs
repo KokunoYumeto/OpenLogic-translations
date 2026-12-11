@@ -238,7 +238,7 @@ for (const [id, pages, bytes, sha256] of [
   check(delivery.github.complete && delivery.zenodo.complete && delivery.source_units === 722, `${id}: both mirrors verified`);
   // The Spanish card is on its Open Logic a699128f locale release since 10 Dec 2026. These two checks stay bound to the 25 Sep reader,
   // whose files the card keeps offering as a supplementary group.
-  const romanceDownloads = id === "openlogic-es" && edition.release_tag === "v2026-12-10-olp-a699128f" ? (edition.supplementary_downloads || []).find(group => group.title.includes("1140"))?.downloads || [] : edition.ordered_downloads;
+  const romanceDownloads = id === "openlogic-es" && ["v2026-12-10-olp-a699128f", "v2026-12-11-olp-a699128f"].includes(edition.release_tag) ? (edition.supplementary_downloads || []).find(group => group.title.includes("1140"))?.downloads || [] : edition.ordered_downloads;
   check(romanceDownloads.slice(0,3).map(x=>x.format).join(",") === "PDF,TEX,ZIP", `${id}: download order`);
   for (const asset of romanceDownloads) check(delivery.github.public_readback.some(f=>f.url===asset.url && f.bytes===asset.bytes && f.sha256===asset.sha256 && f.matches), `${id}: unmatched download`);
   check(delivery.zenodo.anonymous_public_readback.some(f=>f.sha256===sha256 && f.bytes===bytes && f.matches), `${id}: Zenodo PDF identity`);
@@ -249,7 +249,7 @@ for (const [id, pages, bytes, sha256] of [
 // Cards on the Open Logic 26.12 locale releases of 6 Dec 2026: the complete PDF built from the edition repository placed at
 // OpenLogic/locale/<langid>, and that repository at the release as a ZIP, both read back anonymously; the files the cards offered
 // before stay offered as supplementary groups of their releases.
-for (const [id, tag, pages] of [["openlogic-es", "v2026-12-10-olp-a699128f", 925], ["openlogic-ta-taml-in", "v2.0.0-olp-a699128f", 1121], ["openlogic-ta-taml-in", "v2.0.1-olp-a699128f", 1118], ["openlogic-tr", "tr-olp-0722-a699128f-20261210", 897], ["openlogic-tr", "tr-olp-0722-a699128f-20261211", 897], ["openlogic-te-telu-in", "v2.0.0-olp-a699128f", 872], ["openlogic-id", "id-olp-0722-26.12-20261206", 957], ["openlogic-hi", "HI-OLP-PUB-0012", 833], ["openlogic-zh-hans-cn", "ZH-OLP-PUB-0010", 801]]) {
+for (const [id, tag, pages] of [["openlogic-es", "v2026-12-10-olp-a699128f", 925], ["openlogic-es", "v2026-12-11-olp-a699128f", 925], ["openlogic-ta-taml-in", "v2.0.0-olp-a699128f", 1121], ["openlogic-ta-taml-in", "v2.0.1-olp-a699128f", 1118], ["openlogic-tr", "tr-olp-0722-a699128f-20261210", 897], ["openlogic-tr", "tr-olp-0722-a699128f-20261211", 897], ["openlogic-te-telu-in", "v2.0.0-olp-a699128f", 872], ["openlogic-id", "id-olp-0722-26.12-20261206", 957], ["openlogic-hi", "HI-OLP-PUB-0012", 833], ["openlogic-zh-hans-cn", "ZH-OLP-PUB-0010", 801]]) {
   const edition = catalogue.editions.find(item => item.id === id);
   if (edition?.release_tag !== tag) continue;
   const readback = JSON.parse(await read(edition.evidence.current_format_readback));

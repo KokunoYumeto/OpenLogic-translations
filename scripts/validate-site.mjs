@@ -502,6 +502,44 @@ check(marathiV15.mode === "public" && marathiV15.tag === "complete-v1.5"
   && marathiV15.scope.pdf_pages === 953 && marathiV15.scope.source_units === 722
   && marathiV15.scope.epub_content_documents === 98 && marathiV15.scope.epub_mathml_expressions === 40085,
   "Historical Marathi v1.5 scope and downloads stay bound to the T15 receipt");
+if (marathiCurrent?.release_tag === "complete-v2.0.0-olp-a699128f") {
+  const m = marathiCurrent, r = marathiCurrentBytes, d = m.ordered_downloads;
+  const preview = process.argv.includes("--local-preview-mr");
+  const hashMr = value => createHash("sha256").update(value).digest("hex");
+  check(r.schema === "openlogic.locale-release-readback.v1" && r.edition === m.id && r.language_tag === m.language_tag
+    && m.repository === "https://github.com/KokunoYumeto/OpenLogic-mr-Deva-IN" && r.repository === m.repository && m.release === m.repository + "/releases/tag/" + r.tag
+    && m.layout === "openlogic-locale-26.12" && r.layout === m.layout && r.tag === m.release_tag && r.upstream_english_commit === "a699128f"
+    && /^[a-f0-9]{40}$/.test(r.tag_commit) && r.tag_commit === m.public_source_checkpoint_commit
+    && m.public_source_checkpoint.commit === r.tag_commit && m.source_progress.commit === r.tag_commit,
+    "Marathi locale, release, English and source pins");
+  check(m.source_units_translated === 722 && m.standalone_reader_units === 722 && r.book.units_included === 722
+    && m.readers.length === 1 && m.readers[0].pages === r.book.pdf_pages && d[0].pages === r.book.pdf_pages
+    && Number.isInteger(r.book.pdf_pages) && r.book.pdf_pages > 0 && m.current_local_configured_reader.pages === r.book.pdf_pages
+    && !m.evidence.complete_linguistic_certification, "Marathi complete scope and bounded review");
+  check(d.map(x=>x.format).join(",") === "PDF,ZIP" && namesMatch(d, ["01-open-logic-mr-complete-a699128f.pdf","02-open-logic-mr-source-a699128f.zip"])
+    && matchesMarathiAsset(d,m.readers[0]) && matchesMarathiAsset(d,m.source_archive)
+    && namesMatch(r.files, ["01-open-logic-mr-complete-a699128f.pdf","02-open-logic-mr-source-a699128f.zip","SHA256SUMS.txt"]) && r.files.some(x=>x.name === "02-open-logic-mr-source-a699128f.zip" && x.zip_crc_ok === true)
+    && d.every(x=>x.source_units === 722 && /[\u0900-\u097f]/.test(x.download_label) && matchesMarathiAsset(r.files,x)),
+    "Marathi localized PDF and editable source downloads, checksum list and archive integrity");
+  for (const facts of [m.release_facts,m.available_release]) {
+    check(facts.tag === r.tag && facts.url === m.release && namesMatch(facts.assets,r.files.map(x=>x.name))
+      && facts.assets.every(x=>matchesMarathiAsset(r.files,x) && x.url === m.repository + "/releases/download/" + r.tag + "/" + x.name
+        && Number.isSafeInteger(x.bytes) && x.bytes > 0 && /^[a-f0-9]{64}$/.test(x.sha256)), "Marathi file identities");
+  }
+  const oldFiles = m.supplementary_downloads.find(g=>g.title.includes("complete-2026-11-17"))?.downloads || [];
+  check(["PDF","TEX","ZIP","EPUB","HTML-ZIP"].every(fmt=>oldFiles.some(x=>x.format === fmt && matchesMarathiAsset(m.previous_release_facts.assets,x)))
+    && m.supplementary_downloads.some(g=>g.downloads.some(x=>x.source_units === 194)), "Preserve previous complete and partial Marathi formats");
+  check(hashMr(m.ai_disclosure) === "41fed5507428715db27a55671f709e95d9d3a9f18b1e209622588ee107057269" && hashMr(m.public_metadata.attribution) === "125681abf117d36ba30005d5a2478d4f753ca3b2a5b466959894e70bf883c087"
+    && m.profiles.includes(m.public_metadata.attribution), "Marathi role and setting attribution must match this edition");
+  if (preview) {
+    check(r.preview_not_a_readback === true && r.mode === "local-stage" && r.files.every(x=>!("anonymous" in x) && !("matches" in x))
+      && m.current_local_configured_reader.public_release_sync_verified === false, "Marathi staging must make no public-readback claim");
+  } else {
+    check(!r.preview_not_a_readback && r.mode === "public" && Number.isFinite(Date.parse(r.checked_utc))
+      && r.files.every(x=>x.anonymous === true && x.matches === true)
+      && m.current_local_configured_reader.public_release_sync_verified === true, "Marathi publication requires verified anonymous public downloads and source sync");
+  }
+} else {
 const marathiCollection = marathiCurrent.products.find(product => product.product_group === "olp-complete");
 check(marathiCurrentBytes.mode === "public" && marathiCollection?.tag === marathiCurrentBytes.tag
   && marathiCollection.commit === marathiCurrentBytes.commit && marathiCollection.pins.olp.commit === marathiCurrentBytes.upstream_revision
@@ -534,6 +572,7 @@ for (const f of marathiPrimaryAndHtml) {
   check(/[\u0900-\u097f]/.test(f.download_label), "Current Marathi download labels remain localized");
 }
 check(marathiCurrent.supplementary_downloads[1].downloads[0].source_units===194 && !marathiCurrent.evidence.complete_linguistic_certification, "Historical access and linguistic limitations remain explicit");
+}
 check(marathi722Audit.canon.empty_direct_passage_rows===5 && marathi722Audit.canon.retrospective_contexts===101 && !marathi722.evidence.complete_linguistic_certification && !marathi722Audit.pdf.whole_pdf_visual_certification, "Marathi scoped retrospective evidence and audit limits");
 check(marathi722.version_doi==="10.5281/zenodo.23044506" && marathi722.current_local_configured_reader.public_release_sync_verified, "Marathi current record and sync");
 const marathiGuide = await read(marathi722.evidence.manager_public_readback);

@@ -518,7 +518,7 @@ if (marathiCurrent?.release_tag === "complete-v2.0.0-olp-a699128f") {
     && !m.evidence.complete_linguistic_certification, "Marathi complete scope and bounded review");
   check(d.map(x=>x.format).join(",") === "PDF,ZIP" && namesMatch(d, ["01-open-logic-mr-complete-a699128f.pdf","02-open-logic-mr-source-a699128f.zip"])
     && matchesMarathiAsset(d,m.readers[0]) && matchesMarathiAsset(d,m.source_archive)
-    && namesMatch(r.files, ["01-open-logic-mr-complete-a699128f.pdf","02-open-logic-mr-source-a699128f.zip","SHA256SUMS.txt"]) && r.files.some(x=>x.name === "02-open-logic-mr-source-a699128f.zip" && x.zip_crc_ok === true)
+    && namesMatch(r.files, ["01-open-logic-mr-complete-a699128f.pdf","02-open-logic-mr-source-a699128f.zip","SHA256SUMS.txt","release.json"]) && r.files.some(x=>x.name === "02-open-logic-mr-source-a699128f.zip" && x.zip_crc_ok === true)
     && d.every(x=>x.source_units === 722 && /[\u0900-\u097f]/.test(x.download_label) && matchesMarathiAsset(r.files,x)),
     "Marathi localized PDF and editable source downloads, checksum list and archive integrity");
   for (const facts of [m.release_facts,m.available_release]) {

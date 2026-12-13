@@ -164,42 +164,29 @@
     },
     {
       "id": "openlogic-ar",
-      "name": "العربية — ثلاث طبعات كاملة",
+      "name": "العربية — الفصحى المعاصرة والطبعة التراثية",
       "language_tag": "ar",
       "metadata_language": "ar",
       "repository": "https://github.com/KokunoYumeto/OpenLogic-ar",
-      "release": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-epubs-classical-20261201",
-      "release_tag": "ar-openlogic-epubs-classical-20261201",
+      "release": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-olp-0722-a699128f-20261213",
+      "release_tag": "ar-olp-0722-a699128f-20261213",
       "source_units_translated": 722,
       "standalone_reader_units": 722,
+      "epub_reader_units": 722,
       "profiles": [
-        "الفصحى المعاصرة: النص نفسه بالترميز الدولي أو بأرقام المشرق العربية الشرقية.",
-        "الصياغة التراثية سجلّ لغوي مستقل، وليست تبديلًا للأرقام وحدها.",
-        "تضم كل نسخة EPUB الوحدات المصدرية الـ٧٢٢ في كتاب واحد."
+        "الفصحى المعاصرة على الفرع main. يضم كل قارئ النص الكامل بالترميز الدولي (765 صفحة) أو بترميز المشرق (765 صفحة).",
+        "الطبعة العربية التراثية على الفرع ar-classical من المستودع نفسه. لها نص مستقل وسجل ترجمة خاص بها.",
+        "ألّف المساهمون في مشروع المنطق المفتوح النص الإنجليزي، وترجمه إلى العربية الفصحى المعاصرة GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra. ووثّق GPT-6 Sol in OpenAI Codex at reasoning effort ultra اختيارات الترجمة وفهرسها وأتمّ كتاب EPUB السابق. وأعاد GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra مقابلة النصين، وصحّح موضعين في قواعد المكمّمات، وأعاد بناء النسختين المعياريتين، وتحقّق من التصحيحين في كتب EPUB. وترجم GPT-6 Astra (ChatGPT Pro mode) تغييرات النص الإنجليزي في نوفمبر 2026، ثم أعدّ الانتقال إلى البنية الجديدة ووثّقها. وتولّى Claude Opus 5.5 (Anthropic) at effort max دمج تحديث نوفمبر وبناء النسختين والتحقّق منهما. وأعدّ Gemini 4 Neon (Google) at extra high effort التحديث الأوّلي إلى a699128f وإصلاحات التنضيد بنظام LuaLaTeX وأدوات إعداد حزمة الإصدار. وقابل GPT-6 Astra (ChatGPT Pro mode) الترجمة بالنص الإنجليزي المعتمد، وأعاد المواضع التي خالفته إلى ما يوافقه، وأعدّ هذا الإصدار. هذه ترجمة بالذكاء الاصطناعي، ولا ندّعي أنّها خضعت لمراجعة بشرية مستقلّة أو لمراجعة مستقلّة من ناطق بالعربية لغةً أمًّا."
       ],
       "status": [
-        "verified-standalone-722",
-        "classical-fixed-name-repair-verified",
-        "msa-quantifier-corrected-pdfs-verified",
-        "msa-quantifier-corrected-epubs-verified",
-        "english-sync-20261130",
-        "epubs-and-classical-20261201"
+        "reader722/722",
+        "historical-epub722/722",
+        "audit-needed"
       ],
       "limitations": [
-        "تحديث 30 نوفمبر 2026: نُقلت تغييرات النص الإنجليزي (المراجعة 2e19d095 و154 تصحيحًا اقتُرحت على المشروع) إلى القارئين المعياريين بملفاتهما (PDF وLaTeX والمصادر). وفي 1 ديسمبر 2026 أُعيد بناء الطبعة التراثية وكتب EPUB الثلاثة على هذا النص. ثم صُحِّحت في القارئين ثلاثة أخطاء أقدم في النص الإنجليزي، وأُصلحت في البناء الصيغتان المعروضتان اللتان كانتا تتجاوزان حافة الصفحة. وما زالت فيهما سطور أعرض من عرض النص موروثة من بناء 30 سبتمبر (29 سطرًا في الدولي و33 في المشرقي بأكثر من نقطتين، أوسعها 42 نقطة).",
-        "إصدار 1 ديسمبر 2026: تحديث كتب EPUB الثلاثة وبناء التراثية على نص 30 نوفمبر: GPT-6 Astra Pro (OpenAI)، وضع ChatGPT Pro؛ واتجاه الأسماء اللاتينية في EPUB التراثي (828 موضعًا) والفحص والنشر: Claude Opus 5.5 (Anthropic)، جهد max. سبعون ملاحظة على النص العربي نفسه لم تُعالَج بعد، وهي مسجلة في المستودع (evidence/epubs-classical-20261201/TEXT_FINDINGS.tsv). لا مراجعة بشرية شاملة.",
-        "صُحّح اتجاه الأسماء اللاتينية وخرائط Unicode في PDF التراثي الصادر في ٢٨ سبتمبر. طابقت الملفات على GitHub، وفُحصت مواضع len وVal وPA وCut وG1c وG3c بصريًا في الصفحات ٣٣ و٤٠٤ و١٠٤٤. تبقى النسخة السابقة محفوظة مع خللها الموثق؛ ولا يُدّعى تدقيق لغوي شامل جديد.",
-        "هذه فحوص تغطية ومصادر وروابط وإعادة بناء؛ لا تثبت صحة كل اختيار لغوي.",
-        "إيصالات الناشر تسجل EPUBCheck 5.3.0 وAce 1.4.6؛ لم يُعَد تشغيل الأداتين في فحص الفهرس هذا.",
-        "تُنسب الترجمة والتصحيحات الموروثة في مصادر هذه النسخة إلى OpenAI Codex — GPT-5.6 Sol، بمستوى جهد Ultra. أُنجز استكمال تحويل الطبعات الثلاث إلى EPUB، وتجميعها والتحقق الآلي منها وإعداد حزم مصادرها، بواسطة OpenAI Codex — GPT-6 Sol، بمستوى جهد Ultra. وأُعيد فحص إعادة البناء وصُحِّح هذا البيان بواسطة OpenAI Codex — GPT-6.1 Sol، بمستوى جهد Ultra. لا يُقدَّم هذا التصحيح بوصفه إعادة ترجمة للمتن، ولم تقع مراجعة بشرية شاملة.",
-        "تحديث الفهرس والتحقق من الحزم: OpenAI Codex — GPT-6 Astra، بمستوى جهد Ultra.",
-        "ملفات PDF غير موسومة؛ لا يُدَّعى امتثالها لمعيار PDF/UA. تختلف تواريخ بناء PDF وEPUB، وتبقى المصادر المطابقة لكل بناء متاحة.",
-        "دليل المراجعة مكتمل: ١٠٩٥ سجلًا مميزًا مع بطاقات مرتبطة، لا ١٠٩٥ موافقة بشرية. التعليلات اللاحقة لا تُنسب بأثر رجعي إلى المترجم الأول.",
-        "الفهرس العربي والتعليلات اللاحقة والتدقيق المعجمي: OpenAI Codex — GPT-6 Sol، بمستوى جهد Ultra، وفق بيان ناشر الطبعة.",
-        "تصحيح أسماء الدوال وخرائط Unicode: OpenAI Codex — GPT-6 Astra، Ultra؛ وتصحيح الأسماء الثابتة الإضافية والتجميع والنشر: OpenAI Codex — GPT-6 Sol، Ultra، وفق سجل ناشر الطبعة.",
-        "تضم نسختا PDF وEPUB المعياريتان تصحيحي شروط المكمّمات، مع ملف LaTeX كامل ومصدر مطابق لكل نسخة. ثبتت مطابقة إعادة بناء EPUB بايتًا ببايت وحفظ الصيغ السابقة ومعرّفات الروابط. بقيت الطبعة التراثية بلا تغيير في هذه الدفعة.",
-        "يعرض PDF المشرق أرقام الصيغ بالأشكال العربية الهندية، وتبقى أرقام الصفحات والفصول بالأشكال الدولية؛ لا يُدّعى تحويل كل رقم في الكتاب.",
-        "تصحيح شروط المكمّمات وإعادة بناء القارئين المعياريين ونقل التصحيحين إلى EPUB: OpenAI Codex — GPT-6.1 Sol، جهد Ultra. فُحص القسم المصحح والهامش بصريًا؛ لا تدقيق لغوي شامل جديد."
+        "ملفّا PDF غير موسومين لأغراض الإتاحة. لا ندّعي امتثالهما لمعيار PDF/UA. يوثّق دليل المراجعة السابق اختيارات الترجمة من دون تصديق بشري شامل.",
+        "تستند كتب EPUB الثلاثة الصادرة في ١ ديسمبر ٢٠٢٦ إلى نص ٣٠ نوفمبر ٢٠٢٦.",
+        "The Open Logic Project contributors wrote the English text. GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra translated the original text into Modern Standard Arabic. GPT-6 Sol in OpenAI Codex at reasoning effort ultra documented translation choices, indexed them and completed the earlier EPUB. GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra compared the texts again, corrected two passages on quantifier rules, rebuilt both standard Arabic readers and checked the corresponding EPUB corrections. GPT-6 Astra (ChatGPT Pro mode) translated the November 2026 English changes and later prepared the layout migration and documentation. Claude Opus 5.5 (Anthropic) at effort max integrated, built and checked the November update. Gemini 4 Neon (Google) at extra high effort prepared the initial update to a699128f, LuaLaTeX typesetting fixes and packaging tools. GPT-6 Astra (ChatGPT Pro mode) checked the translation against the accepted English text, restored divergent passages and prepared this release. This is an AI translation. No independent human or native-speaker review is claimed."
       ],
       "evidence": {
         "qa_sha256": "88073781f39253101b483c8490ebd0f5ce01d69522fbbb0c2d0542189a645099",
@@ -223,8 +210,9 @@
         "context_proof_review": "evidence/ARABIC_CONTEXT_PROOF_REVIEW_20260930.json",
         "current_msa_pdf": "evidence/ARABIC_CURRENT_MSA_PUBLIC_20260930.json",
         "corrected_epubs": "evidence/ARABIC_CORRECTED_EPUB_PUBLIC_20260930.json",
-        "current_format_readback": "evidence/CURRENT_AR_EPUBS_CLASSICAL20261201_FORMATS.json",
-        "previous_catalogue_snapshot": "evidence/ARABIC_20260930_CATALOGUE_SNAPSHOT_20261130.json"
+        "current_format_readback": "evidence/OLP_A699128F_LOCALE_AR_READBACK_20261213.json",
+        "previous_catalogue_snapshot": "evidence/ARABIC_20260930_CATALOGUE_SNAPSHOT_20261130.json",
+        "previous_format_readback": "evidence/CURRENT_AR_EPUBS_CLASSICAL20261201_FORMATS.json"
       }
     },
     {

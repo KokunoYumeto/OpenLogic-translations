@@ -1124,47 +1124,56 @@
     {
       "previous_review_release_tag": "ar-openlogic-translation-review-corrections-20260930",
       "id": "openlogic-ar",
-      "name": "العربية — ثلاث طبعات كاملة",
+      "name": "العربية — الفصحى المعاصرة والطبعة التراثية",
       "language_tag": "ar",
       "semantic_layer": "الفصحى المعاصرة بترميزين، وصياغة عربية تراثية مستقلة",
       "scripts": [
         "Arab"
       ],
       "profiles": [
-        "الفصحى المعاصرة: النص نفسه بالترميز الدولي أو بأرقام المشرق العربية الشرقية.",
-        "الصياغة التراثية سجلّ لغوي مستقل، وليست تبديلًا للأرقام وحدها.",
-        "تضم كل نسخة EPUB الوحدات المصدرية الـ٧٢٢ في كتاب واحد."
+        "الفصحى المعاصرة على الفرع main. يضم كل قارئ النص الكامل بالترميز الدولي (765 صفحة) أو بترميز المشرق (765 صفحة).",
+        "الطبعة العربية التراثية على الفرع ar-classical من المستودع نفسه. لها نص مستقل وسجل ترجمة خاص بها.",
+        "ألّف المساهمون في مشروع المنطق المفتوح النص الإنجليزي، وترجمه إلى العربية الفصحى المعاصرة GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra. ووثّق GPT-6 Sol in OpenAI Codex at reasoning effort ultra اختيارات الترجمة وفهرسها وأتمّ كتاب EPUB السابق. وأعاد GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra مقابلة النصين، وصحّح موضعين في قواعد المكمّمات، وأعاد بناء النسختين المعياريتين، وتحقّق من التصحيحين في كتب EPUB. وترجم GPT-6 Astra (ChatGPT Pro mode) تغييرات النص الإنجليزي في نوفمبر 2026، ثم أعدّ الانتقال إلى البنية الجديدة ووثّقها. وتولّى Claude Opus 5.5 (Anthropic) at effort max دمج تحديث نوفمبر وبناء النسختين والتحقّق منهما. وأعدّ Gemini 4 Neon (Google) at extra high effort التحديث الأوّلي إلى a699128f وإصلاحات التنضيد بنظام LuaLaTeX وأدوات إعداد حزمة الإصدار. وقابل GPT-6 Astra (ChatGPT Pro mode) الترجمة بالنص الإنجليزي المعتمد، وأعاد المواضع التي خالفته إلى ما يوافقه، وأعدّ هذا الإصدار. هذه ترجمة بالذكاء الاصطناعي، ولا ندّعي أنّها خضعت لمراجعة بشرية مستقلّة أو لمراجعة مستقلّة من ناطق بالعربية لغةً أمًّا."
       ],
       "repository": "https://github.com/KokunoYumeto/OpenLogic-ar",
-      "release": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-epubs-classical-20261201",
-      "release_tag": "ar-openlogic-epubs-classical-20261201",
+      "release": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-olp-0722-a699128f-20261213",
+      "release_tag": "ar-olp-0722-a699128f-20261213",
       "license": "CC BY 4.0؛ تُحفظ إشعارات المكونات الأصلية.",
       "source_units_translated": 722,
       "standalone_reader_units": 722,
       "retained_units_outside_reader": 0,
       "status": [
-        "verified-standalone-722",
-        "classical-fixed-name-repair-verified",
-        "msa-quantifier-corrected-pdfs-verified",
-        "msa-quantifier-corrected-epubs-verified",
-        "english-sync-20261130",
-        "epubs-and-classical-20261201"
+        "reader722/722",
+        "historical-epub722/722",
+        "audit-needed"
       ],
       "readers": [
         {
-          "name": "00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf",
-          "format": "PDF",
-          "bytes": 10760126,
-          "sha256": "f66a1a504ae7267f465244a511c3be33d54a8f5818295be62c03f7d90cd0da84",
-          "download_label": "PDF كامل — الفصحى المعاصرة — الترميز الدولي",
-          "profile": "international",
-          "pages": 1177,
-          "source_units": 722,
+          "name": "01-open-logic-ar-international-a699128f.pdf",
+          "bytes": 8475878,
+          "sha256": "cc2ede922a7a841646e26e7d6161393492923c042f96654cbedb0ec6266f28ed",
           "scope_kind": "complete",
-          "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf"
+          "source_units": 722,
+          "format": "PDF",
+          "pages": 765,
+          "profile": "international",
+          "download_label": "الفصحى المعاصرة بالترميز الدولي — PDF كامل، 765 صفحة",
+          "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-a699128f-20261213/01-open-logic-ar-international-a699128f.pdf"
+        },
+        {
+          "name": "02-open-logic-ar-machrek-a699128f.pdf",
+          "bytes": 8498037,
+          "sha256": "77c57a73c38e2c9b1faa51e7a73064480e32a024e113c8a17d718f83117ae971",
+          "scope_kind": "complete",
+          "source_units": 722,
+          "format": "PDF",
+          "pages": 765,
+          "profile": "machrek",
+          "download_label": "الفصحى المعاصرة بترميز المشرق — PDF كامل، 765 صفحة",
+          "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-a699128f-20261213/02-open-logic-ar-machrek-a699128f.pdf"
         }
       ],
-      "epub_coverage_note": "ثلاثة كتب EPUB كاملة التغطية، ٧٢٢ وحدة لكل كتاب، على نص 30 نوفمبر 2026 (بُنيت في 1 ديسمبر 2026)، مع مصادر كل بناء؛ EPUBCheck 5.3.0: لا خطأ ولا تحذير. ليست شهادة لغوية شاملة أو موافقة بشرية.",
+      "epub_coverage_note": "تستند كتب EPUB الثلاثة الصادرة في ١ ديسمبر ٢٠٢٦ إلى نص ٣٠ نوفمبر ٢٠٢٦.",
       "epub_delivery_evidence": "evidence/ARABIC_CORRECTED_EPUB_PUBLIC_20260930.json",
       "evidence": {
         "qa_sha256": "88073781f39253101b483c8490ebd0f5ce01d69522fbbb0c2d0542189a645099",
@@ -1188,24 +1197,14 @@
         "context_proof_review": "evidence/ARABIC_CONTEXT_PROOF_REVIEW_20260930.json",
         "current_msa_pdf": "evidence/ARABIC_CURRENT_MSA_PUBLIC_20260930.json",
         "corrected_epubs": "evidence/ARABIC_CORRECTED_EPUB_PUBLIC_20260930.json",
-        "current_format_readback": "evidence/CURRENT_AR_EPUBS_CLASSICAL20261201_FORMATS.json",
-        "previous_catalogue_snapshot": "evidence/ARABIC_20260930_CATALOGUE_SNAPSHOT_20261130.json"
+        "current_format_readback": "evidence/OLP_A699128F_LOCALE_AR_READBACK_20261213.json",
+        "previous_catalogue_snapshot": "evidence/ARABIC_20260930_CATALOGUE_SNAPSHOT_20261130.json",
+        "previous_format_readback": "evidence/CURRENT_AR_EPUBS_CLASSICAL20261201_FORMATS.json"
       },
       "limitations": [
-        "تحديث 30 نوفمبر 2026: نُقلت تغييرات النص الإنجليزي (المراجعة 2e19d095 و154 تصحيحًا اقتُرحت على المشروع) إلى القارئين المعياريين بملفاتهما (PDF وLaTeX والمصادر). وفي 1 ديسمبر 2026 أُعيد بناء الطبعة التراثية وكتب EPUB الثلاثة على هذا النص. ثم صُحِّحت في القارئين ثلاثة أخطاء أقدم في النص الإنجليزي، وأُصلحت في البناء الصيغتان المعروضتان اللتان كانتا تتجاوزان حافة الصفحة. وما زالت فيهما سطور أعرض من عرض النص موروثة من بناء 30 سبتمبر (29 سطرًا في الدولي و33 في المشرقي بأكثر من نقطتين، أوسعها 42 نقطة).",
-        "إصدار 1 ديسمبر 2026: تحديث كتب EPUB الثلاثة وبناء التراثية على نص 30 نوفمبر: GPT-6 Astra Pro (OpenAI)، وضع ChatGPT Pro؛ واتجاه الأسماء اللاتينية في EPUB التراثي (828 موضعًا) والفحص والنشر: Claude Opus 5.5 (Anthropic)، جهد max. سبعون ملاحظة على النص العربي نفسه لم تُعالَج بعد، وهي مسجلة في المستودع (evidence/epubs-classical-20261201/TEXT_FINDINGS.tsv). لا مراجعة بشرية شاملة.",
-        "صُحّح اتجاه الأسماء اللاتينية وخرائط Unicode في PDF التراثي الصادر في ٢٨ سبتمبر. طابقت الملفات على GitHub، وفُحصت مواضع len وVal وPA وCut وG1c وG3c بصريًا في الصفحات ٣٣ و٤٠٤ و١٠٤٤. تبقى النسخة السابقة محفوظة مع خللها الموثق؛ ولا يُدّعى تدقيق لغوي شامل جديد.",
-        "هذه فحوص تغطية ومصادر وروابط وإعادة بناء؛ لا تثبت صحة كل اختيار لغوي.",
-        "إيصالات الناشر تسجل EPUBCheck 5.3.0 وAce 1.4.6؛ لم يُعَد تشغيل الأداتين في فحص الفهرس هذا.",
-        "تُنسب الترجمة والتصحيحات الموروثة في مصادر هذه النسخة إلى OpenAI Codex — GPT-5.6 Sol، بمستوى جهد Ultra. أُنجز استكمال تحويل الطبعات الثلاث إلى EPUB، وتجميعها والتحقق الآلي منها وإعداد حزم مصادرها، بواسطة OpenAI Codex — GPT-6 Sol، بمستوى جهد Ultra. وأُعيد فحص إعادة البناء وصُحِّح هذا البيان بواسطة OpenAI Codex — GPT-6.1 Sol، بمستوى جهد Ultra. لا يُقدَّم هذا التصحيح بوصفه إعادة ترجمة للمتن، ولم تقع مراجعة بشرية شاملة.",
-        "تحديث الفهرس والتحقق من الحزم: OpenAI Codex — GPT-6 Astra، بمستوى جهد Ultra.",
-        "ملفات PDF غير موسومة؛ لا يُدَّعى امتثالها لمعيار PDF/UA. تختلف تواريخ بناء PDF وEPUB، وتبقى المصادر المطابقة لكل بناء متاحة.",
-        "دليل المراجعة مكتمل: ١٠٩٥ سجلًا مميزًا مع بطاقات مرتبطة، لا ١٠٩٥ موافقة بشرية. التعليلات اللاحقة لا تُنسب بأثر رجعي إلى المترجم الأول.",
-        "الفهرس العربي والتعليلات اللاحقة والتدقيق المعجمي: OpenAI Codex — GPT-6 Sol، بمستوى جهد Ultra، وفق بيان ناشر الطبعة.",
-        "تصحيح أسماء الدوال وخرائط Unicode: OpenAI Codex — GPT-6 Astra، Ultra؛ وتصحيح الأسماء الثابتة الإضافية والتجميع والنشر: OpenAI Codex — GPT-6 Sol، Ultra، وفق سجل ناشر الطبعة.",
-        "تضم نسختا PDF وEPUB المعياريتان تصحيحي شروط المكمّمات، مع ملف LaTeX كامل ومصدر مطابق لكل نسخة. ثبتت مطابقة إعادة بناء EPUB بايتًا ببايت وحفظ الصيغ السابقة ومعرّفات الروابط. بقيت الطبعة التراثية بلا تغيير في هذه الدفعة.",
-        "يعرض PDF المشرق أرقام الصيغ بالأشكال العربية الهندية، وتبقى أرقام الصفحات والفصول بالأشكال الدولية؛ لا يُدّعى تحويل كل رقم في الكتاب.",
-        "تصحيح شروط المكمّمات وإعادة بناء القارئين المعياريين ونقل التصحيحين إلى EPUB: OpenAI Codex — GPT-6.1 Sol، جهد Ultra. فُحص القسم المصحح والهامش بصريًا؛ لا تدقيق لغوي شامل جديد."
+        "ملفّا PDF غير موسومين لأغراض الإتاحة. لا ندّعي امتثالهما لمعيار PDF/UA. يوثّق دليل المراجعة السابق اختيارات الترجمة من دون تصديق بشري شامل.",
+        "تستند كتب EPUB الثلاثة الصادرة في ١ ديسمبر ٢٠٢٦ إلى نص ٣٠ نوفمبر ٢٠٢٦.",
+        "The Open Logic Project contributors wrote the English text. GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra translated the original text into Modern Standard Arabic. GPT-6 Sol in OpenAI Codex at reasoning effort ultra documented translation choices, indexed them and completed the earlier EPUB. GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra compared the texts again, corrected two passages on quantifier rules, rebuilt both standard Arabic readers and checked the corresponding EPUB corrections. GPT-6 Astra (ChatGPT Pro mode) translated the November 2026 English changes and later prepared the layout migration and documentation. Claude Opus 5.5 (Anthropic) at effort max integrated, built and checked the November update. Gemini 4 Neon (Google) at extra high effort prepared the initial update to a699128f, LuaLaTeX typesetting fixes and packaging tools. GPT-6 Astra (ChatGPT Pro mode) checked the translation against the accepted English text, restored divergent passages and prepared this release. This is an AI translation. No independent human or native-speaker review is claimed."
       ],
       "metadata_language": "ar",
       "metadata_direction": "rtl",
@@ -1230,51 +1229,85 @@
       },
       "ordered_downloads": [
         {
-          "name": "00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf",
-          "format": "PDF",
-          "bytes": 10760126,
-          "sha256": "f66a1a504ae7267f465244a511c3be33d54a8f5818295be62c03f7d90cd0da84",
-          "download_label": "PDF كامل — الفصحى المعاصرة — الترميز الدولي",
-          "profile": "international",
-          "pages": 1177,
-          "source_units": 722,
+          "name": "01-open-logic-ar-international-a699128f.pdf",
+          "bytes": 8475878,
+          "sha256": "cc2ede922a7a841646e26e7d6161393492923c042f96654cbedb0ec6266f28ed",
           "scope_kind": "complete",
-          "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf"
+          "source_units": 722,
+          "format": "PDF",
+          "pages": 765,
+          "profile": "international",
+          "download_label": "الفصحى المعاصرة بالترميز الدولي — PDF كامل، 765 صفحة",
+          "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-a699128f-20261213/01-open-logic-ar-international-a699128f.pdf"
         },
         {
-          "name": "01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex",
-          "format": "TEX",
-          "bytes": 4092350,
-          "sha256": "de7ad3e883dc940e7b06f5304dee741af18fe470b05404560a343e41aa7d6939",
-          "download_label": "LaTeX الكامل المطابق لملف PDF",
-          "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex"
+          "name": "02-open-logic-ar-machrek-a699128f.pdf",
+          "bytes": 8498037,
+          "sha256": "77c57a73c38e2c9b1faa51e7a73064480e32a024e113c8a17d718f83117ae971",
+          "scope_kind": "complete",
+          "source_units": 722,
+          "format": "PDF",
+          "pages": 765,
+          "profile": "machrek",
+          "download_label": "الفصحى المعاصرة بترميز المشرق — PDF كامل، 765 صفحة",
+          "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-a699128f-20261213/02-open-logic-ar-machrek-a699128f.pdf"
         },
         {
-          "name": "02_OPENLOGIC_ar_R3_MSA_INTERNATIONAL_SOURCES.zip",
+          "name": "03-open-logic-ar-repository-a699128f.zip",
+          "bytes": 156645926,
+          "sha256": "1527aee10506bf24ed01abeabff922320e7ac212de9e630a2aa3ecdb62361ca1",
+          "scope_kind": "complete",
+          "source_units": 722,
           "format": "ZIP",
-          "bytes": 19976571,
-          "sha256": "48c963aeba14b0de306321f24ed52763669fddb02c220a877147959405bc0efa",
-          "download_label": "مصادر PDF كاملة وإرشادات البناء",
-          "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/02_OPENLOGIC_ar_R3_MSA_INTERNATIONAL_SOURCES.zip"
+          "download_label": "مستودع الفصحى المعاصرة ومصادر القارئَين (ZIP)",
+          "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-a699128f-20261213/03-open-logic-ar-repository-a699128f.zip"
         }
       ],
-      "direct_cumulative_source": {
-        "name": "01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex",
-        "format": "TEX",
-        "bytes": 4092350,
-        "sha256": "de7ad3e883dc940e7b06f5304dee741af18fe470b05404560a343e41aa7d6939",
-        "download_label": "LaTeX الكامل المطابق لملف PDF",
-        "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex"
-      },
       "source_archive": {
-        "name": "02_OPENLOGIC_ar_R3_MSA_INTERNATIONAL_SOURCES.zip",
+        "name": "03-open-logic-ar-repository-a699128f.zip",
+        "bytes": 156645926,
+        "sha256": "1527aee10506bf24ed01abeabff922320e7ac212de9e630a2aa3ecdb62361ca1",
+        "scope_kind": "complete",
+        "source_units": 722,
         "format": "ZIP",
-        "bytes": 19976571,
-        "sha256": "48c963aeba14b0de306321f24ed52763669fddb02c220a877147959405bc0efa",
-        "download_label": "مصادر PDF كاملة وإرشادات البناء",
-        "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/02_OPENLOGIC_ar_R3_MSA_INTERNATIONAL_SOURCES.zip"
+        "download_label": "مستودع الفصحى المعاصرة ومصادر القارئَين (ZIP)",
+        "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-a699128f-20261213/03-open-logic-ar-repository-a699128f.zip"
       },
       "supplementary_downloads": [
+        {
+          "title": "الإصدار السابق (ar-openlogic-epubs-classical-20261201) — الفصحى المعاصرة بالترميز الدولي",
+          "note": "ملفات ١ ديسمبر ٢٠٢٦ مع مصادرها. وتليها كتب EPUB الثلاثة وملفات المشرق والطبعة التراثية في ذلك الإصدار.",
+          "downloads": [
+            {
+              "name": "00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf",
+              "format": "PDF",
+              "bytes": 10760126,
+              "sha256": "f66a1a504ae7267f465244a511c3be33d54a8f5818295be62c03f7d90cd0da84",
+              "download_label": "PDF كامل — الفصحى المعاصرة — الترميز الدولي",
+              "profile": "international",
+              "pages": 1177,
+              "source_units": 722,
+              "scope_kind": "complete",
+              "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf"
+            },
+            {
+              "name": "01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex",
+              "format": "TEX",
+              "bytes": 4092350,
+              "sha256": "de7ad3e883dc940e7b06f5304dee741af18fe470b05404560a343e41aa7d6939",
+              "download_label": "LaTeX الكامل المطابق لملف PDF",
+              "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex"
+            },
+            {
+              "name": "02_OPENLOGIC_ar_R3_MSA_INTERNATIONAL_SOURCES.zip",
+              "format": "ZIP",
+              "bytes": 19976571,
+              "sha256": "48c963aeba14b0de306321f24ed52763669fddb02c220a877147959405bc0efa",
+              "download_label": "مصادر PDF كاملة وإرشادات البناء",
+              "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/02_OPENLOGIC_ar_R3_MSA_INTERNATIONAL_SOURCES.zip"
+            }
+          ]
+        },
         {
           "title": "EPUB — الفصحى المعاصرة بالترميز الدولي",
           "note": "كتاب EPUB على نص 30 نوفمبر 2026، بُني في 1 ديسمبر 2026. ملف LaTeX هو ملف القارئ الدولي المطابق له في النص، وتضم حزمة المصادر الكتب الثلاثة ببرنامج إعادة بنائها. EPUBCheck 5.3.0: لا خطأ ولا تحذير. مصادر PDF متاحة على حدة.",
@@ -1416,7 +1449,7 @@
         },
         {
           "title": "دليل المراجعة العربية — ١٠٩٥ اختيارًا",
-          "note": "يحفظ الدليل ١٠٩٥ اختيارًا ووقوعاتها وتعليلاتها، بما فيها التصحيحات الموثقة السابقة. تضم نسختا PDF وEPUB المعياريتان الآن تصحيحي شروط المكمّمات. روابط EPUB داخل دليل المراجعة لقطة سابقة؛ الروابط المصححة في أقسام التنزيل أعلاه. صُحح وصف شاهد المتغير الحر والمقيد، وبقيت فجوة الشاهد المستقل ظاهرة. التصحيح وإعادة البناء: GPT-6.1 Sol، Ultra؛ تحديث الفهرس والتحقق من الحزم: GPT-6 Astra، Ultra. لا تصديق لغوي شامل ولا مراجعة بشرية شاملة.",
+          "note": "يحفظ الدليل ١٠٩٥ اختيارًا ووقوعاتها وتعليلاتها، بما فيها التصحيحات الموثقة السابقة. تضم نسختا PDF وEPUB المعياريتان الآن تصحيحي شروط المكمّمات. روابط EPUB داخل دليل المراجعة لقطة سابقة؛ الروابط المصححة في أقسام التنزيل أعلاه. صُحح وصف شاهد المتغير الحر والمقيد، وبقيت فجوة الشاهد المستقل ظاهرة. التصحيح وإعادة البناء: GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra؛ تحديث الفهرس والتحقق من الحزم: GPT-6 Astra (OpenAI) at reasoning effort ultra. لا تصديق لغوي شامل ولا مراجعة بشرية شاملة.",
           "downloads": [
             {
               "url": "https://github.com/KokunoYumeto/OpenLogic-ar/blob/ar-openlogic-current-msa-and-review-20260930/expert-review/2026-09-26-final-page-review/DIRECTORY_READABLE_AR.md",
@@ -1566,7 +1599,7 @@
           ]
         }
       ],
-      "download_summary": "اختر الترميز والسجل اللغوي؛ PDF ثم LaTeX المطابق ثم مصادره الكاملة. تتاح ملفات EPUB ومصادرها ودليل المراجعة في الأقسام القابلة للفتح.",
+      "download_summary": "الفصحى المعاصرة بترميزين في ملفّي PDF وحزمة واحدة للمصادر. تضم المجموعات أدناه الطبعة التراثية والملفات السابقة.",
       "epub_release_tag": "ar-openlogic-epubs-classical-20261201",
       "reviewable_decisions": 1095,
       "review_index_complete": true,
@@ -1579,221 +1612,215 @@
       "previous_context_review_release_tag": "ar-openlogic-context-and-proof-review-20260930",
       "classical_epub_source_text_date": "2026-11-30",
       "previous_epub_release_tag": "ar-olp-0722-epub-provenance-correction-20260930",
-      "release_date": "2026-12-01T08:22:21Z",
-      "release_facts": {
-        "tag": "ar-openlogic-epubs-classical-20261201",
-        "date": "2026-12-01T08:22:21Z",
-        "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-epubs-classical-20261201",
-        "assets": [
-          {
-            "name": "00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf",
-            "bytes": 10760126,
-            "sha256": "f66a1a504ae7267f465244a511c3be33d54a8f5818295be62c03f7d90cd0da84"
-          },
-          {
-            "name": "00_SHA256SUMS.txt",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00_SHA256SUMS.txt",
-            "bytes": 1649,
-            "sha256": "1ef4f2f2d3b6e5a9b3f150737fcf6b8449538b13bfc80b77dfd49bbc4e5ca620"
-          },
-          {
-            "name": "00-CLASSICAL-01_OPENLOGIC_ar_R3_READER.pdf",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00-CLASSICAL-01_OPENLOGIC_ar_R3_READER.pdf",
-            "bytes": 10555121,
-            "sha256": "f07b8e32c953cb027f3938eae0e944811dde01a08c5e727f5d65505c35896e7a"
-          },
-          {
-            "name": "00-CLASSICAL-02_OPENLOGIC_ar_R3_CUMULATIVE.tex",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00-CLASSICAL-02_OPENLOGIC_ar_R3_CUMULATIVE.tex",
-            "bytes": 5520534,
-            "sha256": "baedba8c21a9c1d602be2f47b32ff906b46113b0a15bc71363f7e99d1734d934"
-          },
-          {
-            "name": "00-CLASSICAL-03_OPENLOGIC_ar_R3_SOURCES.zip",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00-CLASSICAL-03_OPENLOGIC_ar_R3_SOURCES.zip",
-            "bytes": 13949063,
-            "sha256": "97be0c570a5c84213d0b883bbb04f51021c7048e20095696fece222f19d5560d"
-          },
-          {
-            "name": "00-CLASSICAL-04_BUILD_REPORT.md",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00-CLASSICAL-04_BUILD_REPORT.md",
-            "bytes": 21293,
-            "sha256": "79cd0c3ff5424a536368bfa8a9af2a863831a177cc0b5eac2e868c66539ea2e0"
-          },
-          {
-            "name": "01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex",
-            "bytes": 4092350,
-            "sha256": "de7ad3e883dc940e7b06f5304dee741af18fe470b05404560a343e41aa7d6939"
-          },
-          {
-            "name": "02_OPENLOGIC_ar_R3_MSA_INTERNATIONAL_SOURCES.zip",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/02_OPENLOGIC_ar_R3_MSA_INTERNATIONAL_SOURCES.zip",
-            "bytes": 19976571,
-            "sha256": "48c963aeba14b0de306321f24ed52763669fddb02c220a877147959405bc0efa"
-          },
-          {
-            "name": "03_OPENLOGIC_ar_R3_MSA_MACHREK.pdf",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/03_OPENLOGIC_ar_R3_MSA_MACHREK.pdf",
-            "bytes": 10763460,
-            "sha256": "8ea25a9a56d393bf8ba398579d9dcd0fa7f1e2a5ee5c11700cc8743771a5af87"
-          },
-          {
-            "name": "04_OPENLOGIC_ar_R3_MSA_MACHREK.tex",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/04_OPENLOGIC_ar_R3_MSA_MACHREK.tex",
-            "bytes": 4092215,
-            "sha256": "2b2893109bd93b11bcdb2b1f30f95b78049a388b462f52baf369f5f086f10158"
-          },
-          {
-            "name": "05_OPENLOGIC_ar_R3_MSA_MACHREK_SOURCES.zip",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/05_OPENLOGIC_ar_R3_MSA_MACHREK_SOURCES.zip",
-            "bytes": 19967102,
-            "sha256": "fe78e199130b3d36f06d684c6a4ed45580f1100e4e6b91ff7ea119596f50be6e"
-          },
-          {
-            "name": "22_OpenLogic-Arabic-Complete-722-international.epub",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/22_OpenLogic-Arabic-Complete-722-international.epub",
-            "bytes": 4696111,
-            "sha256": "8d54327369ac3822cab2b09eda9969950e63e907efe6f594aec59799676e7a4a"
-          },
-          {
-            "name": "25_OpenLogic-Arabic-Complete-722-machrek.epub",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/25_OpenLogic-Arabic-Complete-722-machrek.epub",
-            "bytes": 4701241,
-            "sha256": "b6be482c4f079f83cd1df91bea6fe4ff8c79b09dfdbdf85c722cf954c09cfe66"
-          },
-          {
-            "name": "28_OpenLogic-Arabic-Complete-722-classical.epub",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/28_OpenLogic-Arabic-Complete-722-classical.epub",
-            "bytes": 5211256,
-            "sha256": "0c20f1a922f35aac21d01d27464b69fa0f2eedf2139f9c21f2b177470bc35070"
-          },
-          {
-            "name": "29_OPENLOGIC_ar_R3_COMPLETE_EPUB_SOURCE_AND_QA_20261201.zip",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/29_OPENLOGIC_ar_R3_COMPLETE_EPUB_SOURCE_AND_QA_20261201.zip",
-            "bytes": 26924711,
-            "sha256": "2c126eab763a5e92a23ca7003c03fd92f60e58a4ad9cd88227b72775a8c0ab5a"
-          },
-          {
-            "name": "90_RECORDS_EPUB_AND_CLASSICAL_20261130.zip",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/90_RECORDS_EPUB_AND_CLASSICAL_20261130.zip",
-            "bytes": 72146883,
-            "sha256": "7dce4f24b67bb3ba998c18f3e721f82940457692db531ab3d83c39f5ec93a6cf"
-          }
-        ]
-      },
-      "available_release": {
-        "tag": "ar-openlogic-epubs-classical-20261201",
-        "date": "2026-12-01T08:22:21Z",
-        "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-epubs-classical-20261201",
-        "assets": [
-          {
-            "name": "00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf",
-            "bytes": 10760126,
-            "sha256": "f66a1a504ae7267f465244a511c3be33d54a8f5818295be62c03f7d90cd0da84"
-          },
-          {
-            "name": "00_SHA256SUMS.txt",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00_SHA256SUMS.txt",
-            "bytes": 1649,
-            "sha256": "1ef4f2f2d3b6e5a9b3f150737fcf6b8449538b13bfc80b77dfd49bbc4e5ca620"
-          },
-          {
-            "name": "00-CLASSICAL-01_OPENLOGIC_ar_R3_READER.pdf",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00-CLASSICAL-01_OPENLOGIC_ar_R3_READER.pdf",
-            "bytes": 10555121,
-            "sha256": "f07b8e32c953cb027f3938eae0e944811dde01a08c5e727f5d65505c35896e7a"
-          },
-          {
-            "name": "00-CLASSICAL-02_OPENLOGIC_ar_R3_CUMULATIVE.tex",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00-CLASSICAL-02_OPENLOGIC_ar_R3_CUMULATIVE.tex",
-            "bytes": 5520534,
-            "sha256": "baedba8c21a9c1d602be2f47b32ff906b46113b0a15bc71363f7e99d1734d934"
-          },
-          {
-            "name": "00-CLASSICAL-03_OPENLOGIC_ar_R3_SOURCES.zip",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00-CLASSICAL-03_OPENLOGIC_ar_R3_SOURCES.zip",
-            "bytes": 13949063,
-            "sha256": "97be0c570a5c84213d0b883bbb04f51021c7048e20095696fece222f19d5560d"
-          },
-          {
-            "name": "00-CLASSICAL-04_BUILD_REPORT.md",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00-CLASSICAL-04_BUILD_REPORT.md",
-            "bytes": 21293,
-            "sha256": "79cd0c3ff5424a536368bfa8a9af2a863831a177cc0b5eac2e868c66539ea2e0"
-          },
-          {
-            "name": "01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex",
-            "bytes": 4092350,
-            "sha256": "de7ad3e883dc940e7b06f5304dee741af18fe470b05404560a343e41aa7d6939"
-          },
-          {
-            "name": "02_OPENLOGIC_ar_R3_MSA_INTERNATIONAL_SOURCES.zip",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/02_OPENLOGIC_ar_R3_MSA_INTERNATIONAL_SOURCES.zip",
-            "bytes": 19976571,
-            "sha256": "48c963aeba14b0de306321f24ed52763669fddb02c220a877147959405bc0efa"
-          },
-          {
-            "name": "03_OPENLOGIC_ar_R3_MSA_MACHREK.pdf",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/03_OPENLOGIC_ar_R3_MSA_MACHREK.pdf",
-            "bytes": 10763460,
-            "sha256": "8ea25a9a56d393bf8ba398579d9dcd0fa7f1e2a5ee5c11700cc8743771a5af87"
-          },
-          {
-            "name": "04_OPENLOGIC_ar_R3_MSA_MACHREK.tex",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/04_OPENLOGIC_ar_R3_MSA_MACHREK.tex",
-            "bytes": 4092215,
-            "sha256": "2b2893109bd93b11bcdb2b1f30f95b78049a388b462f52baf369f5f086f10158"
-          },
-          {
-            "name": "05_OPENLOGIC_ar_R3_MSA_MACHREK_SOURCES.zip",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/05_OPENLOGIC_ar_R3_MSA_MACHREK_SOURCES.zip",
-            "bytes": 19967102,
-            "sha256": "fe78e199130b3d36f06d684c6a4ed45580f1100e4e6b91ff7ea119596f50be6e"
-          },
-          {
-            "name": "22_OpenLogic-Arabic-Complete-722-international.epub",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/22_OpenLogic-Arabic-Complete-722-international.epub",
-            "bytes": 4696111,
-            "sha256": "8d54327369ac3822cab2b09eda9969950e63e907efe6f594aec59799676e7a4a"
-          },
-          {
-            "name": "25_OpenLogic-Arabic-Complete-722-machrek.epub",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/25_OpenLogic-Arabic-Complete-722-machrek.epub",
-            "bytes": 4701241,
-            "sha256": "b6be482c4f079f83cd1df91bea6fe4ff8c79b09dfdbdf85c722cf954c09cfe66"
-          },
-          {
-            "name": "28_OpenLogic-Arabic-Complete-722-classical.epub",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/28_OpenLogic-Arabic-Complete-722-classical.epub",
-            "bytes": 5211256,
-            "sha256": "0c20f1a922f35aac21d01d27464b69fa0f2eedf2139f9c21f2b177470bc35070"
-          },
-          {
-            "name": "29_OPENLOGIC_ar_R3_COMPLETE_EPUB_SOURCE_AND_QA_20261201.zip",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/29_OPENLOGIC_ar_R3_COMPLETE_EPUB_SOURCE_AND_QA_20261201.zip",
-            "bytes": 26924711,
-            "sha256": "2c126eab763a5e92a23ca7003c03fd92f60e58a4ad9cd88227b72775a8c0ab5a"
-          },
-          {
-            "name": "90_RECORDS_EPUB_AND_CLASSICAL_20261130.zip",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/90_RECORDS_EPUB_AND_CLASSICAL_20261130.zip",
-            "bytes": 72146883,
-            "sha256": "7dce4f24b67bb3ba998c18f3e721f82940457692db531ab3d83c39f5ec93a6cf"
-          }
-        ]
-      },
-      "previous_public_release": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-english-errata-20261130",
-      "public_source_checkpoint": {
+      "previous_public_release": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-epubs-classical-20261201",
+      "previous_public_source_checkpoint": {
         "commit": "f2171d2c6e0f93daffa6554c05eced69d000d934",
         "units": 722,
         "evidence": "evidence/CURRENT_AR_EPUBS_CLASSICAL20261201_FORMATS.json",
         "scope": "published-full-source-package"
       },
-      "source_public_commit": "f2171d2c6e0f93daffa6554c05eced69d000d934"
+      "previous_source_public_commit": "f2171d2c6e0f93daffa6554c05eced69d000d934",
+      "ai_disclosure": "The Open Logic Project contributors wrote the English text. GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra translated the original text into Modern Standard Arabic. GPT-6 Sol in OpenAI Codex at reasoning effort ultra documented translation choices, indexed them and completed the earlier EPUB. GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra compared the texts again, corrected two passages on quantifier rules, rebuilt both standard Arabic readers and checked the corresponding EPUB corrections. GPT-6 Astra (ChatGPT Pro mode) translated the November 2026 English changes and later prepared the layout migration and documentation. Claude Opus 5.5 (Anthropic) at effort max integrated, built and checked the November update. Gemini 4 Neon (Google) at extra high effort prepared the initial update to a699128f, LuaLaTeX typesetting fixes and packaging tools. GPT-6 Astra (ChatGPT Pro mode) checked the translation against the accepted English text, restored divergent passages and prepared this release. This is an AI translation. No independent human or native-speaker review is claimed.",
+      "ai_attribution": "ألّف المساهمون في مشروع المنطق المفتوح النص الإنجليزي، وترجمه إلى العربية الفصحى المعاصرة GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra. ووثّق GPT-6 Sol in OpenAI Codex at reasoning effort ultra اختيارات الترجمة وفهرسها وأتمّ كتاب EPUB السابق. وأعاد GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra مقابلة النصين، وصحّح موضعين في قواعد المكمّمات، وأعاد بناء النسختين المعياريتين، وتحقّق من التصحيحين في كتب EPUB. وترجم GPT-6 Astra (ChatGPT Pro mode) تغييرات النص الإنجليزي في نوفمبر 2026، ثم أعدّ الانتقال إلى البنية الجديدة ووثّقها. وتولّى Claude Opus 5.5 (Anthropic) at effort max دمج تحديث نوفمبر وبناء النسختين والتحقّق منهما. وأعدّ Gemini 4 Neon (Google) at extra high effort التحديث الأوّلي إلى a699128f وإصلاحات التنضيد بنظام LuaLaTeX وأدوات إعداد حزمة الإصدار. وقابل GPT-6 Astra (ChatGPT Pro mode) الترجمة بالنص الإنجليزي المعتمد، وأعاد المواضع التي خالفته إلى ما يوافقه، وأعدّ هذا الإصدار. هذه ترجمة بالذكاء الاصطناعي، ولا ندّعي أنّها خضعت لمراجعة بشرية مستقلّة أو لمراجعة مستقلّة من ناطق بالعربية لغةً أمًّا.",
+      "coverage_basis": "تضم طبعة الفصحى المعاصرة وحدات النص الإنجليزي المعتمد في Open Logic a699128f كلها في التخطيط المشترك للإصدار 26.12.",
+      "epub_reader_units": 722,
+      "layout": "openlogic-locale-26.12",
+      "source_progress": {
+        "language": "الفصحى المعاصرة",
+        "url": "https://github.com/KokunoYumeto/OpenLogic-ar/tree/ar-olp-0722-a699128f-20261213",
+        "source_units_translated": 722,
+        "reader_units": 722,
+        "release_tag": "ar-olp-0722-a699128f-20261213",
+        "evidence": "evidence/OLP_A699128F_LOCALE_AR_READBACK_20261213.json"
+      },
+      "current_local_configured_reader": {
+        "source_units_rendered": 722,
+        "public_release_sync_verified": true,
+        "pages": 765,
+        "international_pages": 765,
+        "machrek_pages": 765,
+        "release_tag": "ar-olp-0722-a699128f-20261213",
+        "evidence": "evidence/OLP_A699128F_LOCALE_AR_READBACK_20261213.json"
+      },
+      "arabic_editions": {
+        "main": {
+          "branch": "main",
+          "name": "الفصحى المعاصرة",
+          "release_tag": "ar-olp-0722-a699128f-20261213",
+          "release": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-olp-0722-a699128f-20261213",
+          "evidence": "evidence/OLP_A699128F_LOCALE_AR_READBACK_20261213.json",
+          "historical": false,
+          "ai_disclosure": "The Open Logic Project contributors wrote the English text. GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra translated the original text into Modern Standard Arabic. GPT-6 Sol in OpenAI Codex at reasoning effort ultra documented translation choices, indexed them and completed the earlier EPUB. GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra compared the texts again, corrected two passages on quantifier rules, rebuilt both standard Arabic readers and checked the corresponding EPUB corrections. GPT-6 Astra (ChatGPT Pro mode) translated the November 2026 English changes and later prepared the layout migration and documentation. Claude Opus 5.5 (Anthropic) at effort max integrated, built and checked the November update. Gemini 4 Neon (Google) at extra high effort prepared the initial update to a699128f, LuaLaTeX typesetting fixes and packaging tools. GPT-6 Astra (ChatGPT Pro mode) checked the translation against the accepted English text, restored divergent passages and prepared this release. This is an AI translation. No independent human or native-speaker review is claimed.",
+          "ai_attribution": "ألّف المساهمون في مشروع المنطق المفتوح النص الإنجليزي، وترجمه إلى العربية الفصحى المعاصرة GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra. ووثّق GPT-6 Sol in OpenAI Codex at reasoning effort ultra اختيارات الترجمة وفهرسها وأتمّ كتاب EPUB السابق. وأعاد GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra مقابلة النصين، وصحّح موضعين في قواعد المكمّمات، وأعاد بناء النسختين المعياريتين، وتحقّق من التصحيحين في كتب EPUB. وترجم GPT-6 Astra (ChatGPT Pro mode) تغييرات النص الإنجليزي في نوفمبر 2026، ثم أعدّ الانتقال إلى البنية الجديدة ووثّقها. وتولّى Claude Opus 5.5 (Anthropic) at effort max دمج تحديث نوفمبر وبناء النسختين والتحقّق منهما. وأعدّ Gemini 4 Neon (Google) at extra high effort التحديث الأوّلي إلى a699128f وإصلاحات التنضيد بنظام LuaLaTeX وأدوات إعداد حزمة الإصدار. وقابل GPT-6 Astra (ChatGPT Pro mode) الترجمة بالنص الإنجليزي المعتمد، وأعاد المواضع التي خالفته إلى ما يوافقه، وأعدّ هذا الإصدار. هذه ترجمة بالذكاء الاصطناعي، ولا ندّعي أنّها خضعت لمراجعة بشرية مستقلّة أو لمراجعة مستقلّة من ناطق بالعربية لغةً أمًّا.",
+          "profiles": [
+            "الفصحى المعاصرة على الفرع main. يضم كل قارئ النص الكامل بالترميز الدولي (765 صفحة) أو بترميز المشرق (765 صفحة).",
+            "الطبعة العربية التراثية على الفرع ar-classical من المستودع نفسه. لها نص مستقل وسجل ترجمة خاص بها.",
+            "ألّف المساهمون في مشروع المنطق المفتوح النص الإنجليزي، وترجمه إلى العربية الفصحى المعاصرة GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra. ووثّق GPT-6 Sol in OpenAI Codex at reasoning effort ultra اختيارات الترجمة وفهرسها وأتمّ كتاب EPUB السابق. وأعاد GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra مقابلة النصين، وصحّح موضعين في قواعد المكمّمات، وأعاد بناء النسختين المعياريتين، وتحقّق من التصحيحين في كتب EPUB. وترجم GPT-6 Astra (ChatGPT Pro mode) تغييرات النص الإنجليزي في نوفمبر 2026، ثم أعدّ الانتقال إلى البنية الجديدة ووثّقها. وتولّى Claude Opus 5.5 (Anthropic) at effort max دمج تحديث نوفمبر وبناء النسختين والتحقّق منهما. وأعدّ Gemini 4 Neon (Google) at extra high effort التحديث الأوّلي إلى a699128f وإصلاحات التنضيد بنظام LuaLaTeX وأدوات إعداد حزمة الإصدار. وقابل GPT-6 Astra (ChatGPT Pro mode) الترجمة بالنص الإنجليزي المعتمد، وأعاد المواضع التي خالفته إلى ما يوافقه، وأعدّ هذا الإصدار. هذه ترجمة بالذكاء الاصطناعي، ولا ندّعي أنّها خضعت لمراجعة بشرية مستقلّة أو لمراجعة مستقلّة من ناطق بالعربية لغةً أمًّا."
+          ],
+          "downloads": [
+            {
+              "name": "01-open-logic-ar-international-a699128f.pdf",
+              "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-a699128f-20261213/01-open-logic-ar-international-a699128f.pdf",
+              "bytes": 8475878,
+              "sha256": "cc2ede922a7a841646e26e7d6161393492923c042f96654cbedb0ec6266f28ed",
+              "scope_kind": "complete",
+              "source_units": 722,
+              "format": "PDF",
+              "pages": 765,
+              "profile": "international",
+              "download_label": "الفصحى المعاصرة بالترميز الدولي — PDF كامل، 765 صفحة"
+            },
+            {
+              "name": "02-open-logic-ar-machrek-a699128f.pdf",
+              "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-a699128f-20261213/02-open-logic-ar-machrek-a699128f.pdf",
+              "bytes": 8498037,
+              "sha256": "77c57a73c38e2c9b1faa51e7a73064480e32a024e113c8a17d718f83117ae971",
+              "scope_kind": "complete",
+              "source_units": 722,
+              "format": "PDF",
+              "pages": 765,
+              "profile": "machrek",
+              "download_label": "الفصحى المعاصرة بترميز المشرق — PDF كامل، 765 صفحة"
+            },
+            {
+              "name": "03-open-logic-ar-repository-a699128f.zip",
+              "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-a699128f-20261213/03-open-logic-ar-repository-a699128f.zip",
+              "bytes": 156645926,
+              "sha256": "1527aee10506bf24ed01abeabff922320e7ac212de9e630a2aa3ecdb62361ca1",
+              "scope_kind": "complete",
+              "source_units": 722,
+              "format": "ZIP",
+              "download_label": "مستودع الفصحى المعاصرة ومصادر القارئَين (ZIP)"
+            }
+          ]
+        },
+        "ar-classical": {
+          "branch": "ar-classical",
+          "name": "الطبعة العربية التراثية",
+          "release_tag": "ar-openlogic-epubs-classical-20261201",
+          "release": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-epubs-classical-20261201",
+          "evidence": "evidence/CURRENT_AR_EPUBS_CLASSICAL20261201_FORMATS.json",
+          "historical": true,
+          "downloads": [
+            {
+              "name": "00-CLASSICAL-01_OPENLOGIC_ar_R3_READER.pdf",
+              "format": "PDF",
+              "bytes": 10555121,
+              "sha256": "f07b8e32c953cb027f3938eae0e944811dde01a08c5e727f5d65505c35896e7a",
+              "download_label": "PDF كامل — الصياغة التراثية",
+              "pages": 1162,
+              "profile": "classical",
+              "source_units": 722,
+              "scope_kind": "complete",
+              "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00-CLASSICAL-01_OPENLOGIC_ar_R3_READER.pdf"
+            },
+            {
+              "name": "00-CLASSICAL-02_OPENLOGIC_ar_R3_CUMULATIVE.tex",
+              "format": "TEX",
+              "bytes": 5520534,
+              "sha256": "baedba8c21a9c1d602be2f47b32ff906b46113b0a15bc71363f7e99d1734d934",
+              "download_label": "LaTeX الكامل المطابق لملف PDF",
+              "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00-CLASSICAL-02_OPENLOGIC_ar_R3_CUMULATIVE.tex"
+            },
+            {
+              "name": "00-CLASSICAL-03_OPENLOGIC_ar_R3_SOURCES.zip",
+              "format": "ZIP",
+              "bytes": 13949063,
+              "sha256": "97be0c570a5c84213d0b883bbb04f51021c7048e20095696fece222f19d5560d",
+              "download_label": "مصادر PDF كاملة وإرشادات البناء",
+              "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00-CLASSICAL-03_OPENLOGIC_ar_R3_SOURCES.zip"
+            },
+            {
+              "name": "29_OPENLOGIC_ar_R3_COMPLETE_EPUB_SOURCE_AND_QA_20261201.zip",
+              "format": "ZIP",
+              "bytes": 26924711,
+              "sha256": "2c126eab763a5e92a23ca7003c03fd92f60e58a4ad9cd88227b72775a8c0ab5a",
+              "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/29_OPENLOGIC_ar_R3_COMPLETE_EPUB_SOURCE_AND_QA_20261201.zip",
+              "download_label": "المصادر الكاملة — تشمل النسخ الثلاث"
+            },
+            {
+              "name": "28_OpenLogic-Arabic-Complete-722-classical.epub",
+              "format": "EPUB",
+              "bytes": 5211256,
+              "sha256": "0c20f1a922f35aac21d01d27464b69fa0f2eedf2139f9c21f2b177470bc35070",
+              "download_label": "EPUB كامل — الصياغة العربية التراثية — الترميز الشرقي",
+              "profile": "classical",
+              "source_units": 722,
+              "scope_kind": "complete",
+              "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/28_OpenLogic-Arabic-Complete-722-classical.epub"
+            }
+          ]
+        }
+      },
+      "related_editions": [
+        {
+          "label": "الطبعة التراثية (١ ديسمبر ٢٠٢٦)",
+          "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-epubs-classical-20261201"
+        }
+      ],
+      "release_date": "2026-12-13T20:37:02Z",
+      "release_facts": {
+        "tag": "ar-olp-0722-a699128f-20261213",
+        "date": "2026-12-13T20:37:02Z",
+        "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-olp-0722-a699128f-20261213",
+        "assets": [
+          {
+            "name": "01-open-logic-ar-international-a699128f.pdf",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-a699128f-20261213/01-open-logic-ar-international-a699128f.pdf",
+            "bytes": 8475878,
+            "sha256": "cc2ede922a7a841646e26e7d6161393492923c042f96654cbedb0ec6266f28ed"
+          },
+          {
+            "name": "02-open-logic-ar-machrek-a699128f.pdf",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-a699128f-20261213/02-open-logic-ar-machrek-a699128f.pdf",
+            "bytes": 8498037,
+            "sha256": "77c57a73c38e2c9b1faa51e7a73064480e32a024e113c8a17d718f83117ae971"
+          },
+          {
+            "name": "03-open-logic-ar-repository-a699128f.zip",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-a699128f-20261213/03-open-logic-ar-repository-a699128f.zip",
+            "bytes": 156645926,
+            "sha256": "1527aee10506bf24ed01abeabff922320e7ac212de9e630a2aa3ecdb62361ca1"
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-a699128f-20261213/SHA256SUMS.txt",
+            "bytes": 321,
+            "sha256": "1b2d1cccfbdbe7d9ffc921f18bf28f850658cd82f11b94fe1004845dcb730be0"
+          }
+        ]
+      },
+      "available_release": {
+        "tag": "ar-olp-0722-a699128f-20261213",
+        "date": "2026-12-13T20:37:02Z",
+        "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-olp-0722-a699128f-20261213",
+        "assets": [
+          {
+            "name": "01-open-logic-ar-international-a699128f.pdf",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-a699128f-20261213/01-open-logic-ar-international-a699128f.pdf",
+            "bytes": 8475878,
+            "sha256": "cc2ede922a7a841646e26e7d6161393492923c042f96654cbedb0ec6266f28ed"
+          },
+          {
+            "name": "02-open-logic-ar-machrek-a699128f.pdf",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-a699128f-20261213/02-open-logic-ar-machrek-a699128f.pdf",
+            "bytes": 8498037,
+            "sha256": "77c57a73c38e2c9b1faa51e7a73064480e32a024e113c8a17d718f83117ae971"
+          },
+          {
+            "name": "03-open-logic-ar-repository-a699128f.zip",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-a699128f-20261213/03-open-logic-ar-repository-a699128f.zip",
+            "bytes": 156645926,
+            "sha256": "1527aee10506bf24ed01abeabff922320e7ac212de9e630a2aa3ecdb62361ca1"
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-a699128f-20261213/SHA256SUMS.txt",
+            "bytes": 321,
+            "sha256": "1b2d1cccfbdbe7d9ffc921f18bf28f850658cd82f11b94fe1004845dcb730be0"
+          }
+        ]
+      }
     },
     {
       "id": "openlogic-fa-ir",

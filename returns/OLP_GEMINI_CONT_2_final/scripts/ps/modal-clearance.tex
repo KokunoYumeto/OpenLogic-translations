@@ -1,0 +1,15 @@
+% SPDX-License-Identifier: MIT
+% In the modal rule tables, move one point of space on either side of
+% the inference bar to the outer edges. Preserve the proof box dimensions.
+\AtBeginEnvironment{tabular}{%
+  \ifboolexpr{test {\ifdefstring{\theolpart}{nml}} and
+    test {\ifdefstring{\theolchapter}{tab}} and
+    (test {\ifdefstring{\theolsection}{rul}} or
+     test {\ifdefstring{\theolsection}{mru}} or
+     test {\ifdefstring{\theolsection}{s5}})}{%
+    \def\extraVskip{1pt}%
+    \xpatchcmd{\DisplayProof}
+      {\lower\displace\hbox{\copy\curBox}}
+      {\raisebox{0pt}[\dimexpr\height+1pt\relax][\dimexpr\depth+1pt\relax]{\lower\displace\hbox{\copy\curBox}}}
+      {}{\PackageError{olp-ps-modal}{Unexpected proof box}{Check bussproofs.}}%
+  }{}}

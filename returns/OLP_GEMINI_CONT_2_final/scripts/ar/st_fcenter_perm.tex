@@ -1,0 +1,15 @@
+\makeatletter
+% In the one-column normalization table the trailing conversion arrow
+% belongs to the same left-to-right cell as its source proof.
+\AddToHook{env/longtable/begin}{%
+  \ifboolexpr{test {\ifdefstring{\theolpart}{pt}} and
+              test {\ifdefstring{\theolchapter}{nor}} and
+              test {\ifdefstring{\theolsection}{per}}}{%
+    \let\OLPArCellAxiom\prepAxiom
+    \def\prepAxiom{%
+      \ifnum\theLevel=0\relax
+        \bbl@setdirs\z@\chardef\bbl@thetextdir\z@\relax
+      \fi
+      \OLPArCellAxiom}%
+  }{}}
+\makeatother

@@ -1,0 +1,58 @@
+% open-logic-complete.tex
+% master file to produce a complete release version
+% without references, markup, etc.
+
+\documentclass[openany]{memoir}
+
+% we're compiling from main directory
+% \newcommand{\olpath}{.}
+
+% For a localization, put this file in `locale/<langid>/`
+% Comment out the line above, and uncomment the following line
+\newcommand*{\olpath}{../..}
+
+% For a localization, uncomment the following lines and replace
+% <langid> by the two-character language code and <language> by the
+% babel language name of your translation
+\newcommand*{\ollangid}{ar-classical}
+\newcommand*{\ollanguage}{arabic}
+
+% Classical literal-fence guards require the original Computer Modern math families.
+
+
+\linespread{1.05} % Palatino looks better with this
+
+\usepackage{gitinfo2}
+
+\newcommand*{\olreferencelanguage}{english}
+\input{\olpath/locale/\ollangid/open-logic-layout-preamble.tex}
+\providecommand*{\oljobname}{open-logic-complete}
+\input{\olpath/sty/open-logic.sty}
+\input{\olpath/locale/\ollangid/open-logic-page-layout.sty}
+
+\input{\olpath/sty/open-logic-defer.sty}
+
+\includeenv{editorial}
+
+\problemsperchapter
+
+\let\cleardoublepage\clearpage
+
+\pagestyle{plain}
+
+\input{open-logic-coverage.sty}
+
+\AtBeginDocument{\iftag{defIff}{\typeout{OLP-COMPLETE-TAG-defIff=TRUE}}{\typeout{OLP-COMPLETE-TAG-defIff=FALSE}}}
+
+% Exact native Classical Arabic citation scope; native Arabic notes retain their family.
+\input{\olpath/locale/\ollangid/open-logic-citation-direction.sty}
+
+\begin{document}\setcounter{chapter}{73}\olpcovinlineproblems
+\olpcovload{OLP-0704}{0}\clearpage
+\olpcovload{OLP-0666}{0}\clearpage
+\olpcovload{OLP-0577}{0}\clearpage
+\olpcovload{OLP-0595}{0}\clearpage
+\olpcovload{OLP-0675}{0}\clearpage
+\olpcovload{OLP-0676}{0}\clearpage
+\olpcovload{OLP-0394}{0}\clearpage
+\end{document}

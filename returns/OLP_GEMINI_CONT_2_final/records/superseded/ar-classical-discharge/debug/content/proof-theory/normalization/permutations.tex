@@ -1,0 +1,394 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: permutations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ar-classical]{pt}{nor}{per}
+
+\olsection{في تحويلات التبديل}
+
+القطع في~\Log{N1i} هو المقطع الذي ينتهي بالمقدمة الكبرى لقاعدة
+!!a{elimination}. ومن عمل برهان التطبيع تقصير القطوع القصوى، لينقص بذلك
+طول القطع في~!!{proof}. وإذا زاد طول القطع على~${\OLMathNumeral{1}}$ تعددت صور نهايته؛
+وذلك بحسب كون آخر ظهور لـ~!!{formula}~$!A$ فيه نتيجة لـ
+(\Elim{\lor} أو~\Elim{\lexists})، وبحسب استدلال~!!{elimination} الذي
+تكون تلك الصيغة مقدمته الكبرى.
+
+فإذا كان الاستدلالان، مثلًا،~\Elim{\lor} و\Elim{\land}، وكانت
+$!A \ident !B \land !C$، وكان~!!{proof} الجزئي~$\delta_{\OLMathNumeral{1}}$ منتهيًا هكذا:
+\[
+\AxiomC{}
+\RightLabel{$\delta_{\OLMathNumeral{2}}$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{{\OLId{latin-ordinary}{x}}}$}
+\RightLabel{$\delta_{\OLMathNumeral{3}}$}
+\DeduceC{$!B \land !C$}
+\AxiomC{$\Discharge{!E}{{\OLId{latin-ordinary}{y}}}$}
+\RightLabel{$\delta_{\OLMathNumeral{4}}$}
+\DeduceC{$!B \land !C$}
+\DischargeRule{\Elim{\lor}}{{\OLId{latin-ordinary}{x}}\,{\OLId{latin-ordinary}{y}}}
+\TrinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[{\OLMathNumeral{1}}]}
+\UnaryInfC{$!B$}
+\DisplayProof
+\]
+كان آخر ظهور لـ~!!{formula}~$!A_{\OLId{latin-ordinary}{n}}$ في القطع نتيجة~\Elim{\lor}، وهو
+الظهور الأسفل لـ~$!B \land !C$. وأما الظهور السابق له من~!!{formula}
+$!A_{{\OLId{latin-ordinary}{n}}-{\OLMathNumeral{1}}}$ فهو إحدى المقدمتين الصغريين لـ~\Elim{\lor}.
+
+ولتقصير القطع نعكس ترتيب استدلالي~\Elim{\lor} و\Elim{\land}، أي
+«نبدلهما». فنقيم مقام البرهان الجزئي~$\delta_{\OLMathNumeral{1}}$، داخل~$\delta$، ما يأتي:
+\[
+\AxiomC{}
+\RightLabel{$\delta_{\OLMathNumeral{2}}$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{{\OLId{latin-ordinary}{x}}}$}
+\RightLabel{$\delta_{\OLMathNumeral{3}}$}
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[{\OLMathNumeral{1}}]}
+\UnaryInfC{$!B$}
+\AxiomC{$\Discharge{!E}{{\OLId{latin-ordinary}{y}}}$}
+\RightLabel{$\delta_{\OLMathNumeral{4}}$}
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[{\OLMathNumeral{1}}]}
+\UnaryInfC{$!B$}
+\DischargeRule{\Elim{\lor}}{{\OLId{latin-ordinary}{x}}\,{\OLId{latin-ordinary}{y}}}
+\TrinaryInfC{$!B$}
+\DisplayProof
+\]
+فالقطوع التي كانت نهايتها مقدمة~\Elim{\land} تحت~\Elim{\lor} صارت
+نهايتها مقدمة أحد استدلالي~\Elim{\land} الواقعين فوق المقدمتين الصغريين
+لـ~\Elim{\lor}؛ أي إن كل مقطع مقابل قد قصر بمقدار~${\OLMathNumeral{1}}$. وقد يكف المقطع عن أن يكون
+قطعًا إذا صار فرضًا منفردًا.
+
+ثم إن كل قطع واقع كله في~$\delta_{\OLMathNumeral{2}}$ أو~$\delta_{\OLMathNumeral{3}}$ أو~$\delta_{\OLMathNumeral{4}}$، أو
+واقع كله خارج~$\delta_{\OLMathNumeral{1}}$ وداخل~$\delta$، باق على حاله: يشتمل على
+!!{formula}s نفسها ويمر بالاستدلالات نفسها؛ فرتبته وطوله هما رتبة القطع
+المقابل في~$\delta$ وطوله. فلا تزيد رتبة القطع. وإذا كان القطع المحوّل أقصى، فإما أن تنقص رتبة
+القطع، وإما أن تبقى كما هي وينقص طول القطع.
+
+\begin{prob}
+بعد تحويل تبديل يقصر مقطع واحد على الأقل بمقدار~${\OLMathNumeral{1}}$، وقد يكف عن أن يكون
+قطعًا. لنفرض أننا نبدل~\Elim{\land} عبر~\Elim{\lor} على قطع أقصى، وأن
+رتبة القطع تبقى كما هي. عندئذ يقصر مقطعان أقصيان على الأقل أو يزولان،
+فينقص طول القطع بمقدار~${\OLMathNumeral{2}}$ على الأقل. فهل ينقص بأكثر من~${\OLMathNumeral{2}}$ في هذه
+الحالة؟ وهل يمكن بدلًا من ذلك أن تنقص \emph{رتبة} القطع بهذا التبديل؟
+\end{prob}
+
+ونسمي نقل~!!a{elimination} إلى ما فوق قاعدة~\Elim{\lor} أو
+\Elim{\lexists} \emph{تحويل تبديل}. وقد أثبتت أنماط بعض أزواج القواعد
+في~\olref{tab:permutation-conversions}، وتركت بقيتها تمارين.
+
+% \begin{table}
+% \begin{multline*}
+% \shoveleft{\AxiomC{$!D \lor !E$}
+% \AxiomC{$\Discharge{!D}{x}$}
+% \shortDeduce
+% \DeduceC{$!B \land !C$}
+% \AxiomC{$\Discharge{!E}{y}$}
+% \shortDeduce
+% \DeduceC{$!B \land !C$}
+% \DischargeRule{\Elim{\lor}}{x\,y}
+% \TrinaryInfC{$!B \land !C$}
+% \RightLabel{\Elim{\land}[1]}
+% \UnaryInfC{$!B$}
+% \DisplayProof}\\
+% \shoveright{\longrightarrow\ 
+% \AxiomC{$!D \lor !E$}
+% \AxiomC{$\Discharge{!D}{x}$}
+% \shortDeduce
+% \DeduceC{$!B \land !C$}
+% \RightLabel{\Elim{\land}[1]}
+% \UnaryInfC{$!B$}
+% \AxiomC{$\Discharge{!E}{y}$}
+% \shortDeduce
+% \DeduceC{$!B \land !C$}
+% \RightLabel{\Elim{\land}[1]}
+% \UnaryInfC{$!B$}
+% \DischargeRule{\Elim{\lor}}{x\,y}
+% \TrinaryInfC{$!B$}
+% \DisplayProof}
+% \\
+% \shoveleft{\AxiomC{$!D \lor !E$}
+% \AxiomC{$\Discharge{!D}{x}$}
+% \shortDeduce
+% \DeduceC{$!B \lif !C$}
+% \AxiomC{$\Discharge{!E}{y}$}
+% \shortDeduce
+% \DeduceC{$!B \lif !C$}
+% \DischargeRule{\Elim{\lor}}{x\,y}
+% \TrinaryInfC{$!B \lif !C$}
+% \AxiomC{$!B$}
+% \RightLabel{\Elim{\lif}}
+% \BinaryInfC{$!C$}
+% \DisplayProof}\\
+% \shoveright{\longrightarrow\ 
+% \AxiomC{$!D \lor !E$}
+% \AxiomC{$\Discharge{!D}{x}$}
+% \shortDeduce
+% \DeduceC{$!B \lif !C$}
+% \AxiomC{$!B$}
+% \RightLabel{\Elim{\lif}}
+% \BinaryInfC{$!C$}
+% \AxiomC{$\Discharge{!E}{y}$}
+% \shortDeduce
+% \DeduceC{$!B \lif !C$}
+% \AxiomC{$!B$}
+% \RightLabel{\Elim{\lif}}
+% \BinaryInfC{$!C$}
+% \DischargeRule{\Elim{\lor}}{x\,y}
+% \TrinaryInfC{$!C$}
+% \DisplayProof}
+% \\
+% \shoveleft{\AxiomC{$!D \lor !E$}
+% \AxiomC{$\Discharge{!D}{x}$}
+% \shortDeduce
+% \DeduceC{$!B \lif !C$}
+% \AxiomC{$\Discharge{!E}{y}$}
+% \shortDeduce
+% \DeduceC{$!B \lif !C$}
+% \DischargeRule{\Elim{\lor}}{x\,y}
+% \TrinaryInfC{$!B \lif !C$}
+% \AxiomC{$!B$}
+% \RightLabel{\Elim{\lif}}
+% \BinaryInfC{$!C$}
+% \DisplayProof}\\
+% \shoveright{\longrightarrow\ 
+% \AxiomC{$!D \lor !E$}
+% \AxiomC{$\Discharge{!D}{x}$}
+% \shortDeduce
+% \DeduceC{$!B \lif !C$}
+% \AxiomC{$!B$}
+% \RightLabel{\Elim{\lif}}
+% \BinaryInfC{$!C$}
+% \AxiomC{$\Discharge{!E}{y}$}
+% \shortDeduce
+% \DeduceC{$!B \lif !C$}
+% \AxiomC{$!B$}
+% \RightLabel{\Elim{\lif}}
+% \BinaryInfC{$!C$}
+% \DischargeRule{\Elim{\lor}}{x\,y}
+% \TrinaryInfC{$!C$}
+% \DisplayProof}
+% \\
+% \shoveleft{\AxiomC{$!D \lor !E$}
+% \AxiomC{$\Discharge{!D}{x}$}
+% \shortDeduce
+% \DeduceC{$\lforall[x][!B(x)]$}
+% \AxiomC{$\Discharge{!E}{y}$}
+% \shortDeduce
+% \DeduceC{$\lforall[x][!B(x)]$}
+% \DischargeRule{\Elim{\lor}}{x\,y}
+% \TrinaryInfC{$\lforall[x][!B(x)]$}
+% \RightLabel{\Elim{\lforall}}
+% \UnaryInfC{$!B(t)$}
+% \DisplayProof}\\
+% \shoveright{\longrightarrow\ 
+% \AxiomC{$!D \lor !E$}
+% \AxiomC{$\Discharge{!D}{x}$}
+% \shortDeduce
+% \DeduceC{$\lforall[x][!B(x)]$}
+% \RightLabel{\Elim{\lforall}}
+% \UnaryInfC{$!B(t)$}
+% \AxiomC{$\Discharge{!E}{y}$}
+% \shortDeduce
+% \DeduceC{$\lforall[x][!B(x)]$}
+% \RightLabel{\Elim{\lforall}}
+% \UnaryInfC{$!B(t)$}
+% \DischargeRule{\Elim{\lor}}{x\,y}
+% \TrinaryInfC{$!B(t)$}
+% \DisplayProof}
+% \end{multline*}
+% \caption{Some permutation conversions for \Log{N1i}.}
+% \ollabel{tab:permutation-conversions}
+% \end{table}
+
+{\small
+\begin{longtable}{@{}l@{}}
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{{\OLId{latin-ordinary}{x}}}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\AxiomC{$\Discharge{!E}{{\OLId{latin-ordinary}{y}}}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DisplayProof
+$\longrightarrow$\\[6ex]
+\quad\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{{\OLId{latin-ordinary}{x}}}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\AxiomC{$\Discharge{!E}{{\OLId{latin-ordinary}{y}}}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B$}
+\DisplayProof
+\\[10ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{{\OLId{latin-ordinary}{x}}}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$\Discharge{!E}{{\OLId{latin-ordinary}{y}}}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+$\longrightarrow$\\[6ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{{\OLId{latin-ordinary}{x}}}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\AxiomC{$\Discharge{!E}{{\OLId{latin-ordinary}{y}}}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!C$}
+\DisplayProof
+\\[10ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{{\OLId{latin-ordinary}{x}}}$}
+\shortDeduce
+\DeduceC{$\lforall[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]$}
+\AxiomC{$\Discharge{!E}{{\OLId{latin-ordinary}{y}}}$}
+\shortDeduce
+\DeduceC{$\lforall[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$\lforall[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B({\OLId{latin-ordinary}{t}})$}
+\DisplayProof
+\quad$\longrightarrow$\\[8ex]
+\quad\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{{\OLId{latin-ordinary}{x}}}$}
+\shortDeduce
+\DeduceC{$\lforall[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B({\OLId{latin-ordinary}{t}})$}
+\AxiomC{$\Discharge{!E}{{\OLId{latin-ordinary}{y}}}$}
+\shortDeduce
+\DeduceC{$\lforall[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B({\OLId{latin-ordinary}{t}})$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B({\OLId{latin-ordinary}{t}})$}
+\DisplayProof
+\\
+\caption{بعض تحويلات التبديل في~\Log{N1i}.}
+\ollabel{tab:permutation-conversions}
+\end{longtable}
+}
+
+\begin{prob}
+اكتب تحويلات التبديل لـ~\Elim{\lor} متبوعةً بـ~\Elim{\lor} أو
+\Elim{\lnot}.
+\end{prob}
+
+\begin{prob}
+اكتب تحويلات التبديل لـ~\Elim{\lexists} متبوعةً بـ~\Elim{\lexists}.
+واشرح لماذا لا يُنتهك شرط المتغير الذاتي في هذه الحالة.
+\end{prob}
+
+ويبقى أن نتحقق من بقاء شرط المتغير الذاتي بعد تحويل التبديل. فلننظر في:
+\[
+\AxiomC{}
+\RightLabel{$\delta_{\OLMathNumeral{2}}$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{{\OLId{latin-ordinary}{x}}}$}
+\RightLabel{$\delta_{\OLMathNumeral{3}}$}
+\DeduceC{$\lexists[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]$}
+\AxiomC{$\Discharge{!E}{{\OLId{latin-ordinary}{y}}}$}
+\RightLabel{$\delta_{\OLMathNumeral{4}}$}
+\DeduceC{$\lexists[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]$}
+\DischargeRule{\Elim{\lor}}{{\OLId{latin-ordinary}{x}}\,{\OLId{latin-ordinary}{y}}}
+\TrinaryInfC{$\lexists[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]$}
+\AxiomC{$\Discharge{!B({\OLId{latin-ordinary}{c}})}{{\OLId{latin-ordinary}{z}}}$}
+\RightLabel{$\delta_{\OLMathNumeral{5}}$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{{\OLId{latin-ordinary}{z}}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\]
+وقبل هذا النقل نعيد تسمية علامات الفروض المبرأة بحيث تختلف عن جميع
+العلامات المفتوحة التي ستنقل إلى نطاقها. وقبل أن نستبدل بهذا البرهان نأخذ من~$\delta_{\OLMathNumeral{5}}$ نسختين، ونعيد تسمية
+المتغيرات الذاتية ووسوم التفريغ فيهما اتقاء الأسر، حتى يكون الزوجان
+$({\OLId{latin-ordinary}{c}}_{\OLId{latin-looped}{D}},{\OLId{latin-ordinary}{z}}_{\OLId{latin-looped}{D}})$ و$({\OLId{latin-ordinary}{c}}_{\OLId{latin-looped}{E}},{\OLId{latin-ordinary}{z}}_{\OLId{latin-looped}{E}})$ حديثين ومتميزين زوجيًا. ثم نقيم مكانه ما يأتي:
+\[
+\AxiomC{}
+\RightLabel{$\delta_{\OLMathNumeral{2}}$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{{\OLId{latin-ordinary}{x}}}$}
+\RightLabel{$\delta_{\OLMathNumeral{3}}$}
+\DeduceC{$\lexists[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]$}
+\AxiomC{$\Discharge{!B({\OLId{latin-ordinary}{c}}_{\OLId{latin-looped}{D}})}{{\OLId{latin-ordinary}{z}}_{\OLId{latin-looped}{D}}}$}
+\RightLabel{$\delta_{\OLMathNumeral{5}}^{({\OLId{latin-looped}{D}})}$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{{\OLId{latin-ordinary}{z}}_{\OLId{latin-looped}{D}}}
+\BinaryInfC{$!C$}
+\AxiomC{$\Discharge{!E}{{\OLId{latin-ordinary}{y}}}$}
+\RightLabel{$\delta_{\OLMathNumeral{4}}$}
+\DeduceC{$\lexists[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]$}
+\AxiomC{$\Discharge{!B({\OLId{latin-ordinary}{c}}_{\OLId{latin-looped}{E}})}{{\OLId{latin-ordinary}{z}}_{\OLId{latin-looped}{E}}}$}
+\RightLabel{$\delta_{\OLMathNumeral{5}}^{({\OLId{latin-looped}{E}})}$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{{\OLId{latin-ordinary}{z}}_{\OLId{latin-looped}{E}}}
+\BinaryInfC{$!C$}
+\DischargeRule{\Elim{\lor}}{{\OLId{latin-ordinary}{x}}\,{\OLId{latin-ordinary}{y}}}
+\TrinaryInfC{$!C$}
+\DisplayProof
+\]
+هنا~$\delta_{\OLMathNumeral{5}}^{({\OLId{latin-looped}{D}})}$ و$\delta_{\OLMathNumeral{5}}^{({\OLId{latin-looped}{E}})}$ نسختان جُددتا على نحو مستقل؛
+استبدل~${\OLId{latin-ordinary}{c}}$ بالثابتين الجديدين المتمايزين~${\OLId{latin-ordinary}{c}}_{\OLId{latin-looped}{D}},{\OLId{latin-ordinary}{c}}_{\OLId{latin-looped}{E}}$، وأعد تسمية جميع
+علامات الفروض المبرأة الداخلية والمتغيرات الذاتية على نحو متسق، مع
+حفظ علامات الفروض المفتوحة.
+وقد يخشى أن يظهر المتغير الذاتي~${\OLId{latin-ordinary}{c}}$، مثلًا، في~$!D$. والفرض~$!D$ مفرغ
+فوق~\Elim{\lexists} الأصلي، فلا يقع في~!!{proof} الأصلي فرضًا مفتوحًا
+فوق المقدمة الكبرى لاستدلال~\Elim{\lexists}، ومن ثم يصح شرط المتغير
+الذاتي هناك. وأما في~!!{proof} الجديد فلا يفرغ~$!D$ إلا بعد استدلالي
+\Elim{\lexists}، فيلوح أن الشرط قد اختل. غير أنا نفرض انتظام~!!{proof}s:
+فكل متغير ذاتي مختص باستدلال واحد، ولا يظهر في~!!{proof} إلا فوق المقدمة
+الصغرى لـ~\Elim{\lexists}. وعلى الخصوص لا يظهر~${\OLId{latin-ordinary}{c}}$ في~$\delta_{\OLMathNumeral{3}}$ ولا
+$\delta_{\OLMathNumeral{4}}$؛ ثم إن إعادة التسمية بالمتغيرات الحديثة تمنع الأسر بين
+النسختين.
+
+في~!!{proof} الجديد نسختان من~$\delta_{\OLMathNumeral{5}}$. فإذا بدأ قطع أقصى في ذلك
+البرهان الجزئي، وإن انتهى تحته، فقد يمنع النسخ نقصان طول القطع. ولذلك
+نختار القطوع بحسب وروداتها الأولى، لا بحسب نهاياتها وحدها.
+
+نرتب ورودات الصيغ بترتيب المرور اللاحق الآتي لشجرة البرهان: نزور كل
+!!{proof} جزئي مباشر قبل نتيجته؛ وعند استدلال~!!{elimination} نزور
+براهين المقدمات الصغرى كلها قبل برهان المقدمة الكبرى؛ ونتبع ترتيبًا
+ثابتًا لسائر المقدمات. ونختار من القطوع القصوى ما يكون وروده الأول
+أسبق الورودات في هذا الترتيب.
+
+كل برهان جزئي جانبي يُنسخ في التبديل يُزار قبل الورود الأول
+المختار. فلا يحتوي ورودًا أول لقطع أقصى، حتى إن امتد ذلك القطع إلى خارج
+البرهان الجزئي. وتقصر المقاطع المختارة أو تزول. وأي مقطع جديد يمر بنتيجة
+الحذف المنقول إما أن تكون رتبته أدنى (لأنه مكوّن للصيغة المحذوفة أو مثال
+تعويض في متنها المكمم)، وإما أن يبدأ، في حالتي~\Elim{\lor} و\Elim{\lexists}،
+في برهان جزئي منسوخ لمقدمة صغرى، فلا تكون رتبته قصوى. فتنقص رتبة القطع،
+أو تبقى كما هي وينقص طول القطع. وسنستعمل ترتيب الاختيار نفسه لتحويلات
+الاختزال.
+
+\end{document}

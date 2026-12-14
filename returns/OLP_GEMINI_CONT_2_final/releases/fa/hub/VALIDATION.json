@@ -1,0 +1,224 @@
+{
+  "pass": true,
+  "local_only": true,
+  "skipped": false,
+  "baseline": {
+    "command": "node scripts/validate-site.mjs",
+    "rc": 0,
+    "pass": true,
+    "output_tail": "{\"status\":\"PASS\",\"failures\":[],\"editions\":24,\"standalone_722_readers\":18,\"source_722_editions\":18}",
+    "result": {
+      "status": "PASS",
+      "failures": [],
+      "editions": 24,
+      "standalone_722_readers": 18,
+      "source_722_editions": 18
+    }
+  },
+  "simulated": {
+    "command": "node scripts/validate-site.mjs --fa-local-preview",
+    "rc": 0,
+    "pass": true,
+    "output_tail": "{\"status\":\"PASS\",\"failures\":[],\"editions\":24,\"standalone_722_readers\":18,\"source_722_editions\":18}",
+    "result": {
+      "status": "PASS",
+      "failures": [],
+      "editions": 24,
+      "standalone_722_readers": 18,
+      "source_722_editions": 18
+    }
+  },
+  "offline_node_tests": {
+    "command": "node --test scripts/test-catalogue.mjs scripts/test-catalogue-sources.mjs scripts/test-modern-catalogue.mjs",
+    "totals": {
+      "tests": 29,
+      "pass": 29,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "unmodified_projection": {
+    "command": "node scripts/validate-site.mjs",
+    "rc": 1,
+    "pass": false,
+    "output_tail": "{\"status\":\"FAIL\",\"failures\":[\"openlogic-fa-ir: sample EPUBs must not be presented as complete readers\",\"Persian priority must link its current published reader and evidence\",\"Persian guide must bind the current release and evidence\",\"Persian release and evidence must agree\",\"Persian PDF needs its matching direct LaTeX and source ZIP\",\"Current Persian primary files must be explicitly R11\",\"Persian current download must match both public mirrors\",\"Persian current download must match both public mirrors\",\"Persian direct source and reproduction proof must bind the released files\",\"Retained historical R10 evidence must not be rewritten as R11 evidence\",\"Corrected online reader must be discoverable on the Persian card\",\"Persian needs a separately labelled complete corrected EPUB\"],\"editions\":24,\"standalone_722_readers\":18,\"source_722_editions\":18}",
+    "result": {
+      "status": "FAIL",
+      "failures": [
+        "openlogic-fa-ir: sample EPUBs must not be presented as complete readers",
+        "Persian priority must link its current published reader and evidence",
+        "Persian guide must bind the current release and evidence",
+        "Persian release and evidence must agree",
+        "Persian PDF needs its matching direct LaTeX and source ZIP",
+        "Current Persian primary files must be explicitly R11",
+        "Persian current download must match both public mirrors",
+        "Persian current download must match both public mirrors",
+        "Persian direct source and reproduction proof must bind the released files",
+        "Retained historical R10 evidence must not be rewritten as R11 evidence",
+        "Corrected online reader must be discoverable on the Persian card",
+        "Persian needs a separately labelled complete corrected EPUB"
+      ],
+      "editions": 24,
+      "standalone_722_readers": 18,
+      "source_722_editions": 18
+    }
+  },
+  "compatibility_patch": "VALIDATOR_COMPATIBILITY.patch",
+  "compatibility_patch_sha256": "543ccf2290c1af841bfac62ba9884c2f08a82380eb06cbfa350e72d65ac10962",
+  "compatibility_patch_bytes": 5343,
+  "missing_public_receipt_control": {
+    "command": "node scripts/validate-site.mjs",
+    "rc": 1,
+    "pass": false,
+    "output_tail": "{\"status\":\"FAIL\",\"failures\":[\"Persian publication requires the genuine anonymous release receipt\"],\"editions\":24,\"standalone_722_readers\":18,\"source_722_editions\":18}",
+    "result": {
+      "status": "FAIL",
+      "failures": [
+        "Persian publication requires the genuine anonymous release receipt"
+      ],
+      "editions": 24,
+      "standalone_722_readers": 18,
+      "source_722_editions": 18
+    }
+  },
+  "base_commit": "a5d320026a8513f1a4c62314ad2f07c8ec0f63d8",
+  "card_only": {
+    "command": "node scripts/validate-site.mjs",
+    "rc": 0,
+    "pass": true,
+    "output_tail": "{\"status\":\"PASS\",\"failures\":[],\"editions\":24,\"standalone_722_readers\":18,\"source_722_editions\":18}",
+    "result": {
+      "status": "PASS",
+      "failures": [],
+      "editions": 24,
+      "standalone_722_readers": 18,
+      "source_722_editions": 18
+    }
+  },
+  "negative_control": "One-byte PDF size discrepancy rejected during release selection",
+  "anonymous_public_readback": {
+    "status": "NOT RUN",
+    "reason": "Local stage only. No public upload or retrieval."
+  },
+  "live_generation": {
+    "status": "NOT RUN",
+    "reason": "The publisher runs the full generator and all --check after publication with GitHub data."
+  },
+  "offline_projection": {
+    "source": "Legacy card and staged release sizes and digests. All unrelated data held at the supplied snapshot.",
+    "original_reproduced": {
+      "changed": [],
+      "generated": [
+        "catalogue/editions.json",
+        "catalogue/releases.json",
+        "README.md",
+        "index.html",
+        "index.ps.html",
+        "catalogue/ownership.json",
+        "catalogue/release-selection.json"
+      ]
+    },
+    "projection": {
+      "changed": [
+        "catalogue/editions.json",
+        "catalogue/releases.json",
+        "README.md",
+        "index.html",
+        "index.ps.html",
+        "catalogue/ownership.json",
+        "catalogue/release-selection.json"
+      ],
+      "generated": [
+        "catalogue/editions.json",
+        "catalogue/releases.json",
+        "README.md",
+        "index.html",
+        "index.ps.html",
+        "catalogue/ownership.json",
+        "catalogue/release-selection.json"
+      ]
+    },
+    "repeat": {
+      "changed": [],
+      "generated": [
+        "catalogue/editions.json",
+        "catalogue/releases.json",
+        "README.md",
+        "index.html",
+        "index.ps.html",
+        "catalogue/ownership.json",
+        "catalogue/release-selection.json"
+      ]
+    },
+    "stage_date": "2026-12-13",
+    "generator_sha256": "eb0ca600992c287c838b45ca8205c4b106c4c7d606c6f0da5538152c02401201",
+    "validator_sha256": "741117809b0ba8a78d0f480a9e34a47f59fa40fb96de827ba4763f4ddd5a6607",
+    "generated_check_only": [
+      {
+        "path": "README.md",
+        "bytes": 29787,
+        "sha256": "4a8fb4ceca737df520775cdbf584d75fe89c66fcf885048f24b804b38242841a",
+        "base_sha256": "590097cb9c0043aba73c13a41ed1a40b420577e0caa565607666f527dac94261",
+        "changed": true
+      },
+      {
+        "path": "catalogue/editions.json",
+        "bytes": 767298,
+        "sha256": "54da523657ca4e329269d32f29086f6af8a74459324b0b3d835bb7cbf8f5f912",
+        "base_sha256": "d15f49876bf1d4ebe71d0481cdbf5427a36eeb3700ee554a02e341e4672a20cf",
+        "changed": true
+      },
+      {
+        "path": "catalogue/ownership.json",
+        "bytes": 89661,
+        "sha256": "13a889afd21ef6b43a75d3c2eb7814504acff5837638d181797c43be18c1467f",
+        "base_sha256": "cfdaf9995452b8556f2435607ba721ca269a9ca9f93c45089549bb90bb9c4f71",
+        "changed": true
+      },
+      {
+        "path": "catalogue/release-selection.json",
+        "bytes": 43426,
+        "sha256": "0383efe87fd1e7ccfa7f2e126e1296fa237380ec01905883cbababfc9c772c12",
+        "base_sha256": "4fad70bcb06023ea52e83ecd21fe003d357bdefc1f3bcb9308a192033979df93",
+        "changed": true
+      },
+      {
+        "path": "catalogue/releases.json",
+        "bytes": 85545,
+        "sha256": "f44e26b51a1c7b809d37f42f64ed6fbc2bbd0fe1fcfa2f1b11a5a112b0d64465",
+        "base_sha256": "782ebf53e372a2837bcae2b16fd5ff3eb17421cfb2fb7f8f8b8d80a7cfec19b6",
+        "changed": true
+      },
+      {
+        "path": "index.html",
+        "bytes": 18312,
+        "sha256": "cca893497da4f30d5bd1f3d4846ab1cf2ea8990c413024c9b61af1146a64dba2",
+        "base_sha256": "2ad0b4ec98c44cc7458b7f785441b9d89d88684f232e0168ba0a099ff3ce5a8d",
+        "changed": true
+      },
+      {
+        "path": "index.ps.html",
+        "bytes": 20512,
+        "sha256": "5fed9351ba9fb067d5bd24f84576aabda5e1b165ae4444c06d1de62c4f32cce1",
+        "base_sha256": "dedfe403b205b05afc2d2ea67c4600a573e9ad1de312b148ef65b7d7e9d227ab",
+        "changed": true
+      }
+    ]
+  },
+  "changed_paths": [
+    "catalogue/legacy/openlogic-fa-ir.json"
+  ],
+  "readback_rel": "evidence/OLP_A699128F_LOCALE_FA_READBACK_20261213.json",
+  "final_inputs": true,
+  "patch": "HUB.patch",
+  "patch_sha256": "c14e28298db0ea41992e9c9012b685833cf41b17cb3594d36dcfb49597388980",
+  "patch_bytes": 79471,
+  "card_before_sha256": "e1314e7369a55a08008892cc09c16e8865c13cb739c9d8321af8e9c28dc63515",
+  "card_after_sha256": "9fcddd41bef62de30849191db638edf7187fae2dc9227cd595f2c30c1be1c127",
+  "patch_round_trip": "Restored original card bytes, then reapplied and validated",
+  "staging_adapter_sha256": "d656f09b012b2cb4be81e8236cfa650e15fd5a228ff40f8d431596197bef6f95",
+  "original_packager_sha256": "eacc8b9020a60bd4d1b14aa332c8b52ac10fffbeb8d1c6f7fb438b7c35dc04cb",
+  "node": "v24.24.0"
+}

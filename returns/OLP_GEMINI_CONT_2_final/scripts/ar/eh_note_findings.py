@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+"""Separate upstream findings. The Arabic text keeps the accepted readings."""
+from eh_notes import *
+def findings():
+ out=[]
+ def record(i,x,y,problem,correction,pr):
+  f=nodes[i][0]
+  out.append(dict(file=f,lines=f'{x}-{y}',english=span(readfile(EN/f),x,y),problem=problem,correction=correction,pull_request=pr))
+ record(12,32,36,'An arbitrary preorder may have empty carrier. It then cannot be the domain of a first-order structure under the nonempty-domain convention.',r'Restrict the example to preorders on nonempty sets before putting $\Domain{M}=A$.','#473 hunk 28')
+ record(13,121,126,'Combining two independently closed first-order tableaux can invalidate the fresh-constant condition of one tableau when the other assumptions are introduced.','Before attachment rename each tableau’s eigenconstants uniformly to mutually fresh names outside the combined assumptions and the cut formula.','#474 hunk 71')
+ record(15,121,126,'The total number of eligible disjunctions need not fall. New premises can make further disjunctions eligible.',r'Once $j$ is eligible it stays eligible until selected. Only indices below $j$ can delay it, and each can be selected at most once.','#481 hunk 26')
+ record(17,155,162,r'Checking $Rf(\sigma)w$ does not establish that the new map is an interpretation if a child of the new prefix already belonged to the old domain.',r'Use the invariant that every nonempty proper initial segment of an occurring prefix occurs. Begin with a root prefix and preserve that invariant at each extension.','No matching intervention in the supplied open diffs. The separate correction in #481 hunk 40 concerns the signed formulas.')
+ record(25,234,237,r'For $\pAssign v(p)=\Undef$, conjunction with its negation gives $\Undef$. The displayed possibility table sends that value to $\True$, so the outer negation is false.',r'Write $\pValue v(\lnot\Diamond(p\land\lnot p))=\False$.','#481 hunk 59')
+ record(35,52,54,r'A one-world reflexive valuation can already make $!A$ true when $!A$ is a propositional variable. Multiple worlds are not necessary in every instance.',r'State that a single world does not suffice in general. For example $\Diamond p \land \Diamond\lnot p$ requires distinct successors.','No matching change to this sentence. #480 hunk 23 addresses the following obligations.')
+ record(38,172,175,'The inference from preservation in one filtration to validity throughout the class requires a filtration of every model. The construction showing existence follows later.','Cite the forthcoming construction of the finest filtration, or postpone this corollary until after that construction.','No open hunk for filtrations-def.tex.')
+ record(41,13,18,'The finite model property ensures finite counterexamples but by itself supplies no terminating decision procedure.','For the bounded search described here require a computable bound and effective enumeration and checking of the relevant finite models.','#480 hunk 40 treats a related bound in the introduction, not this passage.')
+ record(43,100,105,r'The definition assigns accessibility to $P$ whereas the preceding translation and ensuing reflexivity example interpret $Q$ as accessibility.',r'Use $Q$ and $\Assign{Q}{M}=R$ in this definition as in the adjoining examples.','#480 hunk 52 changes the description of quantification but retains the predicate name.')
+ record(49,29,34,'Finitely many new prefixes are asserted without a bound on the number of successive generations.','For finite initial data, bound branching by the number of generating modal subformulas and depth by the largest initial modal depth. Every step to a child strips a modality.','The adjacent #480 hunks 79 and 80 do not supply this bound.')
+ record(51,167,182,r'Freshness of $\sigma.n$ alone does not exclude existing children of $\sigma.n$. Preserving accessibility from its parent does not check constraints imposed by such children.',r'Require the prefixes of a branch to be closed under taking nonempty initial segments. This holds for a single initial prefix of length one and is preserved when adding an immediate successor.','No matching prefix-closure change in #480. Hunk 91 corrects the formula letter.')
+ record(55,52,59,'The map on pairs is only guaranteed bijective when its coordinate map is chosen bijective, which the short proof leaves implicit.',r'Choose a bijection $f\colon\alpha\to\beta$ by the hypothesis. Its product with itself has inverse given coordinatewise by $f^{-1}$.','No open hunk for simp.tex.')
+ write(O/'ENGLISH_FINDINGS_NOTES.tsv',out)
+ print(len(out))
+if __name__=='__main__':findings()

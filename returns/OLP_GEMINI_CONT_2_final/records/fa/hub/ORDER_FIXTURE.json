@@ -1,0 +1,306 @@
+{
+  "base": "a5d320026a8513f1a4c62314ad2f07c8ec0f63d8",
+  "scope": "Synthetic Persian metadata only",
+  "script_sha256": "648205dd4f044a1f4635008aa36ce1e636ee41c8af169fbe3ccfe8434dfe8d06",
+  "adapter_sha256": "d656f09b012b2cb4be81e8236cfa650e15fd5a228ff40f8d431596197bef6f95",
+  "legacy_cards": {
+    "ps": {
+      "legacy": "catalogue/legacy/openlogic-ps-arab-pk.json",
+      "id": "openlogic-ps-arab-pk",
+      "tag": "v1.2.0-olp-a699128f",
+      "patch_sha256": "d9f81a9c8364f4deea5a5a48578a22822d951bf8d398a02d84d6e35e0849e4e1",
+      "after_sha256": "fb628fa1d0a6655b63eaef02c1fcc2a917e692933ad570d6cabb21b811916821",
+      "files": 3
+    },
+    "ar": {
+      "legacy": "catalogue/legacy/openlogic-ar.json",
+      "id": "openlogic-ar",
+      "tag": "ar-olp-0722-a699128f-20261213",
+      "patch_sha256": "8ae86cb52a386f47fbc72e340b4d7aca454f92ce8deab2056037aad0d8527829",
+      "after_sha256": "af4010ad7e3cb1b34698ab44016bf42393dce6be7032313bd0a85ce3a66b0692",
+      "files": 4
+    },
+    "fa": {
+      "legacy": "catalogue/legacy/openlogic-fa-ir.json",
+      "id": "openlogic-fa-ir",
+      "tag": "fa-ir-olp-0722-a699128f-20261213",
+      "patch_sha256": "a1ccac8813cc826dab202901b1c1bd0711f8257fabc354141779af5c846c80ac",
+      "after_sha256": "ee29a8f5a8d2bef21c03ed882970b18ac19b767e2d601c4469412002b3476134",
+      "files": 3
+    }
+  },
+  "compatibility_patch_sha256": "543ccf2290c1af841bfac62ba9884c2f08a82380eb06cbfa350e72d65ac10962",
+  "prior_arabic_dossier_sha256": "4c3944c613a86a1515bd965adc6bf8919ea9667c3d601424a20d77b63c2044c8",
+  "prior_arabic_instructions_sha256": "6d3b29a1d23871a574501c13f3bb8285149b54bbf1d588968547dd60c689f809",
+  "prior_arabic_scope": "The existing Modern Standard card has a slot for each Arabic branch. No second patch to that shared card was applied here.",
+  "conducted": "Sequential git apply checks, local registry assembly, staged asset selection, repeat generation and site validation after each update. Existing generated files remain comparison data only.",
+  "publication": "NOT RUN. No live GitHub generation, upload, anonymous retrieval or deployment.",
+  "unmodified_errors_after_persian": [
+    "openlogic-fa-ir: sample EPUBs must not be presented as complete readers",
+    "Persian priority must link its current published reader and evidence",
+    "Persian guide must bind the current release and evidence",
+    "Persian release and evidence must agree",
+    "Persian PDF needs its matching direct LaTeX and source ZIP",
+    "Current Persian primary files must be explicitly R11",
+    "Persian current download must match both public mirrors",
+    "Persian current download must match both public mirrors",
+    "Persian direct source and reproduction proof must bind the released files",
+    "Retained historical R10 evidence must not be rewritten as R11 evidence",
+    "Corrected online reader must be discoverable on the Persian card",
+    "Persian needs a separately labelled complete corrected EPUB"
+  ],
+  "expected_public_block": [
+    "Persian publication requires the genuine anonymous release receipt"
+  ],
+  "orders": [
+    {
+      "order": [
+        "ps",
+        "ar",
+        "fa"
+      ],
+      "steps": [
+        {
+          "added": "ps",
+          "legacy": true,
+          "asset_facts": true,
+          "repeat_generation": true,
+          "entries_match_individual_stages": true,
+          "original_validator": true
+        },
+        {
+          "added": "ar",
+          "legacy": true,
+          "asset_facts": true,
+          "repeat_generation": true,
+          "entries_match_individual_stages": true,
+          "original_validator": true
+        },
+        {
+          "added": "fa",
+          "legacy": true,
+          "asset_facts": true,
+          "repeat_generation": true,
+          "entries_match_individual_stages": true,
+          "original_validator": false,
+          "local_with_compatibility": true,
+          "missing_public_receipt_rejected": true
+        }
+      ],
+      "equal_final_files": true
+    },
+    {
+      "order": [
+        "ps",
+        "fa",
+        "ar"
+      ],
+      "steps": [
+        {
+          "added": "ps",
+          "legacy": true,
+          "asset_facts": true,
+          "repeat_generation": true,
+          "entries_match_individual_stages": true,
+          "original_validator": true
+        },
+        {
+          "added": "fa",
+          "legacy": true,
+          "asset_facts": true,
+          "repeat_generation": true,
+          "entries_match_individual_stages": true,
+          "original_validator": false,
+          "local_with_compatibility": true,
+          "missing_public_receipt_rejected": true
+        },
+        {
+          "added": "ar",
+          "legacy": true,
+          "asset_facts": true,
+          "repeat_generation": true,
+          "entries_match_individual_stages": true,
+          "original_validator": false,
+          "local_with_compatibility": true,
+          "missing_public_receipt_rejected": true
+        }
+      ],
+      "equal_final_files": true
+    },
+    {
+      "order": [
+        "ar",
+        "ps",
+        "fa"
+      ],
+      "steps": [
+        {
+          "added": "ar",
+          "legacy": true,
+          "asset_facts": true,
+          "repeat_generation": true,
+          "entries_match_individual_stages": true,
+          "original_validator": true
+        },
+        {
+          "added": "ps",
+          "legacy": true,
+          "asset_facts": true,
+          "repeat_generation": true,
+          "entries_match_individual_stages": true,
+          "original_validator": true
+        },
+        {
+          "added": "fa",
+          "legacy": true,
+          "asset_facts": true,
+          "repeat_generation": true,
+          "entries_match_individual_stages": true,
+          "original_validator": false,
+          "local_with_compatibility": true,
+          "missing_public_receipt_rejected": true
+        }
+      ],
+      "equal_final_files": true
+    },
+    {
+      "order": [
+        "ar",
+        "fa",
+        "ps"
+      ],
+      "steps": [
+        {
+          "added": "ar",
+          "legacy": true,
+          "asset_facts": true,
+          "repeat_generation": true,
+          "entries_match_individual_stages": true,
+          "original_validator": true
+        },
+        {
+          "added": "fa",
+          "legacy": true,
+          "asset_facts": true,
+          "repeat_generation": true,
+          "entries_match_individual_stages": true,
+          "original_validator": false,
+          "local_with_compatibility": true,
+          "missing_public_receipt_rejected": true
+        },
+        {
+          "added": "ps",
+          "legacy": true,
+          "asset_facts": true,
+          "repeat_generation": true,
+          "entries_match_individual_stages": true,
+          "original_validator": false,
+          "local_with_compatibility": true,
+          "missing_public_receipt_rejected": true
+        }
+      ],
+      "equal_final_files": true
+    },
+    {
+      "order": [
+        "fa",
+        "ps",
+        "ar"
+      ],
+      "steps": [
+        {
+          "added": "fa",
+          "legacy": true,
+          "asset_facts": true,
+          "repeat_generation": true,
+          "entries_match_individual_stages": true,
+          "original_validator": false,
+          "local_with_compatibility": true,
+          "missing_public_receipt_rejected": true
+        },
+        {
+          "added": "ps",
+          "legacy": true,
+          "asset_facts": true,
+          "repeat_generation": true,
+          "entries_match_individual_stages": true,
+          "original_validator": false,
+          "local_with_compatibility": true,
+          "missing_public_receipt_rejected": true
+        },
+        {
+          "added": "ar",
+          "legacy": true,
+          "asset_facts": true,
+          "repeat_generation": true,
+          "entries_match_individual_stages": true,
+          "original_validator": false,
+          "local_with_compatibility": true,
+          "missing_public_receipt_rejected": true
+        }
+      ],
+      "equal_final_files": true
+    },
+    {
+      "order": [
+        "fa",
+        "ar",
+        "ps"
+      ],
+      "steps": [
+        {
+          "added": "fa",
+          "legacy": true,
+          "asset_facts": true,
+          "repeat_generation": true,
+          "entries_match_individual_stages": true,
+          "original_validator": false,
+          "local_with_compatibility": true,
+          "missing_public_receipt_rejected": true
+        },
+        {
+          "added": "ar",
+          "legacy": true,
+          "asset_facts": true,
+          "repeat_generation": true,
+          "entries_match_individual_stages": true,
+          "original_validator": false,
+          "local_with_compatibility": true,
+          "missing_public_receipt_rejected": true
+        },
+        {
+          "added": "ps",
+          "legacy": true,
+          "asset_facts": true,
+          "repeat_generation": true,
+          "entries_match_individual_stages": true,
+          "original_validator": false,
+          "local_with_compatibility": true,
+          "missing_public_receipt_rejected": true
+        }
+      ],
+      "equal_final_files": true
+    }
+  ],
+  "node_tests": {
+    "tests": 29,
+    "pass": 29,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "final_sha256": {
+    "catalogue/legacy/openlogic-ps-arab-pk.json": "fb628fa1d0a6655b63eaef02c1fcc2a917e692933ad570d6cabb21b811916821",
+    "catalogue/legacy/openlogic-ar.json": "af4010ad7e3cb1b34698ab44016bf42393dce6be7032313bd0a85ce3a66b0692",
+    "catalogue/legacy/openlogic-fa-ir.json": "ee29a8f5a8d2bef21c03ed882970b18ac19b767e2d601c4469412002b3476134",
+    "README.md": "b39e17d235dc5716dbcacd6cb6b0353a8664bb136ea4343ee376a2a02aab9fe8",
+    "catalogue/editions.json": "9c39521f2df5de128e0187371b2e4f33455493588f1b4b4d1cec1091ba97c723",
+    "catalogue/ownership.json": "4ed5fdaada23600744d5c3bd62c9d9de8e9ddbf29c57440464b92381351e4a0c",
+    "catalogue/release-selection.json": "fd29f985ff1f340a52c8dac3fbbee5362125cdc64ffb6c53abde99233243392e",
+    "catalogue/releases.json": "ed2f6c851fafa7edaee2cea88df9c554adbd2e201de01f68af004085d0ac79bb",
+    "index.html": "f7c553f2822e210c2fa433e8e6167c833ef2fdd32e46b4272807a1cf22fc6fca",
+    "index.ps.html": "acfd0eed9cb2b695dcde4e9fe37a959c720201bc00778399017cc931f5844da2"
+  },
+  "local_order_check": true
+}

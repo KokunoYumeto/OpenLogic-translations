@@ -1,0 +1,16 @@
+% Bussproofs sets the antecedent with its arrow and the succedent in
+% separate boxes. In tables and ordinary text, join those boxes and the
+% premises left-to-right. End this scope at the completed tree.
+\AddToHook{begindocument/end}{%
+  \let\OLPArOldAxiom\prepAxiom
+  \let\OLPArOldDisplay\DisplayProof
+  \def\prepAxiom{%
+    \ifnum\theLevel=0\relax
+      \ifmmode\else
+        \ifnum\textdirection=1\relax
+          \begingroup\textdir TLT\relax
+          \def\DisplayProof{\OLPArOldDisplay\endgroup\ignorespaces}%
+        \fi
+      \fi
+    \fi
+    \OLPArOldAxiom}}

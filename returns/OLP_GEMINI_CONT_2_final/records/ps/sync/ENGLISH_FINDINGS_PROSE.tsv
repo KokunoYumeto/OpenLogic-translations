@@ -1,0 +1,27 @@
+file	lines	english	problem	correction	pull_request
+content/lambda-calculus/syntax/substitution.tex	29-40	"    \item $\Subst{(\lambd[y][P])}{N}{x} = \lambd[y][\Subst{P}{N}{x}]$,
+      if $x \neq y$ and $y \notin \FV{N}$, otherwise undefined.
+      \ollabel{defn:substitution-4}
+  \end{enumerate}
+\end{defn}
+
+\begin{explain}
+In \olref{defn:substitution}\olref{defn:substitution-4}, we require $x
+\neq y$ because we don't want to replace \emph{bound} occurrences of
+the variable~$x$ in~$M$ by~$N$.  For example, if we compute the
+substitution $\Subst{\lambd[x][x]}{y}{x}$, the result should not be
+$\lambd[x][y]$ but simply $\lambd[x][x]$."	The abstraction rule makes substitution undefined when the target variable is the binder. The example then gives the unchanged abstraction as the computed result in precisely this case.	Add the shadowing clause \( (\lambda x.P)[N/x] = \lambda x.P \) before testing distinct binders and possible capture.	No matching hunk in #484
+content/normal-modal-logic/completeness/complete-consistent-sets.tex	96-102	"  \tagitem{prvOr}{\iftag{probOr}{Exercise.}{Suppose $!A \lor !B \in
+      \Gamma$, and $!A \notin \Gamma$ and $!B \notin \Gamma$. Since
+      $\Gamma$ is complete $\Sigma$-consistent, $\lnot!A \in \Gamma$
+      and $\lnot !B \in \Gamma$. Then $\lnot(!A \lor !B) \in \Gamma$
+      since $\lnot !A \lif (\lnot !B \lif \lnot (!A \lor !B))$ is a
+      tautological instance. This would mean that $\Gamma$ is
+      $\Sigma$-inconsistent, a contradiction.}}{}"	The proposition states a biconditional for disjunction at English lines 54–55. The proof only treats the case where the disjunction belongs to the set.	For the converse, use each tautological implication from a disjunct to the disjunction and apply deductive closure.	No matching hunk in #480
+content/turing-machines/machines-computations/configuration.tex	89-95	"We say that $M$ \emph{halts on input $I$ after $k$ steps} if $C_k =
+\tuple{C, m, q}$, the $m$th symbol of~$C$ is~$\sigma$, and $\delta(q,
+\sigma)$ is undefined.  In that case, the \emph{output} of~$M$ for
+input~$I$ is~$O$, where $O$ is a string of symbols not ending
+in~$\TMblank$ such that $C = \TMendtape \concat O \concat \TMblank^j$
+for some~$j \in \Nat$. ($\TMblank^j$ is a sequence of $j$ $\TMblank$'s.)
+\end{defn}"	The output definition presumes that the final tape starts with the end marker. The machine convention in turing-machines.tex lines 42–47 explicitly allows overwriting that marker.	Define output only for final tapes with the displayed decomposition, or require the marker at halt and specify the result when the marker is missing.	No matching hunk in #475

@@ -1,0 +1,24 @@
+
+% SPDX-License-Identifier: MIT
+% Keep the premise, implication arrow and conclusion in one left-to-right run.
+% Each reference retains its own hyperlink and native typeface.
+\ExplSyntaxOn
+\cs_new_protected:Npn \olp_ps_item_implication:n #1
+  {
+    \tl_if_in:nnTF {#1} {\olref}
+      {
+        \tl_if_in:nnTF {#1} {$\Rightarrow$}
+          {
+            \typeout{OLP-PS-ITEM-ARROW}
+            \babelsublr{\OLPOriginalItemEmph{#1}}
+          }
+          {\OLPOriginalItemEmph{#1}}
+      }
+      {\OLPOriginalItemEmph{#1}}
+  }
+\AddToHook{begindocument/end}
+  {
+    \NewCommandCopy\OLPOriginalItemEmph\emph
+    \RenewDocumentCommand\emph{+m}{\olp_ps_item_implication:n{#1}}
+  }
+\ExplSyntaxOff

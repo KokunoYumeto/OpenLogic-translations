@@ -1,0 +1,286 @@
+diff --git a/catalogue/legacy/openlogic-ar.json b/catalogue/legacy/openlogic-ar.json
+index 3b3e4de..0714250 100644
+--- a/catalogue/legacy/openlogic-ar.json
++++ b/catalogue/legacy/openlogic-ar.json
+@@ -3,7 +3,7 @@
+   "edition": {
+     "previous_review_release_tag": "ar-openlogic-translation-review-corrections-20260930",
+     "id": "openlogic-ar",
+-    "name": "العربية — ثلاث طبعات كاملة",
++    "name": "العربية — الفصحى المعاصرة والطبعة التراثية",
+     "language_tag": "ar",
+     "semantic_layer": "الفصحى المعاصرة بترميزين، وصياغة عربية تراثية مستقلة",
+     "scripts": [
+@@ -12,7 +12,9 @@
+     "profiles": [
+       "الفصحى المعاصرة: النص نفسه بالترميز الدولي أو بأرقام المشرق العربية الشرقية.",
+       "الصياغة التراثية سجلّ لغوي مستقل، وليست تبديلًا للأرقام وحدها.",
+-      "تضم كل نسخة EPUB الوحدات المصدرية الـ٧٢٢ في كتاب واحد."
++      "تضم كل نسخة EPUB الوحدات المصدرية الـ٧٢٢ في كتاب واحد.",
++      "الطبعة العربية التراثية على الفرع ar-classical والفصحى المعاصرة على الفرع main من المستودع نفسه. تضم الطبعة التراثية وحدات Open Logic البالغ عددها 722 على النص الإنجليزي a699128f، في 763 صفحة بالترميز الشرقي.",
++      "ألّف المساهمون في مشروع المنطق المفتوح النص الإنجليزي، وترجمه إلى العربية التراثية ونقّح صياغته GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra. وتولّى GPT-6 Sol in OpenAI Codex at reasoning effort ultra تنضيد الطبعة التراثية وجمعها وشارك في تحويل الكتاب إلى EPUB. وصحّح GPT-6 Astra in OpenAI Codex at reasoning effort ultra اتجاه أسماء الدوال اللاتينية وخرائط يونيكود في ملف PDF. وصحّح GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra قواعد المكمّمات. ونقل GPT-6 Astra (ChatGPT Pro mode) تغييرات النص الإنجليزي في نوفمبر والتصحيحات المقترحة، وأعاد بناء الطبعة التراثية وأعدّ الانتقال إلى بنية الملفات الجديدة ووثّقها. ودمج Claude Opus 5.5 (Anthropic) at effort max عمل نوفمبر وفحصه، وعالج ثلاثة أخطاء أقدم في النص الإنجليزي، وفحص كتاب EPUB التراثي ونسّق التحديث اللاحق. وأعدّ Gemini 4 Neon (Google) at extra high effort التحديث إلى a699128f وإصلاحات التنضيد من اليمين إلى اليسار وأدوات إعداد الحزمة. وفحص GPT-6 Astra (ChatGPT Pro mode) المصادر الحالية واستدرك مواضع السقط وأعدّ هذا الإصدار. هذه ترجمة مستقلة بالذكاء الاصطناعي، ولا ندّعي مراجعة بشرية أو مراجعة من ناطق بالعربية لغةً أمًّا أو اعتمادًا من مشروع المنطق المفتوح."
+     ],
+     "repository": "https://github.com/KokunoYumeto/OpenLogic-ar",
+     "release": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-current-msa-and-review-20260930",
+@@ -198,19 +200,19 @@
+     },
+     "limitations": [
+       "تحديث 30 نوفمبر 2026: نُقلت تغييرات النص الإنجليزي (المراجعة 2e19d095 و154 تصحيحًا اقتُرحت على المشروع) إلى القارئين المعياريين بملفاتهما (PDF وLaTeX والمصادر). وفي 1 ديسمبر 2026 أُعيد بناء الطبعة التراثية وكتب EPUB الثلاثة على هذا النص. ثم صُحِّحت في القارئين ثلاثة أخطاء أقدم في النص الإنجليزي، وأُصلحت في البناء الصيغتان المعروضتان اللتان كانتا تتجاوزان حافة الصفحة. وما زالت فيهما سطور أعرض من عرض النص موروثة من بناء 30 سبتمبر (29 سطرًا في الدولي و33 في المشرقي بأكثر من نقطتين، أوسعها 42 نقطة).",
+-      "إصدار 1 ديسمبر 2026: تحديث كتب EPUB الثلاثة وبناء التراثية على نص 30 نوفمبر: GPT-6 Astra Pro (OpenAI)، وضع ChatGPT Pro؛ واتجاه الأسماء اللاتينية في EPUB التراثي (828 موضعًا) والفحص والنشر: Claude Opus 5.5 (Anthropic)، جهد max. سبعون ملاحظة على النص العربي نفسه لم تُعالَج بعد، وهي مسجلة في المستودع (evidence/epubs-classical-20261201/TEXT_FINDINGS.tsv). لا مراجعة بشرية شاملة.",
++      "إصدار 1 ديسمبر 2026: تحديث كتب EPUB الثلاثة وبناء التراثية على نص 30 نوفمبر: GPT-6 Astra (ChatGPT Pro mode)؛ واتجاه الأسماء اللاتينية في EPUB التراثي (828 موضعًا) والفحص والنشر: Claude Opus 5.5 (Anthropic) at effort max. سبعون ملاحظة على النص العربي نفسه لم تُعالَج بعد، وهي مسجلة في المستودع (evidence/epubs-classical-20261201/TEXT_FINDINGS.tsv). لا مراجعة بشرية شاملة.",
+       "صُحّح اتجاه الأسماء اللاتينية وخرائط Unicode في PDF التراثي الصادر في ٢٨ سبتمبر. طابقت الملفات على GitHub، وفُحصت مواضع len وVal وPA وCut وG1c وG3c بصريًا في الصفحات ٣٣ و٤٠٤ و١٠٤٤. تبقى النسخة السابقة محفوظة مع خللها الموثق؛ ولا يُدّعى تدقيق لغوي شامل جديد.",
+       "هذه فحوص تغطية ومصادر وروابط وإعادة بناء؛ لا تثبت صحة كل اختيار لغوي.",
+       "إيصالات الناشر تسجل EPUBCheck 5.3.0 وAce 1.4.6؛ لم يُعَد تشغيل الأداتين في فحص الفهرس هذا.",
+-      "تُنسب الترجمة والتصحيحات الموروثة في مصادر هذه النسخة إلى OpenAI Codex — GPT-5.6 Sol، بمستوى جهد Ultra. أُنجز استكمال تحويل الطبعات الثلاث إلى EPUB، وتجميعها والتحقق الآلي منها وإعداد حزم مصادرها، بواسطة OpenAI Codex — GPT-6 Sol، بمستوى جهد Ultra. وأُعيد فحص إعادة البناء وصُحِّح هذا البيان بواسطة OpenAI Codex — GPT-6.1 Sol، بمستوى جهد Ultra. لا يُقدَّم هذا التصحيح بوصفه إعادة ترجمة للمتن، ولم تقع مراجعة بشرية شاملة.",
+-      "تحديث الفهرس والتحقق من الحزم: OpenAI Codex — GPT-6 Astra، بمستوى جهد Ultra.",
++      "تُنسب الترجمة والتصحيحات الموروثة في مصادر هذه النسخة إلى GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra. أُنجز استكمال تحويل الطبعات الثلاث إلى EPUB، وتجميعها والتحقق الآلي منها وإعداد حزم مصادرها، بواسطة GPT-6 Sol in OpenAI Codex at reasoning effort ultra. وأُعيد فحص إعادة البناء وصُحِّح هذا البيان بواسطة GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra. لا يُقدَّم هذا التصحيح بوصفه إعادة ترجمة للمتن، ولم تقع مراجعة بشرية شاملة.",
++      "تحديث الفهرس والتحقق من الحزم: GPT-6 Astra in OpenAI Codex at reasoning effort ultra.",
+       "ملفات PDF غير موسومة؛ لا يُدَّعى امتثالها لمعيار PDF/UA. تختلف تواريخ بناء PDF وEPUB، وتبقى المصادر المطابقة لكل بناء متاحة.",
+       "دليل المراجعة مكتمل: ١٠٩٥ سجلًا مميزًا مع بطاقات مرتبطة، لا ١٠٩٥ موافقة بشرية. التعليلات اللاحقة لا تُنسب بأثر رجعي إلى المترجم الأول.",
+-      "الفهرس العربي والتعليلات اللاحقة والتدقيق المعجمي: OpenAI Codex — GPT-6 Sol، بمستوى جهد Ultra، وفق بيان ناشر الطبعة.",
+-      "تصحيح أسماء الدوال وخرائط Unicode: OpenAI Codex — GPT-6 Astra، Ultra؛ وتصحيح الأسماء الثابتة الإضافية والتجميع والنشر: OpenAI Codex — GPT-6 Sol، Ultra، وفق سجل ناشر الطبعة.",
++      "الفهرس العربي والتعليلات اللاحقة والتدقيق المعجمي: GPT-6 Sol in OpenAI Codex at reasoning effort ultra، وفق بيان ناشر الطبعة.",
++      "تصحيح أسماء الدوال وخرائط Unicode: GPT-6 Astra in OpenAI Codex at reasoning effort ultra؛ وتصحيح الأسماء الثابتة الإضافية والتجميع والنشر: GPT-6 Sol in OpenAI Codex at reasoning effort ultra، وفق سجل ناشر الطبعة.",
+       "تضم نسختا PDF وEPUB المعياريتان تصحيحي شروط المكمّمات، مع ملف LaTeX كامل ومصدر مطابق لكل نسخة. ثبتت مطابقة إعادة بناء EPUB بايتًا ببايت وحفظ الصيغ السابقة ومعرّفات الروابط. بقيت الطبعة التراثية بلا تغيير في هذه الدفعة.",
+       "يعرض PDF المشرق أرقام الصيغ بالأشكال العربية الهندية، وتبقى أرقام الصفحات والفصول بالأشكال الدولية؛ لا يُدّعى تحويل كل رقم في الكتاب.",
+-      "تصحيح شروط المكمّمات وإعادة بناء القارئين المعياريين ونقل التصحيحين إلى EPUB: OpenAI Codex — GPT-6.1 Sol، جهد Ultra. فُحص القسم المصحح والهامش بصريًا؛ لا تدقيق لغوي شامل جديد."
++      "تصحيح شروط المكمّمات وإعادة بناء القارئين المعياريين ونقل التصحيحين إلى EPUB: GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra. فُحص القسم المصحح والهامش بصريًا؛ لا تدقيق لغوي شامل جديد."
+     ],
+     "metadata_language": "ar",
+     "metadata_direction": "rtl",
+@@ -419,9 +421,38 @@
+           }
+         ]
+       },
++      {
++        "arabic_branch": "ar-classical",
++        "title": "الطبعة العربية التراثية — النص الكامل ومصادره (a699128f)",
++        "note": "الطبعة العربية التراثية على الفرع ar-classical والفصحى المعاصرة على الفرع main من المستودع نفسه. تضم الطبعة التراثية وحدات Open Logic البالغ عددها 722 على النص الإنجليزي a699128f، في 763 صفحة بالترميز الشرقي. ألّف المساهمون في مشروع المنطق المفتوح النص الإنجليزي، وترجمه إلى العربية التراثية ونقّح صياغته GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra. وتولّى GPT-6 Sol in OpenAI Codex at reasoning effort ultra تنضيد الطبعة التراثية وجمعها وشارك في تحويل الكتاب إلى EPUB. وصحّح GPT-6 Astra in OpenAI Codex at reasoning effort ultra اتجاه أسماء الدوال اللاتينية وخرائط يونيكود في ملف PDF. وصحّح GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra قواعد المكمّمات. ونقل GPT-6 Astra (ChatGPT Pro mode) تغييرات النص الإنجليزي في نوفمبر والتصحيحات المقترحة، وأعاد بناء الطبعة التراثية وأعدّ الانتقال إلى بنية الملفات الجديدة ووثّقها. ودمج Claude Opus 5.5 (Anthropic) at effort max عمل نوفمبر وفحصه، وعالج ثلاثة أخطاء أقدم في النص الإنجليزي، وفحص كتاب EPUB التراثي ونسّق التحديث اللاحق. وأعدّ Gemini 4 Neon (Google) at extra high effort التحديث إلى a699128f وإصلاحات التنضيد من اليمين إلى اليسار وأدوات إعداد الحزمة. وفحص GPT-6 Astra (ChatGPT Pro mode) المصادر الحالية واستدرك مواضع السقط وأعدّ هذا الإصدار. هذه ترجمة مستقلة بالذكاء الاصطناعي، ولا ندّعي مراجعة بشرية أو مراجعة من ناطق بالعربية لغةً أمًّا أو اعتمادًا من مشروع المنطق المفتوح.",
++        "downloads": [
++          {
++            "name": "00-open-logic-ar-classical-a699128f.pdf",
++            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-classical-olp-0722-a699128f-20261213/00-open-logic-ar-classical-a699128f.pdf",
++            "bytes": 9222317,
++            "sha256": "13ee815392c1c22279d7e77aa1d4aa11980034256909804095b8bb7feab7158c",
++            "format": "PDF",
++            "source_units": 722,
++            "pages": 763,
++            "profile": "classical",
++            "scope_kind": "complete",
++            "download_label": "الطبعة التراثية بالترميز الشرقي — PDF كامل، 763 صفحة"
++          },
++          {
++            "name": "01-open-logic-ar-classical-source-a699128f.zip",
++            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-classical-olp-0722-a699128f-20261213/01-open-logic-ar-classical-source-a699128f.zip",
++            "bytes": 5140856,
++            "sha256": "7f313dad06330757d699582da1907172562f66350c67939597477306758fde1c",
++            "format": "ZIP",
++            "source_units": 722,
++            "scope_kind": "complete",
++            "download_label": "مصادر الطبعة العربية التراثية القابلة للتحرير (ZIP)"
++          }
++        ]
++      },
+       {
+         "title": "دليل المراجعة العربية — ١٠٩٥ اختيارًا",
+-        "note": "يحفظ الدليل ١٠٩٥ اختيارًا ووقوعاتها وتعليلاتها، بما فيها التصحيحات الموثقة السابقة. تضم نسختا PDF وEPUB المعياريتان الآن تصحيحي شروط المكمّمات. روابط EPUB داخل دليل المراجعة لقطة سابقة؛ الروابط المصححة في أقسام التنزيل أعلاه. صُحح وصف شاهد المتغير الحر والمقيد، وبقيت فجوة الشاهد المستقل ظاهرة. التصحيح وإعادة البناء: GPT-6.1 Sol، Ultra؛ تحديث الفهرس والتحقق من الحزم: GPT-6 Astra، Ultra. لا تصديق لغوي شامل ولا مراجعة بشرية شاملة.",
++        "note": "يحفظ الدليل ١٠٩٥ اختيارًا ووقوعاتها وتعليلاتها، بما فيها التصحيحات الموثقة السابقة. تضم نسختا PDF وEPUB المعياريتان الآن تصحيحي شروط المكمّمات. روابط EPUB داخل دليل المراجعة لقطة سابقة؛ الروابط المصححة في أقسام التنزيل أعلاه. صُحح وصف شاهد المتغير الحر والمقيد، وبقيت فجوة الشاهد المستقل ظاهرة. التصحيح وإعادة البناء: GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra؛ تحديث الفهرس والتحقق من الحزم: GPT-6 Astra (OpenAI) at reasoning effort ultra. لا تصديق لغوي شامل ولا مراجعة بشرية شاملة.",
+         "downloads": [
+           {
+             "url": "https://github.com/KokunoYumeto/OpenLogic-ar/blob/ar-openlogic-current-msa-and-review-20260930/expert-review/2026-09-26-final-page-review/DIRECTORY_READABLE_AR.md",
+@@ -571,7 +602,7 @@
+         ]
+       }
+     ],
+-    "download_summary": "اختر الترميز والسجل اللغوي؛ PDF ثم LaTeX المطابق ثم مصادره الكاملة. تتاح ملفات EPUB ومصادرها ودليل المراجعة في الأقسام القابلة للفتح.",
++    "download_summary": "الفصحى المعاصرة بترميزين على الفرع main. وللطبعة التراثية على الفرع ar-classical قارئ PDF وحزمة مصادر مستقلة. وتبقى الطبعات السابقة وكتب EPUB ودليل المراجعة متاحة.",
+     "epub_release_tag": "ar-openlogic-epubs-classical-20261201",
+     "reviewable_decisions": 1095,
+     "review_index_complete": true,
+@@ -762,7 +793,92 @@
+       "evidence": "evidence/CURRENT_AR_EPUBS_CLASSICAL20261201_FORMATS.json",
+       "scope": "published-full-source-package"
+     },
+-    "source_public_commit": "f2171d2c6e0f93daffa6554c05eced69d000d934"
++    "source_public_commit": "f2171d2c6e0f93daffa6554c05eced69d000d934",
++    "arabic_editions": {
++      "main": {
++        "branch": "main",
++        "name": "الفصحى المعاصرة",
++        "release_tag": "ar-openlogic-epubs-classical-20261201",
++        "release": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-epubs-classical-20261201",
++        "historical": true,
++        "evidence": "evidence/CURRENT_AR_EPUBS_CLASSICAL20261201_FORMATS.json",
++        "downloads": [
++          {
++            "name": "00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf",
++            "format": "PDF",
++            "bytes": 10760126,
++            "sha256": "f66a1a504ae7267f465244a511c3be33d54a8f5818295be62c03f7d90cd0da84",
++            "download_label": "PDF كامل — الفصحى المعاصرة — الترميز الدولي",
++            "profile": "international",
++            "pages": 1177,
++            "source_units": 722,
++            "scope_kind": "complete",
++            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf"
++          },
++          {
++            "name": "01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex",
++            "format": "TEX",
++            "bytes": 4092350,
++            "sha256": "de7ad3e883dc940e7b06f5304dee741af18fe470b05404560a343e41aa7d6939",
++            "download_label": "LaTeX الكامل المطابق لملف PDF",
++            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex"
++          },
++          {
++            "name": "02_OPENLOGIC_ar_R3_MSA_INTERNATIONAL_SOURCES.zip",
++            "format": "ZIP",
++            "bytes": 19976571,
++            "sha256": "48c963aeba14b0de306321f24ed52763669fddb02c220a877147959405bc0efa",
++            "download_label": "مصادر PDF كاملة وإرشادات البناء",
++            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/02_OPENLOGIC_ar_R3_MSA_INTERNATIONAL_SOURCES.zip"
++          }
++        ]
++      },
++      "ar-classical": {
++        "branch": "ar-classical",
++        "name": "الطبعة العربية التراثية",
++        "release_tag": "ar-classical-olp-0722-a699128f-20261213",
++        "release": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-classical-olp-0722-a699128f-20261213",
++        "evidence": "evidence/OLP_A699128F_LOCALE_AR_CLASSICAL_READBACK_20261213.json",
++        "historical": false,
++        "ai_disclosure": "The Open Logic Project contributors wrote the English text. GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra translated it into Classical Arabic and revised the wording. GPT-6 Sol in OpenAI Codex at reasoning effort ultra typeset and assembled the classical edition and worked on the EPUB conversion. GPT-6 Astra in OpenAI Codex at reasoning effort ultra corrected the direction of Latin function names and Unicode mappings in the PDF. GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra corrected the quantifier rules. GPT-6 Astra (ChatGPT Pro mode) translated the November English changes and proposed corrections, rebuilt the classical edition and prepared the layout migration and documentation. Claude Opus 5.5 (Anthropic) at effort max integrated and checked the November work, addressed three earlier English errors, checked the classical EPUB and coordinated the later update. Gemini 4 Neon (Google) at extra high effort prepared the update to a699128f, right-to-left typesetting fixes and packaging tools. GPT-6 Astra (ChatGPT Pro mode) checked the current sources, repaired omissions and prepared this release. This independent AI translation has no claim of human or native-speaker review or endorsement by the Open Logic Project.",
++        "ai_attribution": "ألّف المساهمون في مشروع المنطق المفتوح النص الإنجليزي، وترجمه إلى العربية التراثية ونقّح صياغته GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra. وتولّى GPT-6 Sol in OpenAI Codex at reasoning effort ultra تنضيد الطبعة التراثية وجمعها وشارك في تحويل الكتاب إلى EPUB. وصحّح GPT-6 Astra in OpenAI Codex at reasoning effort ultra اتجاه أسماء الدوال اللاتينية وخرائط يونيكود في ملف PDF. وصحّح GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra قواعد المكمّمات. ونقل GPT-6 Astra (ChatGPT Pro mode) تغييرات النص الإنجليزي في نوفمبر والتصحيحات المقترحة، وأعاد بناء الطبعة التراثية وأعدّ الانتقال إلى بنية الملفات الجديدة ووثّقها. ودمج Claude Opus 5.5 (Anthropic) at effort max عمل نوفمبر وفحصه، وعالج ثلاثة أخطاء أقدم في النص الإنجليزي، وفحص كتاب EPUB التراثي ونسّق التحديث اللاحق. وأعدّ Gemini 4 Neon (Google) at extra high effort التحديث إلى a699128f وإصلاحات التنضيد من اليمين إلى اليسار وأدوات إعداد الحزمة. وفحص GPT-6 Astra (ChatGPT Pro mode) المصادر الحالية واستدرك مواضع السقط وأعدّ هذا الإصدار. هذه ترجمة مستقلة بالذكاء الاصطناعي، ولا ندّعي مراجعة بشرية أو مراجعة من ناطق بالعربية لغةً أمًّا أو اعتمادًا من مشروع المنطق المفتوح.",
++        "profiles": [
++          "الطبعة العربية التراثية على الفرع ar-classical والفصحى المعاصرة على الفرع main من المستودع نفسه. تضم الطبعة التراثية وحدات Open Logic البالغ عددها 722 على النص الإنجليزي a699128f، في 763 صفحة بالترميز الشرقي.",
++          "ألّف المساهمون في مشروع المنطق المفتوح النص الإنجليزي، وترجمه إلى العربية التراثية ونقّح صياغته GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra. وتولّى GPT-6 Sol in OpenAI Codex at reasoning effort ultra تنضيد الطبعة التراثية وجمعها وشارك في تحويل الكتاب إلى EPUB. وصحّح GPT-6 Astra in OpenAI Codex at reasoning effort ultra اتجاه أسماء الدوال اللاتينية وخرائط يونيكود في ملف PDF. وصحّح GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra قواعد المكمّمات. ونقل GPT-6 Astra (ChatGPT Pro mode) تغييرات النص الإنجليزي في نوفمبر والتصحيحات المقترحة، وأعاد بناء الطبعة التراثية وأعدّ الانتقال إلى بنية الملفات الجديدة ووثّقها. ودمج Claude Opus 5.5 (Anthropic) at effort max عمل نوفمبر وفحصه، وعالج ثلاثة أخطاء أقدم في النص الإنجليزي، وفحص كتاب EPUB التراثي ونسّق التحديث اللاحق. وأعدّ Gemini 4 Neon (Google) at extra high effort التحديث إلى a699128f وإصلاحات التنضيد من اليمين إلى اليسار وأدوات إعداد الحزمة. وفحص GPT-6 Astra (ChatGPT Pro mode) المصادر الحالية واستدرك مواضع السقط وأعدّ هذا الإصدار. هذه ترجمة مستقلة بالذكاء الاصطناعي، ولا ندّعي مراجعة بشرية أو مراجعة من ناطق بالعربية لغةً أمًّا أو اعتمادًا من مشروع المنطق المفتوح."
++        ],
++        "downloads": [
++          {
++            "name": "00-open-logic-ar-classical-a699128f.pdf",
++            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-classical-olp-0722-a699128f-20261213/00-open-logic-ar-classical-a699128f.pdf",
++            "bytes": 9222317,
++            "sha256": "13ee815392c1c22279d7e77aa1d4aa11980034256909804095b8bb7feab7158c",
++            "format": "PDF",
++            "source_units": 722,
++            "pages": 763,
++            "profile": "classical",
++            "scope_kind": "complete",
++            "download_label": "الطبعة التراثية بالترميز الشرقي — PDF كامل، 763 صفحة"
++          },
++          {
++            "name": "01-open-logic-ar-classical-source-a699128f.zip",
++            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-classical-olp-0722-a699128f-20261213/01-open-logic-ar-classical-source-a699128f.zip",
++            "bytes": 5140856,
++            "sha256": "7f313dad06330757d699582da1907172562f66350c67939597477306758fde1c",
++            "format": "ZIP",
++            "source_units": 722,
++            "scope_kind": "complete",
++            "download_label": "مصادر الطبعة العربية التراثية القابلة للتحرير (ZIP)"
++          }
++        ],
++        "layout": "openlogic-locale-26.12"
++      }
++    },
++    "related_editions": [
++      {
++        "label": "الطبعة التراثية",
++        "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-classical-olp-0722-a699128f-20261213"
++      }
++    ]
+   },
+   "release_discovery": "accepted-only",
+   "release_selection": {
+@@ -881,10 +997,91 @@
+     "profiles": [
+       "الفصحى المعاصرة: النص نفسه بالترميز الدولي أو بأرقام المشرق العربية الشرقية.",
+       "الصياغة التراثية سجلّ لغوي مستقل، وليست تبديلًا للأرقام وحدها.",
+-      "تضم كل نسخة EPUB الوحدات المصدرية الـ٧٢٢ في كتاب واحد."
++      "تضم كل نسخة EPUB الوحدات المصدرية الـ٧٢٢ في كتاب واحد.",
++      "الطبعة العربية التراثية على الفرع ar-classical والفصحى المعاصرة على الفرع main من المستودع نفسه. تضم الطبعة التراثية وحدات Open Logic البالغ عددها 722 على النص الإنجليزي a699128f، في 763 صفحة بالترميز الشرقي.",
++      "ألّف المساهمون في مشروع المنطق المفتوح النص الإنجليزي، وترجمه إلى العربية التراثية ونقّح صياغته GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra. وتولّى GPT-6 Sol in OpenAI Codex at reasoning effort ultra تنضيد الطبعة التراثية وجمعها وشارك في تحويل الكتاب إلى EPUB. وصحّح GPT-6 Astra in OpenAI Codex at reasoning effort ultra اتجاه أسماء الدوال اللاتينية وخرائط يونيكود في ملف PDF. وصحّح GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra قواعد المكمّمات. ونقل GPT-6 Astra (ChatGPT Pro mode) تغييرات النص الإنجليزي في نوفمبر والتصحيحات المقترحة، وأعاد بناء الطبعة التراثية وأعدّ الانتقال إلى بنية الملفات الجديدة ووثّقها. ودمج Claude Opus 5.5 (Anthropic) at effort max عمل نوفمبر وفحصه، وعالج ثلاثة أخطاء أقدم في النص الإنجليزي، وفحص كتاب EPUB التراثي ونسّق التحديث اللاحق. وأعدّ Gemini 4 Neon (Google) at extra high effort التحديث إلى a699128f وإصلاحات التنضيد من اليمين إلى اليسار وأدوات إعداد الحزمة. وفحص GPT-6 Astra (ChatGPT Pro mode) المصادر الحالية واستدرك مواضع السقط وأعدّ هذا الإصدار. هذه ترجمة مستقلة بالذكاء الاصطناعي، ولا ندّعي مراجعة بشرية أو مراجعة من ناطق بالعربية لغةً أمًّا أو اعتمادًا من مشروع المنطق المفتوح."
+     ],
+     "evidence": {
+       "previous_catalogue_snapshot": "evidence/ARABIC_20260930_CATALOGUE_SNAPSHOT_20261130.json"
++    },
++    "arabic_editions": {
++      "main": {
++        "branch": "main",
++        "name": "الفصحى المعاصرة",
++        "release_tag": "ar-openlogic-epubs-classical-20261201",
++        "release": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-epubs-classical-20261201",
++        "historical": true,
++        "evidence": "evidence/CURRENT_AR_EPUBS_CLASSICAL20261201_FORMATS.json",
++        "downloads": [
++          {
++            "name": "00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf",
++            "format": "PDF",
++            "bytes": 10760126,
++            "sha256": "f66a1a504ae7267f465244a511c3be33d54a8f5818295be62c03f7d90cd0da84",
++            "download_label": "PDF كامل — الفصحى المعاصرة — الترميز الدولي",
++            "profile": "international",
++            "pages": 1177,
++            "source_units": 722,
++            "scope_kind": "complete",
++            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf"
++          },
++          {
++            "name": "01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex",
++            "format": "TEX",
++            "bytes": 4092350,
++            "sha256": "de7ad3e883dc940e7b06f5304dee741af18fe470b05404560a343e41aa7d6939",
++            "download_label": "LaTeX الكامل المطابق لملف PDF",
++            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex"
++          },
++          {
++            "name": "02_OPENLOGIC_ar_R3_MSA_INTERNATIONAL_SOURCES.zip",
++            "format": "ZIP",
++            "bytes": 19976571,
++            "sha256": "48c963aeba14b0de306321f24ed52763669fddb02c220a877147959405bc0efa",
++            "download_label": "مصادر PDF كاملة وإرشادات البناء",
++            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/02_OPENLOGIC_ar_R3_MSA_INTERNATIONAL_SOURCES.zip"
++          }
++        ]
++      },
++      "ar-classical": {
++        "branch": "ar-classical",
++        "name": "الطبعة العربية التراثية",
++        "release_tag": "ar-classical-olp-0722-a699128f-20261213",
++        "release": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-classical-olp-0722-a699128f-20261213",
++        "evidence": "evidence/OLP_A699128F_LOCALE_AR_CLASSICAL_READBACK_20261213.json",
++        "historical": false,
++        "ai_disclosure": "The Open Logic Project contributors wrote the English text. GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra translated it into Classical Arabic and revised the wording. GPT-6 Sol in OpenAI Codex at reasoning effort ultra typeset and assembled the classical edition and worked on the EPUB conversion. GPT-6 Astra in OpenAI Codex at reasoning effort ultra corrected the direction of Latin function names and Unicode mappings in the PDF. GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra corrected the quantifier rules. GPT-6 Astra (ChatGPT Pro mode) translated the November English changes and proposed corrections, rebuilt the classical edition and prepared the layout migration and documentation. Claude Opus 5.5 (Anthropic) at effort max integrated and checked the November work, addressed three earlier English errors, checked the classical EPUB and coordinated the later update. Gemini 4 Neon (Google) at extra high effort prepared the update to a699128f, right-to-left typesetting fixes and packaging tools. GPT-6 Astra (ChatGPT Pro mode) checked the current sources, repaired omissions and prepared this release. This independent AI translation has no claim of human or native-speaker review or endorsement by the Open Logic Project.",
++        "ai_attribution": "ألّف المساهمون في مشروع المنطق المفتوح النص الإنجليزي، وترجمه إلى العربية التراثية ونقّح صياغته GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra. وتولّى GPT-6 Sol in OpenAI Codex at reasoning effort ultra تنضيد الطبعة التراثية وجمعها وشارك في تحويل الكتاب إلى EPUB. وصحّح GPT-6 Astra in OpenAI Codex at reasoning effort ultra اتجاه أسماء الدوال اللاتينية وخرائط يونيكود في ملف PDF. وصحّح GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra قواعد المكمّمات. ونقل GPT-6 Astra (ChatGPT Pro mode) تغييرات النص الإنجليزي في نوفمبر والتصحيحات المقترحة، وأعاد بناء الطبعة التراثية وأعدّ الانتقال إلى بنية الملفات الجديدة ووثّقها. ودمج Claude Opus 5.5 (Anthropic) at effort max عمل نوفمبر وفحصه، وعالج ثلاثة أخطاء أقدم في النص الإنجليزي، وفحص كتاب EPUB التراثي ونسّق التحديث اللاحق. وأعدّ Gemini 4 Neon (Google) at extra high effort التحديث إلى a699128f وإصلاحات التنضيد من اليمين إلى اليسار وأدوات إعداد الحزمة. وفحص GPT-6 Astra (ChatGPT Pro mode) المصادر الحالية واستدرك مواضع السقط وأعدّ هذا الإصدار. هذه ترجمة مستقلة بالذكاء الاصطناعي، ولا ندّعي مراجعة بشرية أو مراجعة من ناطق بالعربية لغةً أمًّا أو اعتمادًا من مشروع المنطق المفتوح.",
++        "profiles": [
++          "الطبعة العربية التراثية على الفرع ar-classical والفصحى المعاصرة على الفرع main من المستودع نفسه. تضم الطبعة التراثية وحدات Open Logic البالغ عددها 722 على النص الإنجليزي a699128f، في 763 صفحة بالترميز الشرقي.",
++          "ألّف المساهمون في مشروع المنطق المفتوح النص الإنجليزي، وترجمه إلى العربية التراثية ونقّح صياغته GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra. وتولّى GPT-6 Sol in OpenAI Codex at reasoning effort ultra تنضيد الطبعة التراثية وجمعها وشارك في تحويل الكتاب إلى EPUB. وصحّح GPT-6 Astra in OpenAI Codex at reasoning effort ultra اتجاه أسماء الدوال اللاتينية وخرائط يونيكود في ملف PDF. وصحّح GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra قواعد المكمّمات. ونقل GPT-6 Astra (ChatGPT Pro mode) تغييرات النص الإنجليزي في نوفمبر والتصحيحات المقترحة، وأعاد بناء الطبعة التراثية وأعدّ الانتقال إلى بنية الملفات الجديدة ووثّقها. ودمج Claude Opus 5.5 (Anthropic) at effort max عمل نوفمبر وفحصه، وعالج ثلاثة أخطاء أقدم في النص الإنجليزي، وفحص كتاب EPUB التراثي ونسّق التحديث اللاحق. وأعدّ Gemini 4 Neon (Google) at extra high effort التحديث إلى a699128f وإصلاحات التنضيد من اليمين إلى اليسار وأدوات إعداد الحزمة. وفحص GPT-6 Astra (ChatGPT Pro mode) المصادر الحالية واستدرك مواضع السقط وأعدّ هذا الإصدار. هذه ترجمة مستقلة بالذكاء الاصطناعي، ولا ندّعي مراجعة بشرية أو مراجعة من ناطق بالعربية لغةً أمًّا أو اعتمادًا من مشروع المنطق المفتوح."
++        ],
++        "downloads": [
++          {
++            "name": "00-open-logic-ar-classical-a699128f.pdf",
++            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-classical-olp-0722-a699128f-20261213/00-open-logic-ar-classical-a699128f.pdf",
++            "bytes": 9222317,
++            "sha256": "13ee815392c1c22279d7e77aa1d4aa11980034256909804095b8bb7feab7158c",
++            "format": "PDF",
++            "source_units": 722,
++            "pages": 763,
++            "profile": "classical",
++            "scope_kind": "complete",
++            "download_label": "الطبعة التراثية بالترميز الشرقي — PDF كامل، 763 صفحة"
++          },
++          {
++            "name": "01-open-logic-ar-classical-source-a699128f.zip",
++            "url": "https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-classical-olp-0722-a699128f-20261213/01-open-logic-ar-classical-source-a699128f.zip",
++            "bytes": 5140856,
++            "sha256": "7f313dad06330757d699582da1907172562f66350c67939597477306758fde1c",
++            "format": "ZIP",
++            "source_units": 722,
++            "scope_kind": "complete",
++            "download_label": "مصادر الطبعة العربية التراثية القابلة للتحرير (ZIP)"
++          }
++        ],
++        "layout": "openlogic-locale-26.12"
++      }
+     }
+   },
+   "textbook": null

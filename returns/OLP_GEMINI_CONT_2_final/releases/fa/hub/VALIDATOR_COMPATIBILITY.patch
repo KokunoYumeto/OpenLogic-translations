@@ -1,0 +1,55 @@
+diff --git a/scripts/validate-site.mjs b/scripts/validate-site.mjs
+index b17b380..382d79f 100644
+--- a/scripts/validate-site.mjs
++++ b/scripts/validate-site.mjs
+@@ -69,12 +69,48 @@ const accessible = catalogue.infrastructure.find(item => item.id === "openlogic-
+ check(accessible?.language_tag === "en" && accessible.readers.some(item => item.format === "EPUB"), "accessible English needs a selectable language label and explicit EPUB download");
+ check(accessible.name === "English — accessible / compatibility edition", "compatibility must be explicit in the edition name");
+ check(catalogue.editions.find(item => item.id === "openlogic-en-frozen-722")?.related_editions?.some(item => item.url === "#openlogic-accessible-book"), "English preservation card must point directly to the compatibility edition");
++// The Iranian Persian edition now has two a699128f downloads. Keep all R11 tests on the R11 files below.
++const faLive = catalogue.editions.find(item => item.id === "openlogic-fa-ir");
++const faOld = faLive.historical_r11;
++const persian = faOld ? {...faLive, ...faOld, ordered_downloads: faLive.supplementary_downloads.at(-1).downloads} : faLive;
++if (faOld) {
++  const files = faLive.ordered_downloads;
++  const allAssets = faLive.release_facts.assets;
++  const releaseURL = faLive.repository + '/releases/tag/' + faLive.release_tag;
++  const matching = (a,b) => ['name','bytes','sha256','url'].every(k => a[k] === b[k]);
++  check(faOld.release_tag === 'fa-ir-olp-0722-complete-r11-20261001' && faLive.previous_public_release === faOld.release,
++    'Keep the R11 reader evidence attached to the October publication');
++  check(/^fa-ir-olp-0722-a699128f-[0-9]{8}$/.test(faLive.release_tag) && faLive.release === releaseURL &&
++    faLive.release_facts.tag === faLive.release_tag && faLive.layout === 'openlogic-locale-26.12',
++    'Persian catalogue and release selection must identify the complete locale publication');
++  check(faLive.source_units_translated === 722 && faLive.standalone_reader_units === 722 &&
++    files.map(f=>f.format).join(',') === 'PDF,ZIP' && files.every(f=>f.scope_kind === 'complete' && f.source_units === 722)
++    && files[0].pages > 0 && faLive.readers.length === 1 && matching(files[0],faLive.readers[0])
++    && matching(files[1],faLive.source_archive), 'The Persian PDF and repository must each cover 722 units');
++  check(allAssets.length === 3 && allAssets.some(f=>f.name === 'SHA256SUMS.txt') &&
++    allAssets.every(f=>f.bytes > 0 && /^[0-9a-f]{64}$/.test(f.sha256) && f.url === faLive.repository + '/releases/download/' + faLive.release_tag + '/' + f.name) &&
++    files.every(f=>allAssets.some(a=>matching(f,a))), 'Persian downloads must match the three published asset identities');
++  check(faLive.download_summary.includes('بازبینی زبانی کل کتاب ادامه دارد') && faLive.evidence.complete_linguistic_certification === false &&
++    faLive.ai_disclosure && faLive.ai_attribution && faLive.limitations.some(t=>t.includes('PROPOSED_CORRECTIONS_CARRIED.tsv')),
++    'Retain Persian coverage caveat, AI credits and list of proposed corrections');
++  const faReceipt = faLive.evidence.current_format_readback;
++  check(/^evidence\/OLP_A699128F_LOCALE_FA_READBACK_[0-9]{8}\.json$/.test(faReceipt), 'The new Persian record needs a separate readback path');
++  if (process.argv.includes('--fa-local-preview')) {
++    check(faLive.current_local_configured_reader.public_release_sync_verified === false,
++      'A local Persian preview cannot claim public verification');
++  } else {
++    const receipt = await read(faReceipt).then(JSON.parse, err=>{if(err.code === 'ENOENT') return null; throw err;});
++    check(receipt && receipt.mode === 'public' && !receipt.preview_not_a_readback &&
++      receipt.tag === faLive.release_tag && /^[0-9a-f]{40}$/.test(receipt.tag_commit) && receipt.files.length === 3 &&
++      allAssets.every(a=>receipt.files.some(f=>matching(a,f) && f.anonymous === true && f.matches === true &&
++        (f.name !== files[1].name || f.zip_crc_ok === true))), 'Persian publication requires the genuine anonymous release receipt');
++  }
++}
+ for (const [id, count] of [["openlogic-fa-ir", 2], ["openlogic-interfarsi", 4]]) {
+-  const samples = catalogue.editions.find(item => item.id === id)?.readers?.filter(item => item.format === "EPUB" && item.scope_kind === "sample") || [];
++  const samples = (id === "openlogic-fa-ir" ? persian : catalogue.editions.find(item => item.id === id))?.readers?.filter(item => item.format === "EPUB" && item.scope_kind === "sample") || [];
+   check(samples.length === count && samples.every(item => item.scope_kind === "sample" && item.source_units === 1 && item.source_unit_ids?.[0] === "OLP-0005"), `${id}: sample EPUBs must not be presented as complete readers`);
+ }
+ check(script.includes("[...accessible, ...data.editions]"), "accessible editions must be first-class selector/card entries");
+-const persian = catalogue.editions.find(item => item.id === "openlogic-fa-ir");
+ const priorities = await read("PRIORITIES.md");
+ const persianPriority = priorities.split("\n").find(line => line.startsWith("1. **")) || "";
+ check(persianPriority.includes(persian.release) && persianPriority.includes(persian.evidence.manager_public_readback), "Persian priority must link its current published reader and evidence");

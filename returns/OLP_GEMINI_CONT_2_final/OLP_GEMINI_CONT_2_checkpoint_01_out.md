@@ -1,0 +1,19 @@
+# Checkpoint 01 · 13 December 2026
+
+Work continues. The next edition after the Pashto stage is Modern Standard Arabic, followed by Persian and classical Arabic. No upload to a public release or live hub change has been made.
+
+We took in **001**. The maintained catalogue card is the only patch target. The earlier approach to generated files cannot survive the catalogue check reported by the publisher. The test uses the unmodified validator and checks the generated expectations separately on the 6,565-file snapshot at a5d32002. The live generator and public retrieval are publication steps. We accepted the report on Marathi as background.
+
+## Corrections and tests
+
+* **CP09 Pashto carry count.** An empty register would misdescribe the edition. We found 24 surviving edits in 20 files after matching the current readings to the open requests and errata. CARRIED_EDITS.tsv gives each test, including the retained prose continuation of 484-54. Neither the 1,112-entry historical list nor the 626 older actions is the current register. REASON_ADDENDUM.tsv identifies the wrong language in the earlier 483-66 observation, its parallel sync-810 explanation, the actual readings at sync-148, 206, 428 and 558, and the retained portion of 484-54.
+* **CP09 countermodel and pagination.** The conditional in the English countermodel construction selects one of two alternatives. An independent second condition had printed both. Running with both operators active after restoring the single branch makes the complete and diagnostic counts 904 and 829. The seven linked implications are now on physical pages 705 and 723, and 677 and 693. We still inspected the specified diagnostic pages 678 and 694.
+* **CP09 proof-table reviews.** An enlarged check of the embedded contours showed premise tips touching table rules on complete pages 599, 602 and 604 and diagnostic pages 575, 579 and 582. The adjusted spacing clears both ends. Comparison of all 1,733 pages of the long readers isolated those six changes. Independent position, link and image comparisons are in the modal and reader records.
+* **F9-EN-PT-INTERPOLATION-VARIABLE-TERM.** The proposed extra case is unnecessary under the standing closed-term hypotheses. Check the right existential introduction restriction in first-order-logic/sequent-calculus/quantifier-rules.tex and the dual rule in proof-theory/sequent-calculus/rules-proofs.tex. **ES-FORM-13-44** is different. The binary step at interpolation.tex lines 225–228 lacks its rule label in the accepted English. Page 770 reproduces it. **ES-FORM-14-06 and ES-FORM-14-07** match the proof-index findings already recorded in the previous ledger. PR 483 covers both.
+* **Additional English observations.** The recursive-functions introduction omits the initial functions and composition in its short description. The computability-theory introduction switches from partial computable to partial recursive within one enumeration. The material-conditional paragraph uses a false conditional where the entailments use the negation. Compare the exact passages and proposed wordings appended in ENGLISH_FINDINGS.tsv. No proposed correction was introduced to repair those English readings.
+
+No external file is needed to continue the next edition. A newer dated upstream commit list would let us record any English changes after the supplied reference. Those changes would remain outside the editions. No model-setting question has arisen.
+
+Documentation is licensed under CC BY 4.0.
+
+The Pashto offline stage succeeded at 16:28:39 UTC. All 1,744 page records passed. The complete PDF is 5,611,787 bytes, SHA-256 `7b9ed3303fe6add113e613f9387f9600c4e99105133a5dd561fb144edc976569`. The source ZIP is 55,649,162 bytes, SHA-256 `f01e9cf73514f5b94d06b94f28449601002d7d93e6c009e1aef98a1a930170fc`. We have moved to the Arabic stage. There were no additional messages in the project folder at the checkpoint review.

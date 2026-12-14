@@ -1,0 +1,189 @@
+file	lines	english	problem	correction	pull_request
+content/sets-functions-relations/inductive-defs-proofs/introduction.tex	93-98	"question. For example, the function that joins two !!{formula}s $!!^a$
+and $!B$ into a conjunction can be written as $\mathcal E _\land (!!^a,
+!B) = !!^a \land !B$. We can call these \emph{formula-building
+  functions}. The set of !!{formula}s is closed these functions:
+whenever $!!^a$ and $!B$ are !!{formula}s, so are $\lnot !!^a$, $!!^a \land
+!B$, etc."	The first placeholder is an article instruction without its required word. It consumes the next delimiter or operator when tokenized. The closure statement is also missing a preposition.	Use !A in all six positions paired with !B, and write “closed under these functions”.	#472 hunk 18
+content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex	25-30	"\item If $!B \lif !A(a)$ already occurs in the !!{derivation} and $a$
+  does not occur in~$\Gamma$ or~$!B$, then $!B \lif
+  \lforall[x][!A(x)]$ is a correct inference step.
+\item If $!A(a) \lif !B$ already occurs in the !!{derivation} and $a$
+  does not occur in~$\Gamma$ or~$!B$, then $\lexists[x][!A(x)] \lif
+  !B$ is a correct inference step."	The rules allow the parameter to occur independently inside the formula being generalized. For instance, reflexivity could then be generalized on just one side of an identity.	Require a constant absent from the premise context, the side formula and the uninstantiated matrix in each rule.	#474 hunk 01
+content/first-order-logic/axiomatic-deduction/identity.tex	38-45	"\begin{prop}\ollabel{prop:iden1}
+ $\Gamma \Proves \eq[t][t]$, for any term $t$ and set~$\Gamma$.
+\end{prop}
+
+\begin{prop}\ollabel{prop:iden2}
+  If $\Gamma \Proves !A(t_1)$ and $\Gamma \Proves
+  \eq[t_1][t_2]$, then $\Gamma \Proves !A(t_2)$.
+\end{prop}"	The two propositions allow terms outside the closed-term scope of both identity axioms at line 23.	Require a closed term in reflexivity and two closed terms in the substitution proposition.	#474 hunk 05
+content/first-order-logic/axiomatic-deduction/proof-theoretic-notions.tex	53-60	"\ollabel{prop:monotonicity}
+If $\Gamma \subseteq \Delta$ and $\Gamma \Proves !A$, then $\Delta
+\Proves !A$.
+\end{prop}
+
+\begin{proof}
+Any !!{derivation} of $!A$ from $\Gamma$ is also !!a{derivation} of
+$!A$ from~$\Delta$."	An added assumption can contain a parameter used by a quantifier rule. Its side condition may fail for the larger premise set.	Define derivability via a finite witness and retain that witness as a subset of the enlarged premise set.	#474 hunk 07
+content/first-order-logic/axiomatic-deduction/provability-quantifiers.tex	28-31	"By the deduction theorem, $\Gamma \Proves \ltrue \lif !A(c)$. Since
+$c$ does not occur in $\Gamma$ or~$\top$, we get $\Gamma \Proves
+\ltrue \lif \lforall[x][!A(x)]$. By the deduction theorem again, $\Gamma \Proves
+\lforall[x][!A(x)]$."	Reversing the deduction theorem still leaves truth as a premise. The conclusion asserted here no longer has that premise.	Invoke the theorem of truth and modus ponens to conclude generalization from the original premises.	#474 hunk 11
+content/first-order-logic/axiomatic-deduction/provability-quantifiers.tex	35-39	"\ollabel{prop:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$.}{}
+
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$.}{}"	The two tagged instantiations omit the restriction under which the corresponding axioms have been declared.	Introduce the list with the condition that the instantiating term is closed.	#474 hunk 11
+content/first-order-logic/completeness/compactness.tex	92-104	"In every model~$\Struct{M}$ of a theory~$\Gamma$, each term~$t$ of
+course picks out !!a{element} of~$\Domain{M}$. Can we guarantee that
+it is also true that every !!{element} of~$\Domain{M}$ is picked out
+by some term or other? In other words, are there theories~$\Gamma$ all
+models of which are covered?  The compactness theorem shows that this
+is not the case if $\Gamma$ has infinite models. Here's how to see
+this: Let $\Struct{M}$ be an infinite model of~$\Gamma$, and let $c$
+be !!a{constant} not in the language of~$\Gamma$. Let $\Delta$ be the
+set of all sentences $\eq/[c][t]$ for $t$ a term in the
+language~$\Lang{L}$ of~$\Gamma$, i.e.,
+  \[
+  \Delta = \Setabs{\eq/[c][t]}{t \in \Trm[L]}.
+  \]"	An arbitrary term may contain a free variable. Its inequality with a constant need not be a sentence and its value depends on an assignment.	Use closed terms in the definition of coverage and throughout the set of inequalities.	#473 hunk 10
+content/first-order-logic/completeness/compactness.tex	117-120	"compactness, $\Gamma \cup \Delta$ itself is satisfiable. So there are
+models~$\Sat{M}{\Gamma \cup \Delta}$. Every such $\Struct{M}$ is a
+model of~$\Gamma$, but is not covered, since $\Value{c}{M} \neq
+\Value{t}{M}$ for all terms~$t$ of~$\Lang{L}$."	The witness model uses the enlarged language. Its new constant is itself a name for the proposed unnamed object.	Pass to the reduct to the original language and compare the value of the added constant in the expansion with the values of closed terms in the reduct.	#473 hunk 11
+content/first-order-logic/completeness/construction-of-model.tex	79-81	"\ollabel{lem:val-in-termmodel} Let $\Struct M(\Gamma^*)$ be the term model
+of \olref{defn:termmodel}, then $\Value{t}{M(\Gamma^*)} = t$.
+\end{lem}"	The term-value statement gives no restriction on the term although the domain consists of closed terms and there is no variable assignment.	Quantify the displayed identity over closed terms in the language of the construction.	No matching hunk in #473
+content/first-order-logic/completeness/downward-ls.tex	27-30	"If $\Gamma$ is consistent, the !!{structure}~$\Struct M$ delivered by
+the proof of the completeness theorem has a domain $\Domain{M}$ that
+is no larger than the set of the terms of the language~$\Lang L$. So
+$\Struct M$ is at most !!{denumerable}."	The term construction uses a witness expansion. The original language may have no closed terms at all.	Bound the domain by the closed terms of the countable expansion, then take the reduct to the original language.	No matching hunk in #473
+content/first-order-logic/completeness/downward-ls.tex	41-45	"If $\Gamma$ is consistent and contains no sentences in which identity
+appears, then the !!{structure}~$\Struct M$ delivered by the proof of
+the completeness theorem has a domain $\Domain{M}$ identical to the set
+of terms of the language~$\Lang L'$. So $\Struct{M}$ is
+!!{denumerable}, since $\Trm[L']$ is."	The identity-free construction is said to have every term in its domain, including terms with free variables.	Identify its domain with the closed terms of the witness language and use the countably many witness constants to establish infinitude.	#473 hunk 18
+content/first-order-logic/completeness/identity.tex	163-165	"\ollabel{lem:val-in-termmodel-factored} Let $\Struct M = \Struct M
+ (\Gamma^*)$, then $\Value{t}{\equivclass{M}{\approx}} = \equivrep{t}
+ {\approx}$."	The quotient valuation statement leaves its argument unrestricted although the equivalence relation is defined on closed terms.	State the valuation identity for each closed term.	No matching hunk in #473
+content/first-order-logic/natural-deduction/quantifier-rules.tex	58-61	"The condition that an eigenvariable neither occur in the premises nor
+in any assumption that is !!{undischarged} in the !!{derivation}s
+leading to the premises for the \Intro{\lforall} or \Elim{\lexists}
+inference is called the \emph{eigenvariable condition}."	This summary excludes the eigenparameter from every premise. The universal introduction premise contains it, and existential elimination uses it in the discharged temporary assumption.	Refer to the distinct freshness conditions already stated for each quantifier rule, including the temporary-assumption exception.	#474 hunk 35
+content/first-order-logic/natural-deduction/soundness.tex	211-213	"Now let's consider the possible inferences with several premises:
+\Elim{\lor}, \Intro{\land}, \iftag{FOL}{\Elim{\lif}, and
+  \Elim{\lexists}}{and \Elim{\lif}}."	The announced list of inferences with multiple premises omits negation elimination.	Add negation elimination to the list before the presentation-dependent last cases.	#474 hunk 41
+content/first-order-logic/sequent-calculus/provability-consistency.tex	51-68	"First suppose $\Gamma \Proves !A$, i.e., there is
+!!a{derivation}~$\pi_0$ of $\Gamma \Sequent !A$. By adding a
+$\LeftR{\lnot}$ rule, we obtain !!a{derivation} of~$\lnot !A, \Gamma
+\Sequent \quad$, i.e., $\Gamma \cup \{\lnot !A\}$ is inconsistent.
+
+If $\Gamma \cup \{\lnot !A\}$ is inconsistent, there is
+!!a{derivation}~$\pi_1$ of $\lnot !A, \Gamma \Sequent \quad$. The
+following is !!a{derivation} of $\Gamma \Sequent !A$:
+\begin{prooftree}
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\fCenter !A, \lnot !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\lnot !A, \Gamma \fCenter$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma \fCenter !A$
+\end{prooftree}"	A sequent has finite contexts. The proof turns an arbitrary set of premises into the whole antecedent in each direction.	Take a finite witness in each direction and use exchange and weakening as needed to display the negated premise before the cut.	#474 hunk 51
+content/first-order-logic/sequent-calculus/soundness.tex	97-102	"  If $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ for some $!C \in \Gamma$,
+  then $!C \in \Theta$ as well since $\Theta = !A, \Gamma$, and so
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ for some $!C \in \Theta$.
+  Similarly, if $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ for some $!C \in
+  \Delta$, as $!C \in \Xi$, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ for
+  some $!C \in \Xi$. Consequently, $\Theta \Sequent \Xi$ is valid."	The stated equality of antecedents holds only for left weakening. Right weakening preserves the antecedent.	Give the two cases explicitly, enlarging the antecedent on the left and the succedent on the right.	#474 hunk 65
+content/first-order-logic/tableaux/proof-theoretic-notions.tex	124-126	"are available. Since there is a closed !!{tableau} for these
+assumptions, we can attach it to that branch; every branch through
+$\sFmla{\True}{!A}$ closes. On the other branch, all of"	Attaching a tableau may introduce an eigenconstant already present in the other premises or above the attachment point.	Freshen the eigenconstants on both sides before attaching the closed tableaux.	#474 hunk 71
+content/first-order-logic/syntax-and-semantics/extensionality.tex	39-42	"\begin{proof}
+  First prove (by induction on~$t$) that for every term,
+  $\Value{t}{M_1}[s] = \Value{t}{M_2}[s]$.  Then prove the proposition
+  by induction on~$!A$, making use of the claim just proved for the"	The hypotheses require agreement only on symbols in the formula. The auxiliary claim nevertheless asserts agreement on every term.	Restrict the induction to terms whose constants and function symbols occur in the given formula.	#473 hunk 47
+content/first-order-logic/syntax-and-semantics/semantic-notions.tex	84-85	"\item Show that $\Gamma \Entails \bot$ iff $\Gamma$ is unsatisfiable.
+\item Show that $\Gamma \cup \{!A\} \Entails \bot$ iff $\Gamma \Entails \lnot !A$."	The two exercises use a bottom symbol without specifying its reading in presentations where it is not primitive.	When falsity is defined, specify an abbreviation by the negation of a universally closed tautology.	#473 hunk 58
+content/propositional-logic/syntax-and-semantics/formation-sequences.tex	126-129	"Suppose $!A$ has a formation sequence $\tuple{!A_0,\dotsc,!A_n}$.
+We prove that $!A \in \Frm[L_0]$ by strong induction on~$n$.
+Our induction hypothesis is that every string of symbols with a
+formation sequence of length $m < n$ is in~$\Frm[L_0]$."	The sequence starts at index zero, so a sequence with last index n has length n plus one. The induction hypothesis as written can exclude the immediate predecessor.	Index the induction hypothesis by the last index of the formation sequence.	#473 hunk 63
+content/propositional-logic/syntax-and-semantics/formation-sequences.tex	143-147	"$\tuple{!A_0,\dotsc,!A_j}$ and $\tuple{!A_0,\dotsc,!A_k}$ are
+formation sequences for $!A_j$ and~$!A_k$ respectively. Since
+these are proper initial subsequences of the formation sequence
+for~$!A$, they both have length less than~$n$. Therefore by
+the induction hypothesis, $!A_j$ and~$!A_k$ are in~$\Frm[L_0]$,"	A proper prefix ending at the preceding index can have exactly n entries. The strict length bound fails in that case.	State that the final indices of both proper prefixes are strictly smaller than n.	#473 hunk 64
+content/propositional-logic/syntax-and-semantics/soundness.tex	20-25	"By induction on theorems. If $!A$ is an axiom then $\Entails
+!A$ and hence a fortiori $\Gamma \Entails!A$. Similarly if $!A \in \Gamma$,
+$\Gamma \Entails!A$. For the inductive step, suppose $!A$ is obtained by
+\emph{modus ponens} from $!C$ and $!C\lif!A$; also assume as inductive
+hypothesis that the theorem holds for $!C\lif !A$ and $!C$. The third item
+in \olref[sem]{prop:semanticalfacts} gives the desired result. "	The argument needs an induction measure for derivations from assumptions. The third semantic fact concerns finite subsets, while the second licenses detachment.	Induct on derivation length and cite item two of the semantic facts in the propositional syntax and semantics chapter.	#473 hunk 67
+content/second-order-logic/metatheory/compactness.tex	33-36	"\begin{thm}
+\ollabel{thm:sol-undecidable}
+Second-order logic is not compact.
+\end{thm}"	The noncompactness theorem repeats the key of the undecidability theorem in undecidability-and-axiomatizability.tex line 15.	Give the noncompactness theorem its own key, for example thm:sol-not-compact.	No matching hunk in #478
+content/model-theory/models-of-arithmetic/non-standard-models.tex	96-100	"non-standard~$x$, and also~$\Sat{M}{\Th{TA}}$. The latter is
+guaranteed since $c$ does not occur in~$\Th{TA}$. So, it suffices to
+show that $\Gamma$ has a model.
+
+We use the compactness theorem to show that~$\Gamma$ has a model. If"	An arbitrary model need not supply the countability asserted by the proposition. The proof subsequently establishes finite satisfiability only.	Apply downward Löwenheim–Skolem in the countable expanded language before taking the reduct.	#477 hunk 55
+content/turing-machines/machines-computations/configuration.tex	84-90	"\begin{defn}\ollabel{defn:run-output}
+A \emph{run of $M$ on input~$I$} is a sequence $C_i$ of configurations
+of $M$, where $C_0$ is the initial configuration of $M$ for input~$I$,
+and each $C_i$ yields $C_{i+1}$ in one step.
+
+We say that $M$ \emph{halts on input $I$ after $k$ steps} if $C_k =
+\tuple{C, m, q}$, the $m$th symbol of~$C$ is~$\sigma$, and $\delta(q,"	Requiring a successor for every configuration is incompatible with the last configuration of a halting run.	Allow finite and infinite runs, impose the transition condition only where a successor exists and end a finite run at a configuration with no instruction.	No matching hunk in #475
+content/turing-machines/machines-computations/unary-numbers.tex	55-57	"  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+           edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)"	The stroke edge declared as a loop at A names B as its destination. That disagrees with scanning the first block in the initial state.	Make the stroke loop at A end at A and keep the blank transition to B.	No matching hunk in #475
+content/turing-machines/machines-computations/combining-machines.tex	74-76	"  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)"	The first component of the combination declares a stroke loop from A with endpoint B.	Use A as the endpoint of the initial stroke scan in this component diagram.	No matching hunk in #475
+content/turing-machines/machines-computations/combining-machines.tex	97-99	"  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)"	The second rendering of the adder again gives the initial self-loop a different target state.	Change the target of the edge on line 98 to A so that the first blank is reached before the state changes.	No matching hunk in #475
+content/turing-machines/machines-computations/combining-machines.tex	127-129	"  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)"	The final combined diagram repeats the contradictory endpoint for the stroke loop leaving A.	Keep the machine in A while reading strokes and switch to B when it reads a blank.	No matching hunk in #475
+content/turing-machines/undecidability/trakhtenbrot.tex	239-242	"\begin{cor}\ollabel{cor:fproof-incomp}%
+  There can be no !!{derivation} system that is sound and complete for
+  \emph{finite} validity, i.e., !!a{derivation} system which has $\Proves !B$
+  iff $\Sat{M}{!B}$ for every finite !!{structure}~$\Struct{M}$."	The impossibility argument requires effective proof enumeration. Without that restriction one could declare all finitely valid sentences axioms.	Restrict the corollary to effective proof systems, for example systems with decidable finite proof checking.	No matching hunk in #475
+content/turing-machines/undecidability/verification.tex	236-239	"\item Case \olref{stay} is left as an exercise.
+\end{enumerate}
+We have shown that for any~$n$, $!T(M, w) \Entails !C(M, w, n)$.
+\end{proof}"	The induction conclusion again quantifies over times after the first halt, where no configuration is specified.	Conclude the configuration assertion only for times no later than the first halt.	Related #475 hunk 74 restricts the lemma but does not change this closing line.
+content/lambda-calculus/church-rosser/beta-eta-reduction.tex	34-36	"  If the last rule is \olref[pbe]{defn:beredpar5}, then $M$ is
+  $\lambd[x][Nx]$ and $M'$ is $N'$ for some $x$, $N$, $N'$ where $x
+  \notin FV(N)$ and $N \beredpar N'$. Thus we can first reduce"	The proof of the fifth-rule case prints the free-variable operation as two ordinary italic letters.	Use the defined operator \FV{N} in the freshness test.	No matching hunk in #484
+content/lambda-calculus/church-rosser/parallel-beta-eta-reduction.tex	28-29	"    \item \ollabel{defn:beredpar5} If $N \beredpar N'$ then $\lambd[x][Nx]
+      \beredpar N'$, provided $x \notin FV(N)$."	The last parallel rule lacks the established operator markup for its free-variable condition.	Typeset the free-variable set as \FV{N}.	No matching hunk in #484
+content/lambda-calculus/church-rosser/parallel-beta-eta-reduction.tex	53-56	"    \becd{((\lambd[x][N])Q)} &= \Subst{\becd{N}}{\becd{Q}}{x}
+                             \ollabel{defn:becd4} \\
+    \becd{(\lambd[x][Nx])} &= \becd{N} \ollabel{defn:becd5} & \text{if $x
+                                                      \notin FV(N)$}"	The complete development clause repeats the freshness test using plain letters in the cases display.	Use \FV{N} for the set in this side condition.	No matching hunk in #484
+content/lambda-calculus/syntax/eta.tex	22-24	"  \[
+    \lambd[x][M x] \eredone M \text{ provided } x \notin FV(M)
+  \]"	The eta contraction display spells the free-variable operator as ordinary factors.	Use \FV{M} in the proviso on the abstraction.	No matching hunk in #484
+content/lambda-calculus/syntax/eta.tex	52-54	"  \begin{center}
+  If $Mx \equal Nx$ then $M \equal N$, provided $x \notin FV(MN)$.
+  \end{center}"	The extensionality condition uses the letters FV in place of the declared operator.	Apply \FV{MN} to the full application in the side condition.	No matching hunk in #484
+content/lambda-calculus/syntax/eta.tex	81-84	"  Similarly we prove that the $\eta$ rule is contained in
+  $\equal[ext]$. For any $\lambd[x][Mx]$ and $M$ with $x \notin
+  FV(M)$, we have that $(\lambd[x][Mx])x \equal[\ext] Mx$,
+  giving us $\lambd[x][Mx] \equal[\ext] M$ by the \ext{} rule."	The last proof changes the extension label to plain text in one equality and prints an unformatted free-variable operation.	Use \equal[\ext] throughout and write the side condition with \FV{M}.	No matching hunk in #484
+content/lambda-calculus/syntax/term-revisited.tex	41-46	"  The \emph{free variables} of an $\alpha$-equivalence class~$M$, or
+  $FV(M)$, is defined to be $FV(\rep{M})$.
+\end{defn}
+
+This is well defined since $FV(\rep{M}[0]) =
+FV(\rep{M}[1])$, as shown in \olref[alp]{thm:fv}."	The definition and well-definedness argument switch the free-variable operation to adjacent ordinary letters.	Use \FV{M} and apply the same operator to each indicated representative.	No matching hunk in #484
+content/lambda-calculus/syntax/term-revisited.tex	74-76	"substitution. For example, when we see $\Subst{\lambd[x][N]}{R}{y}$,
+we will assume the representative $\lambd[x][N]$ is chosen so that
+$x \neq y$ and $x \notin FV(R)$."	The final condition on substitution into classes again prints the free-variable predicate as separate letters.	Use \FV{R} in the condition on the variable.	No matching hunk in #484

@@ -1,0 +1,199 @@
+% Locale reader page adaptation. New code MIT.
+% Geometry follows the supplied readable-letter Arabic driver: a 468pt text
+% block centered on US Letter. Head/footer reserves fit the script faces.
+\RequirePackage{float}
+\RequirePackage{xurl}
+\RequirePackage{xpatch}
+\makeatletter
+\newsavebox{\OLPsignbox}
+\newcommand\OLPPhotoLayout[1]{%
+ \xpatchcmd{#1}{\begin{wrapfigure}{R}{1.2\olphotowidth}}{\begin{figure}[H]\centering}{}{
+  \PackageError{olp-photo-layout}{Photo start witness mismatch}{Review the upstream photo macro before adapting it.}}%
+ \xpatchcmd{#1}{\hfil}{\relax}{}{\PackageError{olp-photo-layout}{Photo alignment witness mismatch}{}}%
+ \xpatchcmd{#1}{\end{wrapfigure}}{\end{figure}}{}{\PackageError{olp-photo-layout}{Photo end witness mismatch}{}}%
+}
+% This preserves the sign contents and the nominal .8em minimum while
+% allowing a wider subscripted sign its actual measured width.
+\newcommand{\OLPnaturalsign}{%
+ \RenewDocumentCommand\sFmla{m m o}{\ensuremath{%
+  \IfValueT{##3}{##3\,}%
+  \sbox{\OLPsignbox}{$##1$}%
+  \ifdim\wd\OLPsignbox>.8em\usebox{\OLPsignbox}%
+  \else\makebox[.8em][l]{\usebox{\OLPsignbox}}\fi ##2}}}
+% The supplied Gujarati reader identifies a trailing space in this exact
+% modal-table multirow. Trim only that glue, preserving every cell token.
+\newcommand*{\OLPtrimmodalmultirows}{%
+ \let\OLPoriginalmultirow\@xmultirow
+ \long\def\@xmultirow[##1]##2[##3]##4[##5]##6{%
+  \OLPoriginalmultirow[##1]{##2}[##3]{##4}[##5]{##6\unskip}}}
+\AtBeginEnvironment{tabular}{%
+ \ifboolexpr{test {\ifdefstring{\theolpart}{nml}} and
+  test {\ifdefstring{\theolchapter}{frd}} and
+  test {\ifdefstring{\theolsection}{acc}}}{\OLPtrimmodalmultirows}{}}
+\AddToHook{begindocument/before}{%
+ \setstocksize{11in}{8.5in}%
+ \settrimmedsize{11in}{8.5in}{*}%
+ \settypeblocksize{650pt}{468pt}{*}%
+ \setlrmarginsandblock{73.1474pt}{73.1474pt}{*}%
+ \setulmarginsandblock{72.484995pt}{72.484995pt}{*}%
+ \setheadfoot{30pt}{35pt}%
+ \setheaderspaces{*}{*}{2}%
+ \checkandfixthelayout[fixed]%
+ \raggedbottom
+ \setlength\emergencystretch{.5\linewidth}%
+ \tolerance=2200
+ \setlength\tabcolsep{4pt}%
+ \setlength\marginparwidth{48pt}%
+ \setlength\marginparsep{8pt}%
+ % Exact long-branch interface in the supplied Classical source/sty tree.
+ % Selection and label lookup are unchanged; paragraph tokens are admitted.
+ \RenewDocumentCommand\oliflabeldef{m +m +m}{\@ifundefined{r@#1}{#3}{#2}}%
+}
+\AddToHook{begindocument/end}{%
+ \nouppercaseheads
+ % A wrapped photograph can overlap the next reading/list paragraph when
+ % that environment replaces its paragraph shape. Keep the existing image,
+ % width, caption, label, tags and credit operations in a separate H figure.
+ \ifdefined\OLBuildOriginalPhoto
+  \OLPPhotoLayout\OLBuildOriginalPhoto
+ \else\OLPPhotoLayout\olphoto\fi
+ % The two editions using English Babel for TeX mechanics retain their
+ % own written date convention in front matter.
+ \ifdefstring{\ollangid}{zh}{%
+  \renewcommand\today{\number\year 年\number\month 月\number\day 日}}{}%
+ \ifdefstring{\ollangid}{jv}{%
+  \renewcommand\today{\number\day\space
+   \ifcase\month\or Januari\or Februari\or Maret\or April\or Mei\or Juni\or
+   Juli\or Agustus\or Sèptèmber\or Oktober\or November\or Desember\fi
+   \space\number\year}}{}%
+ \setlength\cftpartnumwidth{4em}%
+ \ifboolexpr{test {\ifdefstring{\ollangid}{jv}} or
+  test {\ifdefstring{\ollangid}{te}} or
+  test {\ifdefstring{\ollangid}{ar-classical}}}{}{\OLPnaturalsign}%
+ % A complete filename is preserved. URL break opportunities let the debug
+ % source link occupy several lines within the existing page width.
+ \@ifpackageloaded{marginnote}{%
+   \setsechook{\par\noindent\hrulefill\par
+     {\small\raggedleft
+      \edef\OLPDebugPath{\olfilebase\olfilename}%
+      \filename@parse{\OLPDebugPath}%
+      \ifdefstring{\filename@ext}{tex}{}{\edef\OLPDebugPath{\OLPDebugPath.tex}}%
+      \href{\OLTlinkname/blob/master/\OLPDebugPath}{%
+       \expandafter\nolinkurl\expandafter{\OLPDebugPath}}\par}}%
+   \def\tokenformat#1{\textcolor[rgb]{0,.5,0}{#1}}%
+   \pdfstringdefDisableCommands{\def\tokenformat#1{#1}}%
+   % The measured note renderer is installed by the marginnote package hook.
+ }{}%
+}
+\makeatother
+
+% The actual standalone language fixture ended with an English phrase.
+% Babel then wrote the following photo-credit ToC entry in that language:
+% Telugu caption glyphs and the Classical Arabic page digit had no glyphs
+% in the Latin font. Restore the edition language at this exact interface.
+% The heading, entry, page-number, photo and bibliography tokens are retained.
+\AddToHook{cmd/photocredits/before}[olp-native-backmatter]{\selectlanguage{\ollanguage}}
+\AddToHook{package/marginnote/after}{\input{\olpath/locale/\ollangid/open-logic-debug-margin-flow.sty}}
+
+% A final align row can reverse the parentheses surrounding LTR tags.
+% Use the automatic number direction for explicit math, modal and star tags.
+% Keep Persian prose and reference arguments on the original renderer.
+\ExplSyntaxOn
+\cs_new_protected:Npn \OLPFaMathTagTF #1
+ { \regex_match:nnTF { \A ( \c{Hy@make@anchor} )? ( \x{24} | \c{Ax} | \c{Dual} | K\Z | Dual\Z | \x{2A}\Z ) } { #1 } }
+\ExplSyntaxOff
+\makeatletter
+\AddToHook{begindocument/end}{%
+ \let\OLPOriginalTagForm\tagform@
+ \def\OLPAutomaticTagArgument{\theequation}%
+ \renewcommand\tagform@[1]{%
+  \begingroup
+  \def\OLPCurrentTagArgument{#1}%
+  \ifx\OLPCurrentTagArgument\OLPAutomaticTagArgument
+   \maketag@@@{\babelsublr{(\ignorespaces#1\unskip\@@italiccorr)}}%
+  \else
+   \OLPFaMathTagTF{#1}%
+     {\maketag@@@{\babelsublr{(\ignorespaces#1\unskip\@@italiccorr)}}}%
+     {\OLPOriginalTagForm{#1}}%
+  \fi
+  \endgroup}%
+}
+\makeatother
+\input{\olpath/locale/\ollangid/open-logic-heading-adapter.sty}
+
+\input{\olpath/locale/\ollangid/open-logic-reference-ui.sty}
+
+\input{\olpath/locale/\ollangid/open-logic-native-helpers.sty}
+
+\makeatletter
+% Bussproofs sets the antecedent with its arrow and the succedent in
+% separate boxes. In tables and ordinary text, join those boxes and the
+% premises left-to-right. End this scope at the completed tree.
+\AddToHook{begindocument/end}{%
+  \let\OLPFaOldAxiom\prepAxiom
+  \let\OLPFaOldDisplay\DisplayProof
+  \def\prepAxiom{%
+    \ifnum\theLevel=0\relax
+      \ifmmode\else
+        \ifnum\textdirection=1\relax
+          \ifvmode\if@inlabel\leavevmode\fi\fi%
+          \begingroup\bbl@setdirs\z@\chardef\bbl@thetextdir\z@\relax
+          \def\DisplayProof{\OLPFaOldDisplay\endgroup\ignorespaces}%
+        \fi
+      \fi
+    \fi
+    \OLPFaOldAxiom}}
+\makeatother
+\makeatletter
+% In the one-column normalization table the trailing conversion arrow
+% belongs to the same left-to-right cell as its source proof.
+\AddToHook{env/longtable/begin}{%
+  \ifboolexpr{test {\ifdefstring{\theolpart}{pt}} and
+              test {\ifdefstring{\theolchapter}{nor}} and
+              test {\ifdefstring{\theolsection}{per}}}{%
+    \let\OLPFaCellAxiom\prepAxiom
+    \def\prepAxiom{%
+      \ifnum\theLevel=0\relax
+        \bbl@setdirs\z@\chardef\bbl@thetextdir\z@\relax
+      \fi
+      \OLPFaCellAxiom}%
+  }{}}
+\makeatother
+\directlua{dofile("\luaescapestring{\olpath/locale/\ollangid/open-logic-item-order.lua}")}
+\directlua{dofile("\luaescapestring{\olpath/locale/\ollangid/open-logic-figure-layout.lua}")}
+
+% TeX's display numbering follows the direction of the outer paragraph.
+% In a right-to-left proof use the physical left for the closing square.
+\makeatletter
+\AddToHook{begindocument/end}[olp-fa-proof-ends]{%
+  \gdef\endcenter{%
+    \@endtrivlist
+      {\PotEndMark{%
+        \rightskip0pt%
+        \settowidth{\leftskip}%
+          { \csname mark\thm@romannum{curr\InTheoType ctr}\InTheoType
+                   \thm@romannum{end\InTheoType ctr}\endcsname}%
+        \advance\leftskip\@flushglue\hskip\@flushglue}}}%
+  \xpatchcmd{\OLPRTLBracketMark}{\leqno\hbox}{\eqno\hbox}{}{\PackageError{olp-fa-qed}{Unexpected bracket display}{}}%
+  \xpatchcmd{\SetTagPlusEndMark}{\llap{\hss\PotEndMark{\raisebox{-1.3em}}}}%
+   {\ifnum\bbl@thetextdir>\z@\PotEndMark{\OLPRTLDispMark}\else\llap{\hss\PotEndMark{\raisebox{-1.3em}}}\fi}%
+   {}{\PackageError{olp-fa-qed}{Unexpected alignment tag}{}}%
+}
+\DeclareHookRule{begindocument/end}{olp-fa-proof-ends}{after}{olp-fa-rtl-polish}
+\makeatother
+% The proof with Tennenbaum's construction ends in an active exclamation.
+% Its terminal punctuation leaves no glue for ntheorem's end-mark test.
+\makeatletter
+\AddToHook{env/proof/end}[olp-fa-reals-end]{%
+  \ifboolexpr{test {\ifdefstring{\theolpart}{sfr}} and
+              test {\ifdefstring{\theolchapter}{arith}} and
+              test {\ifdefstring{\theolsection}{real}}}{%
+    \ifsetendmark
+      \ifhmode
+        \unskip\nobreak\hfill\nobreak\proofSymbol
+        \setendmarkfalse
+        \typeout{OLP-FINAL-PUNCTUATION-QED=paper}%
+      \fi
+    \fi
+  }{}}
+\makeatother

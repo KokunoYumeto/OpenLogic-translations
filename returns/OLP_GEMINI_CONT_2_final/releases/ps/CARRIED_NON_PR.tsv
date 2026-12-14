@@ -1,0 +1,540 @@
+row	proposal	file	english_lines	pashto_lines	english	pashto	decision	reason
+31	BN-SRC-145	content/computability/computability-theory/halting-problem.tex	72-78	70-80	"as $\umin{y}{h(x,x) = 0}$. So, for some~$e$, $g(x) \simeq \fn{Un}(e,
+x)$ for every~$x$. Is $g$ defined at $e$?  If it is, then, by the
+definition of~$g$, $h(e,e) = 0$ ($h$~can only take the value~$0$ if it
+is defined). By the definition of~$h$, this means that $\fn{Un}(e, e)$
+is undefined. By our assumption that $g(x) \simeq \fn{Un}(e, x)$
+for every~$x$, we have that $g(e)$ is undefined, a contradiction.
+On the other hand, if $g(e)$ is undefined, then $h(e,e) \neq 0$, and"	"\]
+تابع~$g$ جزوي محاسبه کېدونکې ده۔ د بېلګې په توګه، دا د
+$\umin{y}{h(x,x) = 0}$ په توګه تعريفولے شو۔ نو د کوم~$e$ دپاره د هر
+~$x$ په نسبت $g(x) \simeq \fn{Un}(e,x)$ ده۔ ايا~$g$ پر~$e$ تعريف
+شوې ده؟ که تعريف شوې وي، نو د~$g$ د تعريف له مخې $h(e,e) = 0$ دے
+(کله چې~$h$ تعريف شوې وي، يوازې د~$0$ قيمت اخلي)۔ د~$h$ د تعريف له
+مخې دا په دې مانا ده چې $\fn{Un}(e, e)$ تعريف شوې نۀ ده۔ زموږ د دې
+فرض له مخې چې د هر~$x$ دپاره $g(x) \simeq \fn{Un}(e, x)$ ده،
+$g(e)$ هم تعريف شوې نۀ ده، چې تناقض دے۔ بل پلو، که $g(e)$ تعريف شوې
+نۀ وي، نو $h(e,e) \neq 0$، او ځکه $h(e,e) = 1$ دے۔ له دې څخه راځي
+چې $\fn{Un}(e, e)$ تعريف شوې ده۔ خو څرنګه چې"	accepted text	The diagonal argument uses the source letter h in the zero parenthesis even though the surrounding definition motivates g.
+137	BN-SRC-073	content/first-order-logic/completeness/henkin-expansions.tex	137-158	138-163	"{(Note that
+\iftag{prvAll}
+{$\lforall[x_n][\lnot !A_n(x_n)] \Proves
+  \lnot\lexists[x_n][!A_n(x_n)]$}
+{$\lforall[x_n][\lnot !A_n]$ is defined as
+  $\lnot\lexists[x_n][\lnot\lnot !A_n(x_n)]$ and
+  $\lnot\lexists[x_n][\lnot\lnot !A_n(x_n)] \Proves
+  \lnot\lexists[x_n][!A_n(x_n)]$}.)}{}
+Contradiction: $\Gamma_n$ was supposed to be consistent.  Hence
+$\Gamma_n \cup \{ !D_n\}$ is consistent.
+\end{proof}
+
+\begin{explain}
+We'll now show that \emph{complete}, consistent sets which are
+saturated have the property that \iftag{prvAll}{it contains a
+  universally quantified !!{sentence} iff it contains all its
+  instances}{}\iftag{defAll,defEx}{}{ and }\iftag{prvEx}{it contains an
+  existentially quantified !!{sentence} iff it contains at least one
+  instance}{}. We'll use this to show that the !!{structure} we'll
+generate from a complete, consistent, saturated set makes all its
+quantified sentences true.
+\end{explain}"	"نو~$\Gamma_n$ پخپله ناسازګار دے۔
+\iftag{prvEx}
+{(پام وکړئ چې
+\iftag{prvAll}
+{$\lforall[x_n][\lnot !A_n(x_n)] \Proves
+  \lnot\lexists[x_n][!A_n(x_n)]$}
+{$\lforall[x_n][\lnot !A_n]$ د
+  $\lnot\lexists[x_n][\lnot\lnot !A_n(x_n)]$ په توګه تعريف شوے او
+  $\lnot\lexists[x_n][\lnot\lnot !A_n(x_n)] \Proves
+  \lnot\lexists[x_n][!A_n(x_n)]$}۔)}{}
+تناقض: فرض دا و چې~$\Gamma_n$ سازګار دے۔ نو
+$\Gamma_n \cup \{ !D_n\}$ سازګار دے۔
+\end{proof}
+
+\begin{explain}
+اوس به وښيو چې مشبوع، سازګار او \emph{بشپړ} سټونه دا
+خاصيت لري چې \iftag{prvAll}{يوه عمومي کميت ټاکونکې !!{sentence}
+  هله او يوازې هله لري چې د هغې ټولې بېلګې ولري}{}\iftag{defAll,defEx}{}{
+  او }\iftag{prvEx}{يوه وجودي کميت ټاکونکې !!{sentence} هله او
+  يوازې هله لري چې لږ تر لږه د هغې يوه بېلګه ولري}{}۔ له دې څخه به
+د دې ښودلو دپاره کار واخلو چې هغه !!{structure} چې له مشبوع،
+سازګار او بشپړ سټ څخه ئې جوړوو، د هغه ټولې کميت ټاکونکې جملې
+رښتونې کوي۔
+\end{explain}
+
+\begin{prop}\ollabel{prop:saturated-instances}"	accepted text	The two quantifier branches keep the printed witness instance and the double negation in the existential expansion.
+154	ES-FORM-04-03	content/first-order-logic/introduction/substitution.tex	38-47	35-47	"to again prove something that may at first glance prompt you to ask
+``why are we doing this?'' That $\lforall[x][!A(x)]$ entails~$!A(t)$
+relies on the fact that whether or not $\Sat{M}{!A(t)}$ holds depends
+only on the value of the term~$t$, i.e., if we let $m$ be whatever
+!!{element} of~$\Domain{M}$ is picked out by~$t$, then
+$\Sat{M}{!A(t)}[s]$ iff $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$. This holds
+even when $t$ contains !!{variable}s, but we'll have to be careful
+with how exactly we state the result.
+
+\end{document}"	"تعريف بدلېږي۔ سربېره پر دې به وښودلے شو چې دا په دې معنٰی د
+استنتاج ښه قاعده ده چې $\lforall[x][!A(x)]$،~$!A(t)$ لازموي۔ خو د
+دې د ثبوت دپاره بيا داسې څه ثابتول پکار دي چې په لومړي نظر مو دې
+پوښتنې ته هڅوي: ``دا ولې کوو؟'' له~$\lforall[x][!A(x)]$ څخه د
+~$!A(t)$ لازمېدل پر دې حقيقت ولاړ دي چې $\Sat{M}{!A(t)}$ صدق کوي
+که نۀ، دا يوازې د ترم~$t$ په قيمت پورې تړلې ده؛ يعنې که~$m$ د
+~$\Domain{M}$ هر هغه !!{element} وټاکو چې~$t$ ئې ټاکي، نو
+$\Sat{M}{!A(t)}[s]$ هله او يوازې هله چې
+$\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$ وي۔ دا حتٰی هغه وخت هم صدق کوي
+چې~$t$ !!{variable}s ولري، خو بايد د پايلې په دقيق بيان کښې احتياط
+وکړو۔
+
+\end{document}"	accepted text	The substitution discussion makes truth depend on the value of the term and introduces the corresponding domain element.
+163	ES-FORM-04-06	content/first-order-logic/models-theories/size-of-structures.tex	21-55	19-58	"\begin{prop}
+The !!{sentence}
+\begin{multline*}
+  !A_{\ge n} \ident \lexists[x_1][\lexists[x_2][\dots\lexists[x_n][{}]]]\\
+  \begin{aligned}
+  (\eq/[x_1][x_2] \land {}
+  \eq/[x_1][x_3] \land \eq/[x_1][x_4] \land \dots \land \eq/[x_1][x_n] \land {}\\
+\eq/[x_2][x_3] \land \eq/[x_2][x_4] \land \dots \land {} \eq/[x_2][x_n] \land {} \\
+\vdots\\
+\eq/[x_{n-1}][x_n])
+\end{aligned}
+\end{multline*}
+is true in !!a{structure}~$\Struct M$ iff $\Domain M$ contains at
+least $n$ !!{element}s. Consequently, $\Sat{M}{\lnot !A_{\ge n+1}}$ iff
+$\Domain M$ contains at most~$n$ !!{element}s.
+
+\end{prop}
+
+\begin{prop}
+The !!{sentence}
+\begin{multline*}
+!A_{= n} \ident \lexists[x_1][\lexists[x_2][\dots\lexists[x_n][{}]]] \\
+\begin{aligned}
+  (\eq/[x_1][x_2] \land {}
+  \eq/[x_1][x_3] \land \eq/[x_1][x_4] \land \dots \land \eq/[x_1][x_n] \land {}\\
+\eq/[x_2][x_3] \land \eq/[x_2][x_4] \land \dots \land {} \eq/[x_2][x_n] \land {} \\
+\vdots\\
+\eq/[x_{n-1}][x_n] \land {} \\
+\lforall[y][(\eq[y][x_1] \lor \dots \lor \eq[y][x_n]]))
+\end{aligned}
+\end{multline*}
+is true in !!a{structure}~$\Struct M$ iff $\Domain M$ contains
+exactly $n$ !!{element}s.
+\end{prop}
+"	"\end{explain}
+
+\begin{prop}
+!!{sentence}
+\begin{multline*}
+  !A_{\ge n} \ident \lexists[x_1][\lexists[x_2][\dots\lexists[x_n][{}]]]\\
+  \begin{aligned}
+  (\eq/[x_1][x_2] \land {}
+  \eq/[x_1][x_3] \land \eq/[x_1][x_4] \land \dots \land \eq/[x_1][x_n] \land {}\\
+\eq/[x_2][x_3] \land \eq/[x_2][x_4] \land \dots \land {} \eq/[x_2][x_n] \land {} \\
+\vdots\\
+\eq/[x_{n-1}][x_n])
+\end{aligned}
+\end{multline*}
+په !!a{structure}~$\Struct M$ کښې هله او يوازې هله رښتونې ده چې
+$\Domain M$ لږ تر لږه~$n$ !!{element}s ولري۔ په پايله کښې،
+$\Sat{M}{\lnot !A_{\ge n+1}}$ هله او يوازې هله چې~$\Domain M$
+زيات نه زيات~$n$ !!{element}s ولري۔
+
+\end{prop}
+
+\begin{prop}
+!!{sentence}
+\begin{multline*}
+!A_{= n} \ident \lexists[x_1][\lexists[x_2][\dots\lexists[x_n][{}]]] \\
+\begin{aligned}
+  (\eq/[x_1][x_2] \land {}
+  \eq/[x_1][x_3] \land \eq/[x_1][x_4] \land \dots \land \eq/[x_1][x_n] \land {}\\
+\eq/[x_2][x_3] \land \eq/[x_2][x_4] \land \dots \land {} \eq/[x_2][x_n] \land {} \\
+\vdots\\
+\eq/[x_{n-1}][x_n] \land {} \\
+\lforall[y][(\eq[y][x_1] \lor \dots \lor \eq[y][x_n]]))
+\end{aligned}
+\end{multline*}
+په !!a{structure}~$\Struct M$ کښې هله او يوازې هله رښتونې ده چې
+$\Domain M$ کټ مټ~$n$ !!{element}s ولري۔
+\end{prop}
+
+\begin{prop}
+يو !!{structure} هله او يوازې هله نامتناهي دے چې د لاندې سټ مدل وي:"	accepted text	The size bounds and inequalities stand without a new singleton convention. The exact-size proposition ends after its equivalence.
+249	ES-FORM-05-13	content/first-order-logic/tableaux/provability-quantifiers.tex	63-84	64-91	"\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$.}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$.}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{A closed !!{tableau} for
+  $\sFmla{\False}{\lexists[x][!A(x)]}, \sFmla{\True}{!A(t)}$ is:
+  \begin{oltableau}
+    [\sFmla{\False}{\lexists[x][\formula{A}(x)]}, just = \TAss
+      [\sFmla{\True}{\formula{A}(t)}, just = \TAss
+        [\sFmla{\False}{\formula{A}(t)}, just = {\TRule{\False}{\lexists}[1]}, close]]]
+    \end{oltableau}}{}
+\tagitem{prvAll}{A closed !!{tableau} for
+  $\sFmla{\False}{\formula{A}(t)}, \sFmla{\True}{\lforall[x][!A(x)]}$ is:
+  \begin{oltableau}
+    [\sFmla{\False}{\formula{A}(t)}, just = \TAss
+      [\sFmla{\True}{\lforall[x][\formula{A}(x)]}, just = \TAss
+        [\sFmla{\True}{\formula{A}(t)}, just = {\TRule{\True}{\lforall}[2]}, close]]]
+    \end{oltableau}}{}"	"\begin{prop}
+\ollabel{prop:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$۔}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$۔}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{د
+  $\sFmla{\False}{\lexists[x][!A(x)]}, \sFmla{\True}{!A(t)}$ دپاره
+  تړلے !!{tableau} دا دے:
+  \begin{oltableau}
+    [\sFmla{\False}{\lexists[x][\formula{A}(x)]}, just = \TAss
+      [\sFmla{\True}{\formula{A}(t)}, just = \TAss
+        [\sFmla{\False}{\formula{A}(t)}, just = {\TRule{\False}{\lexists}[1]}, close]]]
+    \end{oltableau}}{}
+\tagitem{prvAll}{د
+  $\sFmla{\False}{\formula{A}(t)}, \sFmla{\True}{\lforall[x][!A(x)]}$ دپاره
+  تړلے !!{tableau} دا دے:
+  \begin{oltableau}
+    [\sFmla{\False}{\formula{A}(t)}, just = \TAss
+      [\sFmla{\True}{\lforall[x][\formula{A}(x)]}, just = \TAss
+        [\sFmla{\True}{\formula{A}(t)}, just = {\TRule{\True}{\lforall}[2]}, close]]]
+    \end{oltableau}}{}
+\end{tagenumerate}
+\end{proof}"	accepted text	The tableau exercise states both quantified derivabilities and retains the signed instance before the following item.
+254	unmarked-proving-things-1	content/first-order-logic/tableaux/proving-things.tex	39-48	37-50	"To keep track of which !!{signed formula}s we have applied their
+corresponding rules to, we write a checkmark next to the
+sentence. However, \emph{only} write a checkmark if the rule has been
+applied to all open branches. Once !!a{signed formula} has had the
+corresponding rule applied in every open branch, we will not have to
+return to it and apply the rule again. In this case, there is only one
+branch, so the rule only has to be applied once. (Note that checkmarks
+are only a convenience for constructing tableaux and are not
+officially part of the syntax of tableaux.)
+"	"  ]
+\end{oltableau}
+د دې حساب ساتلو دپاره چې پر کومو !!{signed formula}s مو اړوندې
+قاعدې پلې کړې دي، د جملې تر څنګ د سم نښان ليکو۔ خو د سم نښان
+\emph{يوازې} هله وليکئ چې قاعده پر ټولو پرانيستو څانګو پلې شوې
+وي۔ کله چې پر کوم !!a{signed formula} په هره پرانيستې څانګه کښې
+اړونده قاعده پلې شي، بيا ورته د بېرته ورګرځېدو او د قاعدې د بيا
+پلي کولو اړتيا نۀ لرو۔ په دې حالت کښې يوازې يوه څانګه ده، نو قاعده
+يوازې يو ځل پلې کول غواړي۔ (پام وکړئ چې د سم نښانونه يوازې د
+تابلوګانو د جوړولو اسانتيا ده او په رسمي ډول د تابلوګانو د نحوې
+برخه نۀ ده۔)
+
+يو نوے !!{signed formula} شته چې قاعده پرې پلې کولے شو: پر
+$2$~کرښه $\sFmla{\True}{!A \land !B}$۔ د"	accepted text	A checkmark is permitted after application in every open branch. The qualification applies to the signed formula.
+381	BN-SRC-505	content/intuitionistic-logic/semantics/propositions.tex	18-25	13-24	"\begin{defn}
+  We extend the function $V$ to a function $\Prop{M}{!A} \colon \Frm
+  \to \Pow{W}$ inductively as follows:
+  \begin{enumerate}
+  \item $\Prop{M}{\lfalse} = \emptyset$
+  \item $\Prop{M}{p} = V(p)$
+  \item $\Prop{M}{\lnot !B} = {}$
+    \["	"ځينې وخت په !!a{relational model}~$\mModel{M}$ کښې د هغو نړۍو سټ ته نوم ورکول ګټور وي چې !!a{formula}~$!A$ پکې رښتيا وي۔ دغه سټ د $!A$ له خوا تعريف شوے \emph{بيان} بولو، او $\Prop{M}{!A}$ يې ليکو۔
+
+\begin{defn}
+تابعه $V$ په استقرايي ډول داسې تابعې $\Prop{M}{!A} \colon \Frm
+  \to \Pow{W}$ ته غځوو:
+  \begin{enumerate}
+  \item $\Prop{M}{\lfalse} = \emptyset$
+  \item $\Prop{M}{p} = V(p)$
+  \item $\Prop{M}{\lnot !B} = {}$
+    \[
+      \Setabs{w \in W}{\text{د هر داسې $w'$ دپاره چې $Rww'$ وي، $w'
+          \notin \Prop{M}{!B}$}}."	accepted text	The displayed extension from formulas to sets of worlds goes directly into the inductive clauses.
+394	ES-FORM-08-21	content/intuitionistic-logic/soundness-completeness/truth-lemma.tex	12-17	10-20	"
+The following lemma connects satisfaction in the canonical model with
+which !!{formula}s are !!{element}s of the prime set $\Delta$.
+
+\begin{lem}\ollabel{lem:truth}
+  If $\Delta$ is prime, then $\mSat{M(\Delta)}{!A}[\sigma]$ iff"	"
+\olsection{د صدق لمه}
+
+لاندې لمه په کانوني مدل کښې د هرې نړۍ صدق له دې سره تړي
+چې کوم !!{formula}s د هماغې نړۍ د اولني سټ~$\Delta$
+!!{element}s دي۔
+
+\begin{lem}\ollabel{lem:truth}
+  که $\Delta$ اولنی وي، نو $\mSat{M(\Delta)}{!A}[\sigma]$ هله
+  او يوازې هله چې $\Delta(\sigma) \Proves !A$ وي۔
+\end{lem}"	accepted text	The canonical world is described as a prime set and uses the source letter Delta.
+589	BN-SRC-349	content/normal-modal-logic/axioms-systems/logics-proofs.tex	83-90	93-107	"      induction on the length of !!{derivation}s that the result is
+      also a correct !!{derivation}). So $\Sigma$ is closed under
+      uniform substitution. (We have now established that $\Sigma$
+      satisfies all conditions of a modal logic.)
+    \item We have $\Log{K}!A_1\dots!A_n \Proves \Ax{K}$, so $K \in \Sigma$.
+    \tagitem{prvDiamond}{We have
+      $\Log{K}!A_1\dots!A_n \Proves \Dual$, so $\Dual \in \Sigma$.}{}
+    \item If $\Log{K}!A_1\dots!A_n \Proves !C$, the additional"	"      هر د ځايناستۍ مثال هم !!a{derivation} لري:
+      ځايناستي د !!{derivation} پر هر !!{formula}
+      تطبيق کړئ۔ (تمرین: د !!{derivation}s پر اوږدوالي
+      په استقرا ثابت کړئ چې پايله لا هم سم
+      !!{derivation} دے۔) نو $\Sigma$ د يو شان
+      ځايناستۍ لاندې تړلے دے۔ (اوس مو ثابته کړه
+      چې $\Sigma$ د مودالي منطق ټول شرطونه پوره کوي۔)
+    \item $\Log{K}!A_1\dots!A_n \Proves \Ax{K}$ لرو، نو
+      $K \in \Sigma$۔
+    \tagitem{prvDiamond}{همدارنګه
+      $\Log{K}!A_1\dots!A_n \Proves \Dual$ لرو، نو
+      $\Dual \in \Sigma$۔}{}
+    \item که $\Log{K}!A_1\dots!A_n \Proves !C$، نو
+      زياته شوې کرښه~$\Box !C$ د~\Nec{} له مخې
+      توجيه کېږي۔ په پايله کښې $\Sigma$ د~\Nec{}"	accepted text	The proof records membership of the ordinary letter K in the system, distinct from the axiom macro in the preceding formula.
+590	BN-SRC-696	content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex	81-87	79-89	"    5. & $\Log{K} \Proves \lnot \Box \lnot(!A\lor!B) \lif (\lnot
+    \lnot\Box\lnot!B \lif \lnot\Box\lnot!A)$ & \PL, 4\\
+    6. & $\Log{K} \Proves \Diamond(!A \lor !B) \lif (\lnot
+    \Diamond!B \lif \Diamond!A)$ & $\Diamond$ for $\lnot\Box\lnot$\\
+    7. & $\Log{K} \Proves \Diamond(!A\lor!B) \lif (\Diamond!B \lor \Diamond!A)$ & \PL, 6. \\
+  \end{derivation}
+\end{proof}"	"    4. & $\Log{K} \Proves \lnot \Box \lnot(!A \lor !B) \lif (\Box \lnot !A \lif 
+    \lnot\Box\lnot !B)$ & \PL, 3\\
+    5. & $\Log{K} \Proves \lnot \Box \lnot(!A\lor!B) \lif (\lnot
+    \lnot\Box\lnot!B \lif \lnot\Box\lnot!A)$ & \PL, 4\\
+    6. & $\Log{K} \Proves \Diamond(!A \lor !B) \lif (\lnot
+    \Diamond!B \lif \Diamond!A)$ & $\Diamond$ د $\lnot\Box\lnot$ پر ځاے\\
+    7. & $\Log{K} \Proves \Diamond(!A\lor!B) \lif (\Diamond!B \lor \Diamond!A)$ & \PL, 6. \\
+  \end{derivation}
+\end{proof}
+
+\begin{prob}"	accepted text	The seventh line puts the diamond of the second disjunct before the diamond of the first disjunct.
+592	BN-SRC-699	content/normal-modal-logic/axioms-systems/provability-from-set.tex	13-25	11-26	"In \olref[prf][prf]{sec} we defined a notion of provability
+of !!a{formula} in a system~$\Sigma$. We now extend this notion to
+provability in $\Sigma$ from !!{formula}s in a set~$\Gamma$.
+
+\begin{defn}\ollabel{defn:Gammaproves}
+  !!^a{formula}~$!A$ is !!{derivable} in a system~$\Sigma$ from a set of
+  !!{formula}s $\Gamma$, written $\Gamma \Proves[\Sigma] !A$ if and
+  only if there are $!B_1$, \dots, $!B_n \in \Gamma$ such that
+  $\Sigma \Proves !B_1 \lif (!B_2 \lif \cdots (!B_n \lif !A)
+  \cdots)$. 
+\end{defn}
+
+\end{document}"	"\olsection{د \usetoken{P}{formula} له يوه سټ څخه \usetoken{S}{derivability}}
+
+په \olref[prf][prf]{sec} کښې مو په يوه نظام~$\Sigma$ کښې د
+!!a{formula} د ثابتېدو مفهوم تعريف کړے و۔ اوس دا مفهوم په~$\Sigma$
+کښې د !!{formula}s له سټ~$\Gamma$ څخه ثابتېدو ته غځوو۔
+
+\begin{defn}\ollabel{defn:Gammaproves}
+  !!^a{formula}~$!A$ په نظام~$\Sigma$ کښې د !!{formula}s له سټ~$\Gamma$ څخه
+  (چې په $\Gamma \Proves[\Sigma] !A$ ليکل کېږي) هله او يوازې هله
+  !!{derivable} وي، چې داسې \OLPLatinPhrase{$!B_1$, \dots},
+  $!B_n \in \Gamma$ وي چې
+  $\Sigma \Proves !B_1 \lif (!B_2 \lif \cdots (!B_n \lif !A)
+  \cdots)$۔
+\end{defn}
+
+\end{document}"	accepted text	The definition gives the nested conditional from the finite list. No new empty-list convention follows.
+596	BN-SRC-352	content/normal-modal-logic/axioms-systems/systems-distinct.tex	23-31	21-32	"\begin{proof} This is the syntactic counterpart to the semantic fact
+  that all reflexive relations are serial. To show $\Log{KD} \subseteq
+  \Log{KT}$ we need to see that $\Log{KD} \Proves !B$ implies
+  $\Log{KT} \Proves !B$, which follows from $\Log{KT} \Proves
+  \Log{D}$, as shown in
+  \olref[prs]{prop:S5facts}\olref[prs]{prop:S5facts-KT-D}.  To show
+  that the inclusion is proper, by Soundness
+  (\olref[snd]{thm:soundness}), it suffices to exhibit a model of
+  \Log{KD} where \Ax{T}, i.e., $\Box p \lif p$, fails (an"	"\end{prop}
+
+\begin{proof} دا د هغه معنايي حقيقت نحوي سيال دے چې هره
+  انعکاسي اړيکه مسلسله ده۔ د $\Log{KD} \subseteq
+  \Log{KT}$ د ښودلو دپاره بايد ووينو چې له $\Log{KD} \Proves !B$
+  څخه $\Log{KT} \Proves !B$ لازمېږي۔ دا له $\Log{KT} \Proves
+  \Log{D}$ څخه راځي؛ د \olref[prs]{prop:S5facts} د
+  \olref[prs]{prop:S5facts-KT-D} ادعا وګورئ۔ د دې د ښودلو دپاره
+  چې شموليت سخت دے (مساوات نۀ دے)، د سموالي له مخې
+  (\olref[snd]{thm:soundness}) بس ده چې د \Log{KD} داسې مدل وښيو
+  چې \Ax{T}، يعنې $\Box p \lif p$، پکې ناسم وي (دا اسانه کار
+  د تمرين په توګه پرېښودل شوے)؛ ځکه بيا د سموالي له مخې $\Log{KD}"	accepted text	The proof retains the logic macro on the right of provability from KT.
+597	BN-SRC-353	content/normal-modal-logic/axioms-systems/systems-distinct.tex	65-69	64-72	"\begin{thm}\ollabel{thm:KTBnot45}
+  $\Log{KTB} \Proves/ \Log{4}$ and $\Log{KTB} \Proves/ \Log{5}$.
+\end{thm}
+
+\begin{proof}"	"\end{figure}
+
+\begin{thm}\ollabel{thm:KTBnot45}
+  $\Log{KTB} \Proves/ \Log{4}$ او $\Log{KTB} \Proves/ \Log{5}$۔
+\end{thm}
+
+\begin{proof}
+  د \olref[frd][acc]{thm:soundschemas} له مخې پوهېږو چې د \Ax{T} او
+  \Ax{B} ټولې بېلګې په هر انعکاسي او متناظر مدل کښې په ترتيب سره"	accepted text	The theorem keeps both negative provability signs and the two named logics in the printed order.
+609	unmarked-truth-lemma-1	content/normal-modal-logic/completeness/truth-lemma.tex	131-142	129-144	"          $\Diamond \Delta' \subseteq \Delta$ and $!B \in
+          \Delta'$.\iftag{prvBox}{ By \olref[mod]{lem:box-iff-diamond},
+            there is a $\Delta' \in W^\Sigma$ such that $\Box^{-1}
+            \Delta \subseteq \Delta'$, and $!B \in \Delta'$.}{} By
+          definition of $R^\Sigma$, $R^\Sigma \Delta\Delta'$, so there
+          is a $\Delta' \in W^\Sigma$ such that $R^\Sigma
+          \Delta\Delta'$ and $!B \in \Delta'$. By
+          \olref[syn][trw]{defn:mmodels}, $\mSat{M^\Sigma}{\Diamond
+            !B}[\Delta]$.}}}{}
+  \end{enumerate}
+\end{proof}
+"	"          \olref[mod]{prop:diamond} له مخې، داسې يو بشپړ
+          $\Sigma$-سازګار $\Delta' \in W^\Sigma$ شته چې
+          $\Diamond \Delta' \subseteq \Delta$ وي او $!B \in
+          \Delta'$۔\iftag{prvBox}{ د \olref[mod]{lem:box-iff-diamond} له مخې،
+            داسې يو $\Delta' \in W^\Sigma$ شته چې $\Box^{-1}
+            \Delta \subseteq \Delta'$ وي او $!B \in \Delta'$۔}{} د
+          $R^\Sigma$ د تعريف له مخې، $R^\Sigma \Delta\Delta'$، نو داسې
+          يو $\Delta' \in W^\Sigma$ شته چې $R^\Sigma
+          \Delta\Delta'$ وي او $!B \in \Delta'$۔ د
+          \olref[syn][trw]{defn:mmodels} له مخې، $\mSat{M^\Sigma}{\Diamond
+            !B}[\Delta]$۔}}}{}
+  \end{enumerate}
+\end{proof}
+
+\begin{probtag}{probFalse,probTrue,probNot,probAnd,probOr,probIf,probIff,probBox,probDiamond}
+  د \olref[nml][com][tru]{prop:truthlemma} ثبوت بشپړ کړئ۔"	accepted text	The accessibility clause introduces the second world. Satisfaction follows from the semantic definition without an inserted extra induction step.
+610	unmarked-truth-lemma-1	content/normal-modal-logic/completeness/truth-lemma.tex	134-147	132-147	"            \Delta \subseteq \Delta'$, and $!B \in \Delta'$.}{} By
+          definition of $R^\Sigma$, $R^\Sigma \Delta\Delta'$, so there
+          is a $\Delta' \in W^\Sigma$ such that $R^\Sigma
+          \Delta\Delta'$ and $!B \in \Delta'$. By
+          \olref[syn][trw]{defn:mmodels}, $\mSat{M^\Sigma}{\Diamond
+            !B}[\Delta]$.}}}{}
+  \end{enumerate}
+\end{proof}
+
+\begin{probtag}{probFalse,probTrue,probNot,probAnd,probOr,probIf,probIff,probBox,probDiamond}
+  Complete the proof of \olref[nml][com][tru]{prop:truthlemma}.
+\end{probtag}
+
+\end{document}"	"          \Delta'$۔\iftag{prvBox}{ د \olref[mod]{lem:box-iff-diamond} له مخې،
+            داسې يو $\Delta' \in W^\Sigma$ شته چې $\Box^{-1}
+            \Delta \subseteq \Delta'$ وي او $!B \in \Delta'$۔}{} د
+          $R^\Sigma$ د تعريف له مخې، $R^\Sigma \Delta\Delta'$، نو داسې
+          يو $\Delta' \in W^\Sigma$ شته چې $R^\Sigma
+          \Delta\Delta'$ وي او $!B \in \Delta'$۔ د
+          \olref[syn][trw]{defn:mmodels} له مخې، $\mSat{M^\Sigma}{\Diamond
+            !B}[\Delta]$۔}}}{}
+  \end{enumerate}
+\end{proof}
+
+\begin{probtag}{probFalse,probTrue,probNot,probAnd,probOr,probIf,probIff,probBox,probDiamond}
+  د \olref[nml][com][tru]{prop:truthlemma} ثبوت بشپړ کړئ۔
+\end{probtag}
+
+\end{document}"	accepted text	The witness mentioned by the semantic clause is retained. The next case uses the source feature selectors.
+890	BN-SRC-663	content/proof-theory/sequent-calculus/rules-LK.tex	119-125	117-124	"\DisplayProof
+\end{tabular}
+\caption{Rules of \Log{LK}. In $\RightR{\forall}$ and
+$\LeftR{\exists}$, the !!{constant}~$a$ must not occur in the
+conclusion sequent. $\Gamma$, $\Delta$, and~$\Pi$ are
+sequences of !!{formula}s.}
+\ollabel{tab:LK}"	"\RightLabel{\RightR{\lexists}}
+\UnaryInf$ \Gamma \fCenter \Delta, \lexists[x][!A(x)]$
+\DisplayProof
+\end{tabular}
+\caption{د \Log{LK} قواعد۔ په $\RightR{\forall}$ او $\LeftR{\exists}$ کښې !!{constant}~$a$ بايد په وروستي سېکوېنټ کښې رانۀ شي۔ $\Gamma$، $\Delta$ او~$\Pi$ د !!{formula}s مرتبې لړۍ دي۔}
+\ollabel{tab:LK}
+\end{table}
+"	accepted text	The LK caption describes all three contexts as sequences of formulas following the eigenconstant condition.
+942	BN-SRC-455	content/set-theory/card-arithmetic/simp.tex	72-96	75-105	"Moreover, $\alpha$ is a cardinal: suppose otherwise, for reductio;
+then $\card{\alpha} \in \alpha$, so that
+$\cardeq{\card{\alpha}}{\card{\alpha} \times \card{\alpha}}$, by
+hypothesis; and $\cardeq{\card{\alpha}}{\alpha}$ by definition; so
+that $\cardeq{\alpha}{\alpha\times\alpha}$ by
+\olref{simplecardproduct}. 
+
+Now, for each $\tuple{\gamma_1, \gamma_2} \in \alpha \times \alpha$,
+consider the segment:
+\begin{align*}
+	\text{Seg}(\gamma_1, \gamma_2) &= \Setabs{\tuple{\delta_1, \delta_2} \in \alpha \times \alpha}{\tuple{\delta_1, \delta_2} \canonord \tuple{\gamma_1, \gamma_2}}
+\end{align*}
+Letting $\gamma = \max(\gamma_1, \gamma_2)$, note that $\tuple{\gamma_1, \gamma_2} \canonord \tuple{\gamma+1, \gamma + 1}$. So, when $\gamma$ is infinite, observe:
+\begin{align*}
+	\text{Seg}(\gamma_1, \gamma_2) & 
+	\precsim ((\gamma \ordplus 1)\ordtimes (\gamma \ordplus 1))\\
+	&\approx (\gamma \ordtimes \gamma)
+	\text{, by \olref[ord-arithmetic][using-addition]{ordinfinitycharacter} and 
+	\olref{simplecardproduct}}\\
+	&\approx \gamma \text{, by the induction hypothesis}\\
+	& \prec \alpha\text{, since $\alpha$ is a cardinal}
+\end{align*}
+So $\ordtype{\alpha\times \alpha, \canonord} \leq \alpha$, and hence
+$\cardle{\alpha \times \alpha}{\alpha}$. Since of course
+$\cardle{\alpha}{\alpha \times \alpha}$, the result follows by"	"\olref[sfr][siz][zigzag]{natsquaredenumerable} ښيي چې
+$\cardeq{\omega}{\omega\times\omega}$، نو $\omega \in \alpha$۔
+سربېره پر دې، $\alpha$ اصلي عدد دے: د تناقض دپاره فرض کړئ
+چې نه دے؛ بيا $\card{\alpha} \in \alpha$، نو د فرضيې له مخې
+$\cardeq{\card{\alpha}}{\card{\alpha} \times \card{\alpha}}$؛
+او د تعريف له مخې $\cardeq{\card{\alpha}}{\alpha}$؛ نو له
+\olref{simplecardproduct} څخه
+$\cardeq{\alpha}{\alpha\times\alpha}$ راځي۔
+
+اوس د هر $\tuple{\gamma_1, \gamma_2} \in \alpha \times \alpha$
+دپاره لاندې برخه وګورئ:
+\begin{align*}
+	\text{Seg}(\gamma_1, \gamma_2) &= \Setabs{\tuple{\delta_1, \delta_2} \in \alpha \times \alpha}{\tuple{\delta_1, \delta_2} \canonord \tuple{\gamma_1, \gamma_2}}
+\end{align*}
+که $\gamma = \max(\gamma_1, \gamma_2)$ ونيسو، نو
+$\tuple{\gamma_1, \gamma_2} \canonord \tuple{\gamma+1, \gamma + 1}$۔
+نو کله چې $\gamma$ نامتناهي وي، لاندې ته پام وکړئ:
+\begin{align*}
+	\text{Seg}(\gamma_1, \gamma_2) &
+	\precsim ((\gamma \ordplus 1)\ordtimes (\gamma \ordplus 1))\\
+	&\approx (\gamma \ordtimes \gamma)
+	\text{، د \olref[ord-arithmetic][using-addition]{ordinfinitycharacter} او
+	\olref{simplecardproduct} له مخې}\\
+	&\approx \gamma \text{، د استقرا د فرضيې له مخې}\\
+	& \prec \alpha\text{، ځکه $\alpha$ اصلي عدد دے}
+\end{align*}
+نو $\ordtype{\alpha\times \alpha, \canonord} \leq \alpha$،
+او له دې $\cardle{\alpha \times \alpha}{\alpha}$۔ څرنګه چې
+طبعاً $\cardle{\alpha}{\alpha \times \alpha}$، پايله د
+شرودر--برنشتاين له قضيې راځي۔
+\end{proof}"	accepted text	The segment estimate uses the infinite maximum and then passes directly to the order-type comparison. The independent finite calculation is absent.
+1002	BN-SRC-781	content/set-theory/z/infinity-again.tex	47-58	44-60	"
+It is easy to see that the set $I$ given to us by the Axiom of
+Infinity is Dedekind infinite. Its distinguished element is
+$\emptyset$, and the injection on $I$ is given by $s(x) = x\cup
+\{x\}$. Now,
+\olref[sfr][infinite][dedekind]{thm:DedekindInfiniteAlgebra} showed
+how to extract a Dedekind Algebra from a Dedekind infinite set; and we
+will treat this as our set of natural numbers. More precisely:
+\begin{defn}\ollabel{defnomega}
+Let $I$ be any set given to us by the Axiom of Infinity. Let $s$
+be the function $s(x) = x \cup \{x\}$. Let $\omega =
+\closureofunder{s}{\emptyset}$. We call the members of $\omega$ the"	"\end{axiom}
+
+دا ليدل اسانه دي چې د نامتناهيت د بديهي اصل له خوا راکړل شوے سټ
+$I$ د ډېډېکېنډ په معنا نامتناهي دے۔ د دې ځانګړے غړے
+$\emptyset$ دے، او پر $I$ باندې يو په يو تابع
+$s(x) = x\cup \{x\}$ ده۔ اوس،
+\olref[sfr][infinite][dedekind]{thm:DedekindInfiniteAlgebra}
+وښودله چې د ډېډېکېنډ په معنا له نامتناهي سټ څخه د ډېډېکېنډ
+الجبر څنګه راوباسو؛ او همدا به د طبيعي عددونو خپل سټ وګڼو۔
+په لا کره توګه:
+\begin{defn}\ollabel{defnomega}
+$I$ هغه هر سټ وګرځوئ چې د نامتناهيت بديهي اصل ئې راکړي.
+$s$ تابع $s(x) = x \cup \{x\}$ وګرځوئ.
+$\omega =
+\closureofunder{s}{\emptyset}$ وګرځوئ. د $\omega$ غړو ته
+\emph{طبيعي عددونه} وايو، او وايو چې $n$ د $n$ ځله د $s$ د
+کارولو پايله ده، چې پر $\emptyset$ باندې ترسره شوي دي."	accepted text	The infinity axiom supplies the set, empty element and successor map before the reference to the Dedekind algebra.
+1062	ES-FORM-18-04	content/sets-functions-relations/size-of-sets/reduction-alt.tex	104-111	103-114	"%\end{explain}
+
+\begin{prob}\label{sfr:siz:red:prob:nat-nat}
+  Show that the set~$X$ of all functions $f\colon \Nat \to \Nat$ is
+  !!{nonenumerable} by a reduction argument (Hint: give a surjective
+  function from $X$ to~$\Bin^\omega$.)
+\end{prob}
+"	"%\]
+%دا يوه تابع ده، خو $\Nat$ !!{enumerable} دے۔
+%\end{explain}
+
+\begin{prob}\label{sfr:siz:red-alt:prob:nat-nat}
+  په راکمونې استدلال وښيئ چې د ټولو تابعو $f\colon \Nat \to \Nat$
+  سټ~$X$ !!{nonenumerable} دے۔ (لارښوونه: له $X$ څخه
+  ~$\Bin^\omega$ ته يوه پر هدف سټ بشپړه تابع ورکړئ۔)
+\end{prob}
+
+\begin{prob}
+په راکمونې استدلال وښيئ چې د طبيعي عددونو د جوړو د"	accepted text with local identifier	The exercise uses the same statement. Its internal key includes red-alt to keep the alternate exercise distinct from the parallel chapter.

@@ -1,0 +1,46 @@
+file	before	after	reason
+open-logic-reference-ui.sty	\creflabelformat{equation}{#2\babelsublr{(#1)}#3}%	\creflabelformat{equation}{##2\babelsublr{(##1)}##3}%	The equation label formatter is nested inside OLPLocaleReferenceNames. Double its parameter tokens so LuaLaTeX can define the outer macro.
+open-logic-config.sty	"  \gdef\endcenter{%
+    \@endtrivlist
+      {\PotEndMark{%
+        \ifnum\bbl@thetextdir>\z@
+          \leftskip0pt%
+          \settowidth{\rightskip}%
+            { \csname mark\thm@romannum{curr\InTheoType ctr}\InTheoType
+                     \thm@romannum{end\InTheoType ctr}\endcsname}%
+          \advance\rightskip\@flushglue\hskip\@flushglue
+        \else
+          \rightskip0pt%
+          \settowidth{\leftskip}%
+            { \csname mark\thm@romannum{curr\InTheoType ctr}\InTheoType
+                     \thm@romannum{end\InTheoType ctr}\endcsname}%
+          \advance\leftskip\@flushglue\hskip\@flushglue
+        \fi}}}%
+"	"  \gdef\endcenter{%
+    \@endtrivlist
+      {\PotEndMark{%
+        \rightskip0pt%
+          \settowidth{\leftskip}%
+            { \csname mark\thm@romannum{curr\InTheoType ctr}\InTheoType
+                     \thm@romannum{end\InTheoType ctr}\endcsname}%
+          \advance\leftskip\@flushglue\hskip\@flushglue
+        }}}%
+"	Keep the original center glue order for Arabic. Reversing it placed the mark in the middle of the page on a centered proof.
+open-logic-config.sty	"fined\Taut\renewcommand{\Taut}{\OLPRuleSC{taut}}\fi
+  \ifdefined\PL\renewcommand{\PL}{\OLPRuleSC{pl}}\fi
+}
+\makeatother
+"	"fined\Taut\renewcommand{\Taut}{\OLPRuleSC{taut}}\fi
+  \ifdefined\PL\renewcommand{\PL}{\OLPRuleSC{pl}}\fi
+}
+\makeatother
+
+\makeatletter
+\AddToHook{begindocument/end}[olp-compensate-inner-display]{%
+ \xpatchcmd{\OLPRTLBracketMark}{\leqno\hbox}{\eqno\hbox}{}{\PackageError{olp-qed}{bracket mismatch}{}}%
+ \xpatchcmd{\SetTagPlusEndMark}{\llap{\hss\PotEndMark{\raisebox{-1.3em}}}}%
+  {\ifnum\bbl@thetextdir>\z@\PotEndMark{\OLPRTLDispMark}\else\llap{\hss\PotEndMark{\raisebox{-1.3em}}}\fi}%
+  {}{\PackageError{olp-qed}{tag mismatch}{}}%
+}
+\makeatother
+"	Use the left edge of the RTL box for a closing bracket and the RTL mark in the numbered display hook. The four-ending probe put the bracket and alignment at the right edge before these patches.

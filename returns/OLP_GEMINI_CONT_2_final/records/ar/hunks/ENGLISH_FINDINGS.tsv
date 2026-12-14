@@ -1,0 +1,124 @@
+file	lines	english	problem	correction	pull_request
+content/methods/induction/induction-on-N.tex	51-62	"\begin{thm}
+  With $n$ dice one can throw all $5n+1$ possible values between $n$
+  and $6n$.
+\end{thm}
+
+\begin{proof}
+Let $P(n)$ be the claim: ``It is possible to throw any number between
+$n$ and~$6n$ using $n$~dice.''  To use induction, we prove:
+\begin{enumerate}
+\item The \emph{induction basis} $P(1)$, i.e., with just one die,
+  you can throw any number between $1$ and $6$.
+\item The \emph{induction step}, for all $k$, if $P(k)$ then~$P(k+1)$."	Induction begins at one die, but the theorem and induction step are unrestricted. The convention elsewhere begins natural numbers at zero.	Restrict the theorem and step to positive integers or prove the empty throw case and the step from zero.	No change to this point in #471.
+content/methods/induction/induction-on-N.tex	122-127	"  \begin{align*}
+    s_{k+1} & = \frac{k(k+1)}{2} + (k+1) = {}\\
+    & = \frac{k(k+1)}{2} + \frac{2(k+1)}{2} = {}\\
+    & = \frac{k(k+1) + 2(k+1)}{2} = {}\\
+    & = \frac{(k+2)(k+1)}{2}.
+  \end{align*}"	Three continuation lines repeat equality immediately after a trailing equality at the line break.	Drop each trailing equality and retain the aligned leading ones.	No change to this point in #471.
+content/methods/induction/relations.tex	126-133	"\begin{align*}
+  f([\mathrm{a} \circ \mathrm{b}]) & = 
+    \max(f(\mathrm{a}),f(\mathrm{b})) + 1 = \\ 
+  &= \max(0, 0) + 1 = 1, \text{ and}\\
+  f([[\mathrm{a} \circ \mathrm{b}] \circ \mathrm{c}]) & = 
+    \max(f([\mathrm{a} \circ \mathrm{b}]), f(\mathrm{c})) + 1 = \\ 
+  & = \max(1,0) + 1 = 2.
+\end{align*}"	Each of the two evaluations of bracketed terms prints equality on both sides of the line break.	Keep a single equals sign at the start of each continuation.	No change to this point in #471.
+content/methods/induction/relations.tex	158-166	"\begin{align*}
+  g(s_1 \circ s_2) & =
+  \max(g(\mathrm{a}), g(\mathrm{b} \circ \mathrm{c} \circ \mathrm{d})) + 1 =\\ & =
+  \max(0,2) + 1 = 3
+  \intertext{while according to the other reading we get}
+  g(r_1 \circ r_2) & =
+  \max(g(\mathrm{a} \circ \mathrm{b}), g(\mathrm{c} \circ \mathrm{d})) + 1=\\ &
+  = \max(1,1) + 1 = 2
+\end{align*}"	The two readings of the unbracketed term again have doubled equals signs across rows.	Remove the trailing equals sign from each unevaluated maximum.	No change to this point in #471.
+content/incompleteness/arithmetization-syntax/proofs-in-lk.tex	81-85	"    ending in the conclusion of~$\LeftR{\land}$ would be $p_1 =
+    \tuple{1, p_0, \Gn{!A \land !B \Sequent !A}, 9}$ ($1$ since
+    $\LeftR{\land}$ has one premise, the G\""odel number of the
+    conclusion~$!A \land !B \Sequent !A$, and $9$ is the number coding
+    $\LeftR{\land}$). The G\""odel number of the entire !!{derivation} then"	The tuple has four fields but its gloss explains only the arity, conclusion and rule number.	Identify the second entry as the code of the single immediate premise derivation.	No change to this point in #476.
+content/incompleteness/arithmetization-syntax/proofs-in-lk.tex	100-105	"code of its last rule.  The property $\fn{Sequent}(s)$ defined by
+\[
+  \len{s} = 2 \land \bforall{i<\len{(s)_0} + \len{(s)_1}}{\fn{Sent}(((s)_0 \concat (s)_1)_i)}
+\]
+holds of $s$ iff $s$ is the G\""odel number of a sequent consisting of
+!!{sentence}s. Some are much harder.  We'll at least sketch how to do"	The condition checks length and entries but does not ensure that the outer number and both components actually code sequences.	Require valid sequence codes for the triple of objects before using the length and concatenation operations.	No change to this point in #476.
+content/incompleteness/arithmetization-syntax/proofs-in-lk.tex	190-203	"\begin{align*}
+  & \bexists{g<p}{\bexists{d<p}{\bexists{a<p}{\bexists{x<p}{\bexists{t<p}{\quad}}}}}\\
+  & \qquad \fn{EndSequent}(p) = 
+  \tuple{
+    g,
+    d \concat \tuple{\Gn{\lexists} \concat x \concat a}
+  } \land {}\\
+  & \qquad \fn{EndSequent}((p)_1) = 
+  \tuple{
+    g,
+    d \concat \tuple{\fn{Subst}(a, t, x)}
+  } \land {}\\
+  & \qquad (p)_0 = 1 \land \fn{LastRule}(p) = 18.
+\end{align*}"	The existential right test bounds the variable and term codes but does not give the tests that ensure they code the required syntactic objects.	Require a variable code and an admissible witness term code before evaluating substitution.	No change to this point in #476.
+content/incompleteness/arithmetization-syntax/proofs-in-lk.tex	241-247	"  !!^a{derivation}~$\pi$ is correct if every one of its inferences
+  is a correct application of a rule, i.e., if every one of its
+  sub-!!{derivation}s ends in a correct inference. So, $\fn{Deriv}(d)$
+  iff
+  \[
+  \bforall{i<\len{\fn{SubtreeSeq}(p)}}{\fn{Correct}((\fn{SubtreeSeq}(p))_i)}.
+  \]"	The displayed subtree test can be vacuous on a malformed candidate. The argument presupposes a code of a tree of sequents.	First require a well-formed derivation tree code, then test the last inference at every subtree.	No change to this point in #476.
+content/incompleteness/arithmetization-syntax/proofs-in-nd.tex	255-262	"\begin{proof}
+  !!^a{derivation}~$\delta$ is correct if every one of its inferences
+  is a correct application of a rule, i.e., if every one of its
+  sub-!!{derivation}s ends in a correct inference. So, $\fn{Deriv}(d)$
+  iff
+  \[
+  \bforall{i<\len{\fn{SubtreeSeq}(d)}}{\fn{Correct}((\fn{SubtreeSeq}(d))_i)}.
+  \]"	The natural deduction test similarly ranges over a subtree sequence without an explicit check that the candidate encodes a tree.	Conjoin the test for a well-formed natural deduction tree code with the bounded universal test.	No change to this point in #476.
+content/incompleteness/arithmetization-syntax/proofs-in-nd.tex	280-285	"  Consider a sequence $\delta_0$, \dots, $\delta_k$ where $\delta_0 =
+  \delta$, $\delta_k$ is the assumption $\Discharge{!A}{n}$
+  (for some~$n$), and $\delta_{i+1}$ is an immediate sub-!!{derivation}
+  of~$\delta_i$. If such a sequence exists in which no $\delta_i$
+  ends in an inference with discharge label~$n$, then $!A$ is
+  !!a{undischarged} assumption of~$\delta$."	Zero denotes absence of a discharge. A zero code on an open assumption must not be treated as a matching discharge higher on the branch.	Treat an unlabelled assumption separately and match only positive discharge labels.	No change to this point in #476.
+content/model-theory/basics/nonstandard-arithmetic.tex	117-122	"\item Suppose that $x \prec y$ where $x \not\approx y$. Since
+  $\Sat{N}{\lforall[x][\lforall[y][(x < y \lif (x' < y \lor x' =
+      y))]]}$, either $x^* \prec y$ or $x^* = y$. The latter is
+  impossible because it implies $x \approx y$, so $x \prec
+  y$. Similarly, if $x \prec y$ and $x \not\approx y$, then $x \prec
+  {^*y}$. Therefore if $x \prec y$ and $x \not\approx y$, then every"	Ruling out equality for the successor establishes the strict inequality for that successor. The text repeats the original assumption instead.	Keep the successor mark on the left element in the conclusion immediately before the analogous argument.	No change to this point in #477.
+content/model-theory/basics/nonstandard-arithmetic.tex	217-222	"Now, let $\Struct{M}$ be a non-standard model elementarily
+equivalent to $\Struct{N}$.  If $a \in \Domain{M}$ is
+non-standard, let $b, c \in \Domain{M}$ be greater than $a$, and
+let $b$ be the immediate predecessor of~$c$. Then there is an
+automorphism $h$ of $\Domain{M}$ such that $h(b)=c$
+(why?). Therefore, if $b$ satisfies $!A$, so does $c$ (why?). It"	An automorphism of the underlying set alone does not ensure preservation of the formula introduced in the order language.	Specify the automorphism of the reduct to the order language, which preserves precisely the interpretation used here.	No change to this point in #477.
+content/model-theory/interpolation/definability.tex	111-113	"latter, since an $\Lang{L} \cup \{P\}$-model $\Expan{M}{R}
+\Entails !A(P)$ if and only if the corresponding $\Lang{L} \cup
+\{P'\}$-model $\Expan{M}{R} \models !A(P')$, we have"	Two expansions are tested in parallel, but the first test uses semantic consequence and the second uses satisfaction.	Use the satisfaction notation for the first structure as well.	No change to this point in #477.
+content/model-theory/interpolation/interpolation-proof.tex	49-58	"\item If $\Gamma_n \cup \{!A_n \}$ and $\Delta_n$ are inseparable in
+  $\Lang{L}'_0$, put $!A_n$ in $\Gamma_{n+1}$. Moreover, if $!A_n$ is
+  an existential !!{formula} $\lexists[x][!S]$ then pick a new
+  !!{constant} $c$ not occurring in $\Gamma_n$, $\Delta_n$, $!A_n$ or
+  $!B_n$, and put $\Subst{!S}{c}{x}$ in $\Gamma_{n+1}$.
+\item If $\Gamma_{n+1}$ and $\Delta_n \cup \{!B_n \}$ are inseparable
+  in $\Lang{L}'_0$, put $!B_n$ in $\Delta_{n+1}$. Moreover, if $!B_n$
+  is an existential !!{formula} $\lexists[x][!S]$, then pick a new
+  !!{constant} $c$ not occurring in $\Gamma_{n+1}$, $\Delta_n$, $!A_n$
+  or $!B_n$, and put $\Subst{!S}{c}{x}$ in $\Delta_{n+1}$."	The construction says which sentences to add if inseparability persists but never states the successor sets when separation becomes possible.	Make each step start with its preceding set and leave it unchanged in the separable case. Add a witness only when accepting an existential sentence.	No change to this point in #477.
+content/model-theory/interpolation/interpolation-proof.tex	183-188	"Finally, one shows by induction on !!{formula}s that $\Struct{M}$ agrees
+with $\Struct{M'_1}$ on all !!{formula}s of $\Lang{L'_1}$ and with
+$\Struct{M'_2}$ on all !!{formula}s of $\Lang{L'_2}$. In particular,
+$\Struct{M} \Entails \Gamma^* \cup \Delta^*$, whence $\Struct{M}
+\Entails !A$ and $\Struct{M} \Entails \lnot!B$, and
+$\not\Entails !A \lif !B$. This concludes the proof of"	The last paragraph places a structure on the left of the entailment sign three times. These are assertions of satisfaction.	Use satisfaction for the combined set and the two individual sentences.	No change to this point in #477.
+content/model-theory/models-of-arithmetic/introduction.tex	13-23	"!!{structure}~$\Struct{N}$ with $\Domain{N} = \Nat$ in which
+$\Obj{0}$, $\prime$, $+$, $\times$, and $<$ are interpreted as you
+would expect. That is, $\Obj{0}$ is $0$, $\prime$ is the successor
+function, $+$ is interpreted as addition and $\times$ as multiplication
+of the numbers in~$\Nat$. Specifically,
+\begin{align*}
+  \Assign{\Obj{0}}{N} & = 0\\
+  \Assign{\prime}{N}(n) & = n + 1\\
+  \Assign{+}{N}(n, m) & = n + m\\
+  \Assign{\times}{N}(n, m) & = nm
+\end{align*}"	The opening includes order among the arithmetic symbols but the subsequent interpretation table omits the order relation.	Specify the ordinary strict order on natural numbers alongside the four displayed interpretations.	No change to this point in #477.

@@ -1,0 +1,45 @@
+% Bounded reader page remedies; new code MIT.
+
+% The seven exact frames contain two short negation groups and five
+% taller binary-rule groups. Start those five groups on a new page.
+\newcount\OLPClassicalFrameCount
+\BeforeBeginEnvironment{defish}{%
+ \ifboolexpr{test {\ifdefstring{\theolpart}{mvl}} and test {\ifdefstring{\theolchapter}{seq}} and test {\ifdefstring{\theolsection}{prl}}}{%
+  \global\advance\OLPClassicalFrameCount by1\relax
+  \ifnum\OLPClassicalFrameCount>2\par\clearpage\fi}{}%
+}
+
+% Increase descent clearance at the rules of the operator and
+% propositions-as-types tables only. Leave upper row clearance unchanged.
+\AtBeginEnvironment{tabular}{%
+ \ifboolexpr{(test {\ifdefstring{\theolpart}{fol}} and test {\ifdefstring{\theolchapter}{syn}} and test {\ifdefstring{\theolsection}{mai}}) or
+ (test {\ifdefstring{\theolpart}{int}} and test {\ifdefstring{\theolchapter}{pty}} and test {\ifdefstring{\theolsection}{int}})}{%
+  \dp\strutbox=\dimexpr\dp\strutbox+1pt\relax}{}}
+% Keep the three state marks just below the tape-head rings.
+\AtBeginEnvironment{figure}{%
+ \ifboolexpr{test {\ifdefstring{\theolpart}{tur}} and test {\ifdefstring{\theolchapter}{mac}} and test {\ifdefstring{\theolsection}{int}}}{%
+  \tikzset{every node/.append style={yshift=-1.1pt,scale=.84}}}{}}
+
+\makeatletter
+\AddToHook{env/proof/end}[olp-ac-end]{%
+  \ifsetendmark
+    \ifnum\value{endproofctr}=0
+      \ifvmode
+        \nobreak
+        \begingroup
+          \dimen@=\prevdepth
+          \nointerlineskip
+          \vbox to0pt{\vss\hbox to\linewidth{\hss\proofSymbol}\kern2pt}%
+          \prevdepth=\dimen@
+        \endgroup
+        \setendmarkfalse
+        \typeout{OLP-AC-PROOF-END=\arabic{currproofctr}}%
+      \fi
+    \fi
+  \fi}
+\makeatother
+
+\makeatletter
+\AddToHook{env/proof/end}[olp-ac-trace]{%
+  \typeout{OLP-END=\InTheoType-\arabic{curr\InTheoType ctr}-\arabic{end\InTheoType ctr}-\ifhmode H\fi\ifvmode V\fi-\ifsetendmark T\else F\fi-\the\lastskip-\theolpart-\theolchapter-\theolsection-\the\inputlineno}}
+\makeatother

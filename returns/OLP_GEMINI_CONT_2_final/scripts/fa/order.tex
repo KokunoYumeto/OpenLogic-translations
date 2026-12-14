@@ -1,0 +1,35 @@
+\makeatletter
+% Bussproofs sets the antecedent with its arrow and the succedent in
+% separate boxes. In tables and ordinary text, join those boxes and the
+% premises left-to-right. End this scope at the completed tree.
+\AddToHook{begindocument/end}{%
+  \let\OLPFaOldAxiom\prepAxiom
+  \let\OLPFaOldDisplay\DisplayProof
+  \def\prepAxiom{%
+    \ifnum\theLevel=0\relax
+      \ifmmode\else
+        \ifnum\textdirection=1\relax
+          \ifvmode\if@inlabel\leavevmode\fi\fi%
+          \begingroup\bbl@setdirs\z@\chardef\bbl@thetextdir\z@\relax
+          \def\DisplayProof{\OLPFaOldDisplay\endgroup\ignorespaces}%
+        \fi
+      \fi
+    \fi
+    \OLPFaOldAxiom}}
+\makeatother
+\makeatletter
+% In the one-column normalization table the trailing conversion arrow
+% belongs to the same left-to-right cell as its source proof.
+\AddToHook{env/longtable/begin}{%
+  \ifboolexpr{test {\ifdefstring{\theolpart}{pt}} and
+              test {\ifdefstring{\theolchapter}{nor}} and
+              test {\ifdefstring{\theolsection}{per}}}{%
+    \let\OLPFaCellAxiom\prepAxiom
+    \def\prepAxiom{%
+      \ifnum\theLevel=0\relax
+        \bbl@setdirs\z@\chardef\bbl@thetextdir\z@\relax
+      \fi
+      \OLPFaCellAxiom}%
+  }{}}
+\makeatother
+\directlua{dofile("\luaescapestring{\olpath/locale/\ollangid/open-logic-item-order.lua}")}

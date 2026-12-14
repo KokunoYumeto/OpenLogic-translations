@@ -1,0 +1,36 @@
+
+% TeX's display numbering follows the direction of the outer paragraph.
+% In a right-to-left proof use the physical left for the closing square.
+\makeatletter
+\AddToHook{begindocument/end}[olp-fa-proof-ends]{%
+  \gdef\endcenter{%
+    \@endtrivlist
+      {\PotEndMark{%
+        \rightskip0pt%
+        \settowidth{\leftskip}%
+          { \csname mark\thm@romannum{curr\InTheoType ctr}\InTheoType
+                   \thm@romannum{end\InTheoType ctr}\endcsname}%
+        \advance\leftskip\@flushglue\hskip\@flushglue}}}%
+  \xpatchcmd{\OLPRTLBracketMark}{\leqno\hbox}{\eqno\hbox}{}{\PackageError{olp-fa-qed}{Unexpected bracket display}{}}%
+  \xpatchcmd{\SetTagPlusEndMark}{\llap{\hss\PotEndMark{\raisebox{-1.3em}}}}%
+   {\ifnum\bbl@thetextdir>\z@\PotEndMark{\OLPRTLDispMark}\else\llap{\hss\PotEndMark{\raisebox{-1.3em}}}\fi}%
+   {}{\PackageError{olp-fa-qed}{Unexpected alignment tag}{}}%
+}
+\DeclareHookRule{begindocument/end}{olp-fa-proof-ends}{after}{olp-fa-rtl-polish}
+\makeatother
+% The proof with Tennenbaum's construction ends in an active exclamation.
+% Its terminal punctuation leaves no glue for ntheorem's end-mark test.
+\makeatletter
+\AddToHook{env/proof/end}[olp-fa-reals-end]{%
+  \ifboolexpr{test {\ifdefstring{\theolpart}{sfr}} and
+              test {\ifdefstring{\theolchapter}{arith}} and
+              test {\ifdefstring{\theolsection}{real}}}{%
+    \ifsetendmark
+      \ifhmode
+        \unskip\nobreak\hfill\nobreak\proofSymbol
+        \setendmarkfalse
+        \typeout{OLP-FINAL-PUNCTUATION-QED=paper}%
+      \fi
+    \fi
+  }{}}
+\makeatother

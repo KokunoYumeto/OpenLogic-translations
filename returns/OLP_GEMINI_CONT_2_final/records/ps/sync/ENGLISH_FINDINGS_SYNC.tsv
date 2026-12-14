@@ -1,0 +1,48 @@
+file	lines	english	problem	correction	pull_request
+content/computability/computability-theory/fixed-point-thm.tex	185-190	"\begin{quote}
+\begin{verbatim}
+getinput(y);
+print(diag('getinput(y); print(diag(x), y)'), y)
+\end{verbatim}
+\end{quote}"	The newline after the outer input instruction differs from the space in the embedded copy. The two character strings are different.	Use one space in both places to make the displayed program reproduce its own text exactly.	#475 hunk 14
+content/first-order-logic/models-theories/size-of-structures.tex	21-35	"\begin{prop}
+The !!{sentence}
+\begin{multline*}
+  !A_{\ge n} \ident \lexists[x_1][\lexists[x_2][\dots\lexists[x_n][{}]]]\\
+  \begin{aligned}
+  (\eq/[x_1][x_2] \land {}
+  \eq/[x_1][x_3] \land \eq/[x_1][x_4] \land \dots \land \eq/[x_1][x_n] \land {}\\
+\eq/[x_2][x_3] \land \eq/[x_2][x_4] \land \dots \land {} \eq/[x_2][x_n] \land {} \\
+\vdots\\
+\eq/[x_{n-1}][x_n])
+\end{aligned}
+\end{multline*}
+is true in !!a{structure}~$\Struct M$ iff $\Domain M$ contains at
+least $n$ !!{element}s. Consequently, $\Sat{M}{\lnot !A_{\ge n+1}}$ iff
+$\Domain M$ contains at most~$n$ !!{element}s."	The pairwise inequalities displayed for a lower size bound require a convention at \(n=1\), where there are no pairs.	State that the empty conjunction is true, or give the singleton bound separately.	No proposal for this file in the supplied open diffs.
+content/set-theory/card-arithmetic/simp.tex	84-94	"Letting $\gamma = \max(\gamma_1, \gamma_2)$, note that $\tuple{\gamma_1, \gamma_2} \canonord \tuple{\gamma+1, \gamma + 1}$. So, when $\gamma$ is infinite, observe:
+\begin{align*}
+	\text{Seg}(\gamma_1, \gamma_2) & 
+	\precsim ((\gamma \ordplus 1)\ordtimes (\gamma \ordplus 1))\\
+	&\approx (\gamma \ordtimes \gamma)
+	\text{, by \olref[ord-arithmetic][using-addition]{ordinfinitycharacter} and 
+	\olref{simplecardproduct}}\\
+	&\approx \gamma \text{, by the induction hypothesis}\\
+	& \prec \alpha\text{, since $\alpha$ is a cardinal}
+\end{align*}
+So $\ordtype{\alpha\times \alpha, \canonord} \leq \alpha$, and hence"	The estimate considers only an infinite maximum of the coordinates, although pairs with finite maximum also occur.	For finite maximum the segment lies in a finite square, hence has cardinality below the infinite cardinal in question.	No proposal for this file in the supplied open diffs.
+content/set-theory/z/infinity-again.tex	48-54	"It is easy to see that the set $I$ given to us by the Axiom of
+Infinity is Dedekind infinite. Its distinguished element is
+$\emptyset$, and the injection on $I$ is given by $s(x) = x\cup
+\{x\}$. Now,
+\olref[sfr][infinite][dedekind]{thm:DedekindInfiniteAlgebra} showed
+how to extract a Dedekind Algebra from a Dedekind infinite set; and we
+will treat this as our set of natural numbers. More precisely:"	Closure of an inductive set under successor alone does not immediately prove that the successor operation is injective on the entire set.	Justify injectivity using the available foundation principle, or first restrict to the least inductive subset and prove injectivity there.	No proposal for this file in the supplied open diffs.
+content/normal-modal-logic/filtrations/introduction.tex	87-90	"To see how this would go, first imagine we have no accessibility
+relation. $\mSat{M}{\Box !B}[w]$ iff for some $v \in W$,
+$\mSat{M}{\Box !B}[v]$, and the same for $\mModel{M^*}$, except with
+$[w]$ and $[v]$. As a first idea, let's say that two worlds $u$ and"	The illustration uses an existentially quantified boxed formula at a second world. The ensuing induction uses truth of the operand at every world.	With universal accessibility, use \(\Box B\) at the first world iff \(B\) holds at every world. Use the corresponding condition in the quotient.	#480 hunk 41, also carried as EN-010
+content/normal-modal-logic/filtrations/introduction.tex	96-99	"base case would be $!A \equiv p$. First suppose $\mSat{M}{p}[w]$. Then
+$[w] \in V^*$ by definition, so $\mSat{M^*}{p}[{[w]}]$. Now suppose
+that $\mSat{M^*}{p}[{[w]}]$. That means that $[w] \in V^*(p)$, i.e.,
+for some $v$ equivalent to~$w$, $\mSat{M}{p}[v]$. But ``$w$ equivalent"	The first valuation membership test omits the propositional variable, unlike the definition and the converse.	Use \([w]\in V^*(p)\) at the first membership test as well.	#480 hunk 41

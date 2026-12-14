@@ -1,0 +1,361 @@
+file	lines	english	problem	correction	pull_request
+content/computability/computability-theory/halting-problem.tex	73-76	"x)$ for every~$x$. Is $g$ defined at $e$?  If it is, then, by the
+definition of~$g$, $h(e,e) = 0$ ($h$~can only take the value~$0$ if it
+is defined). By the definition of~$h$, this means that $\fn{Un}(e, e)$
+is undefined. By our assumption that $g(x) \simeq \fn{Un}(e, x)$"	The parenthesis ascribes the sole possible output zero to the decider \(h\), which can also return one.	Name the partial function \(g\) in the parenthesis.	No matching hunk in the supplied open diffs.
+content/computability/recursive-functions/primes.tex	30-34	"is only divisible by $1$ and itself. In other words, prime numbers are
+such that, whenever $y \mid x$, either $y = 1$ or~$y=x$.  To test if
+$x$~is prime, we only have to check if $y \mid x$ for all $y \le x$,
+since if $y > x$, then automatically~$y \nmid x$.  So, the relation
+$\fn{Prime}(x)$, which holds iff $x$ is prime, can be defined by"	The divisor bound fails at zero. For example, two divides zero.	Apply the bound after restricting the candidate \(x\) to integers at least two.	No matching hunk in the supplied open diffs.
+content/computability/recursive-functions/trees.tex	48-57	"  these, note that if $f(x)$ is a primitive recursive function
+  returning codes of sequences, then $g_f(s, k) = f((s)_0) \concat
+  \dots \concat f((s)_k)$ is also primitive recursive:
+    \begin{align*}
+      g(s, 0) & = f((s)_0)\\
+      g(s, k+1) & = g(s, k) \concat f((s)_{k+1})
+    \end{align*}
+    For instance, if $s$ is a sequence of trees, then
+    $h(s) = g_{\fn{ISubtrees}}(s, \len{s})$ gives the sequence of the
+    immediate subtrees of the elements of~$s$. We can use it to define"	The concatenation includes index \(k\). Passing the length then reads one place beyond the sequence and even requests an entry of an empty sequence.	Start with the empty sequence at zero and append the transformed entry at index \(k\) in the successor step.	No matching hunk in the supplied open diffs.
+content/counterfactuals/introduction/strict-conditional.tex	22-24	"false. Moreover, $(!A \strictif !B) \lor (!B \strictif !A)$ is not
+valid. The strict conditional $!A \strictif !B$ is also not equivalent
+to $\lnot !A \lor !B$, so it is not truth functional."	Inequivalence to a single truth function leaves all other truth functions unexamined.	Compare two pointed models with identical local inputs in which only one has an accessible counterexample to the material implication.	No matching hunk in the supplied open diffs.
+content/counterfactuals/introduction/strict-conditional.tex	33-34	"  \lnot(!A \lif !B) & \Entails/ !A \land \lnot !B
+  \text{ but:}\\"	Negating the material conditional does entail the displayed conjunction.	Put the strict conditional under the negation.	#481 hunk 04
+content/counterfactuals/minimal-change-semantics/contraposition.tex	29-32	"  capture this in a model $\mModel{M_1} = \tuple{W, O, V}$ with $W =
+  \{w, w_1, w_2\}$, $O = \{\{w\}, \{w, w_1\}, \{w, w_1, w_2\}\}$,
+  $V(p) = \{w_1, w_2\}$ and $V(q) = \{w, w_1\}$. So $w$ is the actual
+  world where Goethe died in 1832 and is still dead; $w_1$ is the"	The model is called \(M_1\) here and \(M\) later. The family of spheres lacks its world index.	Name the model \(M\) throughout and identify the spheres as the family at \(w\).	#481 hunk 07
+content/counterfactuals/minimal-change-semantics/transitivity.tex	59-61	"    \cif q}[w]$. There is also a $q$-admitting sphere $S' = \{w,
+  w_1\}$ and $\mSat/{M}{q \lif r}$ is true at all worlds in it, so
+  $\mSat{M}{q \cif r}[w]$. However, the $p$-admitting sphere $\{w,"	The crossed satisfaction sign denies the second material conditional where the argument requires it to be true throughout the sphere.	Use affirmative satisfaction at every world in the indicated sphere.	#481 hunk 13
+content/first-order-logic/axiomatic-deduction/deduction-theorem-quantifiers.tex	18-20	"\begin{proof}
+We again proceed by induction on the length
+of the !!{derivation} of $!B$ from $\Gamma \cup \{!A\}$."	Adding the premise can invalidate quantifier-rule freshness in the given derivation.	Select a finite support and rename eigenconstants away from the new premise before the induction.	#474 hunk 02
+content/first-order-logic/axiomatic-deduction/proof-theoretic-notions.tex	27-30	"!!^a{formula}~$!A$ is \emph{!!{derivable}} from $\Gamma$, written
+$\Gamma \Proves !A$, if there is !!a{derivation} from~$\Gamma$ ending
+in~$!A$.
+\end{defn}"	An arbitrary premise set may exhaust all available constants. The definition leaves freshness relative to this set unclear.	Use finite premise support. Permit a finite language expansion and test freshness against the selected support.	#474 hunk 06
+content/first-order-logic/axiomatic-deduction/proof-theoretic-notions.tex	80-83	"  \]
+  This is a correct !!{derivation} of~$!B$ from $\Gamma \cup \Delta$
+  since every $B_i = !A$ is now justified by the same rule which
+  justifies~$!A_k = !A$."	The indexed formula lacks its metavariable marker. Calling its justification a rule omits assumptions and axioms.	Mark the indexed \(B_i\) as a formula and retain the original justification in all cases.	#474 hunk 09
+content/first-order-logic/axiomatic-deduction/rules-and-proofs.tex	84-87	"A !!{formula}~$!A$ is \emph{!!{derivable}} from $\Gamma$, written
+$\Gamma \Proves !A$, if there is !!a{derivation} from $\Gamma$ ending
+in $!A$.
+\end{defn}"	The definition of proof from a premise set does not explain how to supply fresh constants when that set uses all names.	Require a derivation from a finite subset and permit fresh constants in a finite expansion relative to that subset.	#474 hunk 22
+content/first-order-logic/axiomatic-deduction/soundness.tex	55-61	"\ollabel{thm:soundness}
+If $\Gamma \Proves !A$ then $\Gamma \Entails !A$.
+\end{thm}
+
+\begin{proof}
+By induction on the length of the !!{derivation} of $!A$ from
+$\Gamma$. If there are no steps justified by inferences, then all"	The sentence semantics used for soundness cannot directly evaluate open intermediate lines.	Specify sentence premises and conclusion. Fix finite support and replace each free variable consistently by its own fresh constant.	#474 hunk 23
+content/first-order-logic/beyond/second-order-logic.tex	140-143	"\begin{enumerate}
+\item $\lforall[x][\lnot x' = \Obj 0]$
+\item $\lforall[x][\lforall[y][(s(x) = s(y) \lif x = y)]]$
+\item $\lforall[x][(x + \Obj 0) = x]$"	The injectivity axiom introduces the symbol \(s\) even though the surrounding arithmetic uses primes for successor.	Use the primed terms in both places.	#473 hunk 07
+content/first-order-logic/completeness/construction-of-model.tex	235-247	"    \lif !C) \in \Gamma^*$ (by
+    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if}).}}}{}
+
+\iftag{FOL}{%
+\tagitem{prvAll}{%
+  \iftag{probAll}{%
+    \indcase!{!A}{\lforall[x][!B(x)]}{}}{%
+    \indcase{!A}{\lforall[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ iff
+      $\Sat{M(\Gamma^*)}{!B(t)}$ for all terms~$t$
+      (\olref{prop:quant-termmodel}).  By induction hypothesis, this
+      is the case iff $!B(t) \in \Gamma^*$ for all terms~$t$, by
+      \olref[hen]{prop:saturated-instances}, this in turn is the case
+      iff $\lforall[x][!A(x)] \in \Gamma^*$.}}}{}"	The term-model induction misses the primitive biconditional case when enabled and changes the universal matrix from \(B\) to \(A\).	Include the biconditional case via the two implications and retain \(B\) for the quantified matrix.	#473 hunk 17
+content/first-order-logic/introduction/satisfaction.tex	61-64	"!!^a{variable} assignment is simply a function~$s$ that maps
+!!{variable}s to !!{element}s of~$\Domain{M}$ (in our example, to one
+of $1$, $2$, or~$3$).  Since we don't know beforehand which
+!!{variable}s might appear in !!a{formula} we can't limit which"	The sample assignment uses a value outside the stated three-element domain.	Index its three values from zero through two.	#473 hunk 30
+content/first-order-logic/natural-deduction/soundness-identity.tex	42-45	"\olref[fol][syn][ext]{prop:ext-formulas}, $\Sat{M}{!A(t_1)}[s]$ iff
+$\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$ iff $\Sat{M}{!A(t_2)}[s]$. Since
+$\Sat{M}{!A(t_1)}$, we have $\Sat{M}{!A(t_2)}$.
+\end{proof}"	The identity-elimination argument covers only one orientation.	Explain that interchanging the terms proves soundness of the reverse orientation.	#474 hunk 38
+content/first-order-logic/proof-systems/tableaux.tex	34-39	"$\TRule{\True}{\land}$ rule applies to $\sFmla{\True}{!A \land !B}$,
+and allows the addition of both the two !!{signed formula}s
+$\sFmla{\True}{!A}$ and~$\sFmla{\True}{!B}$ to the end of any branch
+containing $\sFmla{\True}{!A \land !B}$, and the rule
+$\TRule{\False}{!A \land !B}$ allows a branch to be split by adding
+$\sFmla{\False}{!A}$ and $\sFmla{\False}{!B}$ side-by-side."	The false conjunction rule is labelled with the entire formula in the slot used for the connective.	Name the rule by its false sign and conjunction symbol. Keep the compound formula in the premise.	#474 hunk 46
+content/first-order-logic/sequent-calculus/provability-propositional.tex	48-54	"    \item Here is !!a{derivation} of the sequent $!A, !B \Sequent !A \land !B$:
+    \begin{prooftree}
+      \Axiom$!A \fCenter !A$
+      \Axiom$!B \fCenter !B$
+      \RightLabel{\RightR{\land}}
+      \BinaryInf$!A, !B \fCenter !A \land !B$
+    \end{prooftree}"	The two identity axioms have different antecedents at conjunction introduction.	Weaken both premises and exchange formulas in the first to obtain matching contexts before conjunction right.	#474 hunk 52
+content/first-order-logic/sequent-calculus/proving-things.tex	175-180	"Now we have a choice of whether to look at the \LeftR{\land} or the
+\LeftR{\lor} rule. Let's see what happens when we apply the \LeftR{\land}
+rule: we have a choice to start with either the sequent $!A,
+\lnot !A \lor !B \Sequent \quad$ or the sequent $!B, \lnot !A
+\lor !B \Sequent \quad$. Since the !!{derivation} is symmetric with
+regards to $!A$ and $!B$, let's go with the former:"	The second disjunct loses its negation in both descriptions of the remaining sequent.	Restore the negation on \(B\) in each disjunction.	#474 hunk 59
+content/first-order-logic/sequent-calculus/rules-and-proofs.tex	13-17	"\olsection{Rules and \usetoken{P}{derivation}}
+
+For the following, let $\Gamma, \Delta, \Pi, \Lambda$ represent finite
+sequences of !!{sentence}s.
+"	The sequent calculus lists no primitive biconditional rule or instruction for eliminating that connective.	Recursively expand each biconditional into the conjunction of the two implications before applying rules.	#474 hunk 61
+content/first-order-logic/sequent-calculus/soundness-identity.tex	40-42	"$\Sat{M}{!A(t_2)}[s]$.  By \olref[syn][ass]{prop:sentence-sat-true},
+$\Sat{M}{!A(t_2)}$.
+\end{proof}"	Only the first equality rule receives a semantic justification.	Apply the same equivalence with the two terms reversed to justify the second rule.	#474 hunk 64
+content/first-order-logic/syntax-and-semantics/covered-structures.tex	53-56	"\begin{multline*}
+\Value{\times(\Obj{two}, +(\Obj{three},\Obj{zero}))}{M} =\\
+\begin{aligned}
+& =\Assign{\times}{M}(\Value{\Obj{two}}{M}, \Value{+(\Obj{three}, \Obj{zero})}{M})\\"	The displayed value of the compound term has an equality sign on each side of the line break.	Delete the trailing equality sign before the break.	#473 hunk 45
+content/first-order-logic/syntax-and-semantics/extensionality.tex	87-90	"\begin{multline*}
+  \Value{\Subst{t}{t'}{x}}{M}[s]  = \\
+  \begin{aligned}[b]
+& = \Value{\Atom{f}{\Subst{t_1}{t'}{x}, \dots, \Subst{t_n}{t'}{x}}}{M}[s]\\"	An equality sign is repeated across the line break in the substituted term calculation.	Keep only the equality sign at the start of the continuation.	#473 hunk 48
+content/first-order-logic/syntax-and-semantics/formation-sequences.tex	199-207	"$!A_n \in \Frm[L_0]$. Suppose instead that
+$!A \equiv (!A_j \land !A_k)$. By 
+\olref[fol][syn][fseq]{lem:fseq-init},
+$\tuple{!A_0,\dotsc,!A_j}$ and $\tuple{!A_0,\dotsc,!A_k}$ are
+formation sequences for $!A_j$ and~$!A_k$, respectively. Since
+these are proper initial subsequences of the formation sequence
+for~$!A$, they both have length less than~$n$. Therefore by
+the induction hypothesis, $!A_j$ and~$!A_k$ are in~$\Frm[L_0]$,
+and by the definition of !!a{formula}, so is"	The general formation induction introduces the special language \(L_0\) and uses logical equivalence for a syntactic decomposition.	Keep the language \(L\) throughout and use syntactic identity in the induction case.	#473 hunk 51
+content/first-order-logic/syntax-and-semantics/terms-formulas.tex	165-168	"conventionally \emph{after} its argument:~$t'$.  Officially, however,
+these are just conventional abbreviations for $\Atom{\Obj A^2_0}{t_1, t_2}$,
+$\Obj f^2_0(t_1, t_2)$, $\Atom{\Obj A^2_0}{t_1, t_2}$ and $f^1_0(t)$,
+respectively."	The successor abbreviation lacks the object-language marking used for its neighbors.	Apply the same object-language wrapper to the abbreviated successor expression.	#473 hunk 59
+content/first-order-logic/tableaux/derivations.tex	43-53	"  Every set of assumptions on its own is !!a{tableau}, but it will
+  generally not be closed. (Obviously, it is closed only if the
+  assumptions already contain a pair of !!{signed formula}s
+  $\sFmla{\True}{!A}$ and~$\sFmla{\False}{!A}$.)
+
+  From !!a{tableau} (open or closed) we can obtain a new, larger one by
+  applying one of the rules of inference to !!a{signed formula}~$\sFmla{S}{!A}$
+  in it. The rule will append one or more !!{signed formula}s to the end of
+  any branch containing the occurrence of~$!A$ to which we apply the
+  rule.
+"	Checking individual lines alone can admit partial applications of a rule, including one branch of a split.	Require finitely many complete rule applications, adding all conclusions and both branches where applicable.	#474 hunk 66
+content/first-order-logic/tableaux/propositional-rules.tex	13-17	"\olsection{Propositional Rules}
+
+\subsection{Rules for $\lnot$}
+
+\begin{defish}"	There is no tableau instruction for a formula with a biconditional as its main connective.	Before applying the tableau rules recursively replace biconditionals by paired implications joined by conjunction.	#474 hunk 72
+content/first-order-logic/tableaux/provability-consistency.tex	90-95	"  has a closed tableau. Replace the assumption \sFmla{\False}{!A} by
+  \sFmla{\True}{\lnot !A}, and insert the conclusion of
+  \TRule{\True}{\lnot} applied to \sFmla{\False}{!A} after the
+  assumptions. Any !!{sentence} in the !!{tableau} justified by appeal
+  to line~$1$ in the old !!{tableau} is now justified by appeal to
+  line~$n+1$. So if the old !!{tableau} was closed, the new one is."	The true negation rule is described as applied to its own result. The cited line predates the new premise.	Apply the rule to the true negated formula after line \(n+2\).	#474 hunk 75
+content/first-order-logic/tableaux/soundness-identity.tex	30-33	"If the branch is expanded using $\TRule{\True}{\eq}$, we add a signed
+!!{formula}~$\sFmla{S}{!A(t_2)}$, but $\Gamma$ contains
+both~$\sFmla{\True}{\eq[t_1][t_2]}$ and $\sFmla{\True}{!A(t_1)}$. Thus
+we have $\Sat{M}{\eq[t_1][t_2]}$ and $\Sat{M}{!A(t_1)}$. Let $s$ be a"	The sign on the substituted instance is left arbitrary although both relevant premises are true.	Label the resulting instance true.	#474 hunk 88
+content/first-order-logic/tableaux/soundness.tex	127-145	"\item The branch is expanded by applying $\TRule{\True}{\lforall}$ to
+  $\sFmla{\True}{\lforall[x][!B(x)]} \in \Gamma$: This results in a
+  new !!{signed formula}~$\sFmla{\True}{!A(t)}$ on the branch.
+  Suppose $\Sat{M}{\Gamma}$, in particular,
+  $\Sat{M}{\lforall[x][!A(x)]}$.  By
+  \olref[syn][sem]{prop:quant-terms}, $\Sat{M}{!A(t)}$.  Consequently,
+  $\Struct{M}$ satisfies $\sFmla{\True}{!A(t)}$.
+
+\item The branch is expanded by applying $\TRule{\False}{\lforall}$ to
+  $\sFmla{\False}{\lforall[x][!B(x)]} \in \Gamma$: This results in a
+  new !!{signed formula}~$\sFmla{\False}{!A(a)}$ where $a$ is
+  !!a{constant} not occurring in~$\Gamma$. Since $\Gamma$ is
+  satisfiable, there is a $\Struct{M}$ such that $\Sat{M}{\Gamma}$, in
+  particular $\Sat/{M}{\lforall[x][!B(x)]}$. We have to show that
+  $\Gamma \cup \{\sFmla{\False}{!A(a)}\}$ is satisfiable. To do this,
+  we define a suitable~$\Struct{M'}$ as follows.
+
+  By \olref[syn][ass]{prop:sat-quant}, $\Sat/{M}{\lforall[x][!B(x)]}$
+  iff for some $s$, $\Sat/{M}{!B(x)}[s]$. Now let $\Struct{M'}$ be"	Both universal cases switch the matrix letter between the rule statement and its satisfaction argument.	Use matrix \(B\) consistently for the universal formula and each of its instances.	#474 hunk 92
+content/incompleteness/arithmetization-syntax/proofs-in-nd.tex	217-226	"  We then define $\fn{Correct}(d)$ as
+  \begin{multline*}
+    \fn{Sent}(\fn{EndFmla}(d)) \land {}\\
+    (\fn{LastRule}(d) = 1 \land
+    \fn{FollowsBy}_{\Intro\land}(d)) \lor \dots \lor {}\\
+    (\fn{LastRule}(d) = 16 \land \fn{FollowsBy}_{\Elim\eq}(d)) \lor {}\\
+    \bexists{n<d}{\bexists{x<d}{(d = \tuple{0, x, n})}}.
+  \end{multline*}
+  The first line ensures that the end-!!{formula} of~$d$ is a
+  sentence. The last line covers the case where $d$ is just an"	With the usual connective precedence the sentence test in \(\mathrm{Correct}\) applies only to the first rule case.	Conjoin the test with a parenthesized disjunction of every rule and assumption case.	No matching hunk in the supplied open diffs.
+content/incompleteness/arithmetization-syntax/proofs-in-nd.tex	287-292	"  The primitive recursive function $\fn{SubtreeSeq}(d)$ provides us
+  with a sequence of G\""odel numbers of all sub-!!{derivation}s
+  of~$\delta$. Any sequence of G\""odel numbers of sub-!!{derivation}s
+  of~$\delta$ is a subsequence of it. Being a subsequence of is a
+  primitive recursive relation: $\fn{Subseq}(s, s')$ holds iff
+  $\bforall{i<\len{s}}{\lexists[j<\len{s'}][(s)_i = (s')_j]}$. Being an"	The stated subsequence test checks membership alone and permits reordered or repeated elements even where the original has only one copy.	Call the test entrywise containment, or require strictly increasing matched positions and limit the claim to sequences respecting order and multiplicity.	No matching hunk in the supplied open diffs.
+content/incompleteness/arithmetization-syntax/proofs-in-nd.tex	293-295	"  immediate sub-!!{derivation} is as well: $\fn{Subderiv}(d, d')$ iff
+  $\bexists{j<(d')_0}{d = (d')_j}$. So we can define
+  $\fn{OpenAssum}(z, d)$ by"	The immediate-subderivation test starts at component zero, the arity, and omits the last premise code.	Keep the given strict bound and read component \(j+1\).	No matching hunk in the supplied open diffs.
+content/intuitionistic-logic/soundness-completeness/canonical-model.tex	24-31	"Let $\tuple{!B_1, !C_1}$, $\tuple{!B_2, !C_2}$, \dots, be an
+enumeration of all pairs of !!{formula}s. Given a set of
+!!{formula}s~$\Delta$, define $\Delta(\sigma)$ by induction as
+follows:
+\begin{enumerate}
+\item $\Delta(\emptyseq) = \Delta$
+\item $\Delta(\sigma.n) = {}$
+  \["	The enumeration starts at one but is used for every node index including zero.	Start the enumeration of pairs at index zero.	#481 hunk 21
+content/intuitionistic-logic/soundness-completeness/decidability.tex	24-36	"  Assume $\mModel{M}=\tuple{W, R, V}$ is such that $\mSat/{M}{!A}$ and $P$ 
+  is the set of !!{propositional variable}s occurring in~$!A$. Define
+  $\mModel{M'}=\tuple{W', R', V'}$ by letting $W' = \Setabs{[w]}{w \in W}$ 
+  where $[w] = \Setabs{p \in P}{w \in V(p)}$, $R'$ be the subset relation, 
+  and $V'(p)=\Setabs{[w]}{p \in [w]}$. It should be clear that $W'$ is a 
+  finite set and that $\mModel{M'}$ is !!a{relational model}.
+
+  It can be shown, by induction on~$!A$, that 
+  \[
+    \mSat{M}{!A}[w] \text{ iff } \mSat{M'}{!A}[{[w]}]
+  \]
+  for all !!{formula}s $!A$ with only !!{propositional variable}s
+  from~$P$. This is left as an exercise for the reader."	Worlds agreeing on the atomic valuation may disagree on intuitionistic implications because their accessible extensions differ.	Filter by truth sets of all subformulas, order by inclusion and prove preservation for each subformula.	#481 hunk 23
+content/intuitionistic-logic/soundness-completeness/lindenbaum.tex	81-84	"  by induction on~$n$. For $n = 0$ the claim holds by the hypothesis
+  of the theorem, i.e., $\Gamma \Proves/ !A$. If $n>0$, we have to
+  show that if $\Gamma_n \Proves/ !A$ then $\Gamma_{n+1} \Proves/ !A$. If
+  $i(n)$ is undefined, $\Gamma_{n+1} = \Gamma_n$ and there is nothing"	Restricting the induction step to positive \(n\) skips the first transition from zero to one.	Allow every nonnegative \(n\) in the step.	#481 hunk 25
+content/intuitionistic-logic/tableaux/soundness.tex	39-41	"  function~$f\colon P \to W$ is an \emph{interpretation of}~$P$
+  in~$\mModel{M}$ if, whenever $\sigma$ and $\sigma.n$ are both
+  in~$P$, then $Rf(\sigma)f(\sigma.n)$."	The accessibility condition tests only one-step extensions. An intermediate prefix need not belong to the set.	Require accessibility for every pair in the set related by prefix extension.	#481 hunk 35
+content/intuitionistic-logic/tableaux/soundness.tex	199-205	"  to show that $\Gamma \Entails !A$. Suppose not, so for some
+  $\mModel{M}$ and $w$, $\mSat{M}{!B_i}[w]$ for $i=1$, \dots,~$n$, but
+  $\mSat/{M}{!A}[w]$. Let $f(1) = w$; then $f$ is an interpretation
+  of~$P(\Delta)$ into~$\mModel{M}$, and $\mModel{M}$ satisfies~$\Delta$ with
+  respect to~$f$. But by \olref{thm:tableau-soundness}, $\Delta$ is
+  unsatisfiable since it has a closed !!{tableau}, a
+  contradiction. So we must have $\Gamma \Proves !A$ after all."	The final sentence of the soundness proof repeats derivability rather than the semantic conclusion established by contradiction.	Conclude entailment from the given premises.	#481 hunk 41
+content/lambda-calculus/lambda-definability/fixpoints.tex	36-41	"\begin{align*}
+  \fn{Fac} & \ident \lambd[n][\fn{IsZero}\, n\, \num{1}] \\
+    & \qquad (\fn{Mult}\, n
+  ((\lambd[n][\fn{IsZero} \, n \, \num 1\, (\fn{Mult}\, n\, (\fn{Fac}
+    (\fn{Pred}\, n)))]) (\fn{Pred}\, n)))
+\end{align*}"	The outer factorial abstraction closes before the multiplication branch, leaving occurrences of its parameter outside its scope.	Include both branches of the zero test in the body of that abstraction.	No matching hunk in the supplied open diffs.
+content/many-valued-logic/infinite-valued-logics/goedel.tex	86-99	"\begin{prop}\ollabel{prop:god-infty-m}
+  If $\Gamma \Entails[\LogGod[\infty]] !B$ then $\Gamma
+  \Entails[\LogGod[m]] !B$ for all~$m \ge 2$.
+\end{prop}
+
+\begin{proof}
+  Exercise.
+\end{proof}
+
+\begin{prob}
+  Prove \olref[mvl][inf][god]{prop:god-infty-m}.
+\end{prob}
+
+In fact, the converse holds as well."	The converse about infinite-valued Gödel consequence is asserted without a restriction on the premise set.	State the converse for finite sets of premises.	#481 hunk 42
+content/many-valued-logic/infinite-valued-logics/introduction.tex	17-22	"\begin{align*}
+    V_\infty & = \Setabs{\frac{n}{m}}{n,m \in \Nat \text{ and } n\le m}.
+\intertext{When considering this infinite truth value set, it is often
+useful to also consider the subsets}
+V_m & = \Setabs{\frac{n}{m-1}}{n \in \Nat \text{ and } n\le m}
+\intertext{For instance, $V_5$ is the set with $5$ evenly spaced truth values,}"	The rational family allows a zero denominator. The finite family also reaches a value above one.	Require positive denominators in the infinite set. For the finite set take \(m\geq 2\) and \(n<m\).	#481 hunk 43
+content/many-valued-logic/infinite-valued-logics/lukasiewicz.tex	83-96	"\begin{prop}\ollabel{prop:luk-infty-m}
+  If $\Gamma \Entails[\LogLuk[\infty]] !B$ then $\Gamma
+  \Entails[\LogLuk[m]] !B$ for all~$m \ge 2$.
+\end{prop}
+
+\begin{proof}
+  Exercise.
+\end{proof}
+
+\begin{prob}
+  Prove \olref[mvl][inf][luk]{prop:luk-infty-m}.
+\end{prob}
+
+In fact, the converse holds as well."	The converse for infinite-valued Łukasiewicz consequence is stated for an unrestricted premise set.	Qualify the converse by requiring finite premises.	#481 hunk 45
+content/many-valued-logic/three-valued-logics/multiple-designation.tex	86-89	"    \item Induction basis: $!A \ident p$. By
+    \olref[syn][val]{defn:pValue}, $\pValue v(!A)[\LogKs]
+    = \pAssign v(p) = \pValue {v'}(!A)[\LogCL]$, which implies both (a)
+    and~(b)."	The displayed equalities identify an indeterminate atomic value with the determinate value assigned by its classical extension.	State the evaluation equation separately for each assignment and assert agreement only on true and false inputs.	#481 hunk 62
+content/many-valued-logic/three-valued-logics/multiple-designation.tex	161-169	"\begin{defn}
+  The logic \emph{3-valued R-Mingle}~$\LogRM[3]$ is defined using the matrix:
+  \begin{enumerate}
+    \item The standard propositional language $\Lang L_0$ with
+    $\lfalse$, $\lnot$, $\land$, $\lor$, $\lif$.
+    \item The set of truth values $V = \{\True, \Undef, \False\}$.
+    \item $\True$ and $\Undef$ are designated, i.e., $V^+ = \{\True, \Undef\}$.
+    \item Truth functions are the same as \L ukasiewicz logic~$\LogLuk[3]$.
+  \end{enumerate}"	R-Mingle differs from three-valued Łukasiewicz logic on the conditional, for example when the antecedent is indeterminate and the consequent false.	Give the R-Mingle conditional table separately, leaving the other shared operations in place.	#481 hunk 65
+content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex	83-85	"    6. & $\Log{K} \Proves \Diamond(!A \lor !B) \lif (\lnot
+    \Diamond!B \lif \Diamond!A)$ & $\Diamond$ for $\lnot\Box\lnot$\\
+    7. & $\Log{K} \Proves \Diamond(!A\lor!B) \lif (\Diamond!B \lor \Diamond!A)$ & \PL, 6. \\"	The last line gives the two disjuncts in the reverse order from the proposition at line 69.	Add a propositional commutation step to finish with the stated formula.	No matching hunk in the supplied open diffs.
+content/normal-modal-logic/completeness/introduction.tex	43-46	"for~$!A$ (in which $\Sigma$ is true).  Now note that $\Proves/[\Sigma]
+\lnot !A$ iff $!A$ is $\Sigma$-consistent.  (Recall that $\Sigma
+\Proves/[\Sigma] \lnot !A$ and $!A \Proves/[\Sigma] \lfalse$ are
+equivalent.)  So our task is to construct a model for every"	The proof system occurs both as a premise and as the subscript in the recalled consistency test.	Remove the extra premise occurrence and keep the system as the subscript.	No matching hunk in the supplied open diffs.
+content/propositional-logic/syntax-and-semantics/formation-sequences.tex	140-143	"Now we reason by cases. If $!A_n$ is atomic then
+$!A_n \in \Frm[L_0]$. Suppose instead that $!A \equiv
+(!A_j \land !A_k)$. By \olref[pl][syn][fseq]{lem:fseq-init},
+$\tuple{!A_0,\dotsc,!A_j}$ and $\tuple{!A_0,\dotsc,!A_k}$ are"	The formation argument uses logical equivalence where the case requires the displayed syntactic form.	Use the syntactic identity symbol to identify the conjunction.	No matching hunk in the supplied open diffs.
+content/second-order-logic/syntax-and-semantics/satisfaction.tex	202-204	"    \item Prove that in second-order logic $!A \land !B$ is equivalent
+    to $\lforall[X][(!A \lif (!B \lif \lforall[x][X(x)])\lif
+    \lforall[x][X(x)])]$."	The bound second-order variable in the proposed conjunction encoding can capture a free occurrence in either argument.	Choose \(X\) fresh for both argument formulas.	No matching hunk in the supplied open diffs.
+content/set-theory/card-arithmetic/expotough.tex	39-42	"for each $\tuple{\beta, \gamma} \in \cardfont{b} \times \cardfont{c}$.
+The map $f \mapsto f^*$ is !!a{bijection}
+$\funfromto{\cardfont{c}}{(\funfromto{\cardfont{b}}{\cardfont{a}})}
+\to \funfromto{\cardfont{b} \cardtimes \cardfont{c}}{\cardfont{a}}$. "	The currying map is evaluated on ordered pairs but its domain is given as a cardinal product.	Use the Cartesian product of the two underlying sets as the domain.	#479 hunk 05
+content/set-theory/card-arithmetic/fix.tex	147-155	"\begin{align*}
+	\tau_0(A) & \defis \card{A}\\
+	\tau_{n+1}(A) & \defis \beth_{\tau_n(A)}\\
+	\tau(A) & \defis \bigcup_{n < \omega}\tau_n(A)
+\intertext{As in \olref{bethfixed}, $\tau(A)$ is a
+$\beth$-fixed point for any $A$, and trivially $\card{A} < \tau(A)$.
+So now consider this recursive definition:}
+	W_0 &\defis 0\\
+	W_{\alpha + 1} & \defis \tau(W_\alpha)\\"	Iteration beginning at an existing fixed point can remain there and fail to enumerate a larger one.	Begin the next iteration at the ordinal successor of that fixed point.	#479 hunk 07
+content/set-theory/card-arithmetic/fix.tex	159-162	"The construction is defined for all ordinals. Intuitively, then,
+$W$ is ``!!a{injection}'' from the ordinals to $\beth$-fixed points.
+And, exactly as before, 
+$V_{W_\alpha}$ is as wide as it is tall, for any $\alpha$."	The initial value zero is included among the beth fixed points although it is not fixed.	Exclude the initial zero value from the fixed-point assertion.	#479 hunk 08
+content/set-theory/ord-arithmetic/multiplication.tex	43-46	"		(\alpha \ordtimes \beta) \ordplus \alpha\\
+	\alpha  \ordtimes \beta &= 
+		\supstrict_{\delta < \beta}(\alpha \ordtimes \delta) && 
+		\text{when $\beta$ is a limit ordinal}."	A strict supremum at the limit stage gives a positive ordinal even for a zero left factor.	Take the union of the preceding products.	#479 hunk 30
+content/set-theory/ordinals/ordtype.tex	67-76	"\lessdot} = \beta$, and let $f \colon \beta \to \tuple {B, \lessdot}$
+be our isomorphism. Then:
+\begin{align*}
+	\alpha \in \beta&\text{ iff }\funrestrictionto{f}{\alpha} \colon \alpha \to B_{f(\alpha)}\text{ is an isomorphism}\\
+	&\text{ iff }\ordeq{\tuple{A, <}}{\tuple{B_{f(\alpha)}, \lessdot_{f(\alpha)}}}\\
+	&\text{ iff }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ for some $b \in B$}
+\end{align*}
+by \olref[iso]{ordisounique},
+\olref[iso]{wellordinitialsegment}, and
+\olref[basic]{ordissetofsmallerord}."	The displayed equivalence refers to the image of \(\alpha\) even before \(\alpha\) is known to belong to the domain of the map.	Quantify over an initial segment indexed by a member of \(B\). Use the image in the forward direction and the preimage in the converse.	#479 hunk 32
+content/sets-functions-relations/arithmetization/cuts.tex	91-92	"	\alpha \times \beta &= 
+	\Setabs{p \times q}{0 \leq p \in \alpha \land 0 \leq q \in \beta} \cup 0^\mathbb{R} & \text{if }\alpha, \beta \geq 0_\Real"	The cut representing real zero switches from subscript to superscript within the same case.	Use the subscripted real zero consistently.	No matching hunk in the supplied open diffs.
+content/turing-machines/undecidability/verification.tex	268-271	"By \olref{lem:config}, we know that, for any time~$n$, the
+description~$!C(M, w, n)$ of the configuration of $M$ at time~$n$ is
+entailed by~$!T(M, w)$.  Suppose $M$ halts after $k$ steps. At that
+point, it will be scanning square~$m$, for some~$m \in \Nat$. Then"	The invocation extends the configuration lemma to every time, including times strictly after a possible halt.	Apply it only through times with no earlier halt. The actual halting time suffices.	Related #475 hunk 74 changes the cited lemma. No matching hunk at this invocation.
+content/intuitionistic-logic/soundness-completeness/lindenbaum.tex	99-104	"  If $\Gamma^* \Proves !A$, there would be some finite subset $\Gamma'
+  \subseteq \Gamma^*$ such that $\Gamma' \Proves !A$. Each $!D \in
+  \Gamma'$ must be in $\Gamma_i$ for some~$i$.  Let $n$ be the largest
+  of these. Since $\Gamma_i \subseteq \Gamma_n$ if $i \le n$, $\Gamma'
+  \subseteq \Gamma_n$. But then $\Gamma_n \Proves !A$, contrary to our
+  proof above that $\Gamma_n \Proves/ !A$."	The finitely many stage indices have no maximum when the selected finite subset is empty.	Choose \(n=0\) in that case. Otherwise take the maximum of the selected indices.	No matching hunk in #481.
+content/proof-theory/sequent-calculus/proof-examples.tex	270-283	"Note that even in \Log{G1c} we could not have used an alternate order
+of rules in the case where $!A \ident \lforall[x][!B(x)]$. The
+following is \emph{not} !!a{proof}
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B(c) \fCenter !B(c)$
+  \RightLabel{\RightR{\lforall}}
+  \UnaryInf$!B(c) \fCenter \lforall[x][!B(x)]$
+  \RightLabel{\LeftR{\lforall}}
+  \UnaryInf$\lforall[x][!B(x)] \fCenter \lforall[x][!B(x)]$
+  \DisplayProof
+\]
+since the eigenvariable condition on~$\RightR{\lforall}$ is violated."	The claimed eigenvariable violation requires \(c\) actually to occur in the left instance. The displayed matrix may ignore its argument.	Require a free occurrence of \(x\) in \(B(x)\), and take \(c\) fresh for the matrix, so the left instance does contain it.	The adjacent edits in #482 hunks 76 and 77 do not impose this condition.
+content/proof-theory/natural-deduction/rules-N2.tex	102-107	"\caption{Rules of \Log{N2c} and \Log{N2i}. In $\Intro{\forall}$ and
+$\Elim{\exists}$, the !!{constant}~$a$ must not occur in the
+conclusion sequent. $\Gamma_i$~are sets of labelled !!{formula}s~$x :
+!A$. The rules \Intro{\lforall} and \Elim{\lexists} must satisfy the
+eigenvariable condition: $a$ must not occur in the conclusion sequent.
+\Log{N2i} does not include \FalseCl.}"	The conclusion alone need not contain the existential major premise. An existing parameter of that premise can therefore be mistaken for the fresh witness.	For existential elimination, require \(a\) to be absent also from the existential major premise. Mention the full restriction once in the caption.	No supplied proposal for this file.
+content/propositional-logic/syntax-and-semantics/completeness.tex	34-38	"\item Suppose $!A \in \Gamma$. If also $\lnot !A \in \Gamma$, then
+  $\Gamma$ is inconsistent; and if neither $!A$ nor $\lnot!A$ is in
+  $\Gamma$ then by \olref[pl][axd][prv]{prop:provability-exhaustive} one of $\Gamma\cup\{!A\}$ and
+  $\Gamma \cup \{\lnot !A\}$ is consistent, which means that $\Gamma$
+  is not maximal. The other direction is proved the same way."	The initial membership hypothesis rules out the later neither-member case in advance. The proof of the converse requires a separate starting assumption.	After proving incompatibility, start the converse by assuming \(\neg A\notin\Gamma\), suppose \(A\notin\Gamma\) as well and apply maximality as indicated.	No supplied proposal for this file.

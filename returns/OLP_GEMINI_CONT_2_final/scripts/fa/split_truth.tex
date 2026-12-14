@@ -1,0 +1,17 @@
+
+% One formula is the header of six adjoining valuation columns. The
+% parentheses and the connective cells must follow the mathematical order.
+\makeatletter
+\AddToHook{env/tabular/begin}[olp-fa-truth-heading]{%
+  \ifboolexpr{test {\ifdefstring{\theolpart}{mvl}} and
+              test {\ifdefstring{\theolchapter}{thr}} and
+              test {\ifdefstring{\theolsection}{luk}}}{%
+    \let\OLPFaTruthTable\tabular
+    \def\tabular#1{%
+      \ifstrequal{#1}{cc|cccccc}{%
+        \bbl@setdirs\z@\chardef\bbl@thetextdir\z@\relax
+        \typeout{OLP-FA-TRUTH-HEADING=source-order}%
+      }{}%
+      \OLPFaTruthTable{#1}}%
+  }{}}
+\makeatother

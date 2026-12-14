@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+from checks import *
+for t in ['sets','basics']:reader(t,'printed')
+for r in read(d/'axiom_trials/FIRST_PRINT_VIEWS.tsv'):
+ log('initial-'+r['target']+'-'+r['page'],'first reader inspection',r['target']+' p. '+r['page'],'records/fa/axiom_trials/FIRST_PRINT_VIEWS.tsv, '+r['image_sha256'],r['observations'],r['verdict'])
+for r in read(d/'axiom_trials/TRIALS.tsv'):
+ log('spacing-'+r['setting'],'wide derivation equation','OLP-0288 setting '+r['setting'],'records/fa/axiom_trials/TRIALS.tsv, '+r['image_sha256'],r['reason']+' The mark starts at x = '+r['left_x_pt']+' pt, y = '+r['top_y_pt']+' pt.','pass'if r['treatment']=='retained'else 'finding')
+log('layout-compare','right-to-left proof trial','32 units, 45 pages per version','records/fa/proof_trials/RESULTS.json and README.md','The source-order probe first found 396 reversed sequent arrows, 10 reversed premise groups, seven reversed linked implications, five outward tag pairs and three misplaced permutation arrows. The repaired trial clears all five sets and preserves the 14 destinations of the seven numbered pairs.')
+log('figure-compare','diagram ink control','table rows and filtration','records/fa/figure_trials/TRIALS.tsv','Five contacts appeared in the control. Three baseline adjustments clear low strokes and ezafe, and a raised equality label clears the loop over the filtration world.')
+log('end-compare','proof ending trial','24 proof starts','records/fa/ending_trials/DETAILS.tsv, VISUAL.md and TRIALS.tsv','The contradiction in the proof of irrationality ended without a square after its exclamation mark. The left-side square is now visible. The fixed trial has all 24 left endings and the near stroke on page 17 remains separate.')
+log('tree-candidate','release candidate scan','1,090 files and 22 ZIP members','records/fa/tree_scan/ASSETS.tsv and MEMBERS.tsv','The 124 delta files applied to the supplied Persian tree produce no remaining addresses, local paths, blocked links or fields. All 23 archival record_doi occurrences are listed separately.',kind=auto)
+log('hub-r11','compatibility test with synthetic release metadata','a5d32002 Persian release selection','records/fa/hub/FIXTURE.json and scripts/fa/hub_fa.py','The card alone validates. The existing validator requires R11 as the live release and rejects the regenerated test data in twelve checks. Retain the R11 evidence and test the new primary files under a separate validator patch. Public mode must reject a missing download receipt.','finding',auto)

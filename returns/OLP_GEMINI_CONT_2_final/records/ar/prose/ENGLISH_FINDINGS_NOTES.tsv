@@ -1,0 +1,79 @@
+file	lines	english	problem	correction	pull_request
+content/first-order-logic/introduction/models-theories.tex	32-36	"As a very simple example, consider preorders. A preorder is a
+relation~$R$ on some set~$A$ which is both reflexive and transitive.
+A set~$A$ with a two-place relation $R \subseteq A \times A$ on it is
+exactly what we would need to give !!a{structure} for a first-order
+language with a single two-place relation symbol~$\Obj P$: we would"	An arbitrary preorder may have empty carrier. It then cannot be the domain of a first-order structure under the nonempty-domain convention.	Restrict the example to preorders on nonempty sets before putting $\Domain{M}=A$.	#473 hunk 28
+content/first-order-logic/tableaux/proof-theoretic-notions.tex	121-126	"\{\sFmla{\False}{!B}, \sFmla{\True}{!A},
+\sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_n}\}
+\]
+are available. Since there is a closed !!{tableau} for these
+assumptions, we can attach it to that branch; every branch through
+$\sFmla{\True}{!A}$ closes. On the other branch, all of"	Combining two independently closed first-order tableaux can invalidate the fresh-constant condition of one tableau when the other assumptions are introduced.	Before attachment rename each tableau’s eigenconstants uniformly to mutually fresh names outside the combined assumptions and the cut formula.	#474 hunk 71
+content/intuitionistic-logic/soundness-completeness/lindenbaum.tex	121-126	"  definition of $i(n)$, namely we have $\Gamma_n \Proves !B_j
+  \lor !C_j$, while $!B_j \notin \Gamma_n$ and $!C_j \notin \Gamma_n$. At
+  each stage, at least one fewer disjunction $!B_i \lor !C_i$
+  satisfies the conditions (since at each stage we add either $!B_i$
+  or $!C_i$), so at some stage~$m$ we will have $j = i(m)$. But
+  then either $!B \in \Gamma_{m+1}$ or $!C \in \Gamma_{m+1}$, contrary"	The total number of eligible disjunctions need not fall. New premises can make further disjunctions eligible.	Once $j$ is eligible it stays eligible until selected. Only indices below $j$ can delay it, and each can be selected at most once.	#481 hunk 26
+content/intuitionistic-logic/tableaux/soundness.tex	155-162	"  Since $\mSat/{M}{!B \lif !C}[f(\sigma)]$, there is a $w \in W$ such
+  that $Rf(\sigma)w$ such that $\mSat{M}{!B}[w]$ and
+  $\mSat/{M}{!C}[w]$. Let $f'$ be like $f$, except that $f'(\sigma.n)
+  = w$. Since $f'(\sigma) = f(\sigma)$ and $Rf(\sigma)w$, we have
+  $Rf'(\sigma)f'(\sigma.n)$, so $f'$ is an interpretation of
+  $P(\Gamma) \cup \{\sigma.n\}$. Obviously
+  $\mSat{M}{!B}[f'(\sigma.n)]$ and $\mSat/{M}{!C}[f'(\sigma.n)]$.
+  Since $f(\sigma') = f'(\sigma')$ for all prefixes $\sigma' \in"	Checking $Rf(\sigma)w$ does not establish that the new map is an interpretation if a child of the new prefix already belonged to the old domain.	Use the invariant that every nonempty proper initial segment of an occurring prefix occurs. Begin with a root prefix and preserve that invariant at each extension.	No matching intervention in the supplied open diffs. The separate correction in #481 hunk 40 concerns the signed formulas.
+content/many-valued-logic/three-valued-logics/lukasiewicz.tex	234-237	"undetermined), it should count as impossible, i.e., $\lnot \Diamond(p
+\land \lnot p)$ should be a tautology. However, if $\pAssign v(p) =
+\Undef$, then $\pValue v(\lnot \Diamond(p \land \lnot p)) =
+\Undef$. Although \L ukasiewicz was correct that two truth"	For $\pAssign v(p)=\Undef$, conjunction with its negation gives $\Undef$. The displayed possibility table sends that value to $\True$, so the outer negation is false.	Write $\pValue v(\lnot\Diamond(p\land\lnot p))=\False$.	#481 hunk 59
+content/normal-modal-logic/completeness/introduction.tex	52-54	"\emph{complete} $\Sigma$-consistent sets. It's not enough to
+construct a model with a single world to make~$!A$ true, it will have
+to contain multiple worlds and an accessibility relation. The complete"	A one-world reflexive valuation can already make $!A$ true when $!A$ is a propositional variable. Multiple worlds are not necessary in every instance.	State that a single world does not suffice in general. For example $\Diamond p \land \Diamond\lnot p$ requires distinct successors.	No matching change to this sentence. #480 hunk 23 addresses the following obligations.
+content/normal-modal-logic/filtrations/filtrations-def.tex	172-175	"  \item If $\mClass{C}$ is a class of models and $\Gamma(\mClass{C})$
+    is the class of $\Gamma$-filtrations of models in $\mClass{C}$,
+    then any !!{formula}~$!A \in \Gamma$ is valid in $\mClass{C}$ if
+    and only if it is valid in $\Gamma(\mClass{C})$."	The inference from preservation in one filtration to validity throughout the class requires a filtration of every model. The construction showing existence follows later.	Cite the forthcoming construction of the finest filtration, or postpone this corollary until after that construction.	No open hunk for filtrations-def.tex.
+content/normal-modal-logic/filtrations/preliminaries.tex	13-18	"Filtrations allow us to establish the decidability of our systems of
+modal logic by showing that they have the \emph{finite model
+  property}, i.e., that any !!{formula} that is true (false) in a
+model is also true (false) in a \emph{finite} model.  Filtrations are
+defined relative to sets of !!{formula}s which are closed under
+subformulas."	The finite model property ensures finite counterexamples but by itself supplies no terminating decision procedure.	For the bounded search described here require a computable bound and effective enumeration and checking of the relevant finite models.	#480 hunk 40 treats a related bound in the introduction, not this passage.
+content/normal-modal-logic/frame-definability/second-order-definability.tex	100-105	"  A class~$\mClass{F}$ of frames is \emph{second-order definable} if
+  there is !!a{sentence}~$!A$ in the second-order language with a
+  single two-place !!{predicate}~$P$ and quantifiers only over monadic
+  set variables such that $\mModel{F} = \tuple{W, R} \in \mClass{F}$
+  iff $\Sat{M}{!A}$ in the !!{structure}~$\Struct{M}$ with
+  $\Domain{M} = W$ and $\Assign{P}{M} = R$."	The definition assigns accessibility to $P$ whereas the preceding translation and ensuing reflexivity example interpret $Q$ as accessibility.	Use $Q$ and $\Assign{Q}{M}=R$ in this definition as in the adjoining examples.	#480 hunk 52 changes the description of quantification but retains the predicate name.
+content/normal-modal-logic/tableaux/countermodels.tex	29-34	"  \iftag{prvBox}{$\TRule{\True}{\Box}$}{}\iftag{notprvBox,notprvDiamond}{}{
+    and }\iftag{prvDiamond}{$\TRule{\False}{\Diamond}$}{}
+  \iftag{notprvBox,notprvDiamond}{has}{have} to be applied potentially
+  multiple times, but only once per prefix, and only finitely many new
+  prefixes are generated. So the construction either results in a
+  closed branch or a complete branch after finitely many stages."	Finitely many new prefixes are asserted without a bound on the number of successive generations.	For finite initial data, bound branching by the number of generating modal subformulas and depth by the largest initial modal depth. Every step to a child strips a modality.	The adjacent #480 hunks 79 and 80 do not supply this bound.
+content/normal-modal-logic/tableaux/soundness.tex	167-182	"  \iftag{probBox}{Exercise.}{This results in a new !!{signed
+      formula}~$\sFmla{\False}{!A}[\sigma.n]$, where $\sigma.n$ is a
+    new prefix on the branch, i.e., $\sigma.n \notin P(\Gamma)$.
+    Since $\Gamma$ is satisfiable, there is a $\mModel{M}$ and
+    interpretation~$f$ of $P(\Gamma)$ such that $\mSat{M}{\Gamma}[f]$,
+    in particular $\mSat/{M}{\Box !B}[f(\sigma)]$. We have to show
+    that $\Gamma \cup \{\sFmla{\False}{!B}[\sigma.n]\}$ is
+    satisfiable. To do this, we define an interpretation of $P(\Gamma)
+    \cup \{\sigma.n\}$ as follows:
+
+  Since $\mSat/{M}{\Box !B}[f(\sigma)]$, there is a $w \in W$ such that
+  $Rf(\sigma)w$ and $\mSat/{M}{!B}[w]$. Let $f'$ be like $f$, except
+  that $f'(\sigma.n) = w$. Since $f'(\sigma) = f(\sigma)$ and
+  $Rf(\sigma)w$, we have $Rf'(\sigma)f'(\sigma.n)$, so $f'$ is an
+  interpretation of $P(\Gamma) \cup \{\sigma.n\}$.  Obviously
+  $\mSat/{M}{!B}[f'(\sigma.n)]$. Since $f(\sigma') = f'(\sigma')$ for"	Freshness of $\sigma.n$ alone does not exclude existing children of $\sigma.n$. Preserving accessibility from its parent does not check constraints imposed by such children.	Require the prefixes of a branch to be closed under taking nonempty initial segments. This holds for a single initial prefix of length one and is preserved when adding an immediate successor.	No matching prefix-closure change in #480. Hunk 91 corrects the formula letter.
+content/set-theory/card-arithmetic/simp.tex	52-59	"\begin{prop}\ollabel{simplecardproduct}
+If $\cardeq{\alpha}{\beta}$, then $\cardeq{\alpha \times \alpha}{\beta
+\times \beta}$. 
+\end{prop}
+
+\begin{proof}
+Just let $f \colon \alpha \to \beta$ induce $\tuple{\gamma_1,
+\gamma_2} \mapsto \tuple{f(\gamma_1), f(\gamma_2)}$."	The map on pairs is only guaranteed bijective when its coordinate map is chosen bijective, which the short proof leaves implicit.	Choose a bijection $f\colon\alpha\to\beta$ by the hypothesis. Its product with itself has inverse given coordinatewise by $f^{-1}$.	No open hunk for simp.tex.

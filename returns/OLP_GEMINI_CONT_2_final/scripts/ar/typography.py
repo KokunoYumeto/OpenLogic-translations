@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+"""Small, recorded, non-content TeX repairs. Assert the exact inherited tokens before substitution."""
+from edits import *
+fixes=[
+('open-logic-reference-ui.sty',r'\creflabelformat{equation}{#2\babelsublr{(#1)}#3}%',r'\creflabelformat{equation}{##2\babelsublr{(##1)}##3}%','The equation label formatter is nested inside OLPLocaleReferenceNames. Double its parameter tokens so LuaLaTeX can define the outer macro.')]
+fixes.append(('open-logic-config.sty','  \\gdef\\endcenter{%\n    \\@endtrivlist\n      {\\PotEndMark{%\n        \\ifnum\\bbl@thetextdir>\\z@\n          \\leftskip0pt%\n          \\settowidth{\\rightskip}%\n            { \\csname mark\\thm@romannum{curr\\InTheoType ctr}\\InTheoType\n                     \\thm@romannum{end\\InTheoType ctr}\\endcsname}%\n          \\advance\\rightskip\\@flushglue\\hskip\\@flushglue\n        \\else\n          \\rightskip0pt%\n          \\settowidth{\\leftskip}%\n            { \\csname mark\\thm@romannum{curr\\InTheoType ctr}\\InTheoType\n                     \\thm@romannum{end\\InTheoType ctr}\\endcsname}%\n          \\advance\\leftskip\\@flushglue\\hskip\\@flushglue\n        \\fi}}}%\n','  \\gdef\\endcenter{%\n    \\@endtrivlist\n      {\\PotEndMark{%\n        \\rightskip0pt%\n          \\settowidth{\\leftskip}%\n            { \\csname mark\\thm@romannum{curr\\InTheoType ctr}\\InTheoType\n                     \\thm@romannum{end\\InTheoType ctr}\\endcsname}%\n          \\advance\\leftskip\\@flushglue\\hskip\\@flushglue\n        }}}%\n','Keep the original center glue order for Arabic. Reversing it placed the mark in the middle of the page on a centered proof.'))
+fixes.append(('open-logic-config.sty','fined\\Taut\\renewcommand{\\Taut}{\\OLPRuleSC{taut}}\\fi\n  \\ifdefined\\PL\\renewcommand{\\PL}{\\OLPRuleSC{pl}}\\fi\n}\n\\makeatother\n','fined\\Taut\\renewcommand{\\Taut}{\\OLPRuleSC{taut}}\\fi\n  \\ifdefined\\PL\\renewcommand{\\PL}{\\OLPRuleSC{pl}}\\fi\n}\n\\makeatother\n\n\\makeatletter\n\\AddToHook{begindocument/end}[olp-compensate-inner-display]{%\n \\xpatchcmd{\\OLPRTLBracketMark}{\\leqno\\hbox}{\\eqno\\hbox}{}{\\PackageError{olp-qed}{bracket mismatch}{}}%\n \\xpatchcmd{\\SetTagPlusEndMark}{\\llap{\\hss\\PotEndMark{\\raisebox{-1.3em}}}}%\n  {\\ifnum\\bbl@thetextdir>\\z@\\PotEndMark{\\OLPRTLDispMark}\\else\\llap{\\hss\\PotEndMark{\\raisebox{-1.3em}}}\\fi}%\n  {}{\\PackageError{olp-qed}{tag mismatch}{}}%\n}\n\\makeatother\n','Use the left edge of the RTL box for a closing bracket and the RTL mark in the numbered display hook. The four-ending probe put the bracket and alignment at the right edge before these patches.'))
+if __name__=='__main__':
+ for n,b,a,reason in fixes:
+  p=root/n;t=p.read_bytes()
+  if a and t.count(a.encode())==1:continue
+  assert p.stat().st_nlink==1 and t.count(b.encode())==1
+  p.write_bytes(t.replace(b.encode(),a.encode()))
+ dump(D/'TYPOGRAPHY.tsv','file before after reason'.split(),fixes)

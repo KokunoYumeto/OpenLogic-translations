@@ -1,0 +1,23 @@
+file	before	after	reason
+open-logic-complete.tex	"\input{\olpath/locale/\ollangid/open-logic-footer-word-direction.sty}
+
+\begin{document}"	"\input{\olpath/locale/\ollangid/open-logic-footer-word-direction.sty}
+\input{\olpath/locale/\ollangid/open-logic-complete-references.sty}
+\begin{document}"	Load the supplement lookup definitions only for the two complete readers. The incomplete historical citations occur in their additional units.
+open-logic-complete-references.sty		"% SPDX-License-Identifier: MIT
+% Resolve the supplement's historic reference keys using the core propositions.
+% A source which supplies either old name itself retains priority.
+\newcommand*\OLPBindArabicRef[2]{%
+  \ifcsundef{r@#1}{%
+    \ifcsdef{r@#2}{%
+      \csletcs{r@#1}{r@#2}%
+      \csletcs{r@#1@cref}{r@#2@cref}%
+      \typeout{OLP Arabic reference #1 -> #2}%
+    }{}%
+  }{}}
+\AddToHook{begindocument/end}[olp-ar-references]{%
+  \OLPBindArabicRef{fol:seq:prv:prop:provability-lor-left}{fol:seq:ppr:prop:provability-lor}%
+  \OLPBindArabicRef{fol:ntd:prv:prop:provability-lor-left}{fol:ntd:ppr:prop:provability-lor}%
+  \OLPBindArabicRef{pl:prp:sem:prop:semanticalfacts}{pl:syn:sem:prop:semanticalfacts}%
+}
+"	Resolve both calculus-specific left-disjunction citations and the short semantic-facts key with the three labelled core propositions. Keep all source references.

@@ -1,0 +1,32 @@
+file	lines	english	problem	correction	pull_request
+content/intuitionistic-logic/soundness-completeness/lindenbaum.tex	99-104	"  If $\Gamma^* \Proves !A$, there would be some finite subset $\Gamma'
+  \subseteq \Gamma^*$ such that $\Gamma' \Proves !A$. Each $!D \in
+  \Gamma'$ must be in $\Gamma_i$ for some~$i$.  Let $n$ be the largest
+  of these. Since $\Gamma_i \subseteq \Gamma_n$ if $i \le n$, $\Gamma'
+  \subseteq \Gamma_n$. But then $\Gamma_n \Proves !A$, contrary to our
+  proof above that $\Gamma_n \Proves/ !A$."	The finitely many stage indices have no maximum when the selected finite subset is empty.	Choose \(n=0\) in that case. Otherwise take the maximum of the selected indices.	No matching hunk in #481.
+content/proof-theory/sequent-calculus/proof-examples.tex	270-283	"Note that even in \Log{G1c} we could not have used an alternate order
+of rules in the case where $!A \ident \lforall[x][!B(x)]$. The
+following is \emph{not} !!a{proof}
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B(c) \fCenter !B(c)$
+  \RightLabel{\RightR{\lforall}}
+  \UnaryInf$!B(c) \fCenter \lforall[x][!B(x)]$
+  \RightLabel{\LeftR{\lforall}}
+  \UnaryInf$\lforall[x][!B(x)] \fCenter \lforall[x][!B(x)]$
+  \DisplayProof
+\]
+since the eigenvariable condition on~$\RightR{\lforall}$ is violated."	The claimed eigenvariable violation requires \(c\) actually to occur in the left instance. The displayed matrix may ignore its argument.	Require a free occurrence of \(x\) in \(B(x)\), and take \(c\) fresh for the matrix, so the left instance does contain it.	The adjacent edits in #482 hunks 76 and 77 do not impose this condition.
+content/proof-theory/natural-deduction/rules-N2.tex	102-107	"\caption{Rules of \Log{N2c} and \Log{N2i}. In $\Intro{\forall}$ and
+$\Elim{\exists}$, the !!{constant}~$a$ must not occur in the
+conclusion sequent. $\Gamma_i$~are sets of labelled !!{formula}s~$x :
+!A$. The rules \Intro{\lforall} and \Elim{\lexists} must satisfy the
+eigenvariable condition: $a$ must not occur in the conclusion sequent.
+\Log{N2i} does not include \FalseCl.}"	The conclusion alone need not contain the existential major premise. An existing parameter of that premise can therefore be mistaken for the fresh witness.	For existential elimination, require \(a\) to be absent also from the existential major premise. Mention the full restriction once in the caption.	No supplied proposal for this file.
+content/propositional-logic/syntax-and-semantics/completeness.tex	34-38	"\item Suppose $!A \in \Gamma$. If also $\lnot !A \in \Gamma$, then
+  $\Gamma$ is inconsistent; and if neither $!A$ nor $\lnot!A$ is in
+  $\Gamma$ then by \olref[pl][axd][prv]{prop:provability-exhaustive} one of $\Gamma\cup\{!A\}$ and
+  $\Gamma \cup \{\lnot !A\}$ is consistent, which means that $\Gamma$
+  is not maximal. The other direction is proved the same way."	The initial membership hypothesis rules out the later neither-member case in advance. The proof of the converse requires a separate starting assumption.	After proving incompatibility, start the converse by assuming \(\neg A\notin\Gamma\), suppose \(A\notin\Gamma\) as well and apply maximality as indicated.	No supplied proposal for this file.

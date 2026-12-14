@@ -1,0 +1,27 @@
+# Checkpoint 02 · 13 December 2026
+
+Work continues. Message 001 remains incorporated. The maintained card is the only input to the patch. Offline regeneration checks and the publication team's live checks are reported separately.
+
+## Findings since checkpoint 01
+
+* **Arabic register.** The empty checkpoint 09 index misses 13 surviving proposed edits in 13 files. We reconstructed the paired excerpts from the current text and compared them with the 955 original and 1,138 draft records, the open requests and all 1,297 errata. The partial matches include 473-25, 474-90 and 484-54 and November rows 187, 524 and 577. The eleven overlapping windows are resolved in records/ar/proposals/REASON_ADDENDUM.tsv. No earlier return was reversed.
+* **F8-MR-EN-008.** The choice of term is free of the eigenvariable condition. The closed-term restriction still applies. Arabic line 81 carries the qualification and line 84 retains the upper sequent. **F9-EN-PT-INTERPOLATION-VARIABLE-TERM.** The earlier countercheck against the quantifier rules stands. The Arabic wording already includes the variable case and keeps it under the revised rule. **EFR-110.** The guard is present at the third cited location. A different introduction has its own entry. The alternate grouping in erratum 44 is absent. The Rice example keeps the second test inside its own conditional.
+* **Independent examples.** The first chapter example printed an undefined identifier against Arabic letters. A Unicode word boundary missed that marker. Repeating the search with ASCII boundaries catches it. Both examples also printed empty list headings. Initializing the identifier and omitting empty lists leaves six chapter pages and one section page. We looked at all seven and retained the nine previous views with their observations.
+* **Earlier print findings.** We reopened all 85 pages including the 81 proof-order failures and the four conversion-arrow failures. Testing positions, order and the revised images covers all three Arabic jobs. The Machrek digit evidence compares every numeral outline and advance against its source and embedded subset, preserving the original character codes in the text map.
+* **Distribution.** Of 141 initial asset flags, four were byte patterns in font or image data. The remaining 137 required work. The comparison of 121 retained files covers 12,268 edited positions. The six older PDFs and ten older ZIPs belong to historical releases. The September replay needs the archive at 3fb1de48cf72. The five current job recorders contain no retired input.
+
+No outside decision is needed. A dated upstream commit listing beyond a699128f would help update the separate English history if there has been further activity. The edition baseline stays fixed.
+
+CC BY 4.0
+
+The five jobs together have 2,235 passing page records. The final diagnostic reader has 698 pages, with 39 fresh observations and 659 matching prior ones. The 101 legacy Type 1 subsets without explicit Unicode maps were checked by embedded stream. The map command replay is reproducible across two fresh roots. An original checkpoint 09 pdftex.map would allow a direct comparison of its commands in addition to the earlier recorded digest.
+
+**001 and Arabic stage.** The offline package was made at 17:07:51 UTC under ar-olp-0722-a699128f-20261213. Its source ZIP has 18,013 files with digest `1527aee10506bf24ed01abeabff922320e7ac212de9e630a2aa3ecdb62361ca1`. The independent archive replay and the maintained-card patch both passed. The offline check included a wrong size and a missing sibling as negative tests. The seven projected files are for comparison only. The live hub and publication were left to the publisher.
+
+## Persian work continues
+
+We have now taken in **002** as well. The revised archive has the supplied 210,615 bytes and digest, 15 open heads and 915 diff hunks. The previous Persian locators were rebuilt. The two #475 readings on divisibility and the Berlin workshop appear in Persian. The #482 equality-free restriction and #483 principal beta wording are absent. We retain the readings as found. The message leaves earlier Pashto and Arabic returns undisturbed.
+
+The Persian working tree has 1,088 original paths. All 722 units and 734 structural calls are accounted for. The draft's 223 rows and the repository's 434 claims have different scopes. Neither is a current count. Eight structural flags were reviewed. English type-preservation.tex 98–112 disappeared under a replacement argument about closed values. PR 483 and errata 1009–1012 do not support that restriction. The omitted argument has been restored. The archived bibliography needed nine changes in fourteen lines. Seven accepted hunks and two stale links now match the bibliography used by the reader.
+
+The first trial failed on a nested parameter in the reference helper. After that repair the standalone chapter still showed an undefined key, both examples had empty headings and seven source links had incomplete paths. The two-pass, 32-unit proof trial demonstrated 396 reversed sequents, ten misordered premise groups, seven reversed implication pairs, five reversed tag pairs and three misplaced conversion arrows. The corrected trial cleared those tests. The full printing still requires independent verification. The initial distribution scan flagged twenty files including an earlier archive. Further text, proposal, asset and reader work continues. No reply is required.

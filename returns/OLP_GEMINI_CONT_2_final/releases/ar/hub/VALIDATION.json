@@ -1,0 +1,170 @@
+{
+  "pass": true,
+  "local_only": true,
+  "skipped": false,
+  "baseline": {
+    "command": "node scripts/validate-site.mjs",
+    "rc": 0,
+    "pass": true,
+    "output_tail": "{\"status\":\"PASS\",\"failures\":[],\"editions\":24,\"standalone_722_readers\":18,\"source_722_editions\":18}",
+    "result": {
+      "status": "PASS",
+      "failures": [],
+      "editions": 24,
+      "standalone_722_readers": 18,
+      "source_722_editions": 18
+    }
+  },
+  "simulated": {
+    "command": "node scripts/validate-site.mjs",
+    "rc": 0,
+    "pass": true,
+    "output_tail": "{\"status\":\"PASS\",\"failures\":[],\"editions\":24,\"standalone_722_readers\":18,\"source_722_editions\":18}",
+    "result": {
+      "status": "PASS",
+      "failures": [],
+      "editions": 24,
+      "standalone_722_readers": 18,
+      "source_722_editions": 18
+    }
+  },
+  "base_commit": "a5d320026a8513f1a4c62314ad2f07c8ec0f63d8",
+  "card_only": {
+    "command": "node scripts/validate-site.mjs",
+    "rc": 0,
+    "pass": true,
+    "output_tail": "{\"status\":\"PASS\",\"failures\":[],\"editions\":24,\"standalone_722_readers\":18,\"source_722_editions\":18}",
+    "result": {
+      "status": "PASS",
+      "failures": [],
+      "editions": 24,
+      "standalone_722_readers": 18,
+      "source_722_editions": 18
+    }
+  },
+  "branch_order": "Simulated independent branch added before and after the primary update. Same legacy record in both orders. A missing ar-classical slot was rejected.",
+  "negative_control": "One-byte PDF size discrepancy rejected during release selection",
+  "anonymous_public_readback": {
+    "status": "NOT RUN",
+    "reason": "Local stage only. No public upload or retrieval."
+  },
+  "live_generation": {
+    "status": "NOT RUN",
+    "reason": "The publisher runs the full generator and all --check after publication with GitHub data."
+  },
+  "offline_projection": {
+    "source": "Legacy card and staged release sizes and digests. All unrelated data held at the supplied snapshot.",
+    "original_reproduced": {
+      "changed": [],
+      "generated": [
+        "catalogue/editions.json",
+        "catalogue/releases.json",
+        "README.md",
+        "index.html",
+        "index.ps.html",
+        "catalogue/ownership.json",
+        "catalogue/release-selection.json"
+      ]
+    },
+    "projection": {
+      "changed": [
+        "catalogue/editions.json",
+        "catalogue/releases.json",
+        "README.md",
+        "index.html",
+        "index.ps.html",
+        "catalogue/ownership.json",
+        "catalogue/release-selection.json"
+      ],
+      "generated": [
+        "catalogue/editions.json",
+        "catalogue/releases.json",
+        "README.md",
+        "index.html",
+        "index.ps.html",
+        "catalogue/ownership.json",
+        "catalogue/release-selection.json"
+      ]
+    },
+    "repeat": {
+      "changed": [],
+      "generated": [
+        "catalogue/editions.json",
+        "catalogue/releases.json",
+        "README.md",
+        "index.html",
+        "index.ps.html",
+        "catalogue/ownership.json",
+        "catalogue/release-selection.json"
+      ]
+    },
+    "stage_date": "2026-12-13",
+    "generator_sha256": "eb0ca600992c287c838b45ca8205c4b106c4c7d606c6f0da5538152c02401201",
+    "validator_sha256": "741117809b0ba8a78d0f480a9e34a47f59fa40fb96de827ba4763f4ddd5a6607",
+    "generated_check_only": [
+      {
+        "path": "README.md",
+        "bytes": 30261,
+        "sha256": "20e71f47adab6cd7ae0198b018f3d57d995fa10c359d95277b15a87e9dfe7c33",
+        "base_sha256": "590097cb9c0043aba73c13a41ed1a40b420577e0caa565607666f527dac94261",
+        "changed": true
+      },
+      {
+        "path": "catalogue/editions.json",
+        "bytes": 803239,
+        "sha256": "eafc395edf301865f2cf5de6b32a639546fbcdfcb912707712a8295e3c914921",
+        "base_sha256": "d15f49876bf1d4ebe71d0481cdbf5427a36eeb3700ee554a02e341e4672a20cf",
+        "changed": true
+      },
+      {
+        "path": "catalogue/ownership.json",
+        "bytes": 86275,
+        "sha256": "cd41036502028191c85748c654619f8ceb18c1994e6d54573f595a61633f05da",
+        "base_sha256": "cfdaf9995452b8556f2435607ba721ca269a9ca9f93c45089549bb90bb9c4f71",
+        "changed": true
+      },
+      {
+        "path": "catalogue/release-selection.json",
+        "bytes": 49127,
+        "sha256": "5ff555b6ea2ad7ba77093953dc834d48d5fcda1e86c381dedb6c296e10f9ab69",
+        "base_sha256": "4fad70bcb06023ea52e83ecd21fe003d357bdefc1f3bcb9308a192033979df93",
+        "changed": true
+      },
+      {
+        "path": "catalogue/releases.json",
+        "bytes": 115642,
+        "sha256": "7ed76c0384a4c277dbab288cf5169bb0e2f030ee197bfe2db8ea29835b845a08",
+        "base_sha256": "782ebf53e372a2837bcae2b16fd5ff3eb17421cfb2fb7f8f8b8d80a7cfec19b6",
+        "changed": true
+      },
+      {
+        "path": "index.html",
+        "bytes": 18339,
+        "sha256": "15761383db0cf1578e74f30df529a88bd9b3e71f516d238cd84411d646e44f2e",
+        "base_sha256": "2ad0b4ec98c44cc7458b7f785441b9d89d88684f232e0168ba0a099ff3ce5a8d",
+        "changed": true
+      },
+      {
+        "path": "index.ps.html",
+        "bytes": 20539,
+        "sha256": "8c087aa8abf4720bfc325622fe28b10bc88db973e00dc037c8ea93d8c9c9290d",
+        "base_sha256": "dedfe403b205b05afc2d2ea67c4600a573e9ad1de312b148ef65b7d7e9d227ab",
+        "changed": true
+      }
+    ]
+  },
+  "changed_paths": [
+    "catalogue/legacy/openlogic-ar.json"
+  ],
+  "readback_rel": "evidence/OLP_A699128F_LOCALE_AR_READBACK_20261213.json",
+  "final_inputs": true,
+  "patch": "HUB.patch",
+  "patch_sha256": "8ae86cb52a386f47fbc72e340b4d7aca454f92ce8deab2056037aad0d8527829",
+  "patch_bytes": 82323,
+  "card_before_sha256": "4fc051e0c9fa3083d7875c12e0faf7f37c8b832ba3ce471ef2e5676591862b9d",
+  "card_after_sha256": "af4010ad7e3cb1b34698ab44016bf42393dce6be7032313bd0a85ce3a66b0692",
+  "patch_round_trip": "Restored original card bytes, then reapplied and validated",
+  "staging_adapter_sha256": "cdacd86884d3f1b694de6244034a0d29c455a65e9c983cfd8f04db6508296aba",
+  "original_packager_sha256": "1e87c919fc7e350ec33f057e482fd18542a070b59751e1c7ed704d2605a116b3",
+  "node": "v24.24.0"
+}

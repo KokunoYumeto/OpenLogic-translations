@@ -345,42 +345,39 @@
     },
     {
       "id": "openlogic-zh-hans-cn",
-      "name": "Mainland Simplified Chinese",
+      "name": "简体中文",
       "language_tag": "zh-Hans-CN",
+      "metadata_language": "zh-Hans",
       "repository": "https://github.com/KokunoYumeto/open-logic-zh-hans-cn",
-      "release": "https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/tag/ZH-OLP-PUB-0010",
-      "release_tag": "ZH-OLP-PUB-0010",
+      "release": "https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/tag/ZH-OLP-PUB-0011-a699128f",
+      "release_tag": "ZH-OLP-PUB-0011-a699128f",
       "source_units_translated": 722,
       "standalone_reader_units": 722,
       "profiles": [
-        "附英文术语括注：术语首次出现时中文术语后给出英文原词，共 920 处（ZH-OLP-PUB-0009）"
+        "采用英文提交 a699128f 的全部 722 个单元，共 800 页。",
+        "中文翻译、英文术语括注和排版由人工智能生成，尚未经人工中文审校。GPT-6.0 Astra (ChatGPT Pro mode) 负责 2026 年 11 月的原文更新；GPT-6 Astra (ChatGPT Pro mode) 负责 2026 年 12 月的本地化迁移及本次同步。Claude Opus 5.5 (Anthropic) at effort max 负责此前更新的整合、构建、检查和发布。",
+        "本版保留 1,400 项仍由上游审议的英文更正，逐项列于 PROPOSED_CORRECTIONS_CARRIED.tsv。"
       ],
       "status": [
-        "published-source-722-reader-722",
-        "verified-complete-reader",
-        "package-repair-pending"
+        "complete-source-722-reader-722",
+        "human-review-pending"
       ],
       "limitations": [
-        "untagged PDF",
-        "eight legacy mathematical-font rows lack ToUnicode; formula extraction is not certified",
-        "AI-produced Chinese translation without human Chinese review",
-        "manager replay verifies public bytes, source identities, assembly and sampled layout, not whole-corpus Chinese linguistic quality",
-        "two translated-target hashes in the packaged UNITS.jsonl are stale after disclosed line-break edits; the actual files match the newer release QA hashes",
-        "source revision identifiers remain on both title pages and must move to technical provenance",
-        "the sanitized evidence archive retains two generic absolute machine-path patterns but no local username or credential value"
+        "PDF 尚未建立结构标签。",
+        "数学符号的文本提取不构成校验；精确记法以配套 LaTeX 来源为准。",
+        "中文译文由人工智能生成，尚未经人工中文审校。",
+        "逐页排版检查和结构比较不构成独立的中文语言质量认证。"
       ],
       "evidence": {
-        "manager_public_readback": "evidence/CHINESE_PUB0005_MANAGER_AUDIT_20260905.json",
-        "manager_public_readback_sha256": "02e3d47348655cd70c0741f48410945b5ec6cf19dfeb9a75fae7670c6515def2",
-        "anonymous_github_assets_verified": 8,
-        "common_assets_cross_mirror_exact": 8,
+        "current_format_readback": "evidence/OLP_A699128F_LOCALE_ZH_READBACK_20261215.json",
+        "previous_format_readback": "evidence/OLP2612_LOCALE_ZH_READBACK_20261207.json",
         "source_files_present": 722,
         "translated_target_files_present": 722,
         "source_hashes_matching_manifest": 722,
-        "target_hashes_matching_packaged_manifest": 720,
-        "content_streams_equal_to_inputs": 859,
-        "visual_pages_reviewed": 7,
-        "current_format_readback": "evidence/OLP2612_LOCALE_ZH_READBACK_20261207.json"
+        "target_hashes_matching_packaged_manifest": 722,
+        "visual_pages_reviewed": 800,
+        "full_linguistic_certification": false,
+        "proposed_corrections_carried": 1400
       }
     },
     {

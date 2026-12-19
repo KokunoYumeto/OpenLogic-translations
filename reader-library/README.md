@@ -28,7 +28,20 @@ The course books retain the scope of the supplied originals, including unfinishe
 
 ## French
 
-The [French publication](https://github.com/KokunoYumeto/OpenLogic-fr/releases/tag/v1.1.0) includes the complete text as a [PDF](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.1.0/openlogic-fr.pdf) and [EPUB](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.1.0/openlogic-fr.epub). Further previews of that text are available on 26.12 ([HTML](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-translations/refs/heads/review/open-logic-readers/reader-library/26.12/fr-html.zip) · [EPUB](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-translations/refs/heads/review/open-logic-readers/reader-library/26.12/fr.epub)) and revision 27863d5c ([HTML](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-translations/refs/heads/review/open-logic-readers/reader-library/zref-27863d5c/fr-html.zip) · [EPUB](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-translations/refs/heads/review/open-logic-readers/reader-library/zref-27863d5c/fr.epub)). These links all lead to the full French text. The English book table above provides the course editions.
+### Course books
+
+| Title and author | Reading edition | Print interior | Cover |
+|---|---|---|---|
+| *Théorie des ensembles* · Tim Button | [PDF](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-fr/refs/heads/textbooks/fr-bc13/manuels/settheory-screen-fr.pdf) | [300 pages](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-fr/refs/heads/textbooks/fr-bc13/manuels/settheory-print-fr.pdf) | [PDF](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-fr/refs/heads/textbooks/fr-bc13/manuels/settheory-print-cover-fr.pdf) |
+| *Ensembles, logique et calcul* · Richard Zach | [PDF](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-fr/refs/heads/textbooks/fr-bc13/manuels/slc-screen-fr.pdf) | [476 pages](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-fr/refs/heads/textbooks/fr-bc13/manuels/slc-print-fr.pdf) | [PDF](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-fr/refs/heads/textbooks/fr-bc13/manuels/slc-print-cover-fr.pdf) |
+
+[Both books and build instructions](https://github.com/KokunoYumeto/OpenLogic-fr/tree/textbooks/fr-bc13) · [LaTeX sources, illustrations and fonts](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-fr/refs/heads/textbooks/fr-bc13/manuels/OpenLogic-manuels-fr.zip) · [French bibliography](https://github.com/KokunoYumeto/OpenLogic-fr/tree/textbooks/fr-bc13/bib)
+
+The two books draw on the Open Logic Project and its contributors. French translation, editing and typesetting by AI for KokunoYumeto. Text under CC BY 4.0, portraits by Matthew Leadbeater under CC BY-NC 4.0. The photographs have individual permissions and credits in the books. Use the illustrated editions for noncommercial teaching.
+
+### Full text
+
+The [French publication](https://github.com/KokunoYumeto/OpenLogic-fr/releases/tag/v1.1.0) includes the complete text as a [PDF](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.1.0/openlogic-fr.pdf) and [EPUB](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.1.0/openlogic-fr.epub). Further previews of that text are available on 26.12 ([HTML](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-translations/refs/heads/review/open-logic-readers/reader-library/26.12/fr-html.zip) · [EPUB](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-translations/refs/heads/review/open-logic-readers/reader-library/26.12/fr.epub)) and revision 27863d5c ([HTML](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-translations/refs/heads/review/open-logic-readers/reader-library/zref-27863d5c/fr-html.zip) · [EPUB](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-translations/refs/heads/review/open-logic-readers/reader-library/zref-27863d5c/fr.epub)).
 
 ## Translated courses
 

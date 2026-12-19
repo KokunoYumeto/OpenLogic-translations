@@ -1,0 +1,13 @@
+--- a/open-logic-locale.sty
++++ b/open-logic-locale.sty
+@@ -58,3 +58,10 @@
+ \renewcommand*{\oluselicensetext}{Cette édition est fondée sur
+ \textit{The Open Logic Text}, de l'Open Logic Project, utilisé sous
+ licence Creative Commons Attribution 4.0 International.}
++
++% Restore this locale's declared equation-name paradigms after upstream's
++% nameless English equation setup. Bare public keys unset only the four
++% type overrides; language forms, gender/case and parentheses remain active.
++\AddToHook{begindocument/end}[olp-locale-equation-names]{%
++ \zcRefTypeSetup{equation}{name-sg,name-pl,Name-sg,Name-pl}%
++}

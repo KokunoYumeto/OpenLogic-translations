@@ -1,0 +1,21 @@
+--- a/open-logic-locale.sty
++++ b/open-logic-locale.sty
+@@ -59,9 +59,14 @@
+ \textit{The Open Logic Text}, de l'Open Logic Project, utilisé sous
+ licence Creative Commons Attribution 4.0 International.}
+ 
+-% Restore this locale's declared equation-name paradigms after upstream's
+-% nameless English equation setup. Bare public keys unset only the four
+-% type overrides; language forms, gender/case and parentheses remain active.
+-\AddToHook{begindocument/end}[olp-locale-equation-names]{%
++% Restore this locale's declared reference-name paradigms after upstream's
++% nameless equation setup and keytheorems' singular heading-name defaults.
++% Bare public keys remove only name overrides; language forms, gender/case
++% and the existing reference bounds remain active.
++\AddToHook{begindocument/end}[olp-locale-reference-names]{%
+  \zcRefTypeSetup{equation}{name-sg,name-pl,Name-sg,Name-pl}%
++ \zcRefTypeSetup{axiom}{name-sg,name-pl,Name-sg,Name-pl}%
++ \zcRefTypeSetup{case}{name-sg,name-pl,Name-sg,Name-pl}%
++ \zcRefTypeSetup{conv}{name-sg,name-pl,Name-sg,Name-pl}%
++ \zcRefTypeSetup{note}{name-sg,name-pl,Name-sg,Name-pl}%
+ }

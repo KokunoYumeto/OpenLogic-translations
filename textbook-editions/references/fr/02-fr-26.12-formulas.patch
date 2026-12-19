@@ -1,0 +1,30 @@
+--- a/content/incompleteness/arithmetization-syntax/proofs-in-lk.tex
++++ b/content/incompleteness/arithmetization-syntax/proofs-in-lk.tex
+@@ -304,7 +304,7 @@
+ exprimer que chacun de ses énoncés appartient à~$\Gamma$. Nous
+ pouvons ainsi définir $\Prf[\Gamma](x, y)$ par
+ \begin{align*}
+-\Prf[\Gamma](x, y) \defiff {}&
++&
+ \fn{Deriv}(x) \land {} \\
+ & \bforall{i <
+   \len{(\fn{EndSequent}(x))_0}}{R_\Gamma(((\fn{EndSequent}(x))_0)_i)} \land {}\\
+--- a/content/incompleteness/arithmetization-syntax/proofs-in-nd.tex
++++ b/content/incompleteness/arithmetization-syntax/proofs-in-nd.tex
+@@ -288,7 +288,7 @@
+   chacune de ses sous-!!{derivation}s se termine par une inférence
+   correcte. Ainsi, $\fn{Deriv}(d)$ est vraie si et seulement si
+   \[
+-  \fn{Labels}(d)\land\bforall{i<\len{\fn{SubtreeSeq}(d)}}{\fn{Correct}((\fn{SubtreeSeq}(d))_i)}
++  \fn{Labels}(d)\land\bforall{i<\len{\fn{SubtreeSeq}(d)}}{\fn{Correct}((\fn{SubtreeSeq}(d))_i)}.
+   \]
+ 
+   Ici, $\fn{Labels}(d)$ vérifie la convention d'étiquetage de la
+@@ -381,7 +381,6 @@
+   correcte~$\delta$ en déduction naturelle, est récursive
+   primitive. Nous pouvons donc définir $\Prf[\Gamma](x, y)$ par
+   \begin{align*}
+-    \Prf[\Gamma](x, y) \defiff {}
+     & \fn{Deriv}(x) \land \fn{EndFmla}(x) = y \land {} \\
+     & \bforall{z < x}{(\fn{OpenAssum}(z, x) \lif R_\Gamma(z))}.
+   \end{align*}

@@ -1,0 +1,45 @@
+diff --git a/content/incompleteness/arithmetization-syntax/proofs-in-lk.tex b/content/incompleteness/arithmetization-syntax/proofs-in-lk.tex
+index 7641f60b..f167e2b0 100644
+--- a/content/incompleteness/arithmetization-syntax/proofs-in-lk.tex
++++ b/content/incompleteness/arithmetization-syntax/proofs-in-lk.tex
+@@ -228,8 +228,8 @@
+   !!{derivation} with G\"odel number~$p$ satisfies the eigenvariable
+   condition, i.e., the eigenvariable~$a$ of the $\RightR{\lforall}$
+   does not occur in the end-sequent.
+-  \end{prob}
+-  
++\end{prob}
++
+ 
+ \begin{prop}
+   \ollabel{prop:deriv}
+@@ -275,7 +275,7 @@
+ automatically finite, we just have to express that every sentence in
+ it is in~$\Gamma$.  Thus we can define $\Prf[\Gamma](x, y)$ by
+ \begin{align*}
+-\Prf[\Gamma](x, y) \defiff {}&
++&
+ \fn{Deriv}(x) \land {} \\
+ & \bforall{i <
+   \len{(\fn{EndSequent}(x))_0}}{R_\Gamma(((\fn{EndSequent}(x))_0)_i)} \land {}\\
+diff --git a/content/incompleteness/arithmetization-syntax/proofs-in-nd.tex b/content/incompleteness/arithmetization-syntax/proofs-in-nd.tex
+index 993dc2b5..e5635d28 100644
+--- a/content/incompleteness/arithmetization-syntax/proofs-in-nd.tex
++++ b/content/incompleteness/arithmetization-syntax/proofs-in-nd.tex
+@@ -258,7 +258,7 @@
+   sub-!!{derivation}s ends in a correct inference. So, $\fn{Deriv}(d)$
+   iff
+   \[
+-  \bforall{i<\len{\fn{SubtreeSeq}(d)}}{\fn{Correct}((\fn{SubtreeSeq}(d))_i)}
++  \bforall{i<\len{\fn{SubtreeSeq}(d)}}{\fn{Correct}((\fn{SubtreeSeq}(d))_i)}.
+   \]
+ \end{proof}
+ 
+@@ -324,7 +324,6 @@
+   natural deduction is primitive recursive. Thus we can define
+   $\Prf[\Gamma](x, y)$ by
+   \begin{align*}
+-    \Prf[\Gamma](x, y) \defiff {}
+     & \fn{Deriv}(x) \land \fn{EndFmla}(x) = y \land {} \\
+     & \bforall{z < x}{(\fn{OpenAssum}(z, x) \lif R_\Gamma(z))}.
+   \end{align*}

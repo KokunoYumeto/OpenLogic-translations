@@ -1,0 +1,27 @@
+--- a/latexmkrc
++++ b/latexmkrc
+@@ -1,2 +1,4 @@
+ # XeLaTeX: under pdfLaTeX French punctuation is active and breaks labels that contain a colon
+ $pdf_mode = 5;
++
++$jobname = '%A-fr';
+--- a/open-logic-complete.tex
++++ b/open-logic-complete.tex
+@@ -27,6 +27,7 @@
+ 
+ \usepackage{gitinfo2}
+ 
++\providecommand*{\oljobname}{open-logic-complete}
+ \input{\olpath/sty/open-logic.sty}
+ 
+ \input{\olpath/sty/open-logic-defer.sty}
+--- a/open-logic-debug.tex
++++ b/open-logic-debug.tex
+@@ -19,6 +19,7 @@
+ 
+ \usepackage{gitinfo2}
+ 
++\providecommand*{\oljobname}{open-logic-debug}
+ \input{\olpath/sty/open-logic.sty}
+ \input{\olpath/sty/open-logic-debug.sty}
+ 

@@ -1,0 +1,484 @@
+--- a/content/first-order-logic/introduction/formulas.tex
++++ b/content/first-order-logic/introduction/formulas.tex
+@@ -74,8 +74,8 @@
+ \emph{définition inductive}; elle permet de démontrer des propriétés des
+ !!{formula}s au moyen d'une variante du raisonnement par induction
+ appelée \emph{induction structurelle}. Ces deux notions sont présentées
+-de façon générale dans les \olref[mth][ind][idf]{sec} et
+-\olref[mth][ind][sti]{sec}, qu'il convient de revoir avant d'aborder
++de façon générale dans la \olref[mth][ind][idf]{sec} et
++la \olref[mth][ind][sti]{sec}, qu'il convient de revoir avant d'aborder
+ les démonstrations ultérieures. L'idée est la suivante. Pour montrer
+ qu'une propriété vaut pour toutes les !!{formula}s, on commence par
+ montrer qu'elle vaut pour les !!{formula}s atomiques. On montre ensuite
+--- a/content/first-order-logic/natural-deduction/soundness.tex
++++ b/content/first-order-logic/natural-deduction/soundness.tex
+@@ -206,7 +206,7 @@
+   à montrer que $\Sat{M}{!A(x)}[s]$ pour toute assignation de
+   variables~$s$ (\olref[syn][ass]{prop:sat-quant}).
+   Fixons $s$. Les éléments de $\Gamma$ étant des énoncés, on a
+-  $\Sat{M}{!B}[s]$ pour tout $!B \in \Gamma$. Les \olref[syn][ass]{defn:sat} et \olref[syn][ass]{defn:satisfaction} donnent la
++  $\Sat{M}{!B}[s]$ pour tout $!B \in \Gamma$. La \olref[syn][ass]{defn:sat} et la \olref[syn][ass]{defn:satisfaction} donnent la
+   notation $\Sat{M}{!B}[s]$ pour la satisfaction relative à~$s$.
+   Soit $\Struct{M'}$ la structure qui ne diffère de $\Struct{M}$
+   que par l'interprétation de $a$, avec $\Assign{a}{M'} = s(x)$.
+--- a/content/first-order-logic/syntax-and-semantics/unique-readability.tex
++++ b/content/first-order-logic/syntax-and-semantics/unique-readability.tex
+@@ -198,7 +198,7 @@
+ commencent au même endroit et ont la même longueur. Dans le second
+ cas, $!B \not\ident !B'$. Puisque $!B$ et $!B'$ sont des sous-chaînes
+ de~$!A$ commençant au même endroit, l'une est un préfixe propre de
+-l'autre. Or cela contredit \olref{lem:no-prefix}.
++l'autre. Or cela contredit le \olref{lem:no-prefix}.
+ \end{proof}
+ 
+ \end{document}
+--- a/content/incompleteness/incompleteness-provability/lob-thm.tex
++++ b/content/incompleteness/incompleteness-provability/lob-thm.tex
+@@ -130,29 +130,29 @@
+   & !D \liff (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-1}\\
+   & \qquad \text{$!D$ est un point fixe de~$!B(y)$}\notag \\
+   & !D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-2}\\
+-  & \qquad\text{par \olref{L-1}}\notag\\
++  & \qquad\text{par l'\olref{L-1}}\notag\\
+   & \OProv[\Th{T}](\gn{!D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A)}) \ollabel{L-3}\\
+-  & \qquad\text{par \olref{L-2} et P1}\notag \\
++  & \qquad\text{par l'\olref{L-2} et P1}\notag \\
+   & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D}) \lif !A})
+   \ollabel{L-4}\\
+-  &\qquad \text{par \olref{L-3} et P2}\notag \\
++  &\qquad \text{par l'\olref{L-3} et P2}\notag \\
+   & \OProv[\Th{T}](\gn{!D}) \lif (\OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \lif \OProv[\Th{T}](\gn{!A})) \ollabel{L-5}\\
+-  &\qquad \text{par \olref{L-4} et P2}\notag\\
++  &\qquad \text{par l'\olref{L-4} et P2}\notag\\
+   & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \ollabel{L-6}\\
+   & \qquad\text{par P3}\notag\\
+   & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{!A}) \ollabel{L-7}\\
+-  &\qquad\text{par \olref{L-5} et \olref{L-6}}\notag\\
++  &\qquad\text{par l'\olref{L-5} et l'\olref{L-6}}\notag\\
+   & \OProv[\Th{T}](\gn{!A}) \lif !A \ollabel{L-8}\\
+   &\qquad\text{par hypothèse}\notag\\
+   & \OProv[\Th{T}](\gn{!D}) \lif !A \ollabel{L-9}\\
+-  &\qquad\text{par \olref{L-7} et \olref{L-8}}\notag\\
++  &\qquad\text{par l'\olref{L-7} et l'\olref{L-8}}\notag\\
+   & (\OProv[\Th{T}](\gn{!D}) \lif !A) \lif !D \ollabel{L-10}\\
+-  & \qquad \text{par \olref{L-1}}\notag \\
++  & \qquad \text{par l'\olref{L-1}}\notag \\
+   & !D \ollabel{L-11}\\
+-  & \qquad\text{par \olref{L-9} et \olref{L-10}}\notag \\
++  & \qquad\text{par l'\olref{L-9} et l'\olref{L-10}}\notag \\
+   & \OProv[\Th{T}](\gn{!D}) \ollabel{L-12}\\
+-  & \qquad\text{par \olref{L-11} et P1}\notag \\
+-  & !A \qquad\qquad\text{par \olref{L-9} et \olref{L-12}}\notag
++  & \qquad\text{par l'\olref{L-11} et P1}\notag \\
++  & !A \qquad\qquad\text{par l'\olref{L-9} et l'\olref{L-12}}\notag
+ \end{align}
+ \end{proof}
+ 
+--- a/content/incompleteness/incompleteness-provability/second-incompleteness-thm.tex
++++ b/content/incompleteness/incompleteness-provability/second-incompleteness-thm.tex
+@@ -89,40 +89,40 @@
+ & !G \liff \lnot \OProv(\gn{!G}) \ollabel{G2-1}\\
+ & \qquad\text{$!G$ est une phrase de Gödel}\notag \\
+ & !G \lif \lnot \OProv(\gn{!G}) \ollabel{G2-2}\\
+-& \qquad\text{par \olref{G2-1}} \notag\\
++& \qquad\text{par l'\olref{G2-1}} \notag\\
+ & !G \lif
+   (\OProv(\gn{!G}) \lif \lfalse) \ollabel{G2-3}\\
+-& \qquad\text{par \olref{G2-2} et la logique}\notag\\
++& \qquad\text{par l'\olref{G2-2} et la logique}\notag\\
+ & \OProv(\gn{
+     !G \lif
+     (\OProv(\gn{!G}) \lif \lfalse)
+   }) \ollabel{G2-4}\\
+-& \qquad\text{par \olref{G2-3} et P1} \notag\\
++& \qquad\text{par l'\olref{G2-3} et P1} \notag\\
+ & \OProv(\gn{!G}) \lif
+   \OProv(\gn{
+     (\OProv(\gn{!G}) \lif \lfalse)
+     }) \ollabel{G2-5}\\
+-& \qquad\text{par \olref{G2-4} et P2} \notag\\
++& \qquad\text{par l'\olref{G2-4} et P2} \notag\\
+ & \OProv(\gn{!G}) \lif (\OProv(\gn{\OProv(\gn{!G})}) \lif \OProv(\gn{\lfalse})) \ollabel{G2-6}\\
+-& \qquad\text{par \olref{G2-5}, P2 et la logique} \notag\\
++& \qquad\text{par l'\olref{G2-5}, P2 et la logique} \notag\\
+ & \OProv(\gn{!G}) \lif
+   \OProv(\gn{\OProv(\gn{!G})}) \ollabel{G2-7}\\
+ & \qquad\text{par P3} \notag\\
+ & \OProv(\gn{!G}) \lif \OProv(\gn{\lfalse}) \ollabel{G2-8}\\
+-& \qquad\text{par \olref{G2-6}, \olref{G2-7} et la logique}\notag\\
++& \qquad\text{par l'\olref{G2-6}, l'\olref{G2-7} et la logique}\notag\\
+ & \OCon \lif \lnot \OProv(\gn{!G}) \ollabel{G2-9}\\
+-& \qquad\text{par contraposition de \olref{G2-8} et l'équivalence}\notag \\
++& \qquad\text{par contraposition de l'\olref{G2-8} et l'équivalence}\notag \\
+ & \qquad\text{démontrable $\OCon\liff\lnot\OProv(\gn{\lfalse})$}\notag \\
+ & \OCon \lif !G \notag\\
+-& \qquad\text{par \olref{G2-1}, \olref{G2-9} et la logique}\notag
++& \qquad\text{par l'\olref{G2-1}, l'\olref{G2-9} et la logique}\notag
+ \end{align}
+ Les recours à la logique ci-dessus n'emploient que
+ des faits élémentaires de logique propositionnelle.
+-Par exemple, \olref{G2-3} utilise
++Par exemple, l'\olref{G2-3} utilise
+ $\Proves\lnot !A\liff(!A\lif\lfalse)$, tandis
+-que \olref{G2-8} utilise
++que l'\olref{G2-8} utilise
+ $!A\lif(!B\lif !C),\ !A\lif !B\Proves !A\lif !C$.
+-L'emploi de P2 en \olref{G2-5} et \olref{G2-6}
++L'emploi de P2 dans l'\olref{G2-5} et l'\olref{G2-6}
+ repose sur des instances de
+ $\OProv(\gn{!A\lif !B})\lif
+ (\OProv(\gn{!A})\lif\OProv(\gn{!B}))$.
+--- a/content/incompleteness/representability-in-q/basic-representable.tex
++++ b/content/incompleteness/representability-in-q/basic-representable.tex
+@@ -187,7 +187,7 @@
+ alors $\Th{Q}\Proves !A_\Add(\num{n},\num{m},\num{k})$,
+ c'est-à-dire $\Th{Q}\Proves\eq[\num{k}][(\num{n}+\num{m})]$.
+ Comme $k=n+m$, le numéral $\num{k}$ est $\num{n+m}$; or
+-\olref{lem:q-proves-add} donne
++le \olref{lem:q-proves-add} donne
+ $\Th{Q}\Proves\eq[(\num{n}+\num{m})][\num{n+m}]$.
+ La symétrie de l'égalité donne le sens requis.
+ 
+--- a/content/incompleteness/representability-in-q/minimization-representable.tex
++++ b/content/incompleteness/representability-in-q/minimization-representable.tex
+@@ -44,10 +44,10 @@
+   \ollabel{step1}\\
+   \Th{Q} & \Proves  \eq[(a + \Obj 0)][a] \quad \text{par l'axiome $Q_4$}
+   \ollabel{step2} \\
+-  \Th{Q} & \Proves \eq[(a + \Obj 0)'][a'] \quad \text{d'après \olref{step2}}
++  \Th{Q} & \Proves \eq[(a + \Obj 0)'][a'] \quad \text{d'après l'\olref{step2}}
+   \ollabel{step3} \\
+   \Th{Q} & \Proves \eq[(a' + \Obj 0)][(a + \Obj 0)'] \quad
+-  \text{d'après \olref{step1} et \olref{step3}}\notag
++  \text{d'après l'\olref{step1} et l'\olref{step3}}\notag
+ \end{align}
+ Supposons maintenant
+ $\Th{Q}\Proves\eq[(a'+\num n)][(a+\num n)']$ et
+@@ -60,7 +60,7 @@
+   \Th{Q} & \Proves \eq[(a' + \num n)'][(a + \num n')'] \quad
+   \text{par récurrence, substitution et $!Q_5$} \ollabel{step6}\\
+   \Th{Q} & \Proves \eq[(a' + \num n')][(a + \num n')'] \quad
+-  \text{d'après \olref{step5} et \olref{step6}.} \notag
++  \text{d'après l'\olref{step5} et l'\olref{step6}.} \notag
+ \end{align}
+ Pour la deuxième ligne, on applique le successeur à l'égalité
+ de l'hypothèse de récurrence, puis $!Q_5$ à
+@@ -124,7 +124,7 @@
+ dernier cas, $\eq[(b'+c')][\Obj 0']$. D'après $!Q_5$,
+ $\eq[(b'+c)'][\Obj 0']$, puis $!Q_1$ donne
+ $\eq[(b'+c)][\Obj 0]$. L'axiome~$!Q_8$ entraîne alors
+-$c<\Obj 0$, en contradiction avec \olref{lem:less-zero}.
++$c<\Obj 0$, en contradiction avec le \olref{lem:less-zero}.
+ 
+ Pour l'étape de récurrence, supposons établi le cas~$n$ et
+ montrons le cas~$n+1$. Si $a<\num{n+2}$, $!Q_3$ fournit
+@@ -144,7 +144,7 @@
+ On peut aussi établir la réciproque. Pour chaque entier fixé $j$ avec
+ $0\leq j\leq n$, posons $d=n-j$. Le
+ \olref{lem:succ}, puis le lemme d'addition
+-\olref[inc][req][bre]{lem:q-proves-add}, donnent
++(\olref[inc][req][bre]{lem:q-proves-add}), donnent
+ $\Th{Q}\Proves\eq[(\num d'+\num j)][\num{n+1}]$.
+ L'axiome~$!Q_8$ fournit donc
+ $\Th{Q}\Proves\num j<\num{n+1}$.
+@@ -271,7 +271,7 @@
+ représente~$g$, nous avons
+ $\Th{Q}\Proves !A_g(\num m,\num n,\Obj 0)$ : contradiction.
+ 
+-Si $b<\num m$, la ligne \olref{rep-less} donne
++Si $b<\num m$, l'\olref{rep-less} donne
+ $\lnot !A_g(b,\num n,\Obj 0)$, en contradiction avec~(a).
+ Il reste donc $\eq[b][\num m]$, comme voulu.
+ \end{proof}
+--- a/content/incompleteness/representability-in-q/prim-rec.tex
++++ b/content/incompleteness/representability-in-q/prim-rec.tex
+@@ -49,7 +49,7 @@
+ \]
+ Aucune récurrence primitive n'est nécessaire ici : il suffit
+ d'une minimisation. Le lemme de la fonction bêta
+-\olref[bet]{lem:beta} garantit que la recherche est régulière,
++(\olref[bet]{lem:beta}) garantit que la recherche est régulière,
+ car toute suite finie des valeurs prescrites possède un code.
+ 
+ Nous avons alors
+--- a/content/incompleteness/representability-in-q/representable-comp.tex
++++ b/content/incompleteness/representability-in-q/representable-comp.tex
+@@ -37,7 +37,7 @@
+   En appliquant les règles logiques à cet énoncé et à l'hypothèse
+   $\Th{Q} \Proves !A_f(\num{n_0},\dots,\num{n_k},\num{m})$,
+   on obtient $\Th{Q} \Proves \eq[\num{l}][\num{m}]$.
+-  D'autre part, \olref[bre]{lem:q-proves-neq} donne
++  D'autre part, le \olref[bre]{lem:q-proves-neq} donne
+   $\Th{Q} \Proves \eq/[\num{l}][\num{m}]$. La théorie $\Th{Q}$
+   serait donc incohérente. C'est impossible : le modèle standard
+   satisfait $\Th{Q}$ (voir la \olref[int][def]{def:standard-model}),
+--- a/content/incompleteness/representability-in-q/sigma1-completeness.tex
++++ b/content/incompleteness/representability-in-q/sigma1-completeness.tex
+@@ -83,7 +83,7 @@
+ $\Th{Q}\Proves\eq[t_1+t_2][\num{n_1}+t_2]$,
+ puis
+ $\Th{Q}\Proves\eq[t_1+t_2][\num{n_1}+\num{n_2}]$.
+-Or \olref[inc][req][bre]{lem:q-proves-add} donne
++Or le \olref[inc][req][bre]{lem:q-proves-add} donne
+ $\Th{Q}\Proves
+ \eq[\num{n_1}+\num{n_2}][\num{n_1+n_2}]$.
+ La transitivité de l'égalité conclut.
+@@ -123,7 +123,7 @@
+ $\Th{Q}\Proves\eq[t_2][\num m]$.
+ Si $n=m$, la réflexivité et la transitivité de l'égalité
+ fournissent $\Th{Q}\Proves\eq[t_1][t_2]$.
+-Si $n\neq m$, \olref[inc][req][bre]{lem:q-proves-neq}
++Si $n\neq m$, le \olref[inc][req][bre]{lem:q-proves-neq}
+ donne $\Th{Q}\Proves\eq/[\num n][\num m]$;
+ la substitution des égaux fournit
+ $\Th{Q}\Proves\eq/[t_1][t_2]$.
+@@ -141,7 +141,7 @@
+ de~$!Q_8$ donnent $\Th{Q}\Proves t_1<t_2$.
+ 
+ Supposons maintenant $m\leq n$. Si $m=0$,
+-\olref[inc][req][min]{lem:less-zero} donne
++le \olref[inc][req][min]{lem:less-zero} donne
+ $\Th{Q}\Proves\lnot(t_1<\num 0)$, et
+ $\eq[t_2][\num 0]$ permet de remplacer la borne par~$t_2$.
+ Si $m>0$, écrivons $m=r+1$. D'après le
+@@ -149,7 +149,7 @@
+ $t_1<t_2$ impliquerait
+ $\eq[t_1][\Obj 0]\lor\dots\lor\eq[t_1][\num r]$.
+ Or, pour chaque $j\leq r$, nous avons $j<n$ et
+-\olref[inc][req][bre]{lem:q-proves-neq} donne
++le \olref[inc][req][bre]{lem:q-proves-neq} donne
+ $\Th{Q}\Proves\eq/[\num n][\num j]$.
+ Comme $\Th{Q}\Proves\eq[t_1][\num n]$, aucun des
+ membres de la disjonction n'est possible. Ainsi
+@@ -185,7 +185,7 @@
+ la borne~$t$ par~$\num{k+1}$ dans~$\Th{Q}$.
+ Si $\Th{Q}\Proves\bforall{x<\num{k+1}}{!A(x)}$,
+ alors, pour chaque $n\leq k$,
+-\olref{lem:atomic-completeness} donne
++le \olref{lem:atomic-completeness} donne
+ $\Th{Q}\Proves\num n<\num{k+1}$.
+ La logique fournit donc
+ $\Th{Q}\Proves !A(\num n)$; en réunissant les
+--- a/content/incompleteness/representability-in-q/undecidability.tex
++++ b/content/incompleteness/representability-in-q/undecidability.tex
+@@ -69,7 +69,7 @@
+ \end{cases}
+ \]
+ Si $\Prov[\Th{Q}]$ était récursive, $h$ le serait
+-aussi. Mais \olref[cmp][rec][hlt]{thm:halting-problem}
++aussi. Mais le \olref[cmp][rec][hlt]{thm:halting-problem}
+ établit que $h$ ne l'est pas. La relation
+ $\Prov[\Th{Q}]$ ne peut donc pas être récursive.
+ \end{proof}
+--- a/content/lambda-calculus/introduction/composition.tex
++++ b/content/lambda-calculus/introduction/composition.tex
+@@ -17,7 +17,7 @@
+ \begin{proof}
+ Démontrons d'abord ce résultat pour des fonctions composantes totales.
+ Le cas partiel général découlera de l'équivalence indépendante avec la
+-calculabilité achevée dans \olref[min]{sec}.
++calculabilité achevée dans la \olref[min]{sec}.
+ Supposons que $f$ soit définie par composition
+ à partir de $h$, $g_0$, \dots,~$g_{k-1}$.
+ Si $h$, $g_0$, \dots,~$g_{k-1}$ sont respectivement
+--- a/content/lambda-calculus/introduction/computable-lambda.tex
++++ b/content/lambda-calculus/introduction/computable-lambda.tex
+@@ -25,7 +25,7 @@
+ composition et récurrence primitive pour les fonctions \emph{totales}.
+ Nous obtenons ainsi des termes pour $r$ et~$u$. Nous construisons ensuite
+ une recherche qui ne renvoie la valeur décodée~$u(t)$ que dans sa branche
+-de succès; la construction à la fin de \olref[min]{sec} montre aussi
++de succès; la construction à la fin de la \olref[min]{sec} montre aussi
+ qu'une recherche infructueuse n'a pas de forme normale. Cela démontre le
+ théorème sans supposer que l'application lambda ordinaire préserve
+ l'indéfinition.
+--- a/content/lambda-calculus/introduction/minimization.tex
++++ b/content/lambda-calculus/introduction/minimization.tex
+@@ -87,7 +87,7 @@
+ Une recherche infructueuse n'a donc pas de forme normale. Exhiber une
+ quelconque suite infinie de réductions ne suffirait pas.
+ 
+-Nous pouvons maintenant achever \olref[lrp]{thm:computable-lambda} sans
++Nous pouvons maintenant achever le \olref[lrp]{thm:computable-lambda} sans
+ utiliser la fermeture par composition partielle arbitraire. Soient $r$ et~$u$
+ les fonctions récursives primitives totales de son esquisse de preuve, et
+ $R$ et~$U_0$ des termes fermés qui les représentent. Avec des variables
+@@ -105,7 +105,7 @@
+ infructueuse.
+ 
+ Enfin, des composantes partielles lambda-définissables arbitraires sont
+-partielles calculables par \olref[cmp]{thm:lambda-computable}. La
++partielles calculables par le \olref[cmp]{thm:lambda-computable}. La
+ composition stricte calcule chaque valeur intérieure avant d'appliquer
+ la fonction extérieure; la récurrence primitive stricte calcule la base
+ et toutes les valeurs précédentes; la minimisation stricte teste les
+--- a/content/lambda-calculus/introduction/primitive-recursion.tex
++++ b/content/lambda-calculus/introduction/primitive-recursion.tex
+@@ -11,7 +11,7 @@
+ 
+ Pour la récurrence primitive, un travail supplémentaire s'impose. Nous
+ établissons d'abord la construction directe pour des composantes totales;
+-le cas partiel général découlera de la fin de \olref[min]{sec}.
++le cas partiel général découlera de la fin de la \olref[min]{sec}.
+ Nous procéderons par étapes. Supposons donnés des termes $G'$ et~$H'$ qui
+ définissent respectivement les fonctions $g$ et~$h$. Nous cherchons un
+ terme~$F'$ qui définisse la fonction~$f$ donnée par
+--- a/content/lambda-calculus/syntax/term-revisited.tex
++++ b/content/lambda-calculus/syntax/term-revisited.tex
+@@ -89,10 +89,10 @@
+ \end{align}
+ 
+ Si l'on considère encore des termes ordinaires,
+-la substitution de \olref{eq:1} est indéfinie
++la substitution de l'\olref{eq:1} est indéfinie
+ selon les règles précédentes. Ici, elle porte
+ sur des classes, ce qui permet le passage
+-de \olref{eq:2} : nous pouvons remplacer
++de l'\olref{eq:2} : nous pouvons remplacer
+ $\lambd[x][x]$ par $\lambd[z][z]$, puisque
+ ces deux termes appartiennent à la même classe.
+ 
+--- a/content/model-theory/basics/isomorphism.tex
++++ b/content/model-theory/basics/isomorphism.tex
+@@ -101,8 +101,8 @@
+     \Value{t_n}{M'}[h \circ s]) \ollabel{iso-2}\\
+     & = \Value{t}{M'}[h\circ s] \notag
+   \end{align}
+-  L'égalité \olref{iso-1} résulte de \olref{defn:iso-func}
+-  dans la \olref{defn:isomorphism}, et \olref{iso-2} résulte de
++  L'\olref{iso-1} résulte de \olref{defn:iso-func}
++  dans la \olref{defn:isomorphism}, et l'\olref{iso-2} résulte de
+   l'hypothèse d'induction.
+ \end{enumerate}
+ La démonstration de (b) est laissée en exercice.\footnote{Correction éditoriale : dans le cas du terme composé, sa valeur dans $\Struct{M'}$ est calculée avec $\Assign{f}{M'}$, et non avec $\Assign{f}{M}$ comme dans l'affichage de la source. Nous rétablissons aussi la parenthèse qui ferme l'application extérieure de $h$ dans la première ligne de la chaîne d'égalités.}
+--- a/content/model-theory/basics/overspill.tex
++++ b/content/model-theory/basics/overspill.tex
+@@ -42,7 +42,7 @@
+ dans toutes les !!{structure}s finies et seulement dans celles-ci.
+ Elle aurait donc des modèles finis de cardinalités arbitrairement
+ grandes, mais aucun modèle infini, ce qui contredirait
+-\olref{overspill}.
++le \olref{overspill}.
+ \end{proof}
+ 
+ \end{document}
+--- a/content/model-theory/basics/partial-iso.tex
++++ b/content/model-theory/basics/partial-iso.tex
+@@ -208,7 +208,7 @@
+   existentiel utilise les deux clauses de va-et-vient de
+   $I_{n+1}$.
+   Pour la réciproque, raisonnons par induction sur $n$ en
+-  utilisant \olref{prop:qr-finite}, qui donne, pour un
++  utilisant la \olref{prop:qr-finite}, qui donne, pour un
+   ensemble fixé de variables libres et une borne de rang,
+   un nombre fini de classes de formules modulo
+   l'équivalence logique.
+--- a/content/model-theory/models-of-arithmetic/non-standard-models.tex
++++ b/content/model-theory/models-of-arithmetic/non-standard-models.tex
+@@ -33,7 +33,7 @@
+ suivant cette proposition : une !!{structure} non
+ standard peut avoir tous ses éléments nommés par
+ des numéraux. Si elle est en outre un modèle
+-de~$\Th{Q}$, \olref[stm]{prop:thq-standard} exclut
++de~$\Th{Q}$, la \olref[stm]{prop:thq-standard} exclut
+ ce cas. En revanche, la présence d'un nombre
+ non standard suffit toujours à montrer que
+ la !!{structure} est non standard.\footnote{Correction éditoriale : la source affirme aussi qu'une structure non standard contient nécessairement un élément non nommé par un numéral. Cette réciproque est fausse pour les structures arbitraires ; elle devient vraie pour les modèles de $\Th{Q}$ par la proposition citée.}
+--- a/content/normal-modal-logic/completeness/canonical-models.tex
++++ b/content/normal-modal-logic/completeness/canonical-models.tex
+@@ -31,7 +31,7 @@
+   \end{enumerate}
+ \end{defn}
+ 
+-L'ensemble vide est $\Sigma$-cohérent. La
++L'ensemble vide est $\Sigma$-cohérent. Le
+ \olref[lin]{thm:lindenbaum} lui donne une extension $\Sigma$-cohérente
+ complète. Ainsi, $W^\Sigma$ contient au moins un monde.
+ \end{document}
+--- a/content/set-theory/ordinals/basic.tex
++++ b/content/set-theory/ordinals/basic.tex
+@@ -76,7 +76,7 @@
+ %\alpha) \phi(\beta), ce qui rend fausse la prémisse de l'implication.
+ \end{proof}
+ \noindent
+-Notons que nous pouvons aussi exprimer \olref{ordinductionschema}
++Notons que nous pouvons aussi exprimer le \olref{ordinductionschema}
+ par le schéma :
+ \[
+ \text{si }\forall \alpha((\forall \beta \in \alpha)\phi(\beta) \lif
+@@ -93,7 +93,7 @@
+ 
+ \begin{proof}
+ La démonstration procède par double récurrence, c'est-à-dire en
+-appliquant deux fois \olref{ordinductionschema}. Disons que $x$ est
++appliquant deux fois le \olref{ordinductionschema}. Disons que $x$ est
+ \emph{comparable} à $y$ si et seulement si
+ $x \in y \lor x = y \lor y \in x$.
+ 
+@@ -203,7 +203,7 @@
+ Une suite infinie strictement décroissante d'ordinaux
+ $\alpha_0 > \alpha_1 > \alpha_2 > \ldots$ ne possède aucun
+ élément minimal pour $<$, ce qui contredit
+-\olref{ordinductionschema}.
++le \olref{ordinductionschema}.
+ \end{proof}
+ 
+ \begin{prop}\ollabel{ordinalsaresubsets}
+@@ -216,7 +216,7 @@
+ $\beta$ est transitif. De même, si $\beta \in \alpha$, alors
+ $\beta \subseteq \alpha$. Enfin, si $\alpha = \beta$, alors
+ $\alpha \subseteq \beta$ et $\beta \subseteq \alpha$.
+-\olref{ordtrichotomy} permet donc de conclure.
++Le \olref{ordtrichotomy} permet donc de conclure.
+ \end{proof}
+ 
+ \begin{prop}\ollabel{ordisoidentity}
+--- a/content/set-theory/ordinals/iso.tex
++++ b/content/set-theory/ordinals/iso.tex
+@@ -87,7 +87,7 @@
+ \begin{proof}
+ Par l'absurde, supposons que $f \colon A \to A_a$ soit un
+ isomorphisme. Puisque $f$ est une bijection et que $A_a \subsetneq A$,
+-\olref[wo]{wo:strictorder} nous permet de choisir le plus petit
++la \olref[wo]{wo:strictorder} nous permet de choisir le plus petit
+ !!{element} $b \in A$ pour $<$ tel que $b \neq f(b)$. Nous allons
+ montrer que $(\forall x \in A)(x<b \liff x < f(b))$ ; il s'ensuivra,
+ par la \olref[sfr][rel][ord]{prop:extensionality-strictlinearorders}, que
+--- a/content/set-theory/ordinals/vn.tex
++++ b/content/set-theory/ordinals/vn.tex
+@@ -61,9 +61,9 @@
+ ensembles que nous pouvons \emph{traiter} comme les ordinaux ? Les
+ discussions que cette question suscite ressemblent à celles que nous
+ avons menées dans la \olref[sfr][rel][ref]{sec},
+-\olref[sfr][arith][ref]{sec},
+-\olref[sfr][infinite][dedekindsproof]{sec} et
+-\olref[sth][z][nat]{sec} ; nous n'insisterons donc pas davantage.
++la \olref[sfr][arith][ref]{sec},
++la \olref[sfr][infinite][dedekindsproof]{sec} et
++la \olref[sth][z][nat]{sec} ; nous n'insisterons donc pas davantage.
+ Dans la suite, nous emploierons simplement «~les ordinaux~» pour
+ parler des «~ordinaux de von Neumann~».
+ 
+--- a/content/set-theory/z/infinity-again.tex
++++ b/content/set-theory/z/infinity-again.tex
+@@ -84,7 +84,7 @@
+ \end{prop}
+ 
+ \begin{proof}
+-La démonstration procède par récurrence, selon la
++La démonstration procède par récurrence, selon le
+ \olref[sfr][infinite][induction]{thm:dedinfiniteinduction}. Il est
+ clair que $0 = \emptyset$ n'est pas infini au sens de Dedekind. Pour
+ l'étape de récurrence, établissons la contraposée : si, par impossible,
+--- a/content/set-theory/z/story.tex
++++ b/content/set-theory/z/story.tex
+@@ -13,7 +13,7 @@
+ \item[] \stageshier. Tout ensemble se forme à une étape.
+ \item[] \stagesord. Les étapes sont ordonnées : certaines en
+ \emph{précèdent} d'autres.\footnote{Nous supposerons en réalité,
+-tacitement, que les étapes sont \emph{bien ordonnées}. La
++tacitement, que les étapes sont \emph{bien ordonnées}. Le
+ \olref[ordinals][]{chap} expliquera ce que cela signifie. Il s'agit
+ d'une hypothèse substantielle. En fait, grâce à une technique très
+ ingénieuse due à \citet{Scott1974}, on peut \emph{se passer} de cette

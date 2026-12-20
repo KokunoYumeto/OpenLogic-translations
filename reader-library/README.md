@@ -53,6 +53,19 @@ The [French publication](https://github.com/KokunoYumeto/OpenLogic-fr/releases/t
 
 ## Translated courses
 
+### Sets, Logic, Computation · Richard Zach
+
+These AI-translated course editions use the [Open Logic Project](https://openlogicproject.org/) text. Each includes the three parts on sets, first-order logic and Turing machines, with 144 exercises, 12 summaries and a glossary. The HTML and EPUB include MathML, written readings of formulas and links to diagram descriptions. The readings are AI-produced and have not been tested with a live screen reader.
+
+| Book and build guide | Screen | Offline HTML | EPUB | Print interior | Cover | Editable sources |
+|---|---|---|---|---|---|---|
+| [বাংলা · Bengali](https://github.com/KokunoYumeto/OpenLogic-bn-Beng-IN/tree/textbooks/slc-a699128f) | [PDF](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-bn-Beng-IN/refs/heads/textbooks/slc-a699128f/downloads/slc-screen-bn.pdf) | [ZIP](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-bn-Beng-IN/refs/heads/textbooks/slc-a699128f/downloads/slc-screen-bn-html.zip) | [EPUB](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-bn-Beng-IN/refs/heads/textbooks/slc-a699128f/downloads/slc-screen-bn.epub) | [PDF](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-bn-Beng-IN/refs/heads/textbooks/slc-a699128f/downloads/slc-print-bn.pdf) | [PDF](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-bn-Beng-IN/refs/heads/textbooks/slc-a699128f/downloads/slc-print-cover-bn.pdf) | [ZIP](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-bn-Beng-IN/refs/heads/textbooks/slc-a699128f/downloads/slc-bn-source.zip) |
+| [मराठी · Marathi](https://github.com/KokunoYumeto/OpenLogic-mr-Deva-IN/tree/textbooks/slc-a699128f) | [PDF](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-mr-Deva-IN/refs/heads/textbooks/slc-a699128f/downloads/slc-screen-mr.pdf) | [ZIP](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-mr-Deva-IN/refs/heads/textbooks/slc-a699128f/downloads/slc-screen-mr-html.zip) | [EPUB](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-mr-Deva-IN/refs/heads/textbooks/slc-a699128f/downloads/slc-screen-mr.epub) | [PDF](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-mr-Deva-IN/refs/heads/textbooks/slc-a699128f/downloads/slc-print-mr.pdf) | [PDF](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-mr-Deva-IN/refs/heads/textbooks/slc-a699128f/downloads/slc-print-cover-mr.pdf) | [ZIP](https://raw.githubusercontent.com/KokunoYumeto/OpenLogic-mr-Deva-IN/refs/heads/textbooks/slc-a699128f/downloads/slc-mr-source.zip) |
+
+Extract the HTML and open `reader.html` beside its `assets` folder. For printing use a cover and interior from the same row. The books credit the original authors, translation, fonts and illustrations. The text is CC BY 4.0. Matthew Leadbeater’s portraits are CC BY-NC 4.0. Observe the individual photograph terms and use the illustrated editions for noncommercial teaching.
+
+### November course editions
+
 The four publications of *Sets, Logic, Computation* provide a screen PDF, a standalone TeX file, a source package, HTML, EPUB and a release description. The screen editions have no separate print interior or cover download.
 
 | Edition | Screen PDF | Offline HTML | EPUB | Editable sources |

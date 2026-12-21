@@ -7,6 +7,23 @@ Scripts that generate the translated Open Logic textbooks in Richard Zach's loca
 - `repo_lists2.py` writes the README and INDEX entries of the new books in the form of the language's own SLC entries.
 - `prep_pub.sh` stages a publication and dry-runs `pub.py` (one commit through GitHub's Git Data API, every file compared with GitHub's copy afterwards). `b2.sh` installs a language into a copy of master and builds the complete text; `release_build.sh` builds every PDF of a release at one commit. `publish_release.sh` checks every build exit, undefined references and every cover, and then runs `release2.sh`, which creates the release and downloads each file back to compare it.
 - `MAP.tsv` maps each English own-text file of the six books to the file the translators worked on.
+- Fitting (21 Dec 2026): `config_fit.py <lang> [--go]` writes the fitting block of a localization's `open-logic-config.sty` (both
+  copies): the block of its SLC driver, then `config_fit_extra.tex` (every language: a numbered `align` wider than the line is set at a
+  smaller size; a list that follows a long run-in theorem heading starts on the next line) and, for Tamil, `config_fit_extra_ta.tex`.
+  Overflows are judged by eye: the build changes only where an overflow looks wrong. `fit_test.sh` and `fit_test_t.sh` test a
+  book in one pass (`KEEPAUX=1` keeps the release's `.aux`, so that resolved references have their real width); `fit_testtree.sh` makes
+  a separate test tree; `overflow_table.py`, `overflow_where.py` and `render_overflows.py` list the overfull boxes of the logs and render
+  the pages to look at.
+- Releases: `release_one.sh <lang> <commit>` runs `release_build.sh` with a start line in the result file and skips a language that is
+  done (for a pool: `xargs -P 5 -L 1 bash release_one.sh < queue`); `variant_build.sh <lang> <variant>` builds the drivers of a script
+  version after it when `variants/<lang>` names it (Punjabi: `naskh`), and `publish_release.sh` adds those PDFs.
+  `rel_notes_tb7.py`, `rel_notes_fit.py` and `rel_notes_fit_more.py` write the release notes.
+- `pnb_naskh.py`: the Naskh version of the Punjabi (Shahmukhi) edition in the same repository (drivers `*-naskh.tex` that define
+  `\OLPunjabiNaskh` and read the main driver, as the Arabic edition does for its Eastern digits).
+- One-time fixes, kept as a record of what changed: `fix_range_comment.py` (a comment on zref-clever's `rangetopair`) and
+  `fix_round_2300.py` (the label of the start arrow in the state diagrams in each edition's word, all seven books in the
+  Makefile, and a README sentence that no longer held), each in the committed files and in the generators.
+- `../minimal-layout/`: the generators of the editions themselves in Richard's layout (`mkloc.py` with `lang/<lang>.py`).
 
 The paths are those of the machine the scripts ran on (`F:/olp_lang_20261220`). The SLC illustrations are not in Richard's repository (`*.png` is in its `.gitignore`) and have to be fetched before an SLC build, as `olpbuild/illustrations.json` does.
 

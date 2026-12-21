@@ -337,18 +337,21 @@ def prepare(args):
                 result["contract_sha256"]=sha(contract)
             elif old and FULL_SHA.fullmatch(old):
                 result["pin_evidence"]="edition source_revision in catalogue"
-            elif config_row.get("source_manifest") and not getattr(args, "replay_shared_freeze", False):
-                path = config_row["source_manifest"]
-                manifest = get(path)
-                old, count = source_manifest_pin(manifest, cache, inventories, unit_map)
-                result["pin_evidence"] = "edition source manifest checked against upstream Git blobs"
-                result["source_manifest"] = {"path": path, "sha256": sha(manifest), "units": count}
-                if not args.summary_only:
-                    (folder/"source-manifest.jsonl").write_bytes(manifest)
             else:
-                old=baseline
-                result["pin_evidence"]="shared catalogue freeze only"
-                result["issues"].append("verify edition-specific source pin before applying changes")
+                manifest = None
+                path = config_row.get("source_manifest")
+                if path and not getattr(args, "replay_shared_freeze", False):
+                    manifest = get(path, True)
+                if manifest is not None:
+                    old, count = source_manifest_pin(manifest, cache, inventories, unit_map)
+                    result["pin_evidence"] = "edition source manifest checked against upstream Git blobs"
+                    result["source_manifest"] = {"path": path, "sha256": sha(manifest), "units": count}
+                    if not args.summary_only:
+                        (folder/"source-manifest.jsonl").write_bytes(manifest)
+                else:
+                    old=baseline
+                    result["pin_evidence"]="shared catalogue freeze only"
+                    result["issues"].append("verify edition-specific source pin before applying changes")
             result["from"]=old; result["to"]=goal
             if args.summary_only:
                 result["from_upstream_tag"] = tag_for_commit(tags, old, data.get("upstream_tag"))

@@ -159,6 +159,34 @@ class PacketTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 m.compare_files(left,right)
 
+    def test_missing_source_manifest_falls_back_to_shared_baseline(self):
+        with TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            out = root / "out"
+            upstream_sha = "b" * 40
+            edition_sha = "c" * 40
+            def fake_git(*args, **kwargs):
+                if args[:2] == ("rev-parse", "refs/heads/master"):
+                    return (upstream_sha + "\n").encode()
+                if args[0] == "merge-base":
+                    return b""
+                if args[0] == "ls-remote":
+                    return f"{edition_sha}\tHEAD\n".encode()
+                raise AssertionError(f"unexpected git call: {args}")
+            with patch.object(m, "upstream_cache", return_value=root / "upstream.git"), \
+                    patch.object(m, "git", side_effect=fake_git), \
+                    patch.object(m, "monthly_tags", return_value={}), \
+                    patch.object(m, "changes", return_value=[]), \
+                    patch.object(m, "remote_file", return_value=None) as rf:
+                summary = m.prepare(SimpleNamespace(edition="openlogic-pnb-arab-pk",
+                                                    to=upstream_sha, cache=root / "cache",
+                                                    out=out, summary_only=True))
+            row = summary["editions"][0]
+            self.assertEqual(row["pin_evidence"], "shared catalogue freeze only")
+            self.assertIn("verify edition-specific source pin before applying changes", row["issues"])
+            called_optional = [c.args[3] if len(c.args) > 3 else c.kwargs.get("optional", False) for c in rf.call_args_list]
+            self.assertTrue(all(called_optional))
+
 
 class WatchTest(unittest.TestCase):
     def test_resolves_local_and_action_hub_from_its_own_checkout(self):

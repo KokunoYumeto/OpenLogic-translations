@@ -1,8 +1,10 @@
 # Open Logic translations
 
-[Choose a language](https://kokunoyumeto.github.io/OpenLogic-translations/) · [Open Logic Project](https://openlogicproject.org/) · [Original sources](https://github.com/OpenLogicProject/OpenLogic) · [Maintain an edition](MAINTAINING.md)
+[Choose a language](https://kokunoyumeto.github.io/OpenLogic-translations/) · [Central status matrix](STATUS.md) · [English HTML & EPUB textbooks](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-21) · [Open Logic Project](https://openlogicproject.org/) · [Original sources](https://github.com/OpenLogicProject/OpenLogic) · [Maintain an edition](MAINTAINING.md)
 
 Translations of the Open Logic Project’s open-source mathematical logic texts, together with textbook editions that select and arrange those texts for a course. The original mathematics belongs to the Open Logic Project authors and contributors. Individual editions identify their human sources, AI translation authorship, licences and limits of review.
+
+**English — seven textbooks in HTML and EPUB:** All seven Open Logic Project textbooks (*Sets, Logic, Computation*, *Set Theory*, *Incompleteness and Computability*, *Intermediate Logic*, *Boxes and Diamonds*, *Sequents, Proofs, Types*, and *What If?*) are published as offline HTML ZIP and EPUB 3 archives for both upstream `26.12` and `zref-27863d5c`, together with native source snapshots, in [`english-textbooks-html-epub-2026-12-21`](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-21) ([anonymous readback](evidence/ENGLISH_TEXTBOOKS_HTML_EPUB_20261221_READBACK.json)).
 
 **English — accessible / compatibility edition:** [read, listen and explore equations](https://kokunoyumeto.github.io/OpenLogic-translations/accessible/en/). This edition preserves the mathematical content and provides alternative ways to read it. Accessibility is shared infrastructure, distinct from translation into another language or register. It has not yet been tried by blind or visually impaired readers: if you use a screen reader or text-to-speech, or work on accessibility, we would be glad to hear what works and what does not, and we will build it in ([open an issue](https://github.com/KokunoYumeto/OpenLogic-translations/issues)).
 

@@ -16,12 +16,12 @@
     "release_tag": "v1.1.0",
     "license": "CC-BY-4.0 ; notices propres aux composants conservées ; les références universitaires externes conservent leurs licences",
     "source_units_translated": 722,
-    "standalone_reader_units": 717,
+    "standalone_reader_units": 722,
     "coverage_basis": "Le ZIP publié contient 132 unités traduites et alignées. Le PDF de 159 pages et l’EPUB intègrent 111 des 722 unités : 13 chapitres et 98 sections. Les 21 autres unités traduites restent hors du livre publié.",
     "status": [
       "complete-source-722/722",
-      "reader-release-717/722",
-      "epub-published"
+      "reader-release-722/722",
+      "historical-epub-717/722"
     ],
     "readers": [
       {
@@ -81,9 +81,9 @@
       "previous_public_readback": "evidence/FRENCH_READER74_MANAGER_INTAKE_20260920.json"
     },
     "limitations": [
-      "Le lecteur PDF et l’EPUB assemblent 717 des 722 unités ; cinq fichiers d’assemblage alternatifs restent dans les sources.",
-      "Traduction produite par IA ; aucune relecture linguistique humaine indépendante n’est disponible.",
-      "La traduction suit la source anglaise figée (Open Logic Project 9620cc73) ; les modifications ultérieures de la source anglaise ne sont pas encore reportées."
+      "L’édition v1.3.1 (21 déc. 2026) suit la branche principale Open Logic 0c87d6b9 (zref-clever) dans la disposition locale/fr : texte complet (1163 p.) et deux manuels (SLC et Théorie des ensembles). Les cinq autres manuels restent à traduire.",
+      "L’EPUB de 717 unités reste celui de la v1.1.0 (conservé dans les téléchargements complémentaires).",
+      "Traduction produite par IA ; aucune relecture linguistique humaine indépendante n’est revendiquée."
     ],
     "previous_publication_snapshot": {
       "id": "openlogic-fr",
@@ -387,42 +387,141 @@
           "sha256": "cc02c30b801d8328bbec1dcbb2e0e6ca13a5a6dae48816aa6447e52d6e9d6e52"
         }
       ]
-    }
+    },
+    "supplementary_downloads": [
+      {
+        "title": "Éditions imprimables et couvertures (v1.3.1, 21 déc. 2026)",
+        "note": "Versions imprimables noir et blanc et couvertures des deux manuels de la v1.3.1 (Ensembles, logique, calcul ; Théorie des ensembles).",
+        "downloads": [
+          {
+            "name": "slc-print-fr.pdf",
+            "bytes": 8019076,
+            "sha256": "1f05116f7086e8ffc623922155fe501d2df0190b6bdc34e8c791d1a0e7407765",
+            "format": "PDF",
+            "download_label": "Ensembles, logique, calcul — PDF imprimable (460 p.)",
+            "scope_kind": "textbook",
+            "pages": 460,
+            "profile": "slc-print",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.3.1/slc-print-fr.pdf"
+          },
+          {
+            "name": "slc-print-cover-fr.pdf",
+            "bytes": 38303,
+            "sha256": "1d96f7ccdb9f338b531ba5184f5b1840f3b8f95c43aed6ba17795018255eada6",
+            "format": "PDF",
+            "download_label": "Ensembles, logique, calcul — couverture imprimable (PDF)",
+            "scope_kind": "textbook",
+            "pages": 1,
+            "profile": "slc-cover",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.3.1/slc-print-cover-fr.pdf"
+          },
+          {
+            "name": "settheory-print-fr.pdf",
+            "bytes": 4854457,
+            "sha256": "2e74d7d6e332bfeff840339a7ba9c89ef399cf908bd6643bee8ff5ff56b1e2b0",
+            "format": "PDF",
+            "download_label": "Théorie des ensembles — PDF imprimable (288 p.)",
+            "scope_kind": "textbook",
+            "pages": 288,
+            "profile": "settheory-print",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.3.1/settheory-print-fr.pdf"
+          },
+          {
+            "name": "settheory-print-cover-fr.pdf",
+            "bytes": 40843,
+            "sha256": "3145578d1af4b86851ae69e938d13061c0a745b9aa13f04bfd8814cd74329b4b",
+            "format": "PDF",
+            "download_label": "Théorie des ensembles — couverture imprimable (PDF)",
+            "scope_kind": "textbook",
+            "pages": 1,
+            "profile": "settheory-cover",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.3.1/settheory-print-cover-fr.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Livraison précédente (v1.1.0, 30 nov. 2026 — PDF 1055 p., EPUB 717 unités, sources ZIP)",
+        "note": "Lecteur PDF et EPUB de 717 unités et archive complète des sources LaTeX de la v1.1.0 (révision anglaise 2e19d095).",
+        "downloads": [
+          {
+            "name": "openlogic-fr.pdf",
+            "bytes": 4473692,
+            "sha256": "e53007571e7ae47a2e7bad384fc05241942b1124d55b5961af83b7fe88cc7245",
+            "format": "PDF",
+            "download_label": "Lire le volume en PDF — 1055 pages, 717 unités",
+            "source_units": 717,
+            "pages": 1055,
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.1.0/openlogic-fr.pdf"
+          },
+          {
+            "name": "openlogic-fr.epub",
+            "bytes": 5640141,
+            "sha256": "edb0fcc76e30e6d6f5cd04c6ab5f8bca79abb32e947e2996c0de8c12c6ab19e6",
+            "format": "EPUB",
+            "download_label": "Livre numérique EPUB — 717 unités",
+            "source_units": 717,
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.1.0/openlogic-fr.epub"
+          },
+          {
+            "name": "openlogic-fr-sources.zip",
+            "bytes": 12116750,
+            "sha256": "82b88773606f1bf512a219faf02f871ac51386ddf659a498b773687c84b7ffba",
+            "format": "ZIP",
+            "download_label": "Sources LaTeX et fichiers de reconstruction (ZIP) — 722 unités",
+            "source_units": 722,
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.1.0/openlogic-fr-sources.zip"
+          }
+        ]
+      }
+    ],
+    "epub_reader_units": 717,
+    "public_source_checkpoint_commit": "60fbf1a7f86196f0c51de901920e00e8acd5f237"
   },
   "release_discovery": "latest",
   "release_selection": {
-    "tag": "v1.1.0",
+    "tag": "v1.3.1",
     "assets": [
       {
-        "name": "openlogic-fr.pdf",
-        "bytes": 4473692,
-        "sha256": "e53007571e7ae47a2e7bad384fc05241942b1124d55b5961af83b7fe88cc7245",
+        "name": "open-logic-complete-fr.pdf",
+        "bytes": 4879287,
+        "sha256": "42d7c629e6c9550337b5b2e2147d7e71cd437b857650dfe8eefbb6949e9e7fd4",
         "format": "PDF",
-        "download_label": "Lire le volume en PDF — 1055 pages, 717 unités",
-        "source_units": 717,
-        "pages": 1055
+        "download_label": "Texte complet Open Logic (PDF) — 722 unités, 1163 pages",
+        "scope_kind": "complete",
+        "source_units": 722,
+        "pages": 1163,
+        "profile": "complete"
       },
       {
-        "name": "openlogic-fr.epub",
-        "bytes": 5640141,
-        "sha256": "edb0fcc76e30e6d6f5cd04c6ab5f8bca79abb32e947e2996c0de8c12c6ab19e6",
-        "format": "EPUB",
-        "download_label": "Livre numérique EPUB — 717 unités",
-        "source_units": 717
+        "name": "slc-screen-fr.pdf",
+        "bytes": 3437654,
+        "sha256": "f51bdb88f3aa55b13055acb46221c30b45760f4eb53b035ea19b0e1a83e709f0",
+        "format": "PDF",
+        "download_label": "Manuel Ensembles, logique, calcul — PDF écran (461 pages)",
+        "scope_kind": "textbook",
+        "pages": 461,
+        "profile": "slc-screen"
       },
       {
-        "name": "openlogic-fr-sources.zip",
-        "bytes": 12116750,
-        "sha256": "82b88773606f1bf512a219faf02f871ac51386ddf659a498b773687c84b7ffba",
-        "format": "ZIP",
-        "download_label": "Sources LaTeX et fichiers de reconstruction (ZIP) — 722 unités",
-        "source_units": 722
+        "name": "settheory-screen-fr.pdf",
+        "bytes": 1971242,
+        "sha256": "9bb1e0f1ab26f5895cd93bf1ae50fc61255a26487a90ef84006d008e3733e943",
+        "format": "PDF",
+        "download_label": "Manuel Théorie des ensembles — PDF écran (289 pages)",
+        "scope_kind": "textbook",
+        "pages": 289,
+        "profile": "settheory-screen"
       }
     ],
-    "epub_coverage_note": "L’EPUB de la v1.1.0 suit le plan du lecteur PDF : 717 unités.",
-    "readme_note": "**722/722 dans les sources · 1055 pages.** PDF et EPUB de 717 unités, sources LaTeX complètes, avec les modifications anglaises du 30 novembre 2026. Aucune relecture linguistique humaine indépendante n’est disponible.",
-    "readback": "evidence/CURRENT_FR_V110_FORMATS_20261130.json",
-    "coverage_basis": "Les 722 unités de la source anglaise sont traduites dans les sources LaTeX de la v1.1.0, avec les modifications anglaises du 30 novembre 2026 (révision 2e19d095 et les 154 corrections proposées au projet). Le lecteur PDF (1055 pages) et l’EPUB en assemblent 717 ; cinq fichiers d’assemblage alternatifs restent dans les sources."
+    "readback": "evidence/OLP_0C87D6B9_LOCALE_20261221_READBACK.json",
+    "layout": "openlogic-locale-0c87d6b9",
+    "profiles": [
+      "Disposition commune OpenLogic/locale/fr sur la révision anglaise 0c87d6b9 (zref-clever) : texte complet (722 unités, 1163 p.), Ensembles, logique, calcul (461 p.) et Théorie des ensembles (289 p.).",
+      "Bibliographie localisée (47 entrées -fr) et 11 notices photo traduites ; l’EPUB de 717 unités et le ZIP de la v1.1.0 restent dans les téléchargements complémentaires."
+    ],
+    "coverage_basis": "Toutes les 722 unités de la source anglaise 0c87d6b9 sont traduites dans OpenLogic/locale/fr et compilées dans open-logic-complete-fr.pdf (1163 pages), accompagnées de deux manuels (SLC et Théorie des ensembles).",
+    "epub_coverage_note": "L’EPUB (717 unités) et l’archive ZIP de la v1.1.0 restent proposés dans les téléchargements complémentaires ; la v1.3.1 est publiée en PDF et sources Git.",
+    "readme_note": "**722/722 · 1163 pages.** Texte complet et deux manuels (SLC, Théorie des ensembles) en disposition `locale/fr` sur Open Logic `0c87d6b9`. Aucune relecture humaine indépendante n’est revendiquée."
   },
   "textbook": null
 }

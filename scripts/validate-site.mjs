@@ -80,6 +80,19 @@ if (faOld) {
   const matching = (a,b) => ['name','bytes','sha256','url'].every(k => a[k] === b[k]);
   check(faOld.release_tag === 'fa-ir-olp-0722-complete-r11-20261001' && faLive.previous_public_release === faOld.release,
     'Keep the R11 reader evidence attached to the October publication');
+  if (faLive.layout === 'openlogic-locale-0c87d6b9') {
+    check(faLive.release === releaseURL && faLive.release_facts.tag === faLive.release_tag && faLive.source_units_translated === 722 && faLive.standalone_reader_units === 722,
+      'Persian 0c87d6b9 locale publication identity and 722-unit scope');
+    check(files.map(f=>f.format).join(',') === 'PDF,PDF,PDF' && files[0].pages > 0 && files.every(f=>allAssets.some(a=>matching(f,a))),
+      'Persian 0c87d6b9 downloads must match published release assets');
+    check(faLive.download_summary.includes('بازبینی زبانی کل کتاب ادامه دارد') && faLive.evidence.complete_linguistic_certification === false &&
+      faLive.ai_disclosure && faLive.ai_attribution,
+      'Retain Persian coverage caveat and AI credits');
+    const receipt = JSON.parse(await read(faLive.evidence.current_format_readback));
+    check(receipt.mode === 'public' && receipt.editions['openlogic-fa-ir']?.tag === faLive.release_tag &&
+      files.every(f=>receipt.files.some(r=>matching(f,r) && r.anonymous === true && r.matches === true)),
+      'Persian 0c87d6b9 publication requires anonymous release receipt');
+  } else {
   check(/^fa-ir-olp-0722-a699128f-[0-9]{8}$/.test(faLive.release_tag) && faLive.release === releaseURL &&
     faLive.release_facts.tag === faLive.release_tag && faLive.layout === 'openlogic-locale-26.12',
     'Persian catalogue and release selection must identify the complete locale publication');
@@ -104,6 +117,7 @@ if (faOld) {
       receipt.tag === faLive.release_tag && /^[0-9a-f]{40}$/.test(receipt.tag_commit) && receipt.files.length === 3 &&
       allAssets.every(a=>receipt.files.some(f=>matching(a,f) && f.anonymous === true && f.matches === true &&
         (f.name !== files[1].name || f.zip_crc_ok === true))), 'Persian publication requires the genuine anonymous release receipt');
+  }
   }
 }
 for (const [id, count] of [["openlogic-fa-ir", 2], ["openlogic-interfarsi", 4]]) {
@@ -274,7 +288,7 @@ for (const [id, pages, bytes, sha256] of [
   check(delivery.github.complete && delivery.zenodo.complete && delivery.source_units === 722, `${id}: both mirrors verified`);
   // The Spanish card is on its Open Logic a699128f locale release since 10 Dec 2026. These two checks stay bound to the 25 Sep reader,
   // whose files the card keeps offering as a supplementary group.
-  const romanceDownloads = id === "openlogic-es" && ["v2026-12-10-olp-a699128f", "v2026-12-11-olp-a699128f"].includes(edition.release_tag) ? (edition.supplementary_downloads || []).find(group => group.title.includes("1140"))?.downloads || [] : edition.ordered_downloads;
+  const romanceDownloads = id === "openlogic-es" && ["v2026-12-10-olp-a699128f", "v2026-12-11-olp-a699128f", "v2026-12-21.2"].includes(edition.release_tag) ? (edition.supplementary_downloads || []).find(group => group.title.includes("1140"))?.downloads || [] : edition.ordered_downloads;
   check(romanceDownloads.slice(0,3).map(x=>x.format).join(",") === "PDF,TEX,ZIP", `${id}: download order`);
   for (const asset of romanceDownloads) check(delivery.github.public_readback.some(f=>f.url===asset.url && f.bytes===asset.bytes && f.sha256===asset.sha256 && f.matches), `${id}: unmatched download`);
   check(delivery.zenodo.anonymous_public_readback.some(f=>f.sha256===sha256 && f.bytes===bytes && f.matches), `${id}: Zenodo PDF identity`);
@@ -814,11 +828,11 @@ for (const [id, lane] of [["openlogic-bn-beng-in","bn"],["openlogic-ta-taml-in",
 }
 const teComplete = catalogue.editions.find(item=>item.id === "openlogic-te-telu-in");
 const teCompleteEvidence = JSON.parse(await read("evidence/TE722_COMPLETE_SOURCE_MANAGER_20260928.json"));
-check(teComplete.release_tag === "v2.0.1-olp-a699128f" && teComplete.previous_public_release.endsWith("/v1.0.1-full-olp0722"), "Telugu complete release and preserved v1.0.1 identity");
+check(["v2.0.1-olp-a699128f", "v2026-12-21.5"].includes(teComplete.release_tag) && teComplete.previous_public_release.endsWith("/v1.0.1-full-olp0722"), "Telugu complete release and preserved v1.0.1 identity");
 check(["source_units_translated","standalone_reader_units","pdf_reader_units","html_reader_units","epub_reader_units"].every(k=>teComplete[k]===722), "Telugu full722 source and reader scopes");
 check(teComplete.online_html_reader_units === 23 && teComplete.html_delivery_kind === "offline-ZIP" && teComplete.public_reader === teComplete.readers[0].url && teComplete.readers[0].format === "PDF", "Keep old23-unit online Telugu sample distinct");
 const tePrevDownloads = (teComplete.supplementary_downloads || []).find(g => g.title.includes("v1.0.1-full-olp0722"))?.downloads || [];
-check(teComplete.ordered_downloads.map(x=>x.format).join(",")==="PDF,ZIP" && tePrevDownloads.slice(0,3).map(x=>x.format).join(",")==="PDF,TEX,ZIP", "Telugu current PDF/ZIP and preserved historical v1.0.1 PDF/TEX/ZIP order");
+check((teComplete.release_tag === "v2026-12-21.5" ? teComplete.ordered_downloads.map(x=>x.format).join(",")==="PDF,PDF,PDF" : teComplete.ordered_downloads.map(x=>x.format).join(",")==="PDF,ZIP") && tePrevDownloads.slice(0,3).map(x=>x.format).join(",")==="PDF,TEX,ZIP", "Telugu current downloads and preserved historical v1.0.1 PDF/TEX/ZIP order");
 check(teCompleteEvidence.files.length===4 && teCompleteEvidence.files.every(x=>x.matches) && teCompleteEvidence.retained_reader_readbacks.length===16 && teCompleteEvidence.retained_reader_readbacks.every(x=>x.matches) && teCompleteEvidence.inherited_zenodo_files_unchanged===28 && teCompleteEvidence.zenodo_files===30, "Telugu public source bytes and inherited preservation");
 for(const asset of tePrevDownloads) check([...teCompleteEvidence.files,...teCompleteEvidence.retained_reader_readbacks].some(x=>x.host==="github" && x.url===asset.url && x.bytes===asset.bytes && x.sha256===asset.sha256 && x.matches), "Telugu historical v1.0.1 exact proven download");
 check(["source_files","target_files","body_spans"].every(k=>teCompleteEvidence.source_replay[k]===722) && teCompleteEvidence.source_replay.members===3328 && teCompleteEvidence.source_replay.figure_files===105 && teCompleteEvidence.source_replay.bad_crc_member===null && Object.values(teCompleteEvidence.source_replay.required_dependencies).every(Boolean) && teCompleteEvidence.failures.length===0, "Telugu complete editable source/dependencies");
@@ -1158,6 +1172,23 @@ if (marathiTextbookSelection?.release_tag === marathiSLCR2 || marathiTextbook.re
   }
 }
 check(html.includes('id="textbooks"') && currentReadme.includes('<!-- textbooks:begin -->'), "Textbooks need visible separate entry points");
+const dec21LocaleReadback = JSON.parse(await read("evidence/OLP_0C87D6B9_LOCALE_20261221_READBACK.json"));
+check(dec21LocaleReadback.mode === "public" && dec21LocaleReadback.files.length === 68 && dec21LocaleReadback.files.every(f => f.anonymous && f.matches), "Dec 21 0c87d6b9 locale releases require 68 anonymous public matches");
+for (const [id, tag] of [
+  ["openlogic-fr", "v1.3.1"], ["openlogic-ar", "v2026-12-21.3"], ["openlogic-es", "v2026-12-21.2"],
+  ["openlogic-fa-ir", "v2026-12-21.2"], ["openlogic-hi", "v2026-12-21.1"], ["openlogic-id", "v2026-12-21.3"],
+  ["openlogic-pnb-arab-pk", "v2026-12-21.2"], ["openlogic-ps-arab-pk", "v2026-12-21.3"], ["openlogic-ta-taml-in", "v2026-12-21.2"],
+  ["openlogic-te-telu-in", "v2026-12-21.5"], ["openlogic-tr", "v2026-12-21.5"], ["openlogic-zh-hans-cn", "v2026-12-21.2"]
+]) {
+  const ed = catalogue.editions.find(item => item.id === id);
+  check(ed?.release_tag === tag && ed.layout === "openlogic-locale-0c87d6b9", `${id}: must point to ${tag} (0c87d6b9)`);
+  for (const asset of ed.ordered_downloads || []) {
+    check(dec21LocaleReadback.files.some(f => f.url === asset.url && f.bytes === asset.bytes && f.sha256 === asset.sha256 && f.anonymous && f.matches), `${id}: ${asset.name} needs verified anonymous Dec 21 readback`);
+  }
+}
+const enTextbooksReadback = JSON.parse(await read("evidence/ENGLISH_TEXTBOOKS_HTML_EPUB_20261221_READBACK.json"));
+check(enTextbooksReadback.mode === "public" && enTextbooksReadback.files.length === 30 && enTextbooksReadback.files.every(f => f.anonymous && f.matches), "English HTML/EPUB textbooks release requires 30 anonymous public matches");
+check(currentReadme.includes("english-textbooks-html-epub-2026-12-21") && currentReadme.includes("STATUS.md"), "README must link centralized STATUS.md and public English HTML/EPUB textbooks release");
 const zenodoLinkOrDoi = /(?:zenodo\.org|10\.5281\/zenodo\.)/i;
 const forbiddenCatalogueKey = /^(?:version_doi|concept_doi|previous_version_doi|current_resolved_version_doi|review_version_doi|pdf_version_doi|epub_version_doi|classical_pdf_version_doi|mirror_doi|doi_history|historical_doi_label|zenodo_status|zenodo_reader_units|zenodo_current_scope|latest_zenodo_record|zenodo_record|previous_zenodo_record)$/i;
 function findForbiddenKeys(value, path = "") {

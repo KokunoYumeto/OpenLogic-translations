@@ -239,7 +239,8 @@ function cardFor(edition) {
     orderedDownloads.forEach((item, index) => {
       const fullLabel = item.download_label || item.profile || item.format;
       const sample = item.scope_kind === "sample";
-      const shortLabel = { TEX: "LaTeX", ZIP: edition.ui_labels?.source_zip || "Source ZIP" }[item.format] || item.format;
+      const multipleSameFormat = orderedDownloads.filter(x => x.format === item.format && x.scope_kind !== "sample").length > 1;
+      const shortLabel = multipleSameFormat ? fullLabel : ({ TEX: "LaTeX", ZIP: edition.ui_labels?.source_zip || "Source ZIP" }[item.format] || item.format);
       const download = link(compactDownloads && !sample ? shortLabel : fullLabel, item.url, index === 0);
       if (!download) return;
       if (compactDownloads) {

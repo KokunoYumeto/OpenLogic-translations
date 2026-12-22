@@ -22,7 +22,8 @@ Each archive includes a patch, the corresponding files for inspection and their 
 
 | Source archive | Purpose |
 | --- | --- |
-| [olp2web](olp2web.zip) | Convert a textbook to HTML and EPUB using native MathML, text descriptions and numbered readings of proof trees. See `files/doc/HTML_EPUB.md` and `files/olp2web/README.md`. |
+| [olp2web, 22 December 2026](olp2web-2026-12-22.zip) | **Current version.** Converts a textbook to HTML and EPUB, on Linux and Windows, from the English source or a translation in `locale/`. It has the phrases, rule names and picture descriptions for English, Bengali, Gujarati, Javanese and Marathi. Start with `olp2web/README.md`; `CHANGES.md` lists what is new. Made with it: the [seven English textbooks](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-22). |
+| [olp2web, first version](olp2web.zip) | The converter as it was in early December 2026, as a patch with the corresponding files. See `files/doc/HTML_EPUB.md` and `files/olp2web/README.md`. |
 | [olpbuild](olpbuild.zip) | Discover and build English and translated targets, then generate a catalogue. See `files/doc/BUILD.md`. |
 | [Agreement for 26.12](agreement-26.12.zip) | Token forms for the tagged release. |
 | [Agreement for the reference-system branch](agreement-zref.zip) | Token forms with the language and case conventions used by zref-clever. |

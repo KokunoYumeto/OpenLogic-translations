@@ -1085,21 +1085,22 @@ check(dutchCurrent.github.files.length === 10 && dutchCurrent.zenodo.files.lengt
 check(dutchCurrent.html.length === 2 && dutchCurrent.html.every(x => x.matches && x.ordered_anchors === 192), 'Dutch192 needs two ordered 192-unit online readers');
 check(dutchCurrent.package_checks.assets.filter(x => x.aligned_target_units_verified === 192 && x.direct_tex_identical).length === 2, 'Dutch192 direct LaTeX and paired source archives must match');
 check(dutchCurrent.full_linguistic_certification === false && dutchCurrent.review_log.entries === 643, 'Dutch192 review ledger is not linguistic certification');
-for (const id of ['openlogic-nl-standard', 'openlogic-nl-gewone-mensentaal']) {
+// Since v2026-12-22.1 (22 Dec 2026): everyday Dutch 366 units with three textbooks, academic Dutch 318 units, PDFs made from the locale layout at 7e5e3e66.
+for (const [id, units, files] of [['openlogic-nl-standard', 318, ['open-logic-complete-nl.pdf']],
+    ['openlogic-nl-gewone-mensentaal', 366, ['open-logic-complete-nl-gewoon.pdf', 'slc-screen-nl-gewoon.pdf', 'ic-screen-nl-gewoon.pdf', 'il-screen-nl-gewoon.pdf']]]) {
   const edition = catalogue.editions.find(item => item.id === id);
-  check(edition.source_units_translated === 192 && edition.standalone_reader_units === 192, `${id}: published reader scope must remain 192/722`);
+  check(edition.source_units_translated === units && edition.standalone_reader_units === units, `${id}: published reader scope must remain ${units}/722`);
   const route = ownership.editions.find(item=>item.id===id);
   check(route?.repository === edition.repository && route.release === edition.release, `${id}: public routing lineage must match the edition catalogue`);
-  check(route?.source_units_translated === 192 && route.standalone_reader_units === 192, `${id}: public routing must retain the actual partial reader coverage`);
-  check(edition.profiles[0] === `${edition.standalone_reader_units} corresponderende broneenheden in twee registers`, `${id}: profile description must match published reader coverage`);
-  check(edition.ordered_downloads.map(item => item.format).join(',') === 'TEX,ZIP,HTML,EPUB', `${id}: direct LaTeX, full source ZIP, online reader and EPUB required`);
-  check(edition.release === dutchCurrent.github.release, `${id}: public lineage mismatch`);
-  for (const asset of edition.ordered_downloads) {
-    if (asset.format === 'HTML') check(dutchCurrent.html.some(item => item.url === asset.url && item.matches), `${id}: online-reader readback missing`);
-    else for (const mirror of [dutchCurrent.github, dutchCurrent.zenodo]) check(mirror.files.some(item => item.name === asset.name && item.sha256 === asset.sha256 && item.bytes === asset.bytes && item.matches), `${id}: asset mirror identity missing`);
+  check(route?.source_units_translated === units && route.standalone_reader_units === units, `${id}: public routing must retain the actual partial reader coverage`);
+  const receipt = JSON.parse(await read(edition.evidence.current_format_readback));
+  check(edition.release === receipt.release && edition.source_revision === receipt.source_revision, `${id}: public lineage mismatch`);
+  for (const name of files) {
+    const asset = edition.ordered_downloads.find(item => item.name === name);
+    check(asset && receipt.assets.some(item => item.name === name && item.sha256 === asset.sha256 && item.bytes === asset.bytes), `${id}: ${name} must match its readback`);
   }
-  check(edition.epub_coverage_note.includes('192 van 722') && edition.epub_coverage_note.includes('Er is geen PDF'), `${id}: partial scope and absent PDF must remain explicit`);
-  check(edition.readers.length === 2 && edition.readers.every(item => item.source_units === 192 && item.scope_kind === 'partial'), `${id}: no complete-reader claim permitted`);
+  check(edition.ordered_downloads[0].source_units === units && edition.ordered_downloads[0].scope_kind === 'partial' && edition.status.includes('partial'), `${id}: no complete-reader claim permitted`);
+  check(edition.limitations[0].startsWith(`${units} van 722`), `${id}: partial scope must remain explicit`);
   check(edition.search_aliases?.includes('Dutch') && edition.search_aliases?.includes('Nederlands'), `${id}: native and English names required`);
   check(edition.metadata_language === 'nl-NL', `${id}: Dutch metadata language required`);
 }

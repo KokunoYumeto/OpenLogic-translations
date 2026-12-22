@@ -10,10 +10,10 @@ All translations listed here are AI-produced open-source adaptations based on th
 
 ## 1. Seven English Textbooks in HTML and EPUB
 
-Published publicly at [`english-textbooks-html-epub-2026-12-22`](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-22) (16 verified assets; readback in [`evidence/ENGLISH_TEXTBOOKS_HTML_EPUB_20261222_READBACK.json`](evidence/ENGLISH_TEXTBOOKS_HTML_EPUB_20261222_READBACK.json); supersedes `english-textbooks-html-epub-2026-12-21`, fixing stacked formulas inside numbered-line proofs in Chrome and Edge):
+Published publicly at [`english-textbooks-html-epub-2026-12-22.2`](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-22.2) (16 verified assets; readback in [`evidence/ENGLISH_TEXTBOOKS_HTML_EPUB_20261222_READBACK.json`](evidence/ENGLISH_TEXTBOOKS_HTML_EPUB_20261222_READBACK.json); supersedes `english-textbooks-html-epub-2026-12-22` and `2026-12-21`, fixing 20 formulas in *Set Theory* where `:=` rendered as `:-` as well as stacked formulas inside numbered-line proofs in Chrome and Edge):
 
 - **Books included (7/7):** *Sets, Logic, Computation* (SLC), *Set Theory* (ST), *Incompleteness and Computability* (IC), *Intermediate Logic* (IL), *Boxes and Diamonds* (BD), *Sequents, Proofs, Types* (SPT), and *What If?* (WI).
-- **Formats & baseline:** Offline HTML ZIP and EPUB 3 for every book on upstream `master` [`5a6d2c53`](https://github.com/OpenLogicProject/OpenLogic/tree/5a6d2c530aa441d9d94c8f0c15bdcd2a2c32f90c) (MathML, diagram descriptions, numbered-line proofs, EPUBCheck 5.3.0 clean, axe-core 4.14.1 clean on 62 sampled pages), plus `olp2web-2026-12-22.zip` and `SHA256SUMS.txt`.
+- **Formats & baseline:** Offline HTML ZIP and EPUB 3 for every book on upstream `master` [`5a6d2c53`](https://github.com/OpenLogicProject/OpenLogic/tree/5a6d2c530aa441d9d94c8f0c15bdcd2a2c32f90c) (MathML, diagram descriptions, numbered-line proofs, EPUBCheck 5.3.0 clean, axe-core 4.14.1 clean on 62 sampled pages), plus `olp2web-2026-12-22.2.zip` and `SHA256SUMS.txt`.
 - **Attribution:** `olp2web` by GPT-6 Astra (ChatGPT Pro mode), extended by GPT-6.3 Astra (reasoning effort max) and Claude Opus 5.6 (effort max); diagram descriptions by GPT-6 Astra (39/169 corrected by GPT-6.3 Astra). No human verification or screen-reader trial claimed.
 
 ---

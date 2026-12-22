@@ -11,3 +11,7 @@
 \DeclareRobustCommand*{\bibtextword}[2]{\ifbiblist#2\else#1\fi}
 \AddToHook{env/thebibliography/begin}{\biblisttrue
   \def\bibwordlang{\ifx\protect\relax english\else\ollanguage\fi}}
+
+% The right-to-left mark before the bracket keeps both brackets of a
+% citation such as Dawson (1997) at the year.
+\AtBeginDocument{\setcitestyle{open={\char"200F (}}}

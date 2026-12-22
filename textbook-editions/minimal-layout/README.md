@@ -11,6 +11,17 @@ The generators that turned each translation repository into Richard Zach's local
 - `mktb.py` with `tb/<lang>.py` writes the textbook *Sets, Logic, Computation*; the other six books come from
   `../locale-textbooks/make_textbooks.py`.
 - `fr/mkfr.py` and `fr/fixfr*.py` make the French edition, which has its own history (two books on an older branch).
+- `mkloc4.py <lang>` with `lang/common4.py` and `lang/{bn,gu,jv,mr}.py` makes the Bengali, Gujarati, Javanese and Marathi editions. Their
+  former main branches were in another layout (kept in each repository as `archive/codex-layout-2026-12-21`), so the chapters are taken from a
+  working copy in which the text was compared with the English of `0c87d6b9`. `four/prep4.sh <lang> <repository>` runs all steps: the term list
+  (`terms_sync.py`), the edition, the seven books (`make_books4.py`, which calls `../locale-textbooks/make_textbooks.py`), README and INDEX, and
+  the comparison with a finished edition (`check_min4.py`). `locfit.tex` is the fitting block of the four configs. `build_books4.sh` and
+  `parts_test.sh` build books and single sections, `rel4.py` writes the release notes.
+- The other files of `four/` were used on the texts: `cmp4.py` (formulas, tokens and commands against the English, file by file), `ratio5.py` (length
+  of each paragraph against the English), `markup4.py` (emphasis, quotation marks and tokens by paragraph), `cross5.py` and `cross6.py` (the places
+  where the reader of one language found an addition or a loss, listed for the other languages), `crossedit.py` (applies a reader's replacements),
+  `terms5.py`, `names5.py`, `names_gu.py`, `typo_fix.py` (words, names, spacing) and `accents_jv.py` with its lists (one accented spelling for each
+  Javanese word). Written by Claude Opus 5.6 (Anthropic) at effort max, 21 and 22 December 2026.
 
 Since 21 Dec 2026 the generators reproduce the committed language files, including Pedro Lima's zref-clever settings (R8) and
 the label of the start arrow in the state diagrams. The Punjabi Naskh version is added by `../locale-textbooks/pnb_naskh.py`

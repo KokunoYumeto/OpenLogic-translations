@@ -89,7 +89,7 @@ The [catalogue](catalogue/editions.json) retains script profiles, source version
 
 ## Everyday-language versions
 
-[Versions in the language people speak](everyday-language/), beside the academic ones and with every definition, proof and formula: they start in ordinary speech and bring in the formal language along the way. The Dutch edition is there; a sample chapter in Hindi and Urdu is being rewritten.
+[Versions in the language people speak](everyday-language/), beside the academic ones and with every definition, proof and formula: the Dutch edition, and a first try at one chapter in Hindi and Urdu.
 
 ## Tools
 

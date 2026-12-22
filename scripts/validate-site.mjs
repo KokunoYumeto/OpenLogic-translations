@@ -92,7 +92,15 @@ if (faOld) {
     check(receipt.mode === 'public' && receipt.editions['openlogic-fa-ir']?.tag === faLive.release_tag &&
       files.every(f=>receipt.files.some(r=>matching(f,r) && r.anonymous === true && r.matches === true)),
       'Persian 0c87d6b9 publication requires anonymous release receipt');
-  } else if (marathiCurrent?.release_tag === "v2026-12-21") {
+  } else if (marathiCurrent?.layout === "openlogic-locale-0c87d6b9" && marathiCurrent?.release_tag !== "v2026-12-21") {
+  const m = marathiCurrent, r = marathiCurrentBytes, d = m.ordered_downloads;
+  check(r.mode === "public" && r.editions?.["openlogic-mr-deva-in"]?.tag === m.release_tag && m.layout === "openlogic-locale-0c87d6b9", "Marathi 0c87d6b9 seven-book locale release identity");
+  check(m.source_units_translated === 722 && m.standalone_reader_units === 722 && d.length === 8 && d.every(x => x.format === "PDF") && d[0].pages > 0, "Marathi 0c87d6b9 complete PDF + seven screen textbooks");
+  check(d.every(x => /[\u0900-\u097f]/.test(x.download_label) && r.files.some(f => f.edition === "openlogic-mr-deva-in" && f.name === x.name && f.url === x.url && f.bytes === x.bytes && f.sha256 === x.sha256 && f.anonymous && f.matches)), "Marathi 0c87d6b9 downloads need localized labels and anonymous readback");
+  const oldFiles = m.supplementary_downloads.find(g=>g.title.includes("complete-2026-11-17"))?.downloads || [];
+  check(["PDF","TEX","ZIP","EPUB","HTML-ZIP"].every(fmt=>oldFiles.some(x=>x.format === fmt && matchesMarathiAsset(m.previous_release_facts.assets,x)))
+    && m.supplementary_downloads.some(g=>g.downloads.some(x=>x.source_units === 194)), "Preserve previous complete and partial Marathi formats");
+} else if (marathiCurrent?.release_tag === "v2026-12-21") {
   const m = marathiCurrent, r = marathiCurrentBytes, d = m.ordered_downloads;
   check(r.mode === "public" && r.editions?.mr?.tag === "v2026-12-21" && m.layout === "openlogic-locale-0c87d6b9", "Marathi v2026-12-21 0c87d6b9 locale release identity");
   check(m.source_units_translated === 722 && m.standalone_reader_units === 722 && d.map(x=>x.format).join(",") === "PDF,PDF,PDF,ZIP" && d[0].pages === 799 && d[1].pages === 410 && d[2].pages === 513, "Marathi v2026-12-21 complete PDF (799p), SLC (410p), IL (513p) and source ZIP");
@@ -119,7 +127,15 @@ if (faOld) {
   if (process.argv.includes('--fa-local-preview')) {
     check(faLive.current_local_configured_reader.public_release_sync_verified === false,
       'A local Persian preview cannot claim public verification');
-  } else if (marathiCurrent?.release_tag === "v2026-12-21") {
+  } else if (marathiCurrent?.layout === "openlogic-locale-0c87d6b9" && marathiCurrent?.release_tag !== "v2026-12-21") {
+  const m = marathiCurrent, r = marathiCurrentBytes, d = m.ordered_downloads;
+  check(r.mode === "public" && r.editions?.["openlogic-mr-deva-in"]?.tag === m.release_tag && m.layout === "openlogic-locale-0c87d6b9", "Marathi 0c87d6b9 seven-book locale release identity");
+  check(m.source_units_translated === 722 && m.standalone_reader_units === 722 && d.length === 8 && d.every(x => x.format === "PDF") && d[0].pages > 0, "Marathi 0c87d6b9 complete PDF + seven screen textbooks");
+  check(d.every(x => /[\u0900-\u097f]/.test(x.download_label) && r.files.some(f => f.edition === "openlogic-mr-deva-in" && f.name === x.name && f.url === x.url && f.bytes === x.bytes && f.sha256 === x.sha256 && f.anonymous && f.matches)), "Marathi 0c87d6b9 downloads need localized labels and anonymous readback");
+  const oldFiles = m.supplementary_downloads.find(g=>g.title.includes("complete-2026-11-17"))?.downloads || [];
+  check(["PDF","TEX","ZIP","EPUB","HTML-ZIP"].every(fmt=>oldFiles.some(x=>x.format === fmt && matchesMarathiAsset(m.previous_release_facts.assets,x)))
+    && m.supplementary_downloads.some(g=>g.downloads.some(x=>x.source_units === 194)), "Preserve previous complete and partial Marathi formats");
+} else if (marathiCurrent?.release_tag === "v2026-12-21") {
   const m = marathiCurrent, r = marathiCurrentBytes, d = m.ordered_downloads;
   check(r.mode === "public" && r.editions?.mr?.tag === "v2026-12-21" && m.layout === "openlogic-locale-0c87d6b9", "Marathi v2026-12-21 0c87d6b9 locale release identity");
   check(m.source_units_translated === 722 && m.standalone_reader_units === 722 && d.map(x=>x.format).join(",") === "PDF,PDF,PDF,ZIP" && d[0].pages === 799 && d[1].pages === 410 && d[2].pages === 513, "Marathi v2026-12-21 complete PDF (799p), SLC (410p), IL (513p) and source ZIP");
@@ -601,7 +617,15 @@ if (marathiCurrent?.release_tag === "complete-v2.0.0-olp-a699128f") {
   if (preview) {
     check(r.preview_not_a_readback === true && r.mode === "local-stage" && r.files.every(x=>!("anonymous" in x) && !("matches" in x))
       && m.current_local_configured_reader.public_release_sync_verified === false, "Marathi staging must make no public-readback claim");
-  } else if (marathiCurrent?.release_tag === "v2026-12-21") {
+  } else if (marathiCurrent?.layout === "openlogic-locale-0c87d6b9" && marathiCurrent?.release_tag !== "v2026-12-21") {
+  const m = marathiCurrent, r = marathiCurrentBytes, d = m.ordered_downloads;
+  check(r.mode === "public" && r.editions?.["openlogic-mr-deva-in"]?.tag === m.release_tag && m.layout === "openlogic-locale-0c87d6b9", "Marathi 0c87d6b9 seven-book locale release identity");
+  check(m.source_units_translated === 722 && m.standalone_reader_units === 722 && d.length === 8 && d.every(x => x.format === "PDF") && d[0].pages > 0, "Marathi 0c87d6b9 complete PDF + seven screen textbooks");
+  check(d.every(x => /[\u0900-\u097f]/.test(x.download_label) && r.files.some(f => f.edition === "openlogic-mr-deva-in" && f.name === x.name && f.url === x.url && f.bytes === x.bytes && f.sha256 === x.sha256 && f.anonymous && f.matches)), "Marathi 0c87d6b9 downloads need localized labels and anonymous readback");
+  const oldFiles = m.supplementary_downloads.find(g=>g.title.includes("complete-2026-11-17"))?.downloads || [];
+  check(["PDF","TEX","ZIP","EPUB","HTML-ZIP"].every(fmt=>oldFiles.some(x=>x.format === fmt && matchesMarathiAsset(m.previous_release_facts.assets,x)))
+    && m.supplementary_downloads.some(g=>g.downloads.some(x=>x.source_units === 194)), "Preserve previous complete and partial Marathi formats");
+} else if (marathiCurrent?.release_tag === "v2026-12-21") {
   const m = marathiCurrent, r = marathiCurrentBytes, d = m.ordered_downloads;
   check(r.mode === "public" && r.editions?.mr?.tag === "v2026-12-21" && m.layout === "openlogic-locale-0c87d6b9", "Marathi v2026-12-21 0c87d6b9 locale release identity");
   check(m.source_units_translated === 722 && m.standalone_reader_units === 722 && d.map(x=>x.format).join(",") === "PDF,PDF,PDF,ZIP" && d[0].pages === 799 && d[1].pages === 410 && d[2].pages === 513, "Marathi v2026-12-21 complete PDF (799p), SLC (410p), IL (513p) and source ZIP");
@@ -614,6 +638,14 @@ if (marathiCurrent?.release_tag === "complete-v2.0.0-olp-a699128f") {
       && r.files.every(x=>x.anonymous === true && x.matches === true)
       && m.current_local_configured_reader.public_release_sync_verified === true, "Marathi publication requires verified anonymous public downloads and source sync");
   }
+} else if (marathiCurrent?.layout === "openlogic-locale-0c87d6b9" && marathiCurrent?.release_tag !== "v2026-12-21") {
+  const m = marathiCurrent, r = marathiCurrentBytes, d = m.ordered_downloads;
+  check(r.mode === "public" && r.editions?.["openlogic-mr-deva-in"]?.tag === m.release_tag && m.layout === "openlogic-locale-0c87d6b9", "Marathi 0c87d6b9 seven-book locale release identity");
+  check(m.source_units_translated === 722 && m.standalone_reader_units === 722 && d.length === 8 && d.every(x => x.format === "PDF") && d[0].pages > 0, "Marathi 0c87d6b9 complete PDF + seven screen textbooks");
+  check(d.every(x => /[\u0900-\u097f]/.test(x.download_label) && r.files.some(f => f.edition === "openlogic-mr-deva-in" && f.name === x.name && f.url === x.url && f.bytes === x.bytes && f.sha256 === x.sha256 && f.anonymous && f.matches)), "Marathi 0c87d6b9 downloads need localized labels and anonymous readback");
+  const oldFiles = m.supplementary_downloads.find(g=>g.title.includes("complete-2026-11-17"))?.downloads || [];
+  check(["PDF","TEX","ZIP","EPUB","HTML-ZIP"].every(fmt=>oldFiles.some(x=>x.format === fmt && matchesMarathiAsset(m.previous_release_facts.assets,x)))
+    && m.supplementary_downloads.some(g=>g.downloads.some(x=>x.source_units === 194)), "Preserve previous complete and partial Marathi formats");
 } else if (marathiCurrent?.release_tag === "v2026-12-21") {
   const m = marathiCurrent, r = marathiCurrentBytes, d = m.ordered_downloads;
   check(r.mode === "public" && r.editions?.mr?.tag === "v2026-12-21" && m.layout === "openlogic-locale-0c87d6b9", "Marathi v2026-12-21 0c87d6b9 locale release identity");
@@ -1130,8 +1162,9 @@ for (const id of ["openlogic-jv-latn-id", "openlogic-gu-gujr-in"]) {
   // full EPUB of v1.4.1 stay offered as a supplementary group.
   const locale2612 = (id === "openlogic-gu-gujr-in" && edition.release_tag === "full-edition-v1.5.0") || (id === "openlogic-jv-latn-id" && edition.release_tag === "v0.5.0");
   const locale0c87 = edition.release_tag === "v2026-12-21";
+  const locale0c87Tb7 = edition.layout === "openlogic-locale-0c87d6b9" && edition.release_tag !== "v2026-12-21";
   const earlierFormats = (edition.supplementary_downloads || []).flatMap(group => group.downloads);
-  check(edition.ordered_downloads.map(x=>x.format).join(",") === (locale0c87 ? "PDF,PDF,ZIP" : locale2612 ? "PDF,ZIP" : currentEpub ? "PDF,TEX,ZIP,EPUB" : "PDF,TEX,ZIP") && (!(locale2612 || locale0c87) || earlierFormats.some(item => item.format === "TEX")), id + ": complete format order");
+  check(edition.ordered_downloads.map(x=>x.format).join(",") === (locale0c87Tb7 ? "PDF,PDF,PDF,PDF,PDF,PDF,PDF,PDF" : locale0c87 ? "PDF,PDF,ZIP" : locale2612 ? "PDF,ZIP" : currentEpub ? "PDF,TEX,ZIP,EPUB" : "PDF,TEX,ZIP") && (!(locale2612 || locale0c87 || locale0c87Tb7) || earlierFormats.some(item => item.format === "TEX")), id + ": complete format order");
   check(edition.epub_reader_units === 722 && !edition.status.includes("full-epub-pending") && (currentEpub || earlierFullEpub), id + ": full EPUB availability");
 }
 const textbooks = JSON.parse(await read("catalogue/textbooks.json"));
@@ -1231,9 +1264,17 @@ const codex4Readback = JSON.parse(await read("evidence/OLP_0C87D6B9_CODEX4_20261
 check(codex4Readback.mode === "public" && codex4Readback.files.length === 31 && codex4Readback.files.every(f => f.anonymous && f.matches), "Dec 21 bn/gu/jv/mr 0c87d6b9 releases require 31 anonymous public matches");
 for (const [id, lang] of [["openlogic-bn-beng-in","bn"],["openlogic-gu-gujr-in","gu"],["openlogic-jv-latn-id","jv"],["openlogic-mr-deva-in","mr"]]) {
   const ed = catalogue.editions.find(item => item.id === id);
-  check(ed?.release_tag === "v2026-12-21" && ed.layout === "openlogic-locale-0c87d6b9", `${id}: must point to v2026-12-21 (0c87d6b9)`);
-  for (const asset of ed.ordered_downloads || []) {
-    check(codex4Readback.files.some(f => f.edition === lang && f.url === asset.url && f.bytes === asset.bytes && f.sha256 === asset.sha256 && f.anonymous && f.matches), `${id}: ${asset.name} needs verified anonymous Dec 21 readback`);
+  if (tb7Readback.editions?.[id]) {
+    const tag = tb7Readback.editions[id].tag;
+    check(ed?.release_tag === tag && ed.layout === "openlogic-locale-0c87d6b9", `${id}: must point to ${tag} (0c87d6b9)`);
+    for (const asset of ed.ordered_downloads || []) {
+      check(tb7Readback.files.some(f => f.edition === id && f.url === asset.url && f.bytes === asset.bytes && f.sha256 === asset.sha256 && f.anonymous && f.matches), `${id}: ${asset.name} needs verified anonymous readback`);
+    }
+  } else {
+    check(ed?.release_tag === "v2026-12-21" && ed.layout === "openlogic-locale-0c87d6b9", `${id}: must point to v2026-12-21 (0c87d6b9)`);
+    for (const asset of ed.ordered_downloads || []) {
+      check(codex4Readback.files.some(f => f.edition === lang && f.url === asset.url && f.bytes === asset.bytes && f.sha256 === asset.sha256 && f.anonymous && f.matches), `${id}: ${asset.name} needs verified anonymous Dec 21 readback`);
+    }
   }
 }
 check(currentReadme.includes("english-textbooks-html-epub-2026-12-21") && currentReadme.includes("STATUS.md"), "README must link centralized STATUS.md and public English HTML/EPUB textbooks release");

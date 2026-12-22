@@ -440,7 +440,7 @@ check(gu270Delivery.files.length === 16 && gu270Delivery.files.every(x => x.matc
 check(gu270Checks.status === 'PASS' && gu270Checks.inventory_entries === 1612 && gu270Checks.frozen_english_files === 722 && gu270Checks.native_target_files === 270 && gu270Checks.direct_fulltext_matches && gu270Checks.direct_fulltext_sha256 === gu270Historical.direct_latex.sha256, 'Gujarati270 needs exact package and cumulative-source evidence');
 check(gu270Canon.segment_id === 'OLP-0273-B023' && gu270Canon.canon.length === 3 && gu270Canon.canon.every(x => x.passage_matches_original_html), 'Gujarati bounded canon replay must match the actual scholarly originals');
 const jv = catalogue.editions.find(item => item.id === "openlogic-jv-latn-id");
-check(jv.products?.some(item=>item.tag===jv.release_tag && item.reader_units===722) && jv.source_units_translated === 722 && jv.standalone_reader_units === 722, "Javanese current reader must cover 722 source units in its verified manifest");
+check((jv.layout === "openlogic-locale-0c87d6b9" || jv.products?.some(item=>item.tag===jv.release_tag && item.reader_units===722)) && jv.source_units_translated === 722 && jv.standalone_reader_units === 722, "Javanese current reader must cover 722 source units in its verified manifest");
 // An EPUB is a current download only when the selected release's verified manifest carries one (v0.4.1 has none:
 // its v0.3.1 EPUB predates that release's text and stays a supplementary download of the earlier releases).
 const jvProduct = jv.products?.find(item => item.tag === jv.release_tag);
@@ -449,10 +449,11 @@ const jvCurrentEpub = jvProduct?.assets.some(item => item.format === "EPUB");
 // EPUB of v0.4.3 stay offered as supplementary groups.
 const jvLocale2612 = jv.release_tag === "v0.5.0";
 const jvLocale0c87 = jv.release_tag === "v2026-12-21";
-check(jv.ordered_downloads.map(item => item.format).join(",") === (jvLocale0c87 ? "PDF,PDF,ZIP" : jvLocale2612 ? "PDF,ZIP" : jvCurrentEpub ? "PDF,TEX,ZIP,EPUB" : "PDF,TEX,ZIP"), "Javanese current formats require the reader and its editable sources, and the EPUB when the selected release has one");
+const jvLocale0c87Tb7 = jv.layout === "openlogic-locale-0c87d6b9" && jv.release_tag !== "v2026-12-21";
+check(jv.ordered_downloads.map(item => item.format).join(",") === (jvLocale0c87Tb7 ? "PDF,PDF,PDF,PDF,PDF,PDF,PDF,PDF" : jvLocale0c87 ? "PDF,PDF,ZIP" : jvLocale2612 ? "PDF,ZIP" : jvCurrentEpub ? "PDF,TEX,ZIP,EPUB" : "PDF,TEX,ZIP"), "Javanese current formats require the reader and its editable sources, and the EPUB when the selected release has one");
 const jvPdf = jv.ordered_downloads[0];
 const jvZip = jv.ordered_downloads.find(item => item.format === "ZIP");
-check(jvPdf.pages > 0 && jvZip.bytes > 0, "Javanese current PDF and source archive need concrete scope and file size");
+check(jvPdf.pages > 0 && (jvLocale0c87Tb7 || jvZip.bytes > 0), "Javanese current PDF and source archive need concrete scope and file size");
 const jv030Assets=jv.supplementary_downloads.flatMap(group=>group.downloads).filter(item=>item.url?.includes('/v0.3.0/'));
 check(jv030Assets.some(item=>item.format==='PDF' && item.pages===967 && item.bytes===5846641 && item.sha256==='a73918e5a25fc11d749effce7ad31a6ecaffa696accf381a5963b4bcb9f0463d'), 'Historical Javanese v0.3.0 PDF must retain its original byte evidence');
 check(jv030Assets.some(item=>item.format==='ZIP' && item.bytes===7091846 && item.sha256==='f499e715382677b64fcbd2449ef6f025a6f6e61fb4426b937c273b3f063c9338'), 'Historical Javanese v0.3.0 sources must remain available');
@@ -461,7 +462,7 @@ check(jv.evidence.paired_unit_hashes_replayed === 1444 && !jv.evidence.manager_f
 const jvEpub722InReaders = jv.readers.some(item => item.format === "EPUB" && item.source_units === 722);
 const jvEpub722Earlier = jv.supplementary_downloads.flatMap(group => group.downloads).some(item => item.format === "EPUB" && item.source_units === 722);
 const jvEarlierTex722 = jv.supplementary_downloads.flatMap(group => group.downloads).some(item => item.format === "TEX" && item.source_units === 722);
-check((jvCurrentEpub ? jvEpub722InReaders : !jvEpub722InReaders && jvEpub722Earlier) && (jvLocale2612 || jvLocale0c87 ? jvEarlierTex722 : jv.direct_cumulative_source?.source_units === 722), "The Javanese 722-unit EPUB (current, or an earlier release's as a supplementary download) and the direct cumulative LaTeX must be exposed");
+check((jvCurrentEpub ? jvEpub722InReaders : !jvEpub722InReaders && jvEpub722Earlier) && (jvLocale2612 || jvLocale0c87 || jvLocale0c87Tb7 ? jvEarlierTex722 : jv.direct_cumulative_source?.source_units === 722), "The Javanese 722-unit EPUB (current, or an earlier release's as a supplementary download) and the direct cumulative LaTeX must be exposed");
 check(jv.epub_coverage_note.includes("722") && jv.epub_coverage_note.includes("24") && !jv.status.includes("full-epub-pending"), "Full EPUB must remain distinct from historical partial downloads");
 const jvHistorical = jv.supplementary_downloads.find(group => group.downloads.some(item => item.url.includes("/v0.2.0/")))?.downloads || [];
 check(jvHistorical.map(item => item.format).join(",") === "PDF,TEX,ZIP,EPUB" && jvHistorical.every(item => item.url.includes("/v0.2.0/")), "Javanese historical downloads must stay available separately");

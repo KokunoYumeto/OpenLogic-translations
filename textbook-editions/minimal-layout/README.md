@@ -7,6 +7,13 @@ The generators that turned each translation repository into Richard Zach's local
   main branch (`repos/<lang>.zip`) and `lang/<lang>.py`, which holds what is particular to the language: its config and locale files,
   fonts, drivers, README, INDEX and photo credits. `lang/common.py` holds what the languages share. Files edited by hand after
   generation are laid over the result from `overlay/<lang>/` (content files only), so that a regeneration keeps them.
+- `mkloc.py` appends to the locale file the words of the bibliography in natbib's form (OpenLogicProject/OpenLogic#488), from
+  `lang/bib/<lang>.sty`, which are the files `../bibliography-words/<lang>.sty`.
+  Since Richard's master sets the bibliography with biblatex (#496 and #498, 22 December 2026), the editions carry
+  biblatex's words instead (`../bibliography-words/biblatex/`, put in place by fork 2's `switch.py`), and `mkloc.py` adds the natbib words
+  only to a locale file that has no `\DefineBibliographyStrings` yet. From 22 December the editions are kept up in their own repositories
+  (Richard's later changes, biblatex, the full readings), so files other than content files have moved on from what these generators
+  write; content edited by hand is also kept in `overlay/<lang>/`.
 - `convert.py` is the December conversion of the reference commands (cleveref to zref-clever) whose output `mkloc.py` reads.
 - `mktb.py` with `tb/<lang>.py` writes the textbook *Sets, Logic, Computation*; the other six books come from
   `../locale-textbooks/make_textbooks.py`.

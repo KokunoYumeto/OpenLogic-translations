@@ -129,6 +129,12 @@ def build(l):
     for p,t in drivers(L,l).items(): N[p]=t.encode('utf-8')
     N['open-logic-complete-config.sty']=up('open-logic-complete-config.sty').encode('utf-8')
     N['open-logic-locale.sty']=L.locale(g('open-logic-locale.sty'),names(L,l,B)).encode('utf-8')
+    # 22 Dec 2026 (fork 1): the bibliography words for OpenLogicProject/OpenLogic#488 (fork 2's, fork2/bibl/words/for_editions/),
+    # appended to the locale file as in the committed editions; no effect until that pull request is merged
+    # 22 Dec 2026, 17:0x UTC (fork 1): Richard's master sets the bibliography with biblatex since 22 Dec (#496, #498); the editions carry
+    # biblatex's words (fork2/blx/strings/<l>.sty, put in by fork2/blx/switch.py), and the natbib words of lang/bib/ are then not added
+    if os.path.exists(R+'lang/bib/'+l+'.sty') and 'DefineBibliographyStrings' not in N['open-logic-locale.sty'].decode('utf-8'):
+        N['open-logic-locale.sty']=(N['open-logic-locale.sty'].decode('utf-8').rstrip('\n')+'\n\n'+open(R+'lang/bib/'+l+'.sty',encoding='utf-8').read().replace('\r\n','\n').strip('\n')+'\n').encode('utf-8')
     N['latexmkrc']=L.latexmkrc.encode('utf-8'); N['Makefile']=L.makefile.encode('utf-8')
     N['LICENSE.md']=zipfile.ZipFile(R+'repos/pt.zip').read('OpenLogic-pt-main/LICENSE.md')
     for p,t in L.files.items(): N[p]=t.encode('utf-8')

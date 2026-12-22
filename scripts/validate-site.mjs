@@ -1280,8 +1280,8 @@ for (const [id, lang] of [["openlogic-bn-beng-in","bn"],["openlogic-gu-gujr-in",
   }
 }
 const enTextbooks22Readback = JSON.parse(await read("evidence/ENGLISH_TEXTBOOKS_HTML_EPUB_20261222_READBACK.json"));
-check(enTextbooks22Readback.mode === "public" && enTextbooks22Readback.release_tag === "english-textbooks-html-epub-2026-12-22.3" && enTextbooks22Readback.files.length === 16 && enTextbooks22Readback.files.every(f => f.anonymous && f.matches), "Dec 22.3 English HTML/EPUB textbooks release requires 16 anonymous public matches");
-check(currentReadme.includes("english-textbooks-html-epub-2026-12-22.3") && currentReadme.includes("STATUS.md"), "README must link centralized STATUS.md and current public English HTML/EPUB textbooks release");
+check(enTextbooks22Readback.mode === "public" && enTextbooks22Readback.release_tag === "english-textbooks-html-epub-2026-12-22.5" && enTextbooks22Readback.files.length === 16 && enTextbooks22Readback.files.every(f => f.anonymous && f.matches), "Dec 22.5 English HTML/EPUB textbooks release requires 16 anonymous public matches");
+check(currentReadme.includes("english-textbooks-html-epub-2026-12-22.5") && currentReadme.includes("STATUS.md"), "README must link centralized STATUS.md and current public English HTML/EPUB textbooks release");
 const zenodoLinkOrDoi = /(?:zenodo\.org|10\.5281\/zenodo\.)/i;
 const forbiddenCatalogueKey = /^(?:version_doi|concept_doi|previous_version_doi|current_resolved_version_doi|review_version_doi|pdf_version_doi|epub_version_doi|classical_pdf_version_doi|mirror_doi|doi_history|historical_doi_label|zenodo_status|zenodo_reader_units|zenodo_current_scope|latest_zenodo_record|zenodo_record|previous_zenodo_record)$/i;
 function findForbiddenKeys(value, path = "") {

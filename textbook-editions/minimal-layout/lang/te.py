@@ -219,3 +219,7 @@ files['README.md']=_r[:_e]+' '+'21 డిసెంబర్ 2026న Gemini 4 Neo
 START_LABEL='% యంత్ర చిత్రాలలో ప్రారంభ స్థితి బాణంపై రాసే పదం\n\\AtBeginDocument{\\tikzset{initial text/.try=ప్రారంభం}}'
 _config_before_start=config
 def config(t): return _config_before_start(t).rstrip('\n')+'\n\n'+START_LABEL+'\n'
+
+# Accented Latin letters: the accent commands give letter + combining accent (22 Dec 2026)
+ACCENTS='% Accented Latin letters (G\\"odel, \\"uber): with Script=Telugu the shaper takes a ready-made letter such as o with\n% diaeresis apart and the font has no place for the accent in that script, so the accent commands give the letter followed\n% by the combining accent, which the font places (22 Dec 2026). Letters typed directly are not covered: write them as commands.\n\\makeatletter\n\\def\\olp@accent#1{\\@tfor\\olp@letter:=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\\do{%\n    \\expandafter\\let\\csname\\expandafter\\string\\csname TU\\endcsname\\string#1-\\olp@letter\\endcsname\\relax}%\n  \\expandafter\\def\\csname\\expandafter\\string\\csname TU\\endcsname\\string#1-\\string\\i\\endcsname{#1i}}\n\\@tfor\\olp@letters:=\\`\\\'\\^\\~\\"\\=\\.\\u\\v\\H\\r\\c\\d\\k\\do{\\expandafter\\olp@accent\\olp@letters}\n\\makeatother'
+files['open-logic-fonts.tex']=files['open-logic-fonts.tex'].rstrip('\n')+'\n\n'+ACCENTS+'\n'

@@ -27,4 +27,11 @@ Scripts that generate the translated Open Logic textbooks in Richard Zach's loca
 
 The paths are those of the machine the scripts ran on (`F:/olp_lang_20261220`). The SLC illustrations are not in Richard's repository (`*.png` is in its `.gitignore`) and have to be fetched before an SLC build, as `olpbuild/illustrations.json` does.
 
+## Fixes of 22 December 2026
+
+- `fix_elim_space.py`: puts `{}` after `\Elim\lexists`, `\Elim\eq` and `\Elim\lforall` where a word follows, so that TeX keeps the space (Hindi, Telugu, Turkish, Pashto, Punjabi, Tamil).
+- `fix_lost_space.py`: the same after `\Cut`, `\CutCS`, `\QR`, `\MP`, `\FalseInt`, `\FalseCl`, `\Dual`, the `\stages...` names and `\limofsize` (Hindi, Pashto, Indonesian), at the places in fork 2's list.
+- `fix_accents.py`: in the Hindi, Telugu and Tamil editions the accent commands give the letter followed by the combining accent, so that G\"odel prints right with Script=Devanagari, Telugu or Tamil; two names typed with ready-made accented letters are written as commands (the finding and the fix are fork 2's).
+- `release_pool.sh`: starts the release builds of a queue of languages as places free up, a given number at a time, and ends when every language of the release is done.
+
 The scripts are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).

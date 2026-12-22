@@ -223,7 +223,7 @@ async function textbooks(check, {sources,base={},collect=false}={}) {
   const records=[];
   for (const pilot of sources.textbooks) records.push(await textbook(pilot,selection[pilot.id]));
   const catalogue={schema:'openlogic.textbooks.v1',textbooks:records};
-  const enWebUrl='https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-22.5';
+  const enWebUrl='https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-22.6';
   const overviewUrl='https://openmaths.org/editions/open-logic/';
   const sevenBookEditions=sources.catalogue.editions.filter(ed=>{
     const promo=sources.policy.promotions[ed.id];
@@ -242,7 +242,7 @@ async function textbooks(check, {sources,base={},collect=false}={}) {
   const arClWeb=(arEd?.supplementary_downloads||[]).some(g=>g.tb7_group_id==='tb7-web-ar-classical');
   const arClFmt=arClWeb?'PDF (screen, print, covers) · HTML · EPUB':'PDF (screen, print, covers)';
   const currentRows=[
-    `| English (source, HTML & EPUB) | [english-textbooks-html-epub-2026-12-22.5](${enWebUrl}) | HTML (ZIP) · EPUB 3 (all 7 books) |`,
+    `| English (source, HTML & EPUB) | [english-textbooks-html-epub-2026-12-22.6](${enWebUrl}) | HTML (ZIP) · EPUB 3 (all 7 books) |`,
     ...sevenBookEditions.map(e=>`| ${e.name} | [${e.tag}](${e.url}) | ${e.formats} |`),
     ...(arCl?.release_tag&&arCl?.release?[`| العربية التراثية (Classical Arabic) | [${arCl.release_tag}](${arCl.release}) | ${arClFmt} |`]:[]),
   ].join('\n');

@@ -15,6 +15,8 @@
   reprintedtranslatedin = {पुनर्मुद्रण आणि भाषांतर:},
   correctedreprintof = {सुधारित पुनर्मुद्रण:},}
 
+% the letter of a year in Latin script, as in the list of works: 1935b
+\DeclareFieldFormat{extradate}{\symbol{\numexpr96+#1\relax}}
 % the edition number once: the format in marathi.lbx prints it twice
 \DefineBibliographyExtras{marathi}{%
   \DeclareFieldFormat{edition}{\ifinteger{#1}

@@ -18,14 +18,15 @@ These parts belong in the project's own repository, and are pull requests to [Op
 
 | Pull request | What it does | Earlier version here |
 | --- | --- | --- |
-| [#486](https://github.com/OpenLogicProject/OpenLogic/pull/486) | Four signed formulas in the tableaux of the propositional provability chapter: sign and formula as two arguments | |
+| [#486](https://github.com/OpenLogicProject/OpenLogic/pull/486) | Merged on 22 December. Four signed formulas in the tableaux of the propositional provability chapter: sign and formula as two arguments | |
 | [#487](https://github.com/OpenLogicProject/OpenLogic/pull/487) | Merged on 22 December. Tokens agree with articles and other words, and can have further forms | the agreement packages |
 | [#488](https://github.com/OpenLogicProject/OpenLogic/pull/488) | Words and notes of the bibliography from the localization file, with natbib. Closed: the project changes to `biblatex` ([#493](https://github.com/OpenLogicProject/OpenLogic/issues/493)); the change as we tested it is the branch [biblatex](https://github.com/OpenLogicProject/OpenLogic/compare/master...KokunoYumeto:OpenLogic:biblatex) | |
 | [#489](https://github.com/OpenLogicProject/OpenLogic/pull/489) | Merged on 22 December. Fonts of a localization in one file, `open-logic-fonts.sty`; [fonts2sty.py](minimal-layout/fonts2sty.py) moves a translation to it | |
-| [#490](https://github.com/OpenLogicProject/OpenLogic/pull/490) | The debug version finishes: a label moved into its caption | |
-| [#491](https://github.com/OpenLogicProject/OpenLogic/pull/491) | One heading with `\printtoken` instead of the `!!` shorthand, for running heads and bookmarks | |
+| [#490](https://github.com/OpenLogicProject/OpenLogic/pull/490) | Merged on 22 December. The debug version finishes: a label moved into its caption | |
+| [#491](https://github.com/OpenLogicProject/OpenLogic/pull/491) | Merged on 22 December. One heading with `\printtoken` instead of the `!!` shorthand, for running heads and bookmarks | |
 | [#492](https://github.com/OpenLogicProject/OpenLogic/pull/492) | `misc/locales`: get, build, and list the translations | olpbuild, for the translations |
-| [#494](https://github.com/OpenLogicProject/OpenLogic/pull/494) | Corrections to the samples for localizations and to the list of translations | |
+| [#494](https://github.com/OpenLogicProject/OpenLogic/pull/494) | Merged on 22 December. Corrections to the samples for localizations and to the list of translations | |
+| [#495](https://github.com/OpenLogicProject/OpenLogic/pull/495) | Merged on 22 December. The Enderton course builds: `numbered=false` for its axioms | |
 
 Corrections of the English text, one pull request for each part of the book: [#470](https://github.com/OpenLogicProject/OpenLogic/pull/470) to [#484](https://github.com/OpenLogicProject/OpenLogic/pull/484).
 

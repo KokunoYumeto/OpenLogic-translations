@@ -99,8 +99,8 @@ These links identify the published release for each work and language. The langu
 | Romance interlingua | [v0.1.0](https://github.com/KokunoYumeto/OpenLogic-romance-interlingua/releases/tag/v0.1.0) | 2026-12-03 |
 | Punjabi (Pakistan, Shahmukhi) | [v2026-12-21.3](https://github.com/KokunoYumeto/OpenLogic-pnb-Arab-PK/releases/tag/v2026-12-21.3) | 2026-12-21 |
 | Basa Jawa (aksara Latin) | [v2026-12-21](https://github.com/KokunoYumeto/OpenLogic-jv-Latn-ID/releases/tag/v2026-12-21) | 2026-12-21 |
-| ગુજરાતી | [v2026-12-21](https://github.com/KokunoYumeto/OpenLogic-gu-Gujr-IN/releases/tag/v2026-12-21) | 2026-12-21 |
-| मराठी | [v2026-12-21](https://github.com/KokunoYumeto/OpenLogic-mr-Deva-IN/releases/tag/v2026-12-21) | 2026-12-21 |
+| ગુજરાતી | [v2026-12-22](https://github.com/KokunoYumeto/OpenLogic-gu-Gujr-IN/releases/tag/v2026-12-22) | 2026-12-22 |
+| मराठी | [v2026-12-22](https://github.com/KokunoYumeto/OpenLogic-mr-Deva-IN/releases/tag/v2026-12-22) | 2026-12-22 |
 | বাংলা (ভারত) | [v2026-12-21](https://github.com/KokunoYumeto/OpenLogic-bn-Beng-IN/releases/tag/v2026-12-21) | 2026-12-21 |
 | پښتو (پاکستان) | [v2026-12-21.4](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases/tag/v2026-12-21.4) | 2026-12-21 |
 | தமிழ் (இந்தியா) | [v2026-12-21.3](https://github.com/KokunoYumeto/OpenLogic-ta-Taml-IN/releases/tag/v2026-12-21.3) | 2026-12-21 |

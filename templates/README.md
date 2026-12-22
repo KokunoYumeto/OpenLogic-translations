@@ -21,6 +21,10 @@ The [catalogue](catalogue/editions.json) retains script profiles, source version
 
 [Script and register guide](catalogue/script-surfaces.json) · [Broader mathematics programme](https://openmaths.org/)
 
+## Everyday-language versions
+
+[Versions in the language people speak](everyday-language/), beside the academic ones and with every definition, proof and formula: the Dutch edition, and a sample chapter in Hindi and Urdu. If you read Hindi or Urdu, please tell us how the sample reads.
+
 ## Tools
 
 The programs with which the translations are made are in this repository, free for any use (CC0 1.0):

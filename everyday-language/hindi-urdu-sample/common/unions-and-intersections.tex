@@ -1,0 +1,180 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: unions-and-intersections
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sfr}{set}{uni}
+\olsection{सेट मिलाना, और जो दोनों में है उसे निकालना}
+
+\begin{explain}
+\olref[sfr][set][bas]{sec} में हमने सीखा था कि सेट को उसकी चीज़ों की किसी
+ख़ासियत से कैसे बताते हैं। वहाँ हम $\Setabs{x}{\phi(x)}$ लिखते थे।
+ख़ासियत~$\phi$ में ऐसे सेट भी आ सकते हैं जो हम पहले बना चुके हैं। मान
+लीजिए $A$ और~$B$ दो सेट हैं। तब $\Setabs{x}{x \in A \lor x \in B}$ में
+वे सारी चीज़ें हैं जो $A$ के अंदर हैं या $B$ के अंदर। यानी इस सेट में
+$A$ और~$B$ दोनों की चीज़ें मिली हुई हैं। इसे \olref{fig:union} में देखिए।
+वहाँ रंगा हुआ हिस्सा दोनों सेटों के !!{element}s दिखाता है।
+
+\begin{figure}
+  \olasset{assets/diagrams/union.tikz}
+  \caption{दो सेटों को मिलाकर बना सेट $A \cup B$। इसमें $A$ के
+    !!{element}s हैं और उनके साथ $B$ के भी।}
+  \ollabel{fig:union}
+\end{figure}
+
+दो सेटों को इस तरह मिलाना बहुत काम आता है और बार-बार करना पड़ता है। इसलिए
+हम इसे एक नाम और एक निशान देते हैं।
+\end{explain}
+
+\begin{defn}[मिला हुआ सेट]
+दो सेट $A$ और $B$ का \emph{मिला हुआ सेट} वह है जिसमें वे सारी चीज़ें हैं
+जो $A$ में हैं, या $B$ में हैं, या दोनों में हैं\hiur{ (किताबों में
+\emph{सम्मिलन} या \emph{संघ})}{ (کتابوں میں \emph{اتحاد})}। इसे
+$A \cup B$ लिखते हैं।
+\[
+A \cup B = \Setabs{x}{x \in A \lor x \in B}
+\]
+\end{defn}
+
+\begin{ex}
+सेट में यह नहीं देखा जाता कि कोई चीज़ कितनी बार आई है। इसलिए अगर कोई चीज़
+दोनों सेटों में है, तो मिले हुए सेट में भी वह एक ही बार है। देखिए:
+$\{ a, b, c\} \cup \{ a, 0, 1\} = \{a, b, c, 0, 1\}$।
+
+किसी सेट को उसके अपने सबसेट के साथ मिलाएँ, तो बड़ा वाला सेट ही मिलता है:
+$\{a, b, c \} \cup \{a \} = \{a, b, c\}$।
+
+किसी सेट को ख़ाली सेट के साथ मिलाएँ, तो वही सेट वापस मिलता है:
+$\{a, b, c \} \cup \emptyset = \{a, b, c \}$।
+\end{ex}
+
+\begin{prob}
+साबित कीजिए: अगर $A \subseteq B$, तो $A \cup B = B$।
+\end{prob}
+
+\begin{explain}
+सेट मिलाने का एक ``साथी'' भी है। इसमें हम सिर्फ़ वे चीज़ें लेते हैं जो
+$A$ के अंदर हैं और साथ ही $B$ के अंदर भी। इनसे जो सेट बनता है उसे हम
+\emph{\hiur{साझा}{مشترکہ} सेट} कहेंगे। इसे \olref{fig:intersection}
+में देखिए।
+\begin{figure}
+  \olasset{assets/diagrams/intersection.tikz}
+  \caption{दो सेटों का \hiur{साझा}{مشترکہ} सेट $A \cap B$। इसमें वे
+    !!{element}s हैं जो दोनों में हैं।}
+  \ollabel{fig:intersection}
+\end{figure}
+\end{explain}
+
+\begin{defn}[\hiur{साझा}{مشترکہ} सेट]
+दो सेट $A$ और $B$ का \emph{\hiur{साझा}{مشترکہ} सेट} वह है जिसमें वे
+सारी चीज़ें हैं जो $A$ और~$B$ दोनों में हैं\hiur{ (किताबों में
+\emph{सर्वनिष्ठ})}{ (کتابوں میں \emph{تقاطع})}। इसे $A \cap B$ लिखते
+हैं।
+\[
+A \cap B = \Setabs{x}{x \in A \land x \in B}
+\]
+अगर दो सेटों का \hiur{साझा}{مشترکہ} सेट ख़ाली है, तो हम कहते हैं कि
+दोनों सेट \emph{बिल्कुल अलग} हैं। यानी एक भी !!{element} ऐसा नहीं है जो
+दोनों में हो।
+\end{defn}
+
+\begin{ex}
+अगर कोई भी !!{element} दोनों सेटों में नहीं है, तो उनका
+\hiur{साझा}{مشترکہ} सेट ख़ाली है:
+$\{ a, b, c\} \cap \{ 0, 1\} = \emptyset$।
+
+अगर कुछ !!{element}s दोनों में हैं, तो \hiur{साझा}{مشترکہ} सेट उन्हीं
+से बनता है: $\{a, b, c \} \cap \{a, b, d \} = \{a, b\}$।
+
+किसी सेट और उसके अपने सबसेट का \hiur{साझा}{مشترکہ} सेट छोटा वाला सेट ही
+है: $\{a, b, c\} \cap \{a, b\} = \{a, b\}$।
+
+किसी भी सेट और ख़ाली सेट का \hiur{साझा}{مشترکہ} सेट ख़ाली है:
+$\{a, b, c \} \cap \emptyset = \emptyset$।
+\end{ex}
+
+\begin{prob}
+एक-एक क़दम लिखकर साबित कीजिए: अगर $A \subseteq B$, तो $A \cap B = A$।
+\end{prob}
+
+\begin{explain}
+दो से ज़्यादा सेट भी मिलाए जा सकते हैं, और दो से ज़्यादा सेटों का
+\hiur{साझा}{مشترکہ} सेट भी निकाला जा सकता है। इसका एक ख़ूबसूरत तरीक़ा है।
+जितने सेट लेने हैं, उन सब को पहले एक ही सेट में रख दीजिए। अब मिला हुआ सेट
+वह है जिसमें वे सारी चीज़ें हैं जो इनमें से कम से कम एक सेट के अंदर हैं।
+और \hiur{साझा}{مشترکہ} सेट वह है जिसमें वे सारी चीज़ें हैं जो इनमें से
+हर एक सेट के अंदर हैं।
+\end{explain}
+
+\begin{defn}
+मान लीजिए $A$ ऐसा सेट है जिसके !!{element}s ख़ुद भी सेट हैं। तब
+$\bigcup A$ वह सेट है जिसमें $A$ के !!{element}ों के !!{element}s हैं:
+\begin{align*}
+\bigcup A & = \Setabs{x}{\text{$A$ के किसी !!{element} के अंदर } x \text{ है}},
+\text{ यानी}\\
+& = \Setabs{x}{\text{कोई ऐसा } B \in A
+  \text{ है कि } x \in B}
+\end{align*}
+\end{defn}
+
+\begin{defn}
+मान लीजिए $A$ ऐसा सेट है जिसके !!{element}s ख़ुद भी सेट हैं। तब
+$\bigcap A$ वह सेट है जिसमें वे चीज़ें हैं जो $A$ के सारे !!{element}ों
+में हैं:
+\begin{align*}
+\bigcap A & = \Setabs{x}{\text{$A$ के हर !!{element} के अंदर } x \text{ है}},
+\text{ यानी}\\
+ & = \Setabs{x}{\text{हर } B \in A \text{ के लिए } x \in B}
+\end{align*}
+\end{defn}
+
+\begin{ex}
+मान लीजिए $A = \{ \{ a, b \}, \{ a, d, e \}, \{ a, d \} \}$।
+तब $\bigcup A = \{ a, b, d, e \}$ और $\bigcap A = \{ a \}$।
+\end{ex}
+\begin{prob}
+	दिखाइए: अगर $A$ एक सेट है और $A \in B$, तो $A \subseteq \bigcup B$।
+\end{prob}
+
+यही काम हम तब भी कर सकते हैं जब सेट एक के बाद एक आते हों: $A_1$, $A_2$,
+\dots
+\begin{align*}
+\bigcup_i A_i & = \Setabs{x}{x \text{ इन } A_i \text{ में से किसी एक के अंदर है}}\\
+\bigcap_i A_i & = \Setabs{x}{x \text{ हर } A_i \text{ के अंदर है}}.
+\end{align*}
+
+कभी-कभी सेटों पर नंबर की जगह किसी और चीज़ की पर्ची लगी होती है। मान लीजिए
+$I$ पर्चियों का सेट है, और हर $i \in I$ के लिए हमारे पास एक सेट $A_i$ है।
+ऐसे $I$ को \emph{इंडेक्स} कहते हैं। तब हम छोटा करके ऐसे भी लिखते हैं:
+\begin{align*}
+	\bigcup_{i \in I} A_i & = \bigcup \Setabs{A_i }{i \in I}\\
+	\bigcap_{i \in I} A_i & = \bigcap\Setabs{A_i}{i \in I}
+\end{align*}
+
+आख़िर में एक और सेट देखते हैं। इसमें~$A$ के वे सारे !!{element}s हैं जो
+$B$ में नहीं हैं। इसे \olref{difference} में देखिए।
+
+\begin{figure}
+  \olasset{assets/diagrams/difference.tikz}
+  \caption{दो सेटों का फ़र्क़ $A \setminus B$। इसमें $A$ के वे
+    !!{element}s हैं जो $B$ के !!{element}s नहीं हैं।}
+  \ollabel{difference}
+\end{figure}
+
+\begin{defn}[फ़र्क़]
+दो सेटों का \emph{फ़र्क़}~$A \setminus B$ वह सेट है जिसमें $A$ के वे सारे
+!!{element}s हैं जो $B$ के !!{element}s नहीं हैं\hiur{ (किताबों में
+\emph{अंतर})}{ (کتابوں میں \emph{تفریق})}। यानी
+\[
+A\setminus B = \Setabs{x}{x\in A \text{ और } x \notin B}.
+\]
+\end{defn}
+
+\begin{prob}
+	साबित कीजिए: अगर $A \subsetneq B$, तो $B \setminus A \neq \emptyset$।
+\end{prob}
+
+\end{document}

@@ -1,0 +1,136 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: pairs-and-products
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur-bolchal]{sfr}{set}{pai}
+\olsection{جوڑے، تکڑیاں، اور سب جوڑوں کا سیٹ}
+
+\begin{explain}
+سیٹ میں !!{element}s کی کوئی ترتیب نہیں ہوتی۔ یہ ہمارے اصول سے نکلتا ہے۔
+تو جب یہ بتانا ہو کہ کون پہلے ہے اور کون بعد میں، تب ہم \emph{ترتیب والا
+جوڑا} $\tuple{x, y}$ لیتے ہیں (کتابوں میں \emph{مرتب جوڑا})۔ جوڑا $\{x, y\}$ بنا ترتیب کا ہے۔ اس میں
+آگے پیچھے کرنے سے کچھ نہیں بدلتا: $\{x, y\} = \{y, x\}$۔ ترتیب والے جوڑے
+میں بدلتا ہے: اگر $x \neq y$، تو $\tuple{x, y} \neq \tuple{y, x}$۔
+
+سیٹوں سے ترتیب والا جوڑا کیسے بنائیں؟ ایک بات ہر حال میں صحیح رہنی چاہیے۔
+دو ترتیب والے جوڑے ٹھیک تب ایک ہی ہوں، جب دونوں کی پہلی چیز ایک ہی ہو اور
+دوسری چیز بھی ایک ہی ہو:
+\[
+  \text{\char"200F $\tuple{a, b}= \tuple{c, d}$ ٹھیک تب، جب $a = c$ اور $b=d$۔}
+\]
+وینر اور کوراتوفسکی نے سیٹوں سے ایسا جوڑا بنانے کا ایک طریقہ نکالا تھا۔
+ہم وہی لیتے ہیں۔
+\end{explain}
+
+\begin{defn}[ترتیب والا جوڑا]\ollabel{wienerkuratowski}
+	$\tuple{a, b} = \{\{a\}, \{a, b\}\}$۔
+\end{defn}
+
+\begin{prob}
+	\olref[sfr][set][pai]{wienerkuratowski} کی مدد سے ثابت کیجیے:
+	$\tuple{a, b}= \tuple{c, d}$ ٹھیک تب، جب $a = c$ اور $b=d$ دونوں صحیح
+	ہوں۔
+\end{prob}
+
+\begin{explain}
+ترتیب والا جوڑا بن گیا۔ اب اس سے اور بھی سیٹ بن سکتے ہیں۔ کبھی کبھی دو سے
+زیادہ چیزیں ترتیب سے رکھنی ہوتی ہیں۔ تین ہوں تو \emph{تکڑی}
+$\tuple{x, y, z}$، چار ہوں تو \emph{چوکڑی} $\tuple{x, y, z, u}$، اور
+اسی طرح آگے۔ تکڑی کو ہم ایک خاص طرح کا جوڑا مان سکتے ہیں، جس کی پہلی
+چیز خود ایک ترتیب والا جوڑا ہے: $\tuple{x, y, z}$ اصل میں
+$\tuple{\tuple{x, y},z}$ ہے۔ چوکڑی کے ساتھ بھی یہی ہے:
+$\tuple{x,y,z,u}$ اصل میں $\tuple{\tuple{\tuple{x,y},z},u}$ ہے، اور اسی
+طرح آگے۔ اگر $n$ چیزیں ترتیب سے رکھی ہوں، تو ہم اسے \emph{ترتیب والا
+$n$-گچھا} کہتے ہیں اور $\tuple{x_1, \dots, x_n}$ لکھتے ہیں۔
+
+ترتیب والے جوڑوں کے، یا ترتیب والے $n$-گچھوں کے، کچھ سیٹ ہمارے بہت
+کام آئیں گے۔
+\end{explain}
+
+\begin{defn}[سب جوڑوں کا سیٹ]
+مان لیجیے $A$ اور $B$ دو سیٹ ہیں۔ وہ سارے ترتیب والے جوڑے لیجیے جن میں
+پہلی چیز $A$ سے اور دوسری چیز $B$ سے آتی ہے۔ ان کا سیٹ $A \times B$
+ہے (کتابوں میں
+\emph{کارتیزی حاصل ضرب}):
+\[
+  A \times B = \Setabs{\tuple{x, y}}{x \in A \text{ اور } y \in B}.
+\]
+\end{defn}
+
+\begin{ex}
+اگر $A = \{0, 1\}$ اور $B = \{1, a, b\}$، تو
+\[
+A \times B = \{ \tuple{0, 1}, \tuple{0, a}, \tuple{0, b},
+    \tuple{1, 1}, \tuple{1, a}, \tuple{1, b} \}.
+\]
+\end{ex}
+
+\begin{ex}
+دونوں جگہ ایک ہی سیٹ $A$ بھی لے سکتے ہیں۔ تب $A \times A$ کو $A^2$ بھی
+لکھتے ہیں۔ یہ ان \emph{سارے} جوڑوں $\tuple{x, y}$ کا سیٹ ہے جن میں
+$x, y \in A$ ہیں۔ ساری تکڑیوں $\tuple{x, y, z}$ کا سیٹ $A^3$ ہے، اور
+اسی طرح آگے۔ اسے ایک ایک قدم کر کے ایسے لکھ سکتے ہیں:
+\begin{align*}
+  A^1 & = A\\
+  A^{k+1} & = A^k \times A
+\end{align*}
+\end{ex}
+
+\begin{prob}
+$\{1, 2, 3\}^3$ کے سارے !!{element}s لکھیے۔
+\end{prob}
+
+\begin{prop}\ollabel{cardnmprod}
+اگر $A$ میں $n$ !!{element}s ہیں اور $B$ میں $m$ !!{element}s ہیں، تو
+$A \times B$ میں $n\cdot m$ !!{element}s ہیں۔
+\end{prop}
+
+\begin{proof}
+$A$ کا کوئی بھی !!{element}~$x$ لیجیے۔ $A \times B$ میں ایسے $m$
+!!{element}s ہیں جو $\tuple{x, y}$ جیسے دکھتے ہیں۔ ان کا سیٹ
+$B_x = \Setabs{\tuple{x, y}}{y \in B}$ ہے۔ جب بھی $x_1 \neq x_2$ ہو، تب
+$\tuple{x_1, y} \neq \tuple{x_2, y}$ ہوتا ہے۔ اس لیے
+$B_{x_1} \cap B_{x_2} = \emptyset$۔ اب مان لیجیے
+$A = \{x_1, \dots, x_n\}$۔ تب $A \times B = B_{x_1} \cup \dots \cup
+B_{x_n}$۔ اس لیے اس میں $n\cdot m$ !!{element}s ہیں۔
+
+اسے آنکھوں سے دیکھنا ہو، تو $A \times B$ کے !!{element}s کو خانوں میں رکھ
+دیجیے:
+\[
+\begin{array}{rcccc}
+  B_{x_1} = & \{\tuple{x_1, y_1} & \tuple{x_1, y_2} & \dots & \tuple{x_1, y_m}\}\\
+  B_{x_2} = & \{\tuple{x_2, y_1} & \tuple{x_2, y_2} & \dots & \tuple{x_2, y_m}\}\\
+  \vdots & & \vdots\\
+  B_{x_n} = & \{\tuple{x_n, y_1} & \tuple{x_n, y_2} & \dots & \tuple{x_n, y_m}\}
+\end{array}
+\]
+سارے $x_i$ الگ الگ ہیں، اور سارے $y_j$ بھی الگ الگ ہیں۔ اس لیے ان خانوں میں
+کوئی بھی دو جوڑے ایک جیسے نہیں ہیں۔ اور کل ملا کر یہ $n\cdot m$ ہیں۔
+\end{proof}
+
+\begin{prob}
+$k$ کو ایک ایک کر کے بڑھاتے ہوئے دکھائیے، یعنی $k$ پر
+انڈکشن (کتابوں میں
+\emph{امالہ}) سے: ہر $k \ge 1$ کے لیے، اگر $A$ میں $n$
+!!{element}s ہیں، تو $A^k$ میں $n^k$ !!{element}s ہیں۔
+\end{prob}
+
+\begin{ex}
+مان لیجیے $A$ ایک سیٹ ہے۔ $A$ کے !!{element}s کو ایک کے بعد ایک رکھنے سے جو
+لڑی بنتی ہے، اسے $A$ پر بنا \emph{لفظ} کہتے ہیں۔ لڑی
+کو $A$ کے !!{element}s کا $n$-گچھا مانا جا سکتا ہے۔ مثال کے طور پر
+اگر $A = \{a, b, c\}$، تو لڑی ``$bac$'' کو تکڑی~$\tuple{b, a, c}$
+مان سکتے ہیں۔ ایسے الفاظ، یعنی نشانوں کی لڑیاں،
+کمپیوٹر کے کام میں بہت ضروری ہیں۔ ہم یہ مان کر چلتے ہیں کہ $A$ کے
+!!{element}s لمبائی~$1$ کی لڑیاں ہیں، اور $\emptyset$ لمبائی~$0$ کی لڑی
+ہے۔ تب $A$ پر بنے \emph{سارے} الفاظ کا سیٹ یہ ہے:
+\[
+A^* = \{\emptyset\} \cup A \cup A^2 \cup A^3 \cup \dots
+\]
+\end{ex}
+
+\end{document}

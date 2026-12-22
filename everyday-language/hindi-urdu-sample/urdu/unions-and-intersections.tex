@@ -1,0 +1,176 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: unions-and-intersections
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur-bolchal]{sfr}{set}{uni}
+\olsection{سیٹ ملانا، اور جو دونوں میں ہے اسے نکالنا}
+
+\begin{explain}
+\olref[sfr][set][bas]{sec} میں ہم نے سیکھا تھا کہ سیٹ کو اس کی چیزوں کی کسی
+خاصیت سے کیسے بتاتے ہیں۔ وہاں ہم $\Setabs{x}{\phi(x)}$ لکھتے تھے۔
+خاصیت~$\phi$ میں ایسے سیٹ بھی آ سکتے ہیں جو ہم پہلے بنا چکے ہیں۔ مان
+لیجیے $A$ اور~$B$ دو سیٹ ہیں۔ تب $\Setabs{x}{x \in A \lor x \in B}$ میں
+وہ ساری چیزیں ہیں جو $A$ کے اندر ہیں یا $B$ کے اندر۔ یعنی اس سیٹ میں
+$A$ اور~$B$ دونوں کی چیزیں ملی ہوئی ہیں۔ اسے \olref{fig:union} میں دیکھیے۔
+وہاں رنگا ہوا حصہ دونوں سیٹوں کے !!{element}s دکھاتا ہے۔
+
+\begin{figure}
+  \olasset{assets/diagrams/union.tikz}
+  \caption{دو سیٹوں کو ملا کر بنا سیٹ $A \cup B$۔ اس میں $A$ کے
+    !!{element}s ہیں اور ان کے ساتھ $B$ کے بھی۔}
+  \ollabel{fig:union}
+\end{figure}
+
+دو سیٹوں کو اس طرح ملانا بہت کام آتا ہے اور بار بار کرنا پڑتا ہے۔ اس لیے
+ہم اسے ایک نام اور ایک نشان دیتے ہیں۔
+\end{explain}
+
+\begin{defn}[ملا ہوا سیٹ]
+دو سیٹ $A$ اور $B$ کا \emph{ملا ہوا سیٹ} وہ ہے جس میں وہ ساری چیزیں ہیں
+جو $A$ میں ہیں، یا $B$ میں ہیں، یا دونوں میں ہیں (کتابوں میں \emph{اتحاد})۔ اسے
+$A \cup B$ لکھتے ہیں۔
+\[
+A \cup B = \Setabs{x}{x \in A \lor x \in B}
+\]
+\end{defn}
+
+\begin{ex}
+سیٹ میں یہ نہیں دیکھا جاتا کہ کوئی چیز کتنی بار آئی ہے۔ اس لیے اگر کوئی چیز
+دونوں سیٹوں میں ہے، تو ملے ہوئے سیٹ میں بھی وہ ایک ہی بار ہے۔ دیکھیے:
+$\{ a, b, c\} \cup \{ a, 0, 1\} = \{a, b, c, 0, 1\}$۔
+
+کسی سیٹ کو اس کے اپنے ذیلی سیٹ کے ساتھ ملائیں، تو بڑا والا سیٹ ہی ملتا ہے:
+$\{a, b, c \} \cup \{a \} = \{a, b, c\}$۔
+
+کسی سیٹ کو خالی سیٹ کے ساتھ ملائیں، تو وہی سیٹ واپس ملتا ہے:
+$\{a, b, c \} \cup \emptyset = \{a, b, c \}$۔
+\end{ex}
+
+\begin{prob}
+ثابت کیجیے: اگر $A \subseteq B$، تو $A \cup B = B$۔
+\end{prob}
+
+\begin{explain}
+سیٹ ملانے کا ایک ``ساتھی'' بھی ہے۔ اس میں ہم صرف وہ چیزیں لیتے ہیں جو
+$A$ کے اندر ہیں اور ساتھ ہی $B$ کے اندر بھی۔ ان سے جو سیٹ بنتا ہے اسے ہم
+\emph{مشترکہ سیٹ} کہیں گے۔ اسے \olref{fig:intersection}
+میں دیکھیے۔
+\begin{figure}
+  \olasset{assets/diagrams/intersection.tikz}
+  \caption{دو سیٹوں کا مشترکہ سیٹ $A \cap B$۔ اس میں وہ
+    !!{element}s ہیں جو دونوں میں ہیں۔}
+  \ollabel{fig:intersection}
+\end{figure}
+\end{explain}
+
+\begin{defn}[مشترکہ سیٹ]
+دو سیٹ $A$ اور $B$ کا \emph{مشترکہ سیٹ} وہ ہے جس میں وہ
+ساری چیزیں ہیں جو $A$ اور~$B$ دونوں میں ہیں (کتابوں میں \emph{تقاطع})۔ اسے $A \cap B$ لکھتے
+ہیں۔
+\[
+A \cap B = \Setabs{x}{x \in A \land x \in B}
+\]
+اگر دو سیٹوں کا مشترکہ سیٹ خالی ہے، تو ہم کہتے ہیں کہ
+دونوں سیٹ \emph{بالکل الگ} ہیں۔ یعنی ایک بھی !!{element} ایسا نہیں ہے جو
+دونوں میں ہو۔
+\end{defn}
+
+\begin{ex}
+اگر کوئی بھی !!{element} دونوں سیٹوں میں نہیں ہے، تو ان کا
+مشترکہ سیٹ خالی ہے:
+$\{ a, b, c\} \cap \{ 0, 1\} = \emptyset$۔
+
+اگر کچھ !!{element}s دونوں میں ہیں، تو مشترکہ سیٹ انہی
+سے بنتا ہے: $\{a, b, c \} \cap \{a, b, d \} = \{a, b\}$۔
+
+کسی سیٹ اور اس کے اپنے ذیلی سیٹ کا مشترکہ سیٹ چھوٹا والا سیٹ ہی
+ہے: $\{a, b, c\} \cap \{a, b\} = \{a, b\}$۔
+
+کسی بھی سیٹ اور خالی سیٹ کا مشترکہ سیٹ خالی ہے:
+$\{a, b, c \} \cap \emptyset = \emptyset$۔
+\end{ex}
+
+\begin{prob}
+ایک ایک قدم لکھ کر ثابت کیجیے: اگر $A \subseteq B$، تو $A \cap B = A$۔
+\end{prob}
+
+\begin{explain}
+دو سے زیادہ سیٹ بھی ملائے جا سکتے ہیں، اور دو سے زیادہ سیٹوں کا
+مشترکہ سیٹ بھی نکالا جا سکتا ہے۔ اس کا ایک خوبصورت طریقہ ہے۔
+جتنے سیٹ لینے ہیں، ان سب کو پہلے ایک ہی سیٹ میں رکھ دیجیے۔ اب ملا ہوا سیٹ
+وہ ہے جس میں وہ ساری چیزیں ہیں جو ان میں سے کم سے کم ایک سیٹ کے اندر ہیں۔
+اور مشترکہ سیٹ وہ ہے جس میں وہ ساری چیزیں ہیں جو ان میں سے
+ہر ایک سیٹ کے اندر ہیں۔
+\end{explain}
+
+\begin{defn}
+مان لیجیے $A$ ایسا سیٹ ہے جس کے !!{element}s خود بھی سیٹ ہیں۔ تب
+$\bigcup A$ وہ سیٹ ہے جس میں $A$ کے !!{element}s کے !!{element}s ہیں:
+\begin{align*}
+\bigcup A & = \Setabs{x}{\text{\char"200F $A$ کے کسی !!{element} کے اندر $x$ ہے}},
+\text{ یعنی}\\
+& = \Setabs{x}{\text{کوئی ایسا $B \in A$ ہے کہ $x \in B$}}
+\end{align*}
+\end{defn}
+
+\begin{defn}
+مان لیجیے $A$ ایسا سیٹ ہے جس کے !!{element}s خود بھی سیٹ ہیں۔ تب
+$\bigcap A$ وہ سیٹ ہے جس میں وہ چیزیں ہیں جو $A$ کے سارے !!{element}s
+میں ہیں:
+\begin{align*}
+\bigcap A & = \Setabs{x}{\text{\char"200F $A$ کے ہر !!{element} کے اندر $x$ ہے}},
+\text{ یعنی}\\
+ & = \Setabs{x}{\text{ہر $B \in A$ کے لیے $x \in B$}}
+\end{align*}
+\end{defn}
+
+\begin{ex}
+مان لیجیے $A = \{ \{ a, b \}, \{ a, d, e \}, \{ a, d \} \}$۔
+تب $\bigcup A = \{ a, b, d, e \}$ اور $\bigcap A = \{ a \}$۔
+\end{ex}
+\begin{prob}
+	دکھائیے: اگر $A$ ایک سیٹ ہے اور $A \in B$، تو $A \subseteq \bigcup B$۔
+\end{prob}
+
+یہی کام ہم تب بھی کر سکتے ہیں جب سیٹ ایک کے بعد ایک آتے ہوں: $A_1$، $A_2$،
+\dots
+\begin{align*}
+\bigcup_i A_i & = \Setabs{x}{\text{\char"200F $x$ ان $A_i$ میں سے کسی ایک کے اندر ہے}}\\
+\bigcap_i A_i & = \Setabs{x}{\text{\char"200F $x$ ہر $A_i$ کے اندر ہے}}.
+\end{align*}
+
+کبھی کبھی سیٹوں پر نمبر کی جگہ کسی اور چیز کی پرچی لگی ہوتی ہے۔ مان لیجیے
+$I$ پرچیوں کا سیٹ ہے، اور ہر $i \in I$ کے لیے ہمارے پاس ایک سیٹ $A_i$ ہے۔
+ایسے $I$ کو \emph{انڈیکس} کہتے ہیں۔ تب ہم چھوٹا کر کے ایسے بھی لکھتے ہیں:
+\begin{align*}
+	\bigcup_{i \in I} A_i & = \bigcup \Setabs{A_i }{i \in I}\\
+	\bigcap_{i \in I} A_i & = \bigcap\Setabs{A_i}{i \in I}
+\end{align*}
+
+آخر میں ایک اور سیٹ دیکھتے ہیں۔ اس میں~$A$ کے وہ سارے !!{element}s ہیں جو
+$B$ میں نہیں ہیں۔ اسے \olref{difference} میں دیکھیے۔
+
+\begin{figure}
+  \olasset{assets/diagrams/difference.tikz}
+  \caption{دو سیٹوں کا فرق $A \setminus B$۔ اس میں $A$ کے وہ
+    !!{element}s ہیں جو $B$ کے !!{element}s نہیں ہیں۔}
+  \ollabel{difference}
+\end{figure}
+
+\begin{defn}[فرق]
+دو سیٹوں کا \emph{فرق}~$A \setminus B$ وہ سیٹ ہے جس میں $A$ کے وہ سارے
+!!{element}s ہیں جو $B$ کے !!{element}s نہیں ہیں (کتابوں میں \emph{تفریق})۔ یعنی
+\[
+A\setminus B = \Setabs{x}{x\in A \text{ اور } x \notin B}.
+\]
+\end{defn}
+
+\begin{prob}
+	ثابت کیجیے: اگر $A \subsetneq B$، تو $B \setminus A \neq \emptyset$۔
+\end{prob}
+
+\end{document}

@@ -223,17 +223,46 @@ async function textbooks(check, {sources,base={},collect=false}={}) {
   const records=[];
   for (const pilot of sources.textbooks) records.push(await textbook(pilot,selection[pilot.id]));
   const catalogue={schema:'openlogic.textbooks.v1',textbooks:records};
-  const md='## Textbooks\n\n*Sets, Logic, Computation* by Richard Zach uses a selected sequence of Open Logic sections, with its own preface, chapter summaries and glossary. These AI-translated textbook editions follow the book’s chapter plan; the full source collections are listed separately.\n\n| Language | Textbook | Downloads | PDF pages |\n| --- | --- | --- | ---: |\n'+records.map(t=>`| ${t.language_name} · SLC | ${t.title} | ${bookLinks(t)} | ${t.pdf.pages} |`).join('\n')+'\n\nText: CC BY 4.0. Portraits: Matthew Leadbeater, CC BY-NC 4.0. Photographs and fonts retain their individual terms. The linked editions identify the models responsible for their AI translation; no human linguistic review is implied. [Edition and source details](catalogue/textbooks.json).';
+  const enWebUrl='https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-22.3';
+  const overviewUrl='https://openmaths.org/editions/open-logic/';
+  const sevenBookEditions=sources.catalogue.editions.filter(ed=>{
+    const promo=sources.policy.promotions[ed.id];
+    const layout=promo?.layout||ed.layout;
+    return layout==='openlogic-locale-0c87d6b9'||layout==='openlogic-locale-cdce7d3d';
+  }).map(ed=>{
+    const promo=sources.policy.promotions[ed.id];
+    const tag=promo?.tag||ed.release_tag;
+    const url=ed.repository?`${ed.repository}/releases/tag/${tag}`:ed.release;
+    const hasWeb=(ed.supplementary_downloads||[]).some(g=>/^tb7-web-/.test(g.tb7_group_id||''));
+    const formats=hasWeb?'PDF (screen, print, covers) · HTML · EPUB':'PDF (screen, print, covers)';
+    return {id:ed.id,name:ed.name,language_tag:ed.language_tag,tag,url,formats,hasWeb};
+  });
+  const arEd=sources.catalogue.editions.find(e=>e.id==='openlogic-ar');
+  const arCl=sources.policy.promotions['openlogic-ar']?.arabic_editions?.['ar-classical']||arEd?.related_editions?.[0];
+  const currentRows=[
+    `| English (source, HTML & EPUB) | [english-textbooks-html-epub-2026-12-22.3](${enWebUrl}) | HTML (ZIP) · EPUB 3 (all 7 books) |`,
+    ...sevenBookEditions.map(e=>`| ${e.name} | [${e.tag}](${e.url}) | ${e.formats} |`),
+    ...(arCl?.release_tag&&arCl?.release?[`| العربية التراثية (Classical Arabic) | [${arCl.release_tag}](${arCl.release}) | PDF (screen, print, covers) |`]:[]),
+  ].join('\n');
+  const md='## Textbooks\n\nAll seven Open Logic Project textbooks (*Sets, Logic, Computation*, *Set Theory*, *Incompleteness and Computability*, *Intermediate Logic*, *Boxes and Diamonds*, *Sequents, Proofs, Types*, and *What If?*) are published across [all languages on one page](https://openmaths.org/editions/open-logic/) and in each edition’s current release below. Full downloads (screen PDF, print PDF, print cover, and where available offline HTML ZIP and EPUB 3) are listed on each edition card and release page.\n\n| Edition | Seven-book release | Formats |\n| --- | --- | --- |\n'+currentRows+'\n\n### Earlier pilot editions (November 2026 · *Sets, Logic, Computation*)\n\n*Sets, Logic, Computation* by Richard Zach uses a selected sequence of Open Logic sections, with its own preface, chapter summaries and glossary. These earlier single-book pilot editions remain pinned below; [pilot edition and source details](catalogue/textbooks.json).\n\n| Language | Textbook | Downloads | PDF pages |\n| --- | --- | --- | ---: |\n'+records.map(t=>`| ${t.language_name} · SLC | ${t.title} | ${bookLinks(t)} | ${t.pdf.pages} |`).join('\n')+'\n\nText: CC BY 4.0. Portraits: Matthew Leadbeater, CC BY-NC 4.0. Photographs and fonts retain their individual terms. The linked editions identify the models responsible for their AI translation; no human linguistic review is implied.';
   const files={'catalogue/textbooks.json':json(catalogue),'README.md':block(await page('README.md'),'textbooks',md,'## ')};
   for (const name of ['index.html','index.ps.html']) {
-    const heading=name==='index.html'?'Textbooks · Sets, Logic, Computation':'Sets, Logic, Computation';
+    const heading=name==='index.html'?'Textbooks · All Seven Open Logic Books':'Textbooks · Open Logic (7)';
+    const intro=name==='index.html'
+      ?`<p>All seven Open Logic textbooks (<em>Sets, Logic, Computation</em>; <em>Set Theory</em>; <em>Incompleteness and Computability</em>; <em>Intermediate Logic</em>; <em>Boxes and Diamonds</em>; <em>Sequents, Proofs, Types</em>; and <em>What If?</em>) across <a href="${overviewUrl}">all languages on one page</a>, in <a href="${enWebUrl}">English (HTML &amp; EPUB)</a>, and in each translation’s current release below.</p>`
+      :`<p><a href="${overviewUrl}">All languages on one page</a> · <a href="${enWebUrl}">English HTML &amp; EPUB (7)</a></p>`;
+    const langItems=[
+      ...sevenBookEditions.map(e=>`<li lang="${escape(e.language_tag)}"><a href="#${escape(e.id)}">${escape(e.name)}</a> · <a href="${escape(e.url)}">${escape(e.tag)}</a> (${escape(e.formats)})</li>`),
+      ...(arCl?.release_tag&&arCl?.release?[`<li lang="ar"><a href="#openlogic-ar">العربية التراثية (Classical Arabic)</a> · <a href="${escape(arCl.release)}">${escape(arCl.release_tag)}</a> (PDF)</li>`]:[]),
+    ].join('\n');
+    const pilotHeading=name==='index.html'?'Earlier pilot editions (November 2026 · Sets, Logic, Computation)':'Sets, Logic, Computation (November 2026)';
     const cards=records.map(t=>`<article lang="${t.language_tag}"><p class="eyebrow">${escape(t.language_name)}</p><h3>${escape(t.title)}</h3><p>${bookLinks(t,true)}</p><p>${t.pdf.pages} · PDF</p></article>`).join('\n');
-    const section=`<section class="method" id="textbooks" aria-labelledby="textbooks-title"><h2 id="textbooks-title">${heading}</h2><div class="method-grid">${cards}</div></section>`;
+    const section=`<section class="method" id="textbooks" aria-labelledby="textbooks-title"><h2 id="textbooks-title">${heading}</h2>${intro}<ul>${langItems}</ul><details><summary>${pilotHeading}</summary><div class="method-grid">${cards}</div></details></section>`;
     files[name]=block(await page(name),'textbooks',section,'    <section class="method" id="accessible-english"');
   }
   if(collect)return files;
   await output(files,check);
-  console.log(`textbooks: ${records.length} records; committed files equal a fresh generation`);
+  console.log(`textbooks: ${records.length} pilot records + ${sevenBookEditions.length} seven-book editions; committed files equal a fresh generation`);
 }
 
 export function selectRelease(edition, releases, {discovery='accepted-only'}={}) {

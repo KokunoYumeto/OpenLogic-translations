@@ -81,8 +81,8 @@
       "previous_public_readback": "evidence/FRENCH_READER74_MANAGER_INTAKE_20260920.json"
     },
     "limitations": [
-      "L’édition v1.4.1 (21 déc. 2026) suit la branche principale Open Logic 0c87d6b9 (zref-clever) dans la disposition locale/fr : texte complet (1163 p.) et les sept manuels Open Logic (SLC, ST, IC, IL, BD, SPT, WI).",
-      "L’EPUB de 717 unités reste celui de la v1.1.0 (conservé dans les téléchargements complémentaires).",
+      "L’édition v1.5.0 (22 déc. 2026) suit la branche principale Open Logic 0c87d6b9 (zref-clever) dans la disposition locale/fr : texte complet (1162 p.) et les sept manuels Open Logic en PDF, HTML hors ligne et EPUB 3 (SLC, ST, IC, IL, BD, SPT, WI).",
+      "L’EPUB complet de 717 unités reste celui de la v1.1.0 (conservé dans les téléchargements complémentaires).",
       "Traduction produite par IA ; aucune relecture linguistique humaine indépendante n’est revendiquée."
     ],
     "previous_publication_snapshot": {
@@ -390,163 +390,310 @@
     },
     "supplementary_downloads": [
       {
+        "tb7_group_id": "tb7-web-fr",
+        "title": "HTML and EPUB editions of all seven textbooks (v1.5.0)",
+        "note": "Offline HTML ZIP and EPUB 3 editions for all seven Open Logic textbooks (MathML, diagram descriptions, numbered-line proofs; olp2web).",
+        "downloads": [
+          {
+            "name": "slc-html-fr.zip",
+            "bytes": 2722530,
+            "sha256": "45ab3a7e84fc064d692915ddcad6fa1d556326b4bb29c0930a32257aef95d119",
+            "format": "HTML-ZIP",
+            "download_label": "Ensembles, logique et calcul — HTML (ZIP)",
+            "scope_kind": "textbook",
+            "profile": "slc-html",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/slc-html-fr.zip"
+          },
+          {
+            "name": "slc-fr.epub",
+            "bytes": 2719845,
+            "sha256": "56b7d8e11f002b012679f690749694d10191dc1ed5b90e4dd5b75d0733896f74",
+            "format": "EPUB",
+            "download_label": "Ensembles, logique et calcul — EPUB",
+            "scope_kind": "textbook",
+            "profile": "slc-epub",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/slc-fr.epub"
+          },
+          {
+            "name": "settheory-html-fr.zip",
+            "bytes": 1903530,
+            "sha256": "489591864c895b4c0986c7899e1601502e22081ffd4f1021c26f8b9d7ba4059c",
+            "format": "HTML-ZIP",
+            "download_label": "Théorie des ensembles — HTML (ZIP)",
+            "scope_kind": "textbook",
+            "profile": "settheory-html",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/settheory-html-fr.zip"
+          },
+          {
+            "name": "settheory-fr.epub",
+            "bytes": 1899020,
+            "sha256": "01063d9a70c405f69547d871b412c074db6e8aae2031bf6c689b7a76ec93d605",
+            "format": "EPUB",
+            "download_label": "Théorie des ensembles — EPUB",
+            "scope_kind": "textbook",
+            "profile": "settheory-epub",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/settheory-fr.epub"
+          },
+          {
+            "name": "ic-html-fr.zip",
+            "bytes": 1897314,
+            "sha256": "4efb310af5d500c8733b40a94ed74bb083e9a8e5bcf4884ddda9578cb57cd4f7",
+            "format": "HTML-ZIP",
+            "download_label": "Incomplétude et calculabilité — HTML (ZIP)",
+            "scope_kind": "textbook",
+            "profile": "ic-html",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/ic-html-fr.zip"
+          },
+          {
+            "name": "ic-fr.epub",
+            "bytes": 1895384,
+            "sha256": "a1da7d6c02688e26baa9caeed06c065aaf8263f59036fff8a0a6333fa6819ff1",
+            "format": "EPUB",
+            "download_label": "Incomplétude et calculabilité — EPUB",
+            "scope_kind": "textbook",
+            "profile": "ic-epub",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/ic-fr.epub"
+          },
+          {
+            "name": "il-html-fr.zip",
+            "bytes": 2646719,
+            "sha256": "a1d69b77e573f893def3238e5a18ac43bfdf20513fe985d4e1a33d66581ab62a",
+            "format": "HTML-ZIP",
+            "download_label": "Logique intermédiaire — HTML (ZIP)",
+            "scope_kind": "textbook",
+            "profile": "il-html",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/il-html-fr.zip"
+          },
+          {
+            "name": "il-fr.epub",
+            "bytes": 2643912,
+            "sha256": "9fbdf51cf3562e6da2c8632b295c9990a1b73a1080feb5f8863806314950d25b",
+            "format": "EPUB",
+            "download_label": "Logique intermédiaire — EPUB",
+            "scope_kind": "textbook",
+            "profile": "il-epub",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/il-fr.epub"
+          },
+          {
+            "name": "bd-html-fr.zip",
+            "bytes": 1690550,
+            "sha256": "9355798b88b98099db2dedf27e2280a5dff1b21a2cff1db5bedb205af5fc58f8",
+            "format": "HTML-ZIP",
+            "download_label": "Boîtes et losanges — HTML (ZIP)",
+            "scope_kind": "textbook",
+            "profile": "bd-html",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/bd-html-fr.zip"
+          },
+          {
+            "name": "bd-fr.epub",
+            "bytes": 1688351,
+            "sha256": "3649c1144e7a91db4545951c90b1e8631c59e713bf82b709f1cb459c3db22824",
+            "format": "EPUB",
+            "download_label": "Boîtes et losanges — EPUB",
+            "scope_kind": "textbook",
+            "profile": "bd-epub",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/bd-fr.epub"
+          },
+          {
+            "name": "spt-html-fr.zip",
+            "bytes": 1654445,
+            "sha256": "5d0ae1875b3d28fa40a660064e8e719d728520d91fb6dcd5b6c40944f7d38761",
+            "format": "HTML-ZIP",
+            "download_label": "Séquents, preuves, types — HTML (ZIP)",
+            "scope_kind": "textbook",
+            "profile": "spt-html",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/spt-html-fr.zip"
+          },
+          {
+            "name": "spt-fr.epub",
+            "bytes": 1650116,
+            "sha256": "7e501db2a647fbcb33475df9acdbfe2e4cdbeca696dfc49886a6e01766f7a130",
+            "format": "EPUB",
+            "download_label": "Séquents, preuves, types — EPUB",
+            "scope_kind": "textbook",
+            "profile": "spt-epub",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/spt-fr.epub"
+          },
+          {
+            "name": "wi-html-fr.zip",
+            "bytes": 1732837,
+            "sha256": "53f9c3aa37f5e7470bad965103c5b844dcb20a07e9d9da97a877f9aa70a0c25d",
+            "format": "HTML-ZIP",
+            "download_label": "Et si ? — HTML (ZIP)",
+            "scope_kind": "textbook",
+            "profile": "wi-html",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/wi-html-fr.zip"
+          },
+          {
+            "name": "wi-fr.epub",
+            "bytes": 1730284,
+            "sha256": "518cc7feb0fecb9d9803b1ceac097e45291a4e668a1ac947cd2c5f4964763be4",
+            "format": "EPUB",
+            "download_label": "Et si ? — EPUB",
+            "scope_kind": "textbook",
+            "profile": "wi-epub",
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/wi-fr.epub"
+          }
+        ]
+      },
+      {
         "tb7_group_id": "tb7-print-fr",
-        "title": "Éditions imprimables et couvertures des sept manuels (v1.4.1, 21 déc. 2026)",
+        "title": "Éditions imprimables et couvertures des sept manuels (v1.5.0, 22 déc. 2026)",
         "note": "Versions imprimables noir et blanc et couvertures des sept manuels Open Logic (SLC, ST, IC, IL, BD, SPT, WI).",
         "downloads": [
           {
             "name": "slc-print-fr.pdf",
-            "bytes": 8019243,
-            "sha256": "ef56d207842eb9a5c5b6b1923d113782ce75456f7cd0db75e2b0ac74ae2fd156",
+            "bytes": 9084363,
+            "sha256": "cb9cf0105381fc8345607264ad5023bdccae45e59d96350fe4bcee3748f8a8e8",
             "format": "PDF",
-            "download_label": "Ensembles, logique et calcul — PDF imprimable (460 p.)",
+            "download_label": "Ensembles, logique et calcul — PDF imprimable (458 p.)",
             "scope_kind": "textbook",
-            "pages": 460,
+            "pages": 458,
             "profile": "slc-print",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.4.1/slc-print-fr.pdf"
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/slc-print-fr.pdf"
           },
           {
             "name": "slc-print-cover-fr.pdf",
-            "bytes": 38303,
-            "sha256": "042c48a351d44fbb37d38dd4f9cf5739453d3766921674347940503089748edf",
+            "bytes": 1797912,
+            "sha256": "740fed0726157c350b7615bdced5a344aff05562991f08dc8ec994f37fd7ce1b",
             "format": "PDF",
             "download_label": "Ensembles, logique et calcul — couverture imprimable (PDF)",
             "scope_kind": "textbook",
             "pages": 1,
             "profile": "slc-cover",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.4.1/slc-print-cover-fr.pdf"
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/slc-print-cover-fr.pdf"
           },
           {
             "name": "settheory-print-fr.pdf",
-            "bytes": 4854397,
-            "sha256": "623a8ad60fd22618d65da15225008e2c26a01bac2438844d835428182a0a4074",
+            "bytes": 5747939,
+            "sha256": "9b6c0912dad4b3e27840fe781880986c1b70a6e52f016bca1416eda2aa004529",
             "format": "PDF",
             "download_label": "Théorie des ensembles — PDF imprimable (288 p.)",
             "scope_kind": "textbook",
             "pages": 288,
             "profile": "settheory-print",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.4.1/settheory-print-fr.pdf"
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/settheory-print-fr.pdf"
           },
           {
             "name": "settheory-print-cover-fr.pdf",
-            "bytes": 40842,
-            "sha256": "ba28ae835998179451d9f649fbeca89e2ee3d5950112261f3d9ec34f0b85fd00",
+            "bytes": 2150853,
+            "sha256": "ec8b0bb6e48195cd5174f0e45dae4bf31daf644377a34f45f8c0c488b078d697",
             "format": "PDF",
             "download_label": "Théorie des ensembles — couverture imprimable (PDF)",
             "scope_kind": "textbook",
             "pages": 1,
             "profile": "settheory-cover",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.4.1/settheory-print-cover-fr.pdf"
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/settheory-print-cover-fr.pdf"
           },
           {
             "name": "ic-print-fr.pdf",
-            "bytes": 5000462,
-            "sha256": "53d14e265d2bc14a0a5eb1500c09ef5315f676fea68c2c9352be98c4e43389c3",
+            "bytes": 6476236,
+            "sha256": "5e847c698dbd08d67b2da67a4594b04bb44dd13b18fdaab313a88c88b950f3e6",
             "format": "PDF",
-            "download_label": "Incomplétude et calculabilité — PDF imprimable (348 p.)",
+            "download_label": "Incomplétude et calculabilité — PDF imprimable (349 p.)",
             "scope_kind": "textbook",
-            "pages": 348,
+            "pages": 349,
             "profile": "ic-print",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.4.1/ic-print-fr.pdf"
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/ic-print-fr.pdf"
           },
           {
             "name": "ic-print-cover-fr.pdf",
-            "bytes": 39231,
-            "sha256": "01b86235bc7e783733841924501ba00552e05ddac63f5e3043a72de4f75f2e6d",
+            "bytes": 2144788,
+            "sha256": "c3451b7c5133cb5d2ff908b60bf42941739f2a0b096596c15ed0362a51a8f045",
             "format": "PDF",
             "download_label": "Incomplétude et calculabilité — couverture imprimable (PDF)",
             "scope_kind": "textbook",
             "pages": 1,
             "profile": "ic-cover",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.4.1/ic-print-cover-fr.pdf"
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/ic-print-cover-fr.pdf"
           },
           {
             "name": "il-print-fr.pdf",
-            "bytes": 8959595,
-            "sha256": "9042c5c210f9a52aa019479c11056f40d4f8d28a916f68f30d3b72bffeb66697",
+            "bytes": 11125099,
+            "sha256": "68eac0f3c52ef1a82832fea3c35ab25fdc37a9578283bef085f4b8d35292115e",
             "format": "PDF",
-            "download_label": "Logique intermédiaire — PDF imprimable (579 p.)",
+            "download_label": "Logique intermédiaire — PDF imprimable (580 p.)",
             "scope_kind": "textbook",
-            "pages": 579,
+            "pages": 580,
             "profile": "il-print",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.4.1/il-print-fr.pdf"
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/il-print-fr.pdf"
           },
           {
             "name": "il-print-cover-fr.pdf",
-            "bytes": 40628,
-            "sha256": "5a15003a3e8b1681a28c0ccf1a7b3a5c27fa1595fe2475f76e2347534dd766b0",
+            "bytes": 2146622,
+            "sha256": "7d0234875c957d0c8f630c9cab261966f94caf2f72971021a54633ee09ba6b6d",
             "format": "PDF",
             "download_label": "Logique intermédiaire — couverture imprimable (PDF)",
             "scope_kind": "textbook",
             "pages": 1,
             "profile": "il-cover",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.4.1/il-print-cover-fr.pdf"
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/il-print-cover-fr.pdf"
           },
           {
             "name": "bd-print-fr.pdf",
-            "bytes": 1429398,
-            "sha256": "6fa4db64222a7f8f381841e45fd3b1a10d0674b41c80874210ae561e7d5a2073",
+            "bytes": 1646508,
+            "sha256": "9a957d6562ceefdf00fa2864206de0a141bd21aca9ed9a1adbbb8b03f0ff0ac5",
             "format": "PDF",
             "download_label": "Boîtes et losanges — PDF imprimable (334 p.)",
             "scope_kind": "textbook",
             "pages": 334,
             "profile": "bd-print",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.4.1/bd-print-fr.pdf"
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/bd-print-fr.pdf"
           },
           {
             "name": "bd-print-cover-fr.pdf",
-            "bytes": 43775,
-            "sha256": "c2fd45cd0f3cdcdffda5dafe4d641d8250ff560630d9b88d1f231f10eec7f3cb",
+            "bytes": 2498509,
+            "sha256": "b3bf1c2f5b45038c2adaebc48da6e2e35ae5899848696a69b779d70cc446f1dc",
             "format": "PDF",
             "download_label": "Boîtes et losanges — couverture imprimable (PDF)",
             "scope_kind": "textbook",
             "pages": 1,
             "profile": "bd-cover",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.4.1/bd-print-cover-fr.pdf"
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/bd-print-cover-fr.pdf"
           },
           {
             "name": "spt-print-fr.pdf",
-            "bytes": 1573365,
-            "sha256": "279ec7534c803c2299d931d2605e171f94432c5587b9e075b4c8a7dd8e4ab0cb",
+            "bytes": 1840124,
+            "sha256": "193862a7eaab0b4259e7fb26cce1c5cdf9409167018f2b1da9d1b8a844abd706",
             "format": "PDF",
             "download_label": "Séquents, preuves, types — PDF imprimable (382 p.)",
             "scope_kind": "textbook",
             "pages": 382,
             "profile": "spt-print",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.4.1/spt-print-fr.pdf"
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/spt-print-fr.pdf"
           },
           {
             "name": "spt-print-cover-fr.pdf",
-            "bytes": 40441,
-            "sha256": "83059c3cd3872bf1d449ccc0ae5c99cde2130b5ef63c4ef6f5fdb52583a3c057",
+            "bytes": 2150726,
+            "sha256": "778b5a2c999b374ce3c8ab636a9ab2ba2233f021428ccf9c7f338b0764777c91",
             "format": "PDF",
             "download_label": "Séquents, preuves, types — couverture imprimable (PDF)",
             "scope_kind": "textbook",
             "pages": 1,
             "profile": "spt-cover",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.4.1/spt-print-cover-fr.pdf"
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/spt-print-cover-fr.pdf"
           },
           {
             "name": "wi-print-fr.pdf",
-            "bytes": 1516381,
-            "sha256": "c85c96127a23f70cb43c85367ea67f8584b416239df0dcdf69085d0838710d66",
+            "bytes": 1724871,
+            "sha256": "9037b8f80dd74d440060253287c40f04036a88e1cf44484e8c11a3991741181d",
             "format": "PDF",
             "download_label": "Et si ? — PDF imprimable (368 p.)",
             "scope_kind": "textbook",
             "pages": 368,
             "profile": "wi-print",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.4.1/wi-print-fr.pdf"
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/wi-print-fr.pdf"
           },
           {
             "name": "wi-print-cover-fr.pdf",
-            "bytes": 43792,
-            "sha256": "3c3a4504779a06d827bfec32ae4778fa098094247d277c563c037f79ddbdb02b",
+            "bytes": 2498441,
+            "sha256": "5df96a84087c70eb6cc950e2630528f48ffee584032aa3f1bd2b8fd6b76f9727",
             "format": "PDF",
             "download_label": "Et si ? — couverture imprimable (PDF)",
             "scope_kind": "textbook",
             "pages": 1,
             "profile": "wi-cover",
-            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.4.1/wi-print-cover-fr.pdf"
+            "url": "https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.5.0/wi-print-cover-fr.pdf"
           }
         ]
       },
@@ -586,67 +733,67 @@
       }
     ],
     "epub_reader_units": 717,
-    "public_source_checkpoint_commit": "11e9c90070a2be38b9907b8365674e0a82988c5f"
+    "public_source_checkpoint_commit": "c212da03b58ceeded934e6720b9dbbc4136aa568"
   },
   "release_discovery": "latest",
   "release_selection": {
-    "tag": "v1.4.1",
+    "tag": "v1.5.0",
     "assets": [
       {
         "name": "open-logic-complete-fr.pdf",
-        "bytes": 4880418,
-        "sha256": "2cf7c66859da2db87d58ddf4e32a250865302f215a3fd11728fa9aacb70212a9",
+        "bytes": 7680165,
+        "sha256": "24443f60fc4903a1bbd529e18fb3b18fd7d96b1d88c3e90683a26f0f4ad4b2dd",
         "format": "PDF",
-        "download_label": "Texte complet Open Logic (PDF) — 722 unités, 1163 p.",
+        "download_label": "Texte complet Open Logic (PDF) — 722 unités, 1162 p.",
         "scope_kind": "complete",
         "source_units": 722,
-        "pages": 1163,
+        "pages": 1162,
         "profile": "complete"
       },
       {
         "name": "slc-screen-fr.pdf",
-        "bytes": 3437780,
-        "sha256": "b1f91824818d0265099eea6ac35c8ec076fdf9190e1fe21f854acc6af6739436",
+        "bytes": 5352264,
+        "sha256": "05ab2530f82e8a5076b470add803efde43d22473ebcac6000f6fe93e647b0fbc",
         "format": "PDF",
-        "download_label": "Ensembles, logique et calcul — PDF écran (461 p.)",
+        "download_label": "Ensembles, logique et calcul — PDF écran (459 p.)",
         "scope_kind": "textbook",
-        "pages": 461,
+        "pages": 459,
         "profile": "slc-screen"
       },
       {
         "name": "settheory-screen-fr.pdf",
-        "bytes": 1971775,
-        "sha256": "325f0db165c805f54af8fb7502d8b55a89e1e397f22518fa90c450af903eb9f3",
+        "bytes": 4278934,
+        "sha256": "46bd7378d4f883ac0016f54622a4c7d5c66f1c78896cacc6bf6c34b74c859a7e",
         "format": "PDF",
-        "download_label": "Théorie des ensembles — PDF écran (289 p.)",
+        "download_label": "Théorie des ensembles — PDF écran (288 p.)",
         "scope_kind": "textbook",
-        "pages": 289,
+        "pages": 288,
         "profile": "settheory-screen"
       },
       {
         "name": "ic-screen-fr.pdf",
-        "bytes": 2089237,
-        "sha256": "5a0e0126c428bce054ef8d3412afa76414f2860482f5242682795fbcfc4979e3",
+        "bytes": 4529077,
+        "sha256": "b01599b3d923c3176a8360df9d6a5a8966d66a0b68d4277344d847b5535a1177",
         "format": "PDF",
-        "download_label": "Incomplétude et calculabilité — PDF écran (349 p.)",
+        "download_label": "Incomplétude et calculabilité — PDF écran (350 p.)",
         "scope_kind": "textbook",
-        "pages": 349,
+        "pages": 350,
         "profile": "ic-screen"
       },
       {
         "name": "il-screen-fr.pdf",
-        "bytes": 3544648,
-        "sha256": "e0b78eba7e3abf5d4acebb22510520f85991ca87473591486d734cbe5d688ffd",
+        "bytes": 6001640,
+        "sha256": "76f4dc83f37a3d2c50279f241893d3e84e9436df3841f4b2b59b32cfca604b05",
         "format": "PDF",
-        "download_label": "Logique intermédiaire — PDF écran (580 p.)",
+        "download_label": "Logique intermédiaire — PDF écran (581 p.)",
         "scope_kind": "textbook",
-        "pages": 580,
+        "pages": 581,
         "profile": "il-screen"
       },
       {
         "name": "bd-screen-fr.pdf",
-        "bytes": 1667379,
-        "sha256": "0497d411aa64e4da86d89dfa8580868f8842d73511b6f5c6ed51c065c6140a51",
+        "bytes": 4459657,
+        "sha256": "8ff823f9b32655d9acf0961e24fb6c3eebf7999753372b7530fcf9d5907dae5c",
         "format": "PDF",
         "download_label": "Boîtes et losanges — PDF écran (335 p.)",
         "scope_kind": "textbook",
@@ -655,8 +802,8 @@
       },
       {
         "name": "spt-screen-fr.pdf",
-        "bytes": 1728642,
-        "sha256": "bb87a99bfeb0076db8cca0ab476483370ab3e91295432b55799d2db4d74a7ebe",
+        "bytes": 4201268,
+        "sha256": "a32ffbb5d59bdae73285341c96753100d719d60adeed0b1af81230f91782b315",
         "format": "PDF",
         "download_label": "Séquents, preuves, types — PDF écran (383 p.)",
         "scope_kind": "textbook",
@@ -665,8 +812,8 @@
       },
       {
         "name": "wi-screen-fr.pdf",
-        "bytes": 1752212,
-        "sha256": "9672909f7395fc171514a2c505c10897a6c333df55c78f61312a584f4b400b7d",
+        "bytes": 4538004,
+        "sha256": "0fafba2bc5711d5dd1b1be99bd3491d7498adf61fb243675c60e8e0023a40584",
         "format": "PDF",
         "download_label": "Et si ? — PDF écran (369 p.)",
         "scope_kind": "textbook",
@@ -676,11 +823,11 @@
     ],
     "readback": "evidence/OLP_0C87D6B9_TB7_20261221_READBACK.json",
     "layout": "openlogic-locale-0c87d6b9",
-    "coverage_basis": "Toutes les 722 unités de la source anglaise 0c87d6b9 sont traduites dans OpenLogic/locale/fr et compilées dans open-logic-complete-fr.pdf (1163 pages), accompagnées des sept manuels Open Logic (SLC, ST, IC, IL, BD, SPT, WI).",
-    "epub_coverage_note": "L’EPUB (717 unités) et l’archive ZIP de la v1.1.0 restent proposés dans les téléchargements complémentaires ; la v1.4.1 publie le texte complet et les sept manuels en PDF (écran, impression, couvertures) et sources Git.",
-    "readme_note": "**722/722 · 1163 pages.** Texte complet et les sept manuels (SLC, ST, IC, IL, BD, SPT, WI) en disposition `locale/fr` sur Open Logic `0c87d6b9`. Aucune relecture humaine indépendante n’est revendiquée.",
+    "coverage_basis": "Toutes les 722 unités de la source anglaise 0c87d6b9 sont traduites dans OpenLogic/locale/fr et compilées dans open-logic-complete-fr.pdf (1162 pages), accompagnées des sept manuels Open Logic (SLC, ST, IC, IL, BD, SPT, WI) en PDF, HTML hors ligne et EPUB 3.",
+    "epub_coverage_note": "Les sept manuels Open Logic sont publiés en PDF, HTML hors ligne (ZIP) et EPUB 3 dans v1.5.0 (22 déc. 2026, Open Logic 0c87d6b9) ; l’EPUB complet de 717 unités et l’archive ZIP de la v1.1.0 restent dans les téléchargements complémentaires.",
+    "readme_note": "**722/722 · 1162 pages.** Texte complet et les sept manuels (PDF, HTML, EPUB) en disposition `locale/fr` sur Open Logic `0c87d6b9`. Aucune relecture humaine indépendante n’est revendiquée.",
     "profiles": [
-      "Disposition commune OpenLogic/locale/fr sur la révision anglaise 0c87d6b9 (zref-clever) : texte complet (722 unités, 1163 p.) et les sept manuels Open Logic (écran, impression, couvertures, images).",
+      "Disposition commune OpenLogic/locale/fr sur la révision anglaise 0c87d6b9 (zref-clever) : texte complet (722 unités, 1162 p.) et les sept manuels Open Logic (PDF écran/impression/couvertures, HTML hors ligne, EPUB 3).",
       "Bibliographie localisée (47 entrées -fr) et 11 notices photo traduites ; l’EPUB de 717 unités et le ZIP de la v1.1.0 restent dans les téléchargements complémentaires."
     ]
   },

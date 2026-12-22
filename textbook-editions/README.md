@@ -2,6 +2,22 @@
 
 **Development sources.** For current readers, see the [published translations and course books](https://kokunoyumeto.github.io/OpenLogic-translations/).
 
+## Pull requests to the Open Logic Project
+
+These parts are now pull requests to [OpenLogicProject/OpenLogic](https://github.com/OpenLogicProject/OpenLogic), made for its master of 21 December 2026 ([5a6d2c53](https://github.com/OpenLogicProject/OpenLogic/tree/5a6d2c530aa441d9d94c8f0c15bdcd2a2c32f90c)). They can be merged in any order. Use them instead of the older packages below.
+
+| Pull request | What it does | Replaces here |
+| --- | --- | --- |
+| [#487](https://github.com/OpenLogicProject/OpenLogic/pull/487) | Tokens agree with articles and other words, and can have further forms | the agreement packages |
+| [#488](https://github.com/OpenLogicProject/OpenLogic/pull/488) | Words and notes of the bibliography come from the localization file | |
+| [#489](https://github.com/OpenLogicProject/OpenLogic/pull/489) | Fonts of a localization in one file, `open-logic-fonts.sty` | |
+| [#490](https://github.com/OpenLogicProject/OpenLogic/pull/490) | The debug version finishes: a label moved into its caption | |
+| [#492](https://github.com/OpenLogicProject/OpenLogic/pull/492) | `misc/locales`: get, build, and list the translations | olpbuild, for the translations |
+
+[bibliography-words](bibliography-words/) has the words for #488 in our languages: append the file to `open-logic-locale.sty` of the translation. The Arabic, Persian, Pashto and Punjabi editions keep their list of works in English, so theirs are only for citations. The Chinese one has only the notes.
+
+The current sources of the translations are the main branches of their repositories. The patches under "Translation sources" belong to earlier versions.
+
 ## Textbooks
 
 These source selections come from [The Open Logic Project](https://openlogicproject.org/). Each book has its own organization, introductory material and publication settings. The seven English titles use [Open Logic 26.12](https://github.com/OpenLogicProject/OpenLogic/tree/b540f0311043b6479df3f1ad652ace5c6001443f) and an alternative [reference-system development version](https://github.com/OpenLogicProject/OpenLogic/tree/27863d5c8e862b49fd1517d4837a607a5db522e2). Select one base for a build.
@@ -24,10 +40,10 @@ Each archive includes a patch, the corresponding files for inspection and their 
 | --- | --- |
 | [olp2web, 22 December 2026](olp2web-2026-12-22.zip) | **Current version.** Converts a textbook to HTML and EPUB, on Linux and Windows, from the English source or a translation in `locale/`. It has the phrases, rule names and picture descriptions for English, Bengali, Gujarati, Javanese and Marathi. Start with `olp2web/README.md`; `CHANGES.md` lists what is new. Made with it: the [seven English textbooks](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-22). |
 | [olp2web, first version](olp2web.zip) | The converter as it was in early December 2026, as a patch with the corresponding files. See `files/doc/HTML_EPUB.md` and `files/olp2web/README.md`. |
-| [olpbuild](olpbuild.zip) | Discover and build English and translated targets, then generate a catalogue. See `files/doc/BUILD.md`. |
-| [Agreement for 26.12](agreement-26.12.zip) | Token forms for the tagged release. |
-| [Agreement for the reference-system branch](agreement-zref.zip) | Token forms with the language and case conventions used by zref-clever. |
-| [French and Spanish agreement](agreement/) | Source mappings for the localized forms. Each depends on a specific version of the corresponding translation. |
+| [olpbuild](olpbuild.zip) | Discover and build English and translated targets, then generate a catalogue. See `files/doc/BUILD.md`. For the translations, #492 does this with the project's own Makefiles. |
+| [Agreement for 26.12](agreement-26.12.zip) | Token forms for the tagged release. **Replaced by #487.** |
+| [Agreement for the reference-system branch](agreement-zref.zip) | Token forms with the language and case conventions used by zref-clever. **Replaced by #487.** |
+| [French and Spanish agreement](agreement/) | Source mappings for the localized forms. Each depends on a specific version of the corresponding translation. **Replaced by #487.** |
 
 The [base files](bases/) describe the original source variants. The later [English master](https://github.com/OpenLogicProject/OpenLogic/tree/a699128f273f258ed289b7219c29db3a037c4877) and [zref](https://github.com/OpenLogicProject/OpenLogic/tree/bc13d531d748077d2fe6f2047d0c74bbbeab17ba) revisions have their own source histories. The reference patches below were prepared for earlier localization files. Compare their input text against the linked revisions before using them.
 
@@ -65,4 +81,4 @@ The [shared diagnostic driver](references/common-debug-compat.patch) covers the 
 
 The [Open Logic Project authors and contributors](https://github.com/OpenLogicProject/OpenLogic) provide the source text under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The individual books and translations retain their named contributors, licence notices and source attributions. Matthew Leadbeater’s [portraits](https://github.com/OpenLogicProject/portraits) are under CC BY-NC 4.0. [Photographs](https://github.com/OpenLogicProject/photos) and fonts have separate terms.
 
-The converter, build tools and language work here were AI-produced by GPT-6 Astra in ChatGPT Pro mode. The code incorporates work from the Indonesian and Persian converters. See the [attribution and dependency notices](NOTICE.md), the [MIT licence for new code](LICENSE_CODE.txt) and the font and MathJax notices in the converter. New technical documentation is offered under CC BY 4.0. [SHA-256 checksums](SHA256SUMS.txt) identify these files.
+The converter, build tools and language work here were AI-produced by GPT-6 Astra in ChatGPT Pro mode. The code incorporates work from the Indonesian and Persian converters. The pull requests above and the bibliography words are by Claude Opus 5.6 (Anthropic, effort max). See the [attribution and dependency notices](NOTICE.md), the [MIT licence for new code](LICENSE_CODE.txt) and the font and MathJax notices in the converter. New technical documentation is offered under CC BY 4.0. [SHA-256 checksums](SHA256SUMS.txt) identify these files.

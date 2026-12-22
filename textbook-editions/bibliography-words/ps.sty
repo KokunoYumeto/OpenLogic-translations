@@ -1,0 +1,13 @@
+
+% The words of the bibliography, see `open-logic-locale.sty` in the main
+% directory. The list of works is in English, from left to right; these
+% words are for the citations in the text.
+
+\setlocalecaption{pashto}{biband}{\bibtextword{او}{and}}
+\setlocalecaption{pashto}{bibetal}{\bibtextword{او نور}{et~al.}}
+\setlocalecaption{pashto}{bibnodate}{بې نېټې}
+
+\newif\ifbiblist
+\DeclareRobustCommand*{\bibtextword}[2]{\ifbiblist#2\else#1\fi}
+\AddToHook{env/thebibliography/begin}{\biblisttrue
+  \def\bibwordlang{\ifx\protect\relax english\else\ollanguage\fi}}

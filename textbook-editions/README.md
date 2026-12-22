@@ -9,27 +9,30 @@ The programs with which the translations of the [Open Logic Text](https://openlo
 | [olp2web](olp2web-2026-12-22.4.zip) (ZIP) | Converts a textbook to HTML and EPUB, from the English source or from a translation in `locale/`, on Linux and Windows: formulas as MathML, proofs and diagrams with descriptions in words, pages from right to left where the language runs that way. It has the phrases, rule names and picture descriptions for English and all seventeen translations; `olp2web/README.md` says how to run it and what a further language needs, `CHANGES.md` what is new. Made with it: the [seven English textbooks](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-22.4) and, in the newest release of each translation, its seven textbooks (`<book>-html-<language>.zip`, `<book>-<language>.epub`). |
 | [locale-textbooks](locale-textbooks/) | Makes the translated textbooks in `locale/<id>/textbooks/` as `LOCALIZATION.md` describes them, from the English book, the translated chapters and the translated texts of the book itself (preface, summaries, glossary); then builds, checks and releases them. |
 | [minimal-layout](minimal-layout/) | Turns a translation in another layout into a repository in the project's localization layout, with `README.md`, `INDEX.md`, `latexmkrc` and the reference commands of zref-clever; and compares a translation with the English text: formulas, tokens, commands, length of paragraphs. |
-| [bibliography-words](bibliography-words/) | The words and notes of the bibliography in 17 languages. [biblatex/](bibliography-words/biblatex/) has them, with Portuguese, for the project's change to `biblatex` ([#493](https://github.com/OpenLogicProject/OpenLogic/issues/493)): append the file to `open-logic-locale.sty` of the translation. The files beside it are the earlier form, for natbib. The Arabic, Persian, Pashto and Punjabi editions keep their list of works in English, so theirs are only for citations. The Chinese one has only the notes. |
+| [bibliography-words](bibliography-words/) | The words and notes of the bibliography in 17 languages. [biblatex/](bibliography-words/biblatex/) has them, with Portuguese, for `biblatex`, which the project uses since 22 December ([#496](https://github.com/OpenLogicProject/OpenLogic/pull/496)): append the file to `open-logic-locale.sty` of the translation. The files beside it are the earlier form, for natbib. The Arabic, Persian, Pashto and Punjabi editions keep their list of works in English, so theirs are only for citations. The Chinese one has only the notes. |
 | [olpkit](../olpkit/) | Keeps the map from the English source files to the units of a translation, plans the update when the English text changes, records which revision an edition follows, and compares the TeX structure of a translation with the English. |
 
 ## Pull requests to the Open Logic Project
 
-These parts belong in the project's own repository, and are pull requests to [OpenLogicProject/OpenLogic](https://github.com/OpenLogicProject/OpenLogic). Those not marked as merged are open; they can be merged in any order.
+These parts belong in the project's own repository, [OpenLogicProject/OpenLogic](https://github.com/OpenLogicProject/OpenLogic). All of them were merged on 22 December 2026, except #488, which #496 replaced.
 
 | Pull request | What it does | Earlier version here |
 | --- | --- | --- |
-| [#486](https://github.com/OpenLogicProject/OpenLogic/pull/486) | Merged on 22 December. Four signed formulas in the tableaux of the propositional provability chapter: sign and formula as two arguments | |
-| [#487](https://github.com/OpenLogicProject/OpenLogic/pull/487) | Merged on 22 December. Tokens agree with articles and other words, and can have further forms | the agreement packages |
-| [#488](https://github.com/OpenLogicProject/OpenLogic/pull/488) | Words and notes of the bibliography from the localization file, with natbib. Closed in favour of [#496](https://github.com/OpenLogicProject/OpenLogic/pull/496) | |
-| [#489](https://github.com/OpenLogicProject/OpenLogic/pull/489) | Merged on 22 December. Fonts of a localization in one file, `open-logic-fonts.sty`; [fonts2sty.py](minimal-layout/fonts2sty.py) moves a translation to it | |
-| [#490](https://github.com/OpenLogicProject/OpenLogic/pull/490) | Merged on 22 December. The debug version finishes: a label moved into its caption | |
-| [#491](https://github.com/OpenLogicProject/OpenLogic/pull/491) | Merged on 22 December. One heading with `\printtoken` instead of the `!!` shorthand, for running heads and bookmarks | |
+| [#486](https://github.com/OpenLogicProject/OpenLogic/pull/486) | Four signed formulas in the tableaux of the propositional provability chapter: sign and formula as two arguments | |
+| [#487](https://github.com/OpenLogicProject/OpenLogic/pull/487) | Tokens agree with articles and other words, and can have further forms | the agreement packages |
+| [#488](https://github.com/OpenLogicProject/OpenLogic/pull/488) | Words and notes of the bibliography from the localization file, with natbib (closed) | |
+| [#489](https://github.com/OpenLogicProject/OpenLogic/pull/489) | Fonts of a localization in one file, `open-logic-fonts.sty`; [fonts2sty.py](minimal-layout/fonts2sty.py) moves a translation to it | |
+| [#490](https://github.com/OpenLogicProject/OpenLogic/pull/490) | The debug version finishes: a label moved into its caption | |
+| [#491](https://github.com/OpenLogicProject/OpenLogic/pull/491) | One heading with `\printtoken` instead of the `!!` shorthand, for running heads and bookmarks | |
 | [#492](https://github.com/OpenLogicProject/OpenLogic/pull/492) | `misc/locales`: get, build, and list the translations | olpbuild, for the translations |
-| [#494](https://github.com/OpenLogicProject/OpenLogic/pull/494) | Merged on 22 December. Corrections to the samples for localizations and to the list of translations | |
-| [#495](https://github.com/OpenLogicProject/OpenLogic/pull/495) | Merged on 22 December. The Enderton course builds: `numbered=false` for its axioms | |
+| [#494](https://github.com/OpenLogicProject/OpenLogic/pull/494) | Corrections to the samples for localizations and to the list of translations | |
+| [#495](https://github.com/OpenLogicProject/OpenLogic/pull/495) | The Enderton course builds: `numbered=false` for its axioms | |
 | [#496](https://github.com/OpenLogicProject/OpenLogic/pull/496) | The bibliography with `biblatex` ([#493](https://github.com/OpenLogicProject/OpenLogic/issues/493)): the words, the citations and the form of page numbers come in the language of the translation | |
+| [#497](https://github.com/OpenLogicProject/OpenLogic/pull/497) | `LOCALIZATION.md`: the heading of the bibliography, for languages `biblatex` has no file for | |
 
-Corrections of the English text, one pull request for each part of the book: [#470](https://github.com/OpenLogicProject/OpenLogic/pull/470) to [#484](https://github.com/OpenLogicProject/OpenLogic/pull/484).
+The words of the bibliography for the Portuguese edition: [OpenLogicProject/OpenLogic-pt#24](https://github.com/OpenLogicProject/OpenLogic-pt/pull/24), open.
+
+Corrections of the English text, open, one pull request for each part of the book: [#470](https://github.com/OpenLogicProject/OpenLogic/pull/470) to [#484](https://github.com/OpenLogicProject/OpenLogic/pull/484).
 
 ## Earlier versions
 

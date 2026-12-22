@@ -1,7 +1,7 @@
 # convert.py <lang> ... : makes one language edition work on both versions of Richard's style file
 # (cleveref on master, zref-clever on the zref branch). Reads repos/<lang>.zip, writes out/<lang>/ (changed files only) and out/<lang>.deleted
 import sys,re,zipfile,os,shutil,json
-R='F:/olp_lang_20261220/'; D='C:/Users/Floris/Documents_bulk/olp_status_20261115/whole_returns_20261201/OLP_WHOLE_FINISH_3_checkpoint_41_20261204T1822Z_unzipped/zref/'
+R='F:/olp_lang_20261220/'; D=R+'zref_checkpoint/'  # the folder zref/ of the checkpoint of 4 Dec 2026 with the reference patches
 ID={'arc':'ar-classical'}
 def base(l):
     z=zipfile.ZipFile(R+'repos/'+l+'.zip'); return {x.filename.split('/',1)[1]:z.read(x) for x in z.infolist() if not x.is_dir()}

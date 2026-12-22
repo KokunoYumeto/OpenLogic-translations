@@ -11,7 +11,8 @@ The generators that turned each translation repository into Richard Zach's local
 - `mktb.py` with `tb/<lang>.py` writes the textbook *Sets, Logic, Computation*; the other six books come from
   `../locale-textbooks/make_textbooks.py`.
 - `fr/mkfr.py` and `fr/fixfr*.py` make the French edition, which has its own history (two books on an older branch).
-- `mkloc4.py <lang>` with `lang/common4.py` and `lang/{bn,gu,jv,mr}.py` makes the Bengali, Gujarati, Javanese and Marathi editions. Their
+
+- `mkloc4.py <lang>` with `lang/common4.py` and `lang/{bn,gu,jv,mr}.py` makes the Bengali, Gujarati, Javanese and Marathi editions. Their
   former main branches were in another layout (kept in each repository as `archive/codex-layout-2026-12-21`), so the chapters are taken from a
   working copy in which the text was compared with the English of `0c87d6b9`. `four/prep4.sh <lang> <repository>` runs all steps: the term list
   (`terms_sync.py`), the edition, the seven books (`make_books4.py`, which calls `../locale-textbooks/make_textbooks.py`), README and INDEX, and
@@ -25,8 +26,7 @@ The generators that turned each translation repository into Richard Zach's local
 
 Since 21 Dec 2026 the generators reproduce the committed language files, including Pedro Lima's zref-clever settings (R8) and
 the label of the start arrow in the state diagrams. The Punjabi Naskh version is added by `../locale-textbooks/pnb_naskh.py`
-after generation. The generators of the Bengali, Gujarati, Javanese and Marathi editions are being written now and are not
-here yet.
+after generation.
 
 The paths are those of the machine the scripts ran on (`F:/olp_lang_20261220`). The scripts are dedicated to the public domain under
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).

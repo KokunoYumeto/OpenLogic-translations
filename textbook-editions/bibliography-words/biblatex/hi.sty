@@ -1,0 +1,44 @@
+% Hindi: append this to locale/<langid>/open-logic-locale.sty
+
+% The words of the bibliography, for biblatex (it has no file for this
+% language: British English is the base)
+\DeclareLanguageMapping{hindi}{british}
+\DefineBibliographyStrings{hindi}{%
+  and = {और},
+  andothers = {व अन्य},
+  andmore = {व अन्य},
+  editor = {संपा.},
+  editors = {संपा.},
+  byeditor = {संपा.},
+  edition = {संस्करण},
+  volume = {खंड},
+  jourvol = {खंड},
+  number = {सं.},
+  chapter = {\chaptername},
+  page = {पृ.},
+  pages = {पृ.},
+  phdthesis = {पीएच.डी. शोध-प्रबंध},
+  mathesis = {स्नातकोत्तर शोध-प्रबंध},
+  techreport = {तकनीकी रिपोर्ट},
+  nodate = {ति.न.},
+  correctedreprint = {संशोधित पुनर्मुद्रण},
+  audiorecording = {ऑडियो रिकॉर्डिंग},
+  audiobooks = {सार्वजनिक डोमेन की ऑडियो पुस्तकों का संग्रह},
+  interview = {साक्षात्कार},
+  motionpicture = {फ़िल्म},
+  podcast = {पॉडकास्ट ऑडियो},
+  videointerview = {वीडियो साक्षात्कार},
+  videolecture = {वीडियो व्याख्यान},
+  englishtranslationin = {अंग्रेज़ी अनुवाद:},
+  translationin = {अनुवाद:},
+  reprintedtranslatedin = {पुनर्मुद्रण और अनुवाद:},
+  correctedreprintof = {संशोधित पुनर्मुद्रण:},}
+
+\DefineBibliographyExtras{hindi}{%
+  \let\finalandcomma=\empty
+  \protected\def\mkbibordinal#1{\ifcase#1\or 1ला\or 2रा\or 3रा\or 4था\else #1वाँ\fi}%
+}
+% accents as commands, so that they stand right in the fonts of this edition
+\ExecuteBibliographyOptions{texencoding=ascii}
+% no word for "In:"
+\renewbibmacro*{in:}{}

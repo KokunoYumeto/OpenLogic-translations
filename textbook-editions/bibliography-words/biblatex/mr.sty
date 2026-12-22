@@ -1,0 +1,21 @@
+% Marathi: append this to locale/<langid>/open-logic-locale.sty
+
+% The words of the bibliography, for biblatex
+\DefineBibliographyStrings{marathi}{%
+  correctedreprint = {सुधारित पुनर्मुद्रण},
+  audiorecording = {ध्वनिमुद्रण},
+  audiobooks = {सार्वजनिक अधिक्षेत्रातील श्राव्य पुस्तकांचा संग्रह},
+  interview = {मुलाखत},
+  motionpicture = {चित्रपट},
+  podcast = {पॉडकास्ट ध्वनिमुद्रण},
+  videointerview = {व्हिडिओ मुलाखत},
+  videolecture = {व्हिडिओ व्याख्यान},
+  englishtranslationin = {इंग्रजी भाषांतर:},
+  translationin = {भाषांतर:},
+  reprintedtranslatedin = {पुनर्मुद्रण आणि भाषांतर:},
+  correctedreprintof = {सुधारित पुनर्मुद्रण:},}
+
+% the edition number once: the format in marathi.lbx prints it twice
+\DefineBibliographyExtras{marathi}{%
+  \DeclareFieldFormat{edition}{\ifinteger{#1}
+    {\mkbibordedition{#1}~\bibstring{edition}}{#1\isdot}}}

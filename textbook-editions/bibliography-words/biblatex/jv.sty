@@ -1,0 +1,40 @@
+% Javanese: append this to locale/<langid>/open-logic-locale.sty
+
+% The words of the bibliography, for biblatex (it has no file for this
+% language: British English is the base)
+\DeclareLanguageMapping{javanese}{british}
+\DefineBibliographyStrings{javanese}{%
+  and = {lan},
+  andothers = {lan liyané},
+  andmore = {lan liyané},
+  editor = {ed.},
+  editors = {ed.},
+  byeditor = {disunting déning},
+  volume = {jil.},
+  jourvol = {jil.},
+  number = {no.},
+  chapter = {bab},
+  page = {kc.},
+  pages = {kc.},
+  phdthesis = {disertasi},
+  mathesis = {tésis magister},
+  techreport = {laporan tèknis},
+  nodate = {t.t.},
+  in = {ing},
+  correctedreprint = {cithak ulang kanthi koreksi},
+  audiorecording = {rekaman swara},
+  audiobooks = {koleksi buku audio domain publik},
+  interview = {wawancara},
+  motionpicture = {film},
+  podcast = {audio podcast},
+  videointerview = {wawancara video},
+  videolecture = {kuliah video},
+  englishtranslationin = {terjemahan basa Inggris ing},
+  translationin = {terjemahan ing},
+  reprintedtranslatedin = {dicithak ulang lan diterjemahaké ing},
+  correctedreprintof = {cithak ulang kanthi koreksi saka},}
+
+\DefineBibliographyExtras{javanese}{%
+  \let\finalandcomma=\empty
+}
+\DeclareFieldFormat{edition}{\ifinteger{#1}{\ifcapital{Édhisi}{édhisi} kaping #1}{#1}}

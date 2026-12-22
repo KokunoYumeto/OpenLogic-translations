@@ -1,0 +1,40 @@
+% Indonesian: append this to locale/<langid>/open-logic-locale.sty
+
+% The words of the bibliography, for biblatex (it has no file for this
+% language: British English is the base)
+\DeclareLanguageMapping{indonesian}{british}
+\DefineBibliographyStrings{indonesian}{%
+  and = {dan},
+  andothers = {dkk.},
+  andmore = {dkk.},
+  editor = {ed.},
+  editors = {ed.},
+  byeditor = {disunting oleh},
+  volume = {jil.},
+  jourvol = {jil.},
+  number = {no.},
+  chapter = {bab},
+  page = {hlm.},
+  pages = {hlm.},
+  phdthesis = {disertasi},
+  mathesis = {tesis magister},
+  techreport = {laporan teknis},
+  nodate = {t.t.},
+  in = {dalam},
+  correctedreprint = {cetak ulang dengan perbaikan},
+  audiorecording = {rekaman audio},
+  audiobooks = {koleksi buku audio domain publik},
+  interview = {wawancara},
+  motionpicture = {film},
+  podcast = {audio siniar},
+  videointerview = {wawancara video},
+  videolecture = {kuliah video},
+  englishtranslationin = {terjemahan bahasa Inggris dalam},
+  translationin = {terjemahan dalam},
+  reprintedtranslatedin = {dicetak ulang dan diterjemahkan dalam},
+  correctedreprintof = {cetak ulang dengan perbaikan dari},}
+
+\DefineBibliographyExtras{indonesian}{%
+  \let\finalandcomma=\empty
+}
+\DeclareFieldFormat{edition}{\ifinteger{#1}{\ifcapital{Edisi}{edisi} ke-#1}{#1}}

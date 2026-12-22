@@ -1,0 +1,44 @@
+% Bengali: append this to locale/<langid>/open-logic-locale.sty
+
+% The words of the bibliography, for biblatex (it has no file for this
+% language: British English is the base)
+\DeclareLanguageMapping{bengali}{british}
+\DefineBibliographyStrings{bengali}{%
+  and = {ও},
+  andothers = {প্রমুখ},
+  andmore = {প্রমুখ},
+  editor = {সম্পা.},
+  editors = {সম্পা.},
+  byeditor = {সম্পা.},
+  edition = {সংস্করণ},
+  volume = {খণ্ড},
+  jourvol = {খণ্ড},
+  number = {সংখ্যা},
+  chapter = {\chaptername},
+  page = {পৃ.},
+  pages = {পৃ.},
+  phdthesis = {পিএইচডি অভিসন্দর্ভ},
+  mathesis = {স্নাতকোত্তর অভিসন্দর্ভ},
+  techreport = {কারিগরি প্রতিবেদন},
+  nodate = {তা.বি.},
+  correctedreprint = {সংশোধিত পুনর্মুদ্রণ},
+  audiorecording = {অডিও রেকর্ডিং},
+  audiobooks = {পাবলিক ডোমেইনের অডিওবইয়ের সংগ্রহ},
+  interview = {সাক্ষাৎকার},
+  motionpicture = {চলচ্চিত্র},
+  podcast = {পডকাস্ট অডিও},
+  videointerview = {ভিডিও সাক্ষাৎকার},
+  videolecture = {ভিডিও বক্তৃতা},
+  englishtranslationin = {ইংরেজি অনুবাদ:},
+  translationin = {অনুবাদ:},
+  reprintedtranslatedin = {পুনর্মুদ্রণ ও অনুবাদ:},
+  correctedreprintof = {সংশোধিত পুনর্মুদ্রণ:},}
+
+\DefineBibliographyExtras{bengali}{%
+  \let\finalandcomma=\empty
+  \protected\def\mkbibordinal#1{\ifcase#1\or 1ম\or 2য়\or 3য়\or 4র্থ\else #1ম\fi}%
+}
+% accents as commands, so that they stand right in the fonts of this edition
+\ExecuteBibliographyOptions{texencoding=ascii}
+% no word for "In:"
+\renewbibmacro*{in:}{}

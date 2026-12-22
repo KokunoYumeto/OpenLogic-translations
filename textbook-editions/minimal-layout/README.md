@@ -11,6 +11,8 @@ The generators that turned each translation repository into Richard Zach's local
 - `mktb.py` with `tb/<lang>.py` writes the textbook *Sets, Logic, Computation*; the other six books come from
   `../locale-textbooks/make_textbooks.py`.
 - `fr/mkfr.py` and `fr/fixfr*.py` make the French edition, which has its own history (two books on an older branch).
+- `fonts2sty.py <folder of a localization> [--go]` moves a translation to `open-logic-fonts.sty`, which the project's `sty/open-logic.sty` reads by
+  itself since 22 December 2026 (pull request #489): the fonts file gets that name, and the lines that loaded it go from all driver files.
 
 - `mkloc4.py <lang>` with `lang/common4.py` and `lang/{bn,gu,jv,mr}.py` makes the Bengali, Gujarati, Javanese and Marathi editions. Their
   former main branches were in another layout (kept in each repository as `archive/codex-layout-2026-12-21`), so the chapters are taken from a

@@ -1,0 +1,18 @@
+% Arabic: append this to locale/<langid>/open-logic-locale.sty
+
+% The words of the bibliography, for biblatex (it has no file for this
+% language: British English is the base)
+\DeclareLanguageMapping{arabic}{british}
+% The list of works is in English, from left to right; these words are
+% for the citations in the text.
+\DefineBibliographyStrings{arabic}{%
+  and = {و},
+  andothers = {وآخرون},
+  nodate = {د.ت.},
+  page = {ص},
+  pages = {ص},
+  chapter = {الفصل},}
+
+% The right-to-left mark before the bracket keeps both brackets of a
+% citation such as Dawson (1997) at the year.
+\DeclareDelimFormat[textcite]{nameyeardelim}{\addspace\ifdefstring{\languagename}{arabic}{\char"200F }{}}

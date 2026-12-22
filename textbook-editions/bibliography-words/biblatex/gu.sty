@@ -1,0 +1,44 @@
+% Gujarati: append this to locale/<langid>/open-logic-locale.sty
+
+% The words of the bibliography, for biblatex (it has no file for this
+% language: British English is the base)
+\DeclareLanguageMapping{gujarati}{british}
+\DefineBibliographyStrings{gujarati}{%
+  and = {અને},
+  andothers = {અને અન્ય},
+  andmore = {અને અન્ય},
+  editor = {સંપા.},
+  editors = {સંપા.},
+  byeditor = {સંપા.},
+  edition = {આવૃત્તિ},
+  volume = {ખંડ},
+  jourvol = {ખંડ},
+  number = {ક્ર.},
+  chapter = {\chaptername},
+  page = {પૃ.},
+  pages = {પૃ.},
+  phdthesis = {પીએચ.ડી. મહાનિબંધ},
+  mathesis = {અનુસ્નાતક શોધનિબંધ},
+  techreport = {ટેકનિકલ અહેવાલ},
+  nodate = {તા.ન.},
+  correctedreprint = {સુધારેલું પુનર્મુદ્રણ},
+  audiorecording = {ઑડિયો રેકોર્ડિંગ},
+  audiobooks = {પબ્લિક ડોમેઇનનાં ઑડિયો પુસ્તકોનો સંગ્રહ},
+  interview = {મુલાકાત},
+  motionpicture = {ચલચિત્ર},
+  podcast = {પૉડકાસ્ટ ઑડિયો},
+  videointerview = {વિડિયો મુલાકાત},
+  videolecture = {વિડિયો વ્યાખ્યાન},
+  englishtranslationin = {અંગ્રેજી અનુવાદ:},
+  translationin = {અનુવાદ:},
+  reprintedtranslatedin = {પુનર્મુદ્રણ અને અનુવાદ:},
+  correctedreprintof = {સુધારેલું પુનર્મુદ્રણ:},}
+
+\DefineBibliographyExtras{gujarati}{%
+  \let\finalandcomma=\empty
+  \protected\def\mkbibordinal#1{\ifcase#1\or 1લી\or 2જી\or 3જી\or 4થી\else #1મી\fi}%
+}
+% accents as commands, so that they stand right in the fonts of this edition
+\ExecuteBibliographyOptions{texencoding=ascii}
+% no word for "In:"
+\renewbibmacro*{in:}{}

@@ -1,0 +1,18 @@
+% Punjabi (Shahmukhi): append this to locale/<langid>/open-logic-locale.sty
+
+% The words of the bibliography, for biblatex (it has no file for this
+% language: British English is the base)
+\DeclareLanguageMapping{urdu}{british}
+% The list of works is in English, from left to right; these words are
+% for the citations in the text.
+\DefineBibliographyStrings{urdu}{%
+  and = {تے},
+  andothers = {تے ہور},
+  nodate = {س۔ن۔},
+  page = {ص},
+  pages = {ص},
+  chapter = {\chaptername},}
+
+% The right-to-left mark before the bracket keeps both brackets of a
+% citation such as Dawson (1997) at the year.
+\DeclareDelimFormat[textcite]{nameyeardelim}{\addspace\ifdefstring{\languagename}{urdu}{\char"200F }{}}

@@ -1,0 +1,44 @@
+% Telugu: append this to locale/<langid>/open-logic-locale.sty
+
+% The words of the bibliography, for biblatex (it has no file for this
+% language: British English is the base)
+\DeclareLanguageMapping{telugu}{british}
+\DefineBibliographyStrings{telugu}{%
+  and = {మరియు},
+  andothers = {తదితరులు},
+  andmore = {తదితరులు},
+  editor = {సంపా.},
+  editors = {సంపా.},
+  byeditor = {సంపా.},
+  edition = {కూర్పు},
+  volume = {సంపుటం},
+  jourvol = {సంపుటం},
+  number = {సం.},
+  chapter = {\chaptername},
+  page = {పు.},
+  pages = {పు.},
+  phdthesis = {పీహెచ్.డి. సిద్ధాంత వ్యాసం},
+  mathesis = {స్నాతకోత్తర పరిశోధన వ్యాసం},
+  techreport = {సాంకేతిక నివేదిక},
+  nodate = {తే.లే.},
+  correctedreprint = {సవరించిన పునర్ముద్రణ},
+  audiorecording = {ఆడియో రికార్డింగ్},
+  audiobooks = {పబ్లిక్ డొమైన్ ఆడియో పుస్తకాల సేకరణ},
+  interview = {ఇంటర్వ్యూ},
+  motionpicture = {చలనచిత్రం},
+  podcast = {పాడ్‌కాస్ట్ ఆడియో},
+  videointerview = {వీడియో ఇంటర్వ్యూ},
+  videolecture = {వీడియో ఉపన్యాసం},
+  englishtranslationin = {ఆంగ్ల అనువాదం:},
+  translationin = {అనువాదం:},
+  reprintedtranslatedin = {పునర్ముద్రణ, అనువాదం:},
+  correctedreprintof = {సవరించిన పునర్ముద్రణ:},}
+
+\DefineBibliographyExtras{telugu}{%
+  \let\finalandcomma=\empty
+  \protected\def\mkbibordinal#1{#1వ}%
+}
+% accents as commands, so that they stand right in the fonts of this edition
+\ExecuteBibliographyOptions{texencoding=ascii}
+% no word for "In:"
+\renewbibmacro*{in:}{}

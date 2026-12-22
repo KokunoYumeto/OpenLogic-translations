@@ -1,0 +1,44 @@
+% Tamil: append this to locale/<langid>/open-logic-locale.sty
+
+% The words of the bibliography, for biblatex (it has no file for this
+% language: British English is the base)
+\DeclareLanguageMapping{tamil}{british}
+\DefineBibliographyStrings{tamil}{%
+  and = {மற்றும்},
+  andothers = {முதலியோர்},
+  andmore = {முதலியோர்},
+  editor = {பதி.},
+  editors = {பதி.},
+  byeditor = {பதி.},
+  edition = {பதிப்பு},
+  volume = {தொகுதி},
+  jourvol = {தொகுதி},
+  number = {எண்},
+  chapter = {\chaptername},
+  page = {பக்.},
+  pages = {பக்.},
+  phdthesis = {முனைவர் பட்ட ஆய்வேடு},
+  mathesis = {முதுகலை ஆய்வேடு},
+  techreport = {தொழில்நுட்ப அறிக்கை},
+  nodate = {தே.இ.},
+  correctedreprint = {திருத்திய மறுபதிப்பு},
+  audiorecording = {ஒலிப்பதிவு},
+  audiobooks = {பொதுக்கள ஒலிநூல்களின் தொகுப்பு},
+  interview = {நேர்காணல்},
+  motionpicture = {திரைப்படம்},
+  podcast = {வலையொலி},
+  videointerview = {காணொளி நேர்காணல்},
+  videolecture = {காணொளி விரிவுரை},
+  englishtranslationin = {ஆங்கில மொழிபெயர்ப்பு:},
+  translationin = {மொழிபெயர்ப்பு:},
+  reprintedtranslatedin = {மறுபதிப்பும் மொழிபெயர்ப்பும்:},
+  correctedreprintof = {திருத்திய மறுபதிப்பு:},}
+
+\DefineBibliographyExtras{tamil}{%
+  \let\finalandcomma=\empty
+  \protected\def\mkbibordinal#1{#1ஆம்}%
+}
+% accents as commands, so that they stand right in the fonts of this edition
+\ExecuteBibliographyOptions{texencoding=ascii}
+% no word for "In:"
+\renewbibmacro*{in:}{}

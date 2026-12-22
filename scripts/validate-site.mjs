@@ -1085,9 +1085,10 @@ check(dutchCurrent.github.files.length === 10 && dutchCurrent.zenodo.files.lengt
 check(dutchCurrent.html.length === 2 && dutchCurrent.html.every(x => x.matches && x.ordered_anchors === 192), 'Dutch192 needs two ordered 192-unit online readers');
 check(dutchCurrent.package_checks.assets.filter(x => x.aligned_target_units_verified === 192 && x.direct_tex_identical).length === 2, 'Dutch192 direct LaTeX and paired source archives must match');
 check(dutchCurrent.full_linguistic_certification === false && dutchCurrent.review_log.entries === 643, 'Dutch192 review ledger is not linguistic certification');
-// Since v2026-12-22.1 (22 Dec 2026): everyday Dutch 366 units with three textbooks, academic Dutch 318 units, PDFs made from the locale layout at 7e5e3e66.
-for (const [id, units, files] of [['openlogic-nl-standard', 318, ['open-logic-complete-nl.pdf']],
-    ['openlogic-nl-gewone-mensentaal', 366, ['open-logic-complete-nl-gewoon.pdf', 'slc-screen-nl-gewoon.pdf', 'ic-screen-nl-gewoon.pdf', 'il-screen-nl-gewoon.pdf']]]) {
+// Since v2026-12-22.1 (22 Dec 2026): everyday Dutch 366 units with three textbooks, academic Dutch 318 units, PDF, EPUB and HTML made from the locale layout at 7e5e3e66.
+for (const [id, units, files] of [['openlogic-nl-standard', 318, ['open-logic-complete-nl.pdf', 'open-logic-complete-nl.epub', 'open-logic-complete-html-nl.zip']],
+    ['openlogic-nl-gewone-mensentaal', 366, ['open-logic-complete-nl-gewoon.pdf', 'slc-screen-nl-gewoon.pdf', 'ic-screen-nl-gewoon.pdf', 'il-screen-nl-gewoon.pdf',
+      'open-logic-complete-nl-gewoon.epub', 'open-logic-complete-html-nl-gewoon.zip', 'slc-nl-gewoon.epub', 'slc-html-nl-gewoon.zip', 'ic-nl-gewoon.epub', 'ic-html-nl-gewoon.zip', 'il-nl-gewoon.epub', 'il-html-nl-gewoon.zip']]]) {
   const edition = catalogue.editions.find(item => item.id === id);
   check(edition.source_units_translated === units && edition.standalone_reader_units === units, `${id}: published reader scope must remain ${units}/722`);
   const route = ownership.editions.find(item=>item.id===id);

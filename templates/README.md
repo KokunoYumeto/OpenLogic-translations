@@ -23,7 +23,7 @@ The [catalogue](catalogue/editions.json) retains script profiles, source version
 
 ## Everyday-language versions
 
-[Versions in the language people speak](everyday-language/), beside the academic ones and with every definition, proof and formula: the Dutch edition, and a sample chapter in Hindi and Urdu. If you read Hindi or Urdu, please tell us how the sample reads.
+[Versions in the language people speak](everyday-language/), beside the academic ones and with every definition, proof and formula: they start in ordinary speech and bring in the formal language along the way. The Dutch edition is there; a sample chapter in Hindi and Urdu is being rewritten.
 
 ## Tools
 

@@ -1,28 +1,17 @@
 # The Open Logic Text in everyday language
 
-Most of our translations are written in the academic form of their language, as the original is. For many readers that form is a second obstacle beside the logic. An everyday-language version says the same thing in the words and sentences people use when they talk. Nothing is left out: every definition, theorem, proof, exercise and formula is there. It stands beside the academic version and does not replace it.
+Open Logic is written in academic English, and most of our translations are in the academic form of their language. That form is nobody's mother tongue. A textbook assumes it without saying so, and that shuts out readers who could follow the logic perfectly well.
+
+These versions start in the language people speak. The formal language comes in along the way, and it is learned like a second language: a term or a formal phrase appears where the text around it already shows what it means, and from then on it is used. The Open Logic Text puts its concepts in an order in which each builds on the ones before; here the words are meant to do the same. Every definition, theorem, proof, exercise and formula is there, and the definitions stay exact. By the end a reader should be able to go on in the academic version, which stays beside this one.
 
 | Version | What there is |
 | --- | --- |
 | Dutch (*gewone mensentaal*) | Twelve of the nineteen parts, 803 pages, and three textbooks: [OpenLogic-nl](https://github.com/KokunoYumeto/OpenLogic-nl), [on openmaths.org](https://openmaths.org/editions/open-logic/nl/). The academic version is on the branch `nl`. |
 | Hindi and Urdu, a sample | The chapter on sets, one text in two scripts: [Hindi (PDF)](hindi-urdu-sample/sets-everyday-hindi.pdf), [Urdu (PDF)](hindi-urdu-sample/sets-everyday-urdu.pdf), [LaTeX](hindi-urdu-sample/). |
 
-**If you read Hindi or Urdu:** is the sample easy to read? Which words or sentences sound odd? Please [open an issue](https://github.com/KokunoYumeto/OpenLogic-translations/issues). Whether the rest of the book follows depends on that. All of this was translated by AI, and no human has checked it.
+**The Hindi and Urdu sample is being rewritten.** It replaces the terms by everyday words instead of leading up to them, and it calls a proper subset a "small subset", which is wrong: a proper subset of an infinite set can be just as large. Comments on the new version will be welcome [as an issue](https://github.com/KokunoYumeto/OpenLogic-translations/issues).
 
-## How much plainer they are
-
-The same sections in both versions, counted without the formulas:
-
-| | Words per sentence | Sentences of more than 30 words | Words among the 2,000 commonest of film subtitles |
-| --- | --- | --- | --- |
-| Dutch, academic (342 sections) | 16.1 | 8.0% | 71% |
-| Dutch, everyday | 12.1 | 1.7% | 75% |
-| Hindi, academic (chapter on sets) | 17.9 | 7.0% | 73% |
-| Hindi, everyday | 12.1 | 2.1% | 87% |
-
-These numbers say that the sentences are shorter and the words more common. They do not say whether the text sounds natural or is understood better; only readers can. In a study of plain-language summaries with 2,288 German-speaking readers, those who read everyday wording answered 69% of the questions correctly, against 62% for technical terms with a glossary ([Kerwer et al. 2021](https://doi.org/10.1525/collabra.18898)).
-
-The subtitle counts are those of [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (OpenSubtitles 2018).
+All of this was translated by AI, and no person has checked it. The Dutch version was made before the approach above was written down and has not been checked against it yet.
 
 ## One text for Hindi and Urdu
 
@@ -34,11 +23,12 @@ In [hindi-urdu-sample](hindi-urdu-sample/), `common/` has the shared text and th
 
 ## How to make one
 
-1. Go straight to the plainest complete version, from the English text. A version halfway between academic and everyday language gains little.
-2. Collect how people talk: counts of words in film subtitles, recorded conversations. Check each choice of words against them. A style guide alone is not enough: our attempt in English followed one, hardly differed from the original, and was withdrawn.
-3. One thought per sentence; the reader is "you"; say what is done and who does it; explain a term when it first comes up, and then use it.
-4. Keep every formula, label and reference, and compare them with the English by script.
-5. Have the whole text read once more, only for the language.
+1. Start from words the reader has. What people really say can be looked up: recorded conversations, film subtitles.
+2. Learned words that add nothing ("codify", "licenses") become ordinary speech, in the whole book.
+3. Phrases that carry the precision ("if and only if", "at most one") are introduced as carefully as a concept, and then used.
+4. A concept starts with the situation, then gets its name, then its exact definition. After that the name is used.
+5. An everyday word never takes the place of an exact one: it brings its own meaning along.
+6. Check it in reading order: every word is either ordinary speech or has been introduced before. Compare every formula, label and reference with the English by script.
 
 ## Credits and licence
 

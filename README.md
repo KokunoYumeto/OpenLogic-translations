@@ -1,10 +1,10 @@
 # Open Logic translations
 
-[Choose a language](https://kokunoyumeto.github.io/OpenLogic-translations/) · [Central status matrix](STATUS.md) · [English HTML & EPUB textbooks](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-22.6) · [Open Logic Project](https://openlogicproject.org/) · [Original sources](https://github.com/OpenLogicProject/OpenLogic) · [Maintain an edition](MAINTAINING.md)
+[Choose a language](https://kokunoyumeto.github.io/OpenLogic-translations/) · [Central status matrix](STATUS.md) · [English HTML & EPUB textbooks](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-22.7) · [Open Logic Project](https://openlogicproject.org/) · [Original sources](https://github.com/OpenLogicProject/OpenLogic) · [Maintain an edition](MAINTAINING.md)
 
 Translations of the Open Logic Project’s open-source mathematical logic texts, together with textbook editions that select and arrange those texts for a course. The original mathematics belongs to the Open Logic Project authors and contributors. Individual editions identify their human sources, AI translation authorship, licences and limits of review.
 
-**English — seven textbooks in HTML and EPUB:** All seven Open Logic Project textbooks (*Sets, Logic, Computation*, *Set Theory*, *Incompleteness and Computability*, *Intermediate Logic*, *Boxes and Diamonds*, *Sequents, Proofs, Types*, and *What If?*) are published as offline HTML ZIP and EPUB 3 archives (MathML, diagram descriptions, numbered-line proofs, built from upstream `master` `e96cf52b`), together with the converter `olp2web-2026-12-22.6.zip`, in [`english-textbooks-html-epub-2026-12-22.6`](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-22.6) ([anonymous readback](evidence/ENGLISH_TEXTBOOKS_HTML_EPUB_20261222_READBACK.json); supersedes `.5` and the earlier sets, in which some chapters of two books ended with the summary of another chapter).
+**English — seven textbooks in HTML and EPUB:** All seven Open Logic Project textbooks (*Sets, Logic, Computation*, *Set Theory*, *Incompleteness and Computability*, *Intermediate Logic*, *Boxes and Diamonds*, *Sequents, Proofs, Types*, and *What If?*) are published as offline HTML ZIP and EPUB 3 archives (MathML, diagram descriptions, numbered-line proofs, built from upstream `master` `e96cf52b`), together with the converter `olp2web-2026-12-22.7.zip`, in [`english-textbooks-html-epub-2026-12-22.7`](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-22.7) ([anonymous readback](evidence/ENGLISH_TEXTBOOKS_HTML_EPUB_20261222_READBACK.json); supersedes `.6`, and `.5` and earlier sets, in which some chapters of two books ended with the summary of another chapter).
 
 **English — accessible / compatibility edition:** [read, listen and explore equations](https://kokunoyumeto.github.io/OpenLogic-translations/accessible/en/). This edition preserves the mathematical content and provides alternative ways to read it. Accessibility is shared infrastructure, distinct from translation into another language or register. It has not yet been tried by blind or visually impaired readers: if you use a screen reader or text-to-speech, or work on accessibility, we would be glad to hear what works and what does not, and we will build it in ([open an issue](https://github.com/KokunoYumeto/OpenLogic-translations/issues)).
 
@@ -46,7 +46,7 @@ All seven Open Logic Project textbooks (*Sets, Logic, Computation*, *Set Theory*
 
 | Edition | Seven-book release | Formats |
 | --- | --- | --- |
-| English (source, HTML & EPUB) | [english-textbooks-html-epub-2026-12-22.6](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-22.6) | HTML (ZIP) · EPUB 3 (all 7 books) |
+| English (source, HTML & EPUB) | [english-textbooks-html-epub-2026-12-22.7](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-22.7) | HTML (ZIP) · EPUB 3 (all 7 books) |
 | Français | [v1.5.0](https://github.com/KokunoYumeto/OpenLogic-fr/releases/tag/v1.5.0) | PDF (screen, print, covers) · HTML · EPUB |
 | العربية — الفصحى المعاصرة والطبعة التراثية | [v2026-12-22](https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/v2026-12-22) | PDF (screen, print, covers) · HTML · EPUB |
 | فارسی ایرانی | [v2026-12-22.1](https://github.com/KokunoYumeto/OpenLogic-fa-ir/releases/tag/v2026-12-22.1) | PDF (screen, print, covers) · HTML · EPUB |
@@ -135,19 +135,19 @@ These links identify the published release for each work and language. The langu
 | हिन्दी | [v2026-12-22.1](https://github.com/KokunoYumeto/open-logic-hi/releases/tag/v2026-12-22.1) | 2026-12-22 |
 | Bahasa Indonesia | [v2026-12-22.2](https://github.com/KokunoYumeto/OpenLogic-id/releases/tag/v2026-12-22.2) | 2026-12-22 |
 | 简体中文 | [v2026-12-22](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/tag/v2026-12-22) | 2026-12-22 |
-| Türkçe | [v2026-12-22.1](https://github.com/KokunoYumeto/OpenLogic-tr/releases/tag/v2026-12-22.1) | 2026-12-22 |
+| Türkçe | [v2026-12-22.3](https://github.com/KokunoYumeto/OpenLogic-tr/releases/tag/v2026-12-22.3) | 2026-12-22 |
 | Español | [v2026-12-22.3](https://github.com/KokunoYumeto/OpenLogic-es/releases/tag/v2026-12-22.3) | 2026-12-22 |
 | Português brasileiro | [v2026-11-30-pedro-lima-completo](https://github.com/KokunoYumeto/OpenLogic-pt-BR/releases/tag/v2026-11-30-pedro-lima-completo) | 2026-11-30 |
 | Canon-first Inter-Turkic (concept version) | [v2.2.1](https://github.com/KokunoYumeto/canon-first-turkic-interlanguage-openlogic/releases/tag/v2.2.1) | 2026-12-03 |
 | Romance interlingua | [v0.1.0](https://github.com/KokunoYumeto/OpenLogic-romance-interlingua/releases/tag/v0.1.0) | 2026-12-03 |
-| Punjabi (Pakistan, Shahmukhi) | [v2026-12-22](https://github.com/KokunoYumeto/OpenLogic-pnb-Arab-PK/releases/tag/v2026-12-22) | 2026-12-22 |
-| Basa Jawa (aksara Latin) | [v2026-12-22.4](https://github.com/KokunoYumeto/OpenLogic-jv-Latn-ID/releases/tag/v2026-12-22.4) | 2026-12-22 |
-| ગુજરાતી | [v2026-12-22.3](https://github.com/KokunoYumeto/OpenLogic-gu-Gujr-IN/releases/tag/v2026-12-22.3) | 2026-12-22 |
-| मराठी | [v2026-12-22.3](https://github.com/KokunoYumeto/OpenLogic-mr-Deva-IN/releases/tag/v2026-12-22.3) | 2026-12-22 |
-| বাংলা (ভারত) | [v2026-12-22.4](https://github.com/KokunoYumeto/OpenLogic-bn-Beng-IN/releases/tag/v2026-12-22.4) | 2026-12-22 |
-| پښتو (پاکستان) | [v2026-12-22](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases/tag/v2026-12-22) | 2026-12-22 |
-| தமிழ் (இந்தியா) | [v2026-12-22](https://github.com/KokunoYumeto/OpenLogic-ta-Taml-IN/releases/tag/v2026-12-22) | 2026-12-22 |
-| తెలుగు | [v2026-12-22](https://github.com/KokunoYumeto/OpenLogic-te-Telu-IN/releases/tag/v2026-12-22) | 2026-12-22 |
+| Punjabi (Pakistan, Shahmukhi) | [v2026-12-22.3](https://github.com/KokunoYumeto/OpenLogic-pnb-Arab-PK/releases/tag/v2026-12-22.3) | 2026-12-22 |
+| Basa Jawa (aksara Latin) | [v2026-12-22.6](https://github.com/KokunoYumeto/OpenLogic-jv-Latn-ID/releases/tag/v2026-12-22.6) | 2026-12-22 |
+| ગુજરાતી | [v2026-12-22.4](https://github.com/KokunoYumeto/OpenLogic-gu-Gujr-IN/releases/tag/v2026-12-22.4) | 2026-12-22 |
+| मराठी | [v2026-12-22.5](https://github.com/KokunoYumeto/OpenLogic-mr-Deva-IN/releases/tag/v2026-12-22.5) | 2026-12-22 |
+| বাংলা (ভারত) | [v2026-12-22.5](https://github.com/KokunoYumeto/OpenLogic-bn-Beng-IN/releases/tag/v2026-12-22.5) | 2026-12-22 |
+| پښتو (پاکستان) | [v2026-12-22.1](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases/tag/v2026-12-22.1) | 2026-12-22 |
+| தமிழ் (இந்தியா) | [v2026-12-22.1](https://github.com/KokunoYumeto/OpenLogic-ta-Taml-IN/releases/tag/v2026-12-22.1) | 2026-12-22 |
+| తెలుగు | [v2026-12-22.1](https://github.com/KokunoYumeto/OpenLogic-te-Telu-IN/releases/tag/v2026-12-22.1) | 2026-12-22 |
 
 [Download filenames, sizes and source-provided checksums](catalogue/releases.json).
 <!-- releases:end -->

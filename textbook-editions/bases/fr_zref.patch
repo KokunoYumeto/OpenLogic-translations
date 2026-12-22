@@ -1,0 +1,281 @@
+diff --git a/content/first-order-logic/syntax-and-semantics/extensionality.tex b/content/first-order-logic/syntax-and-semantics/extensionality.tex
+--- a/content/first-order-logic/syntax-and-semantics/extensionality.tex
++++ b/content/first-order-logic/syntax-and-semantics/extensionality.tex
+@@ -126,7 +126,7 @@
+ 
+ \begin{explain}
+   Voici la portée des
+-  \cref{fol:syn:ext:prop:ext-terms,fol:syn:ext:prop:ext-formulas}.
++  \zcref{fol:syn:ext:prop:ext-terms,fol:syn:ext:prop:ext-formulas}.
+   Supposons donnés un terme~$t$ ou !!a{formula}~$!A$, ainsi qu'un
+   terme~$t'$, supposé !!{free for}~$x$ dans~$!A$ dans le cas d'une formule. Nous voulons connaître la valeur de
+   $\Subst{t}{t'}{x}$ ou savoir si $\Subst{!A}{t'}{x}$ est satisfaite
+@@ -139,7 +139,7 @@
+   puis considérer la valeur de~$t$ dans $\Struct{M}$ relativement
+   à~$\Subst{s}{m}{x}$, ou vérifier
+   $\Sat{M}{!A}[\Subst{s}{m}{x}]$.
+-  Les \Cref{fol:syn:ext:prop:ext-terms,fol:syn:ext:prop:ext-formulas}
++  Les \zcref{fol:syn:ext:prop:ext-terms,fol:syn:ext:prop:ext-formulas}
+   garantissent que les deux méthodes donnent la même réponse.
+ \end{explain}
+ 
+diff --git a/content/incompleteness/representability-in-q/comp-representable.tex b/content/incompleteness/representability-in-q/comp-representable.tex
+--- a/content/incompleteness/representability-in-q/comp-representable.tex
++++ b/content/incompleteness/representability-in-q/comp-representable.tex
+@@ -31,7 +31,7 @@
+ 
+ Nous avons montré que chacune de ces fonctions de base est
+ représentable dans~$\Th{Q}$
+-(\cref{inc:req:bre:prop:rep-zero,inc:req:bre:prop:rep-succ,inc:req:bre:prop:rep-proj,inc:req:bre:prop:rep-id,inc:req:bre:prop:rep-add,inc:req:bre:prop:rep-mult}).
++(\zcref{inc:req:bre:prop:rep-zero,inc:req:bre:prop:rep-succ,inc:req:bre:prop:rep-proj,inc:req:bre:prop:rep-id,inc:req:bre:prop:rep-add,inc:req:bre:prop:rep-mult}).
+ Nous avons aussi montré que la composition et la minimisation
+ régulière de fonctions représentables restent représentables
+ (\olref[cmp]{prop:rep-composition},
+diff --git a/content/proof-theory/cut-elimination/ce-largest.tex b/content/proof-theory/cut-elimination/ce-largest.tex
+--- a/content/proof-theory/cut-elimination/ce-largest.tex
++++ b/content/proof-theory/cut-elimination/ce-largest.tex
+@@ -52,7 +52,7 @@
+ 
+ \begin{proof}
+ Examinons les preuves des
+-\cref{pt:seq:inv:lem:G3c-invert,pt:seq:inv:lem:invert-quant}.
++\zcref{pt:seq:inv:lem:G3c-invert,pt:seq:inv:lem:invert-quant}.
+ La récurrence porte sur~$\pheight{\pi}$.
+ Au cas initial, on remplace un axiome par un autre axiome;
+ les conditions (a) et~(b) sont donc immédiates.
+@@ -147,7 +147,7 @@
+ d'inversion. Pour établir l'inversion de cette façon, l'argument
+ serait donc circulaire.
+ 
+-Le \cref{pt:cut:inv:lem:inv-G3c-cut} permet de donner une autre preuve
++Le \zcref{pt:cut:inv:lem:inv-G3c-cut} permet de donner une autre preuve
+ de l'élimination des coupures. Nous ne supprimons plus successivement
+ les inférences \CutCS les plus hautes de l'arbre, mais celles
+ de rang maximal. Partant d'une !!{proof}~$\pi$ dans
+diff --git a/content/proof-theory/sequent-calculus/introduction.tex b/content/proof-theory/sequent-calculus/introduction.tex
+--- a/content/proof-theory/sequent-calculus/introduction.tex
++++ b/content/proof-theory/sequent-calculus/introduction.tex
+@@ -81,7 +81,7 @@
+ deux calculs pour la logique classique :
+ $\Log{G1c}$ et~$\Log{G3c}$. Leurs axiomes et
+ règles figurent dans les
+-\cref{pt:seq:int:tab:G1c,pt:seq:int:tab:G3c}.
++\zcref{pt:seq:int:tab:G1c,pt:seq:int:tab:G3c}.
+ \oliflabeldef{fol:seq::chap}{ (Le système original
+ \Log{LK} de Gentzen est présenté dans le
+ \olref[fol][seq][]{chap}.)}{}
+diff --git a/content/set-theory/choice/introduction.tex b/content/set-theory/choice/introduction.tex
+--- a/content/set-theory/choice/introduction.tex
++++ b/content/set-theory/choice/introduction.tex
+@@ -6,8 +6,7 @@
+ 
+ \olsection{Introduction}
+ 
+-Dans les \crefrange{sth:cardinals::chap}
+-{sth:card-arithmetic::chap}, nous avons élaboré
++Dans les \zcref[range]{sth:cardinals::chap,sth:card-arithmetic::chap}, nous avons élaboré
+ une théorie des cardinaux en les considérant
+ comme des ordinaux. Cette démarche repose
+ sur l'axiome du bon ordre. Or celui-ci
+diff --git a/content/set-theory/replacement/introduction.tex b/content/set-theory/replacement/introduction.tex
+--- a/content/set-theory/replacement/introduction.tex
++++ b/content/set-theory/replacement/introduction.tex
+@@ -7,7 +7,7 @@
+ 
+ Le remplacement est le schéma d'axiomes qui distingue $\ZF$ de~$\Z$.
+ Nous y avons eu recours tout au long des
+-\crefrange{sth:ordinals::chap}{sth:spine::chap}. Dans ce chapitre,
++\zcref[range]{sth:ordinals::chap,sth:spine::chap}. Dans ce chapitre,
+ nous examinerons enfin la question suivante : le remplacement est-il justifié ?
+ 
+ Pour préciser cette question, remarquons que le remplacement est en réalité
+diff --git a/content/set-theory/replacement/limofsize.tex b/content/set-theory/replacement/limofsize.tex
+--- a/content/set-theory/replacement/limofsize.tex
++++ b/content/set-theory/replacement/limofsize.tex
+@@ -24,7 +24,7 @@
+ justifier le remplacement, est que nous n'avons \emph{pas}
+ encore posé de principe tel que \limofsize. De plus, dans
+ notre récit de la conception cumulative et itérative des
+-ensembles, présenté dans les \crefrange{sth:story::chap}{sth:z::chap},
++ensembles, présenté dans les \zcref[range]{sth:story::chap,sth:z::chap},
+ rien ne \emph{suggérait} \limofsize. C'est précisément
+ pourquoi Boolos a écrit un jour : «~Peut-être peut-on conclure
+ qu'il y a au moins deux idées “derrière” la théorie des
+diff --git a/content/sets-functions-relations/size-of-sets/zig-zag.tex b/content/sets-functions-relations/size-of-sets/zig-zag.tex
+--- a/content/sets-functions-relations/size-of-sets/zig-zag.tex
++++ b/content/sets-functions-relations/size-of-sets/zig-zag.tex
+@@ -132,7 +132,7 @@
+ 
+ \begin{prob}\label{sfr:siz:zigzag:prob:posint-star}
+ Montrez que $(\PosInt)^*$ est !!{enumerable}.
+-Vous pouvez admettre le résultat de l’\cref{sfr:siz:zigzag:prob:posint-n}.
++Vous pouvez admettre le résultat de l’\zcref{sfr:siz:zigzag:prob:posint-n}.
+ \end{prob}
+ 
+ \end{document}
+diff --git a/content/turing-machines/machines-computations/combining-machines.tex b/content/turing-machines/machines-computations/combining-machines.tex
+--- a/content/turing-machines/machines-computations/combining-machines.tex
++++ b/content/turing-machines/machines-computations/combining-machines.tex
+@@ -178,7 +178,7 @@
+ 
+ \begin{prob}
+     À partir de la machine~$M$ de
+-    l'\cref{tur:mac:dis:prob:disc-succ}, construisez
++    l'\zcref{tur:mac:dis:prob:disc-succ}, construisez
+     la machine disciplinée $M\frown M$
+     qui calcule $f(x)=x+2$.
+ \end{prob}
+diff --git a/content/turing-machines/undecidability/enumerating-tms.tex b/content/turing-machines/undecidability/enumerating-tms.tex
+--- a/content/turing-machines/undecidability/enumerating-tms.tex
++++ b/content/turing-machines/undecidability/enumerating-tms.tex
+@@ -130,7 +130,7 @@
+ 
+ \begin{proof}
+ L'ensemble $(\PosInt)^*$ des suites finies d'entiers positifs
+-est !!{enumerable} (\cref{sfr:siz:zigzag:prob:posint-star}).
++est !!{enumerable} (\zcref{sfr:siz:zigzag:prob:posint-star}).
+ L'ensemble des descriptions de machines standard, qui est une
+ partie de~$(\PosInt)^*$, est donc lui aussi dénombrable. Toute fonction
+ calculable par machine de Turing de $\Nat$ vers~$\Nat$ est
+@@ -144,7 +144,7 @@
+ 
+ En revanche, l'ensemble de \emph{toutes} les fonctions de
+ $\Nat$ vers~$\Nat$ n'est pas !!{enumerable}
+-(\cref{sfr:siz:red:prob:nat-nat}). Si chacune de ces fonctions
++(\zcref{sfr:siz:red:prob:nat-nat}). Si chacune de ces fonctions
+ était calculée par une machine de Turing, les descriptions
+ des machines qui les calculent permettraient de les énumérer
+ toutes. Certaines fonctions ne sont donc pas calculables par
+diff --git a/content/turing-machines/undecidability/halting-problem.tex b/content/turing-machines/undecidability/halting-problem.tex
+--- a/content/turing-machines/undecidability/halting-problem.tex
++++ b/content/turing-machines/undecidability/halting-problem.tex
+@@ -110,7 +110,7 @@
+ d'abord une copie de l'entrée, séparée de l'original par un
+ symbole~$\TMblank$, reviendrait au début du ruban puis
+ exécuterait~$H$. Une machine peut effectuer la copie
+-(voir l'\cref{tur:mac:dis:prob:copier}); si~$H$ existait,
++(voir l'\zcref{tur:mac:dis:prob:copier}); si~$H$ existait,
+ nous pourrions la raccorder à cette machine copieuse pour
+ décider si~$M_e$ s'arrête sur l'entrée~$e$, autrement dit
+ pour calculer~$s$. Nous avons démontré que c'est impossible.
+diff --git a/content/turing-machines/undecidability/trakhtenbrot.tex b/content/turing-machines/undecidability/trakhtenbrot.tex
+--- a/content/turing-machines/undecidability/trakhtenbrot.tex
++++ b/content/turing-machines/undecidability/trakhtenbrot.tex
+@@ -19,7 +19,7 @@
+ finit par s'arrêter sur~$w$. L'insolubilité du problème de l'arrêt
+ entraîne donc l'indécidabilité de la validité et de la
+ satisfaisabilité des !!{sentence}s du premier ordre
+-(\cref{tur:und:uns:thm:decision-prob,tur:und:uns:cor:undecidable-sat}).
++(\zcref{tur:und:uns:thm:decision-prob,tur:und:uns:cor:undecidable-sat}).
+ 
+ Ces deux notions portent toutefois sur des !!{structure}s
+ arbitraires, finies ou infinies. On pourrait penser qu'il est plus
+@@ -274,7 +274,7 @@
+ nous pouvons calculer l'!!{sentence}
+ $!T'(M,w)\land !E(M,w)$, puis demander à~$F$ s'il possède un
+ modèle fini. D'après les
+-\cref{tur:und:tra:lem:halts-sat,tur:und:tra:lem:sat-halts},
++\zcref{tur:und:tra:lem:halts-sat,tur:und:tra:lem:sat-halts},
+ la réponse est affirmative si et seulement si~$M$ s'arrête sur~$w$.
+ La machine~$F$ permettrait donc de résoudre le problème de l'arrêt,
+ ce qui est impossible.
+diff --git a/content/turing-machines/undecidability/universal-tm.tex b/content/turing-machines/undecidability/universal-tm.tex
+--- a/content/turing-machines/undecidability/universal-tm.tex
++++ b/content/turing-machines/undecidability/universal-tm.tex
+@@ -132,7 +132,7 @@
+ « état »--« symbole » courant. La machine~$M_e$ s'arrêterait
+ alors. Pour déterminer sa sortie, $U$ écarte le code de la case~$0$,
+ quel qu'en soit le contenu, conformément à la définition de la sortie
+-de~$M_e$ dans la \cref{tur:mac:con:defn:run-output}, et ignore les
++de~$M_e$ dans la \zcref{tur:mac:con:defn:run-output}, et ignore les
+ cases blanches finales.\footnote{Correction éditoriale : la source ne retire pas explicitement le code de la case $0$ ni les blancs finaux avant de tester les codes des traits. Sans ces retraits, elle traiterait le code du marqueur ou celui d'une case blanche finale comme une sortie non numérique.}
+ Elle vérifie si les cases restantes forment un bloc de $m$ symboles
+ $\TMstroke$. Dans ce cas, elle efface ses données de travail en préservant
+diff --git a/open-logic-envs.sty b/open-logic-envs.sty
+--- a/open-logic-envs.sty
++++ b/open-logic-envs.sty
+@@ -73,12 +73,12 @@
+ \declaretheorem[
+   style=definition,
+   name=\problemname,
+-  numbered=yes]{probd}
++  numbered=true]{probd}
+ 
+ \declaretheorem[
+   style=definition,
+   name=Axiome, % ntheorem resets \axiomname to the optional axiom title
+-  unnumbered]{axiom}
++  numbered=false]{axiom}
+ 
+ \declaretheorem[
+   style=remark,
+diff --git a/open-logic-locale.sty b/open-logic-locale.sty
+--- a/open-logic-locale.sty
++++ b/open-logic-locale.sty
+@@ -26,39 +26,33 @@
+ \setlocalecaption{french}{instigator}{Initiative du projet}
+ \setlocalecaption{french}{editorialboard}{Comité éditorial}
+ \setlocalecaption{french}{contributors}{Contributions}
+-\addto\extrasfrench{%
+-\crefname{section}{section}{sections}%
+-\crefname{chapter}{chapitre}{chapitres}%
+-\crefname{part}{partie}{parties}%
+-\crefname{thm}{théorème}{théorèmes}%
+-\crefname{ex}{exemple}{exemples}%
+-\crefname{defn}{définition}{définitions}%
+-\crefname{lem}{lemme}{lemmes}%
+-\crefname{prop}{proposition}{propositions}%
+-\crefname{prob}{exercice}{exercices}%
+-\crefname{probd}{exercice}{exercices}%
+-\crefname{rem}{remarque}{remarques}%
+-\crefname{figure}{figure}{figures}%
+-\crefname{table}{tableau}{tableaux}%
+-\crefname{equation}{équation}{équations}%
+-\Crefname{page}{p.}{p.}%
+-\Crefname{part}{Partie}{Parties}%
+-\Crefname{thm}{Théorème}{Théorèmes}%
+-\Crefname{ex}{Exemple}{Exemples}%
+-\Crefname{defn}{Définition}{Définitions}%
+-\Crefname{lem}{Lemme}{Lemmes}%
+-\Crefname{prop}{Proposition}{Propositions}%
+-\Crefname{prob}{Exercice}{Exercices}%
+-\Crefname{probd}{Exercice}{Exercices}%
+-\Crefname{rem}{Remarque}{Remarques}%
+-\Crefname{cor}{Corollaire}{Corollaires}%
+-\Crefname{axiom}{Axiome}{Axiomes}%
+-\Crefname{note}{Note}{Notes}%
+-\Crefname{case}{Cas}{Cas}%
+-\Crefname{conv}{Convention}{Conventions}%
+-\Crefname{figure}{Figure}{Figures}%
+-\Crefname{table}{Tableau}{Tableaux}%
+-\Crefname{equation}{Équation}{Équations}%
++% Noms des renvois (zref-clever). Les types que le fichier français de zref-clever connaît (théorème, lemme,
++% définition, ...) viennent de lui ; ici seulement ceux qui lui manquent ou que l'Open Logic français nomme autrement.
++% Dans la phrase, le nom prend une minuscule (« la définition 3.2 ») ; \zcref[S] met la majuscule en tête de phrase.
++% Le fichier anglais, chargé avant celui-ci, met l'option générale cap ; le français la retire ici (une option de
++% langue ne la reprendrait pas). Le compteur probd y est déjà rattaché au type problem.
++\zcsetup{cap=false}
++\zcLanguageSetup{french}{
++  type = problem ,
++    gender = m ,
++    Name-sg = Exercice , name-sg = exercice ,
++    Name-pl = Exercices , name-pl = exercices ,
++  type = axiom ,
++    gender = m ,
++    Name-sg = Axiome , name-sg = axiome ,
++    Name-pl = Axiomes , name-pl = axiomes ,
++  type = case ,
++    gender = m ,
++    Name-sg = Cas , name-sg = cas ,
++    Name-pl = Cas , name-pl = cas ,
++  type = conv ,
++    gender = f ,
++    Name-sg = Convention , name-sg = convention ,
++    Name-pl = Conventions , name-pl = conventions ,
++  type = page ,
++    gender = f ,
++    Name-sg = p. , name-sg = p. ,
++    Name-pl = p. , name-pl = p. ,
+ }
+ \renewcommand*{\ollicensetext}[3]{\textit{#1}, par #2, est diffusé sous #3.}
+ \renewcommand*{\oluselicensetext}{Cette édition est fondée sur

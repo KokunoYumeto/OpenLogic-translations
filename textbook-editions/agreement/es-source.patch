@@ -1,0 +1,129 @@
+diff --git a/content/proof-theory/sequent-calculus/invertibility.tex b/content/proof-theory/sequent-calculus/invertibility.tex
+--- a/content/proof-theory/sequent-calculus/invertibility.tex
++++ b/content/proof-theory/sequent-calculus/invertibility.tex
+@@ -239,7 +239,7 @@
+ esta última inferencia, podemos obtener !!a{proof}~$\pi'$ como en la
+ demostración de \olref{lem:G3c-invert}, aplicando la hipótesis de inducción a
+ las subdemostraciones inmediatas de~$\pi$ y aplicando la misma regla~$R$ a las
+-!!{proof}(s) resultantes. La hipótesis de inducción dice que, si existe
++!!{proof}s resultantes. La hipótesis de inducción dice que, si existe
+ !!a{proof} de !!{height}~$k<n$ de $\Pi \Sequent \Lambda, !D, !D$ o de $!D,
+ !D, \Pi \Sequent \Lambda$, entonces existe !!a{proof} de
+ !!{height}~$\le k$ de $\Pi \Sequent \Lambda, !D$ o de $!D, \Pi \Sequent
+diff --git a/content/first-order-logic/beyond/higher-order-logic.tex b/content/first-order-logic/beyond/higher-order-logic.tex
+--- a/content/first-order-logic/beyond/higher-order-logic.tex
++++ b/content/first-order-logic/beyond/higher-order-logic.tex
+@@ -96,7 +96,7 @@
+ usuales y la cuantificación sobre tipos superiores. Se pueden tomar como
+ axiomas del sistema las ecuaciones básicas que rigen los términos definidos
+ anteriormente, junto con las reglas usuales de la lógica con cuantificadores
+-e !!{identity}.
++y !!{identity}.
+ 
+ Si se amplía el sistema de tipos finitos con un tipo $\Omega$ de valores de
+ verdad, también hay que incluir axiomas que rijan su uso. De hecho, ¡con
+diff --git a/content/first-order-logic/syntax-and-semantics/extensionality.tex b/content/first-order-logic/syntax-and-semantics/extensionality.tex
+--- a/content/first-order-logic/syntax-and-semantics/extensionality.tex
++++ b/content/first-order-logic/syntax-and-semantics/extensionality.tex
+@@ -13,7 +13,7 @@
+ \begin{explain}
+ La extensionalidad, denominada a veces relevancia, puede expresarse
+ informalmente del modo siguiente: los únicos factores que influyen en la
+-satisfacción de !!{formula}~$!A$ en !!a{structure}~$\Struct M$ con
++satisfacción de la !!{formula}~$!A$ en !!a{structure}~$\Struct M$ con
+ respecto a una asignación de variables~$s$ son el !!{domain} y
+ las asignaciones que~$\Struct M$ y~$s$ hacen a los elementos del lenguaje
+ que aparecen efectivamente en~$!A$.
+diff --git a/content/first-order-logic/axiomatic-deduction/provability.tex b/content/first-order-logic/axiomatic-deduction/provability.tex
+--- a/content/first-order-logic/axiomatic-deduction/provability.tex
++++ b/content/first-order-logic/axiomatic-deduction/provability.tex
+@@ -247,7 +247,7 @@
+ 
+ \begin{lem}[Cambio de variable ligada]
+ \ollabel{lem:ChangeBdVar}
+-Si $x$ e $y$ no están libres en $!A$ y ambas son !!{free for} $c$
++Si $x$ e $y$ no están libres en $!A$ y ambas son !!{free for}s $c$
+ en $!A$, entonces $\Proves \lforall[x][\Subst{!A}{x}{c}] \equiv
+ \lforall[y][\Subst{!A}{y}{c}]$ (y la demostración no contiene $c$).
+ \end{lem}
+diff --git a/content/incompleteness/introduction/overview.tex b/content/incompleteness/introduction/overview.tex
+--- a/content/incompleteness/introduction/overview.tex
++++ b/content/incompleteness/introduction/overview.tex
+@@ -68,7 +68,7 @@
+ Para aplicar el resultado también debemos comprobar la condición de
+ que~$\Gamma$ sea ``lo bastante fuerte'', es decir, que represente todas las
+ funciones computables y las relaciones
+-!!{decidable}. Esto exige dar una definición precisa de ``computable''. Puede
++!!{decidable}s. Esto exige dar una definición precisa de ``computable''. Puede
+ hacerse de varias maneras, por ejemplo, mediante el modelo de las máquinas de
+ Turing o como las funciones computables mediante programas en algún lenguaje
+ de programación de propósito general. No obstante, dado que nuestro objetivo
+diff --git a/content/proof-theory/sequent-calculus/introduction.tex b/content/proof-theory/sequent-calculus/introduction.tex
+--- a/content/proof-theory/sequent-calculus/introduction.tex
++++ b/content/proof-theory/sequent-calculus/introduction.tex
+@@ -120,7 +120,7 @@
+ \BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+ \DisplayProof
+ \]
+-a los sistemas de secuentes sin cambiar qué secuentes son !!{provable}.
++a los sistemas de secuentes sin cambiar qué secuentes son !!{provable}s.
+ Además, la demostración proporciona un método que transforma cualquier
+ !!{proof} que use las reglas de \Log{G1c} (o \Log{G3c}) junto con \Cut{} en
+ otra que solo usa las reglas de \Log{G1c} (o \Log{G3c}). En otras palabras,
+diff --git a/content/proof-theory/sequent-calculus/translations.tex b/content/proof-theory/sequent-calculus/translations.tex
+--- a/content/proof-theory/sequent-calculus/translations.tex
++++ b/content/proof-theory/sequent-calculus/translations.tex
+@@ -32,7 +32,7 @@
+   \quad$ también es un axioma de~\Log{G3c} (tómese vacío el contexto $\Gamma,
+   \Delta$). En \Log{G1c} se permiten axiomas $!A \Sequent !A$
+   con fórmulas~$!A$ arbitrarias, no solo atómicas. Pero demostramos en
+-  \olref[ex]{prop:G3c-axioms} que todos esos secuentes son !!{provable}
++  \olref[ex]{prop:G3c-axioms} que todos esos secuentes son !!{provable}s
+   en~\Log{G3c}.
+   
+   Si $n>0$, $\pi$ termina con una regla~$R$. La hipótesis de inducción
+diff --git a/content/second-order-logic/metatheory/introduction.tex b/content/second-order-logic/metatheory/introduction.tex
+--- a/content/second-order-logic/metatheory/introduction.tex
++++ b/content/second-order-logic/metatheory/introduction.tex
+@@ -18,7 +18,7 @@
+ cualquier !!{sentence}~$!A$, $\Gamma \Entails !A$ si y solo si
+ $\Gamma \Proves !A$. Esto significa, en particular, que las oraciones
+ válidas de la lógica de primer orden son !!{computably
+-  enumerable}. Existe
++  enumerable}s. Existe
+ una función computable~$f\colon \Nat \to \Sent[L]$ tal que los valores
+ de~$f$ son todas y solo las !!{sentence}s válidas de~$\Lang{L}$. Esto es así
+ porque las
+@@ -28,7 +28,7 @@
+ en general es más complicado caracterizar sus oraciones válidas. De hecho,
+ demostraremos que la lógica de segundo orden no solo es indecidible, sino que
+ sus oraciones válidas ni siquiera son !!{computably
+-  enumerable}. Esto
++  enumerable}s. Esto
+ significa que no puede existir un sistema de demostración correcto y completo para
+ la lógica de segundo orden (aunque sí hay sistemas de demostración correctos pero
+ incompletos que, de hecho, son importantes objetos de investigación).
+diff --git a/content/sets-functions-relations/size-of-sets/non-enumerability-alt.tex b/content/sets-functions-relations/size-of-sets/non-enumerability-alt.tex
+--- a/content/sets-functions-relations/size-of-sets/non-enumerability-alt.tex
++++ b/content/sets-functions-relations/size-of-sets/non-enumerability-alt.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[es]{sfr}{siz}{nen-alt}
+ 
+-\olsection{Conjuntos \printtoken{s}{nonenumerable}}
++\olsection{Conjuntos \printtoken{p}{nonenumerable}}
+ 
+ \begin{editorial}
+   Esta sección demuestra la no numerabilidad de $\Bin^\omega$ y
+diff --git a/content/sets-functions-relations/size-of-sets/non-enumerability.tex b/content/sets-functions-relations/size-of-sets/non-enumerability.tex
+--- a/content/sets-functions-relations/size-of-sets/non-enumerability.tex
++++ b/content/sets-functions-relations/size-of-sets/non-enumerability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[es]{sfr}{siz}{nen}
+ 
+-\olsection{Conjuntos \printtoken{s}{nonenumerable}}
++\olsection{Conjuntos \printtoken{p}{nonenumerable}}
+ 
+ \begin{editorial}
+   Esta sección demuestra la no numerabilidad de $\Bin^\omega$ y

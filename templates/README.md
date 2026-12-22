@@ -21,6 +21,20 @@ The [catalogue](catalogue/editions.json) retains script profiles, source version
 
 [Script and register guide](catalogue/script-surfaces.json) · [Broader mathematics programme](https://openmaths.org/)
 
+## Tools
+
+The programs with which the translations are made are in this repository, free for any use (CC0 1.0):
+
+| Tool | What it does |
+| --- | --- |
+| [olp2web](textbook-editions/README.md) | Converts an Open Logic textbook, in English or translated, to HTML and EPUB: formulas as MathML, proofs and diagrams with descriptions in words. |
+| [locale-textbooks](textbook-editions/locale-textbooks/) | Makes the translated textbooks in the Open Logic Project's localization layout, and builds, checks and releases them. |
+| [minimal-layout](textbook-editions/minimal-layout/) | Turns a translation into a repository in that layout, and compares a translation with the English text. |
+| [bibliography-words](textbook-editions/bibliography-words/) | The words and notes of the bibliography in 17 languages. |
+| [olpkit](olpkit/) | Plans the update of a translation when the English text changes; see below. |
+
+What belongs in the project's own repository is there as pull requests: [agreement of tokens with articles and other words](https://github.com/OpenLogicProject/OpenLogic/pull/487), [the words of the bibliography](https://github.com/OpenLogicProject/OpenLogic/pull/488), [fonts](https://github.com/OpenLogicProject/OpenLogic/pull/489), and [`misc/locales`](https://github.com/OpenLogicProject/OpenLogic/pull/492), which gets, builds and lists the translations. [More on the tools](textbook-editions/README.md).
+
 ## Edition builder (olpkit)
 
 The [`olpkit/`](olpkit/) folder holds olpkit, the shared tool that builds and checks the editions: it keeps the map from English source paths to translation units, plans updates when the English sources change, records each edition's source pins and unit metadata, compares the TeX structure of a translation with the English, and builds the readers from pinned sources. Its full history is kept in this repository. [`olpkit/README.md`](olpkit/README.md) describes each command.

@@ -1,0 +1,207 @@
+diff --git a/content/applied-modal-logic/epistemic-logic/public-announcement-logic-semantics.tex b/content/applied-modal-logic/epistemic-logic/public-announcement-logic-semantics.tex
+--- a/content/applied-modal-logic/epistemic-logic/public-announcement-logic-semantics.tex
++++ b/content/applied-modal-logic/epistemic-logic/public-announcement-logic-semantics.tex
+@@ -133,7 +133,7 @@
+ \[
+ \mSat{M \mid (p \land \lnot \Knows_b p)}{\lnot
+ (p \land \lnot \Knows_b p)}[w'_1]
+-\] : cette !!a{formula} devient
++\] : cette !!{formula} devient
+ fausse après son annonce.
+ 
+ \end{document}
+diff --git a/content/intuitionistic-logic/semantics/introduction.tex b/content/intuitionistic-logic/semantics/introduction.tex
+--- a/content/intuitionistic-logic/semantics/introduction.tex
++++ b/content/intuitionistic-logic/semantics/introduction.tex
+@@ -59,7 +59,7 @@
+ 
+ Dans cette interprétation, le principe du tiers exclu échoue :
+ certaines formules~$!A$ ne sont pas encore connues, mais pourraient
+-le devenir. Pour une telle !!a{formula}~$!A$, ni $!A$ ni~$\lnot !A$
++le devenir. Pour une telle !!{formula}~$!A$, ni $!A$ ni~$\lnot !A$
+ ne sont connues, donc $!A \lor \lnot !A$ ne l'est pas non plus.
+ Nous savons cependant, par exemple, que $\lnot(!A
+ \land \lnot !A)$ : aucun état futur dans lequel $!A$ et~$\lnot !A$
+diff --git a/content/first-order-logic/tableaux/proving-things-quant.tex b/content/first-order-logic/tableaux/proving-things-quant.tex
+--- a/content/first-order-logic/tableaux/proving-things-quant.tex
++++ b/content/first-order-logic/tableaux/proving-things-quant.tex
+@@ -24,7 +24,7 @@
+ [\sFmla{\False}{\lexists[x][\lnot \formula{A}(x)]\lif \lnot
+     \lforall[x][\formula{A}(x)]}, just=\TAss]
+ \end{oltableau}
+-Le !!{main operator} étant $\lif$, appliquons
++L'!!{main operator} étant $\lif$, appliquons
+ $\TRule{\False}{\lif}$ :
+ \begin{oltableau}
+ [\sFmla{\False}{\lexists[x][\lnot \formula{A}(x)]\lif \lnot
+diff --git a/content/first-order-logic/tableaux/soundness.tex b/content/first-order-logic/tableaux/soundness.tex
+--- a/content/first-order-logic/tableaux/soundness.tex
++++ b/content/first-order-logic/tableaux/soundness.tex
+@@ -46,7 +46,7 @@
+ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, et satisfait
+ $\sFmla{\False}{!A}$ si et seulement si
+ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$. $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
+-  satisfait un ensemble d'!!{signed formula}s~$\Gamma$ si et seulement
++  satisfait un ensemble de !!{signed formula}s~$\Gamma$ si et seulement
+   si elle satisfait chaque $\sFmla{S}{!A} \in \Gamma$. L'ensemble
+   $\Gamma$ est \emph{satisfaisable} s'il existe
+   \iftag{FOL}{!!a{structure}}{!!a{valuation}} qui le satisfait, et
+diff --git a/content/intuitionistic-logic/tableaux/soundness.tex b/content/intuitionistic-logic/tableaux/soundness.tex
+--- a/content/intuitionistic-logic/tableaux/soundness.tex
++++ b/content/intuitionistic-logic/tableaux/soundness.tex
+@@ -27,7 +27,7 @@
+   branche d'!!a{tableau} sont satisfaisables, l'application d'une
+   règle laisse au moins une branche prolongée satisfaisable. Puisque
+   les branches fermées ne sont pas satisfaisables, tout !!{tableau}
+-  construit à partir d'!!{formula}s préfixées satisfaisables possède
++  construit à partir de !!{formula}s préfixées satisfaisables possède
+   au moins une branche ouverte.
+ 
+   Pour appliquer cette stratégie aux tableaux intuitionnistes, nous
+diff --git a/content/many-valued-logic/sequent-calculus/propositional-rules.tex b/content/many-valued-logic/sequent-calculus/propositional-rules.tex
+--- a/content/many-valued-logic/sequent-calculus/propositional-rules.tex
++++ b/content/many-valued-logic/sequent-calculus/propositional-rules.tex
+@@ -230,7 +230,7 @@
+   \BinaryInfC{$A \lif B, A \nSequent A \lif B, A \nSequent B$}
+   \DisplayProof
+   \end{center}
+-  \caption{Exemple d'!!{derivation} dans~$\LogLuk[3]$}
++  \caption{Exemple de !!{derivation} dans~$\LogLuk[3]$}
+ \end{sidewaysfigure}
+ 
+ \end{document}
+diff --git a/content/model-theory/basics/nonstandard-arithmetic.tex b/content/model-theory/basics/nonstandard-arithmetic.tex
+--- a/content/model-theory/basics/nonstandard-arithmetic.tex
++++ b/content/model-theory/basics/nonstandard-arithmetic.tex
+@@ -111,7 +111,7 @@
+ 
+ \begin{enumerate}
+ \item Aucun élément de $\Domain{M}$ n'est strictement inférieur
+-  à lui-même pour $\prec$ : le !!{sentence}
++  à lui-même pour $\prec$ : l'!!{sentence}
+   $\lforall[x][\lnot x < x]$ est vrai dans $\Struct{N}$, donc aussi
+   dans $\Struct{M}$.
+ \item Le même raisonnement montre que $\prec$ est un \emph{ordre
+@@ -138,7 +138,7 @@
+   \Sat{N}{\lforall[z][(\lnot(\eq[z][\Obj{0}] \lor
+   \dots \lor \eq[z][\num{n}]) \lif \num{n} < z)]},
+   \]
+-  et ce !!{sentence} est donc aussi vrai dans le modèle non standard.
++  et cet !!{sentence} est donc aussi vrai dans le modèle non standard.
+   Si $z \in \Domain{M}$ est distinct de tous les éléments standards,
+   il est ainsi \emph{supérieur} à chacun d'eux.
+ \item Tout élément $x$ de $\Domain{M}$ autre que $\mathbf{z}$ est
+@@ -272,7 +272,7 @@
+ À tout sous-ensemble définissable de $\Struct{N}$ correspond
+ une formule $!A(x)$ de $\Lang{L}$, sans paramètres et dont seule
+ la variable indiquée est libre. Pour une telle formule $!A$,
+-considérons le !!{sentence} $!D$ :
++considérons l'!!{sentence} $!D$ :
+ \[
+ \lexists[x][\lforall[y][\lforall[z][((x<y \land x<z \land \Obj{prc}(y,z)
+   \land !A(y)) \lif !A(z))]]].
+diff --git a/content/model-theory/interpolation/separation.tex b/content/model-theory/interpolation/separation.tex
+--- a/content/model-theory/interpolation/separation.tex
++++ b/content/model-theory/interpolation/separation.tex
+@@ -112,7 +112,7 @@
+   &
+   \Delta &\Entails\lnot\lforall[x][!C].
+ \end{align*}
+-Le !!{sentence}~$\lforall[x][!C]$
++L'!!{sentence}~$\lforall[x][!C]$
+ séparerait donc $\Gamma$ et~$\Delta$
+ dans~$\Lang{L}_0$, contradiction.\footnote{Corrections éditoriales : la lettre $\delta$ non définie dans la preuve source renvoie à la conjonction $!H$. Nous distinguons la formule $!C$ de l'énoncé fermé obtenu par quantification, puis explicitons l'élimination successive des constantes nouvelles.}
+ Si~$!D$ contient plusieurs nouvelles
+@@ -183,7 +183,7 @@
+   \lnot\Subst{!D}{c}{x}$,
+   d'où, par la même fraîcheur de~$c$,
+   $\Delta\Entails\lnot\lexists[x][!D]$.
+-  Le !!{sentence}~$\lexists[x][!D]$
++  L'!!{sentence}~$\lexists[x][!D]$
+   séparerait donc les deux ensembles
+   supposés inséparables : contradiction.\footnote{Corrections éditoriales : nous distinguons ici le séparateur $!C$ de la formule $!D$ avant substitution et rétablissons les crochets du second argument de la macro existentielle dans l'hypothèse de la preuve source.}
+ \end{enumerate}
+diff --git a/content/normal-modal-logic/syntax-and-semantics/substitution.tex b/content/normal-modal-logic/syntax-and-semantics/substitution.tex
+--- a/content/normal-modal-logic/syntax-and-semantics/substitution.tex
++++ b/content/normal-modal-logic/syntax-and-semantics/substitution.tex
+@@ -14,7 +14,7 @@
+ simultanément toutes les occurrences d'une ou de plusieurs
+ !!{propositional variable}s dans~$!A$ par les !!{formula}s respectives. Nous parlerons souvent d'instances de
+ !!{formula}s, aussi bien à propos de la validité que de
+-l'!!{derivability}. Il est donc utile de définir précisément cette
++la !!{derivability}. Il est donc utile de définir précisément cette
+ notion.
+ 
+ \begin{defn}\ollabel{def:subst-inst}
+diff --git a/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex b/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
+--- a/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
++++ b/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
+@@ -116,7 +116,7 @@
+   n'apparaît ni dans~$!B$ ni dans~$!A(x)$. Cela revient aux conditions suivantes :
+   \begin{enumerate}
+   \item il existe !!a{formula}~$!B$ et
+-  \item !!a{formula}~$!A(x)$ et une variable~$x$, tels que
++  \item !!a{formula}~$!A(x)$ et une variable~$x$, telles que
+   \item la ligne~$i$ porte $!B \lif \lforall[x][!A(x)]$,
+   \item une ligne~$j<i$ porte $!B \lif \Subst{!A}{c}{x}$ pour une
+     constante~$c$,
+diff --git a/content/normal-modal-logic/completeness/frame-completeness.tex b/content/normal-modal-logic/completeness/frame-completeness.tex
+--- a/content/normal-modal-logic/completeness/frame-completeness.tex
++++ b/content/normal-modal-logic/completeness/frame-completeness.tex
+@@ -189,7 +189,7 @@
+     déjà cohérente, car elle est incluse dans le second monde ; la
+     seconde famille de prémisses est donc non vide. Il existe alors des
+     !!{formula}s $\Box!A_1$, \dots,
+-    $\Box!A_n \in \Delta_1$ et $!B_1$, \dots,~$!B_m \in \Delta_2$ tels
++    $\Box!A_n \in \Delta_1$ et $!B_1$, \dots,~$!B_m \in \Delta_2$ telles
+     que \[!A_1, \dots,
+     !A_n, \Diamond!B_1, \dots, \Diamond!B_m \Proves[\Sigma]
+     \lfalse.\] Puisque $\Diamond (!B_1 \land \dots \land !B_m) \to
+diff --git a/content/first-order-logic/natural-deduction/rules-and-proofs.tex b/content/first-order-logic/natural-deduction/rules-and-proofs.tex
+--- a/content/first-order-logic/natural-deduction/rules-and-proofs.tex
++++ b/content/first-order-logic/natural-deduction/rules-and-proofs.tex
+@@ -45,7 +45,7 @@
+ on distingue les règles d'introduction et d'élimination. Une règle
+ d'introduction fait apparaître un !!{operator} comme symbole principal
+ de la conclusion. Une règle d'élimination exploite une prémisse dont
+-cet !!{operator} est le symbole principal. Certaines règles permettent
++\iftag{FOL}{cet}{ce} !!{operator} est le symbole principal. Certaines règles permettent
+ de \emph{!!{discharge}} une hypothèse d'un type donné. On donne alors
+ la même étiquette à l'hypothèse, notée «~$\Discharge{!A}{n}$~», et à l'inférence.
+ 
+diff --git a/content/second-order-logic/syntax-and-semantics/language-of-sol.tex b/content/second-order-logic/syntax-and-semantics/language-of-sol.tex
+--- a/content/second-order-logic/syntax-and-semantics/language-of-sol.tex
++++ b/content/second-order-logic/syntax-and-semantics/language-of-sol.tex
+@@ -39,7 +39,7 @@
+ habituellement l'!!{identity}~$\eq$.
+ Les symboles non logiques d'un langage~$\Lang{L}$
+ permettent de désigner des relations, fonctions
+-et objets particuliers. Certaines !!{sentence}s
++et objets particuliers. Certains !!{sentence}s
+ n'en contiennent aucun, mais le seul symbole
+ d'égalité exprime peu de propriétés spécifiques.
+ En logique du second ordre, les variables de
+diff --git a/content/set-theory/choice/hartogs.tex b/content/set-theory/choice/hartogs.tex
+--- a/content/set-theory/choice/hartogs.tex
++++ b/content/set-theory/choice/hartogs.tex
+@@ -110,7 +110,7 @@
+ $\cardnless{\beta}{A}$.
+ Par \olref{equivcompare}, nous avons
+ donc $\cardle{A}{\beta}$.
+-Il existe ainsi !!{injection}
++Il existe ainsi !!a{injection}
+ $f \colon A \to \beta$, qui permet
+ de bien ordonner les éléments de $A$
+ au moyen de la relation
+diff --git a/content/first-order-logic/natural-deduction/identity.tex b/content/first-order-logic/natural-deduction/identity.tex
+--- a/content/first-order-logic/natural-deduction/identity.tex
++++ b/content/first-order-logic/natural-deduction/identity.tex
+@@ -109,7 +109,7 @@
+ \RightLabel{\Elim{\lif}}
+ \BinaryInfC{$\eq[a][c]$}
+ \end{prooftree}
+-À partir de $\eq[a][c]$ et $\eq[b][c]$, on !!{derive}
++À partir de $\eq[a][c]$ et $\eq[b][c]$, on !!{derive}s
+ $\eq[a][b]$ par \Elim{\eq}, avec la formule $a = x$.
+ L'inférence remplace $c$ par $b$ dans $a = c$.
+ \end{ex}

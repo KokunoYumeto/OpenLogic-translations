@@ -1,0 +1,92 @@
+--- a/sty/open-logic-debug.sty
++++ b/sty/open-logic-debug.sty
+@@ -15,6 +15,89 @@
+     #3}%
+   \IfBooleanTF{#1}{\normalmarginpar}{}%
+ }
++
++% A longtable keeps its alignment open after its caption.  Calling
++% marginnote there can loop; collect the same visible debug annotations and
++% emit them after the alignment and its group close with a zero-size overlay.
++% Each side receives one stacked note, so multiple labels remain readable.
++\ExplSyntaxOn
++\NewCommandCopy \OLDebugNoteImmediate \oldebugnote
++\bool_new:N \g_ol_debug_longtable_bool
++\seq_new:N \g_ol_debug_longtable_left_seq
++\seq_new:N \g_ol_debug_longtable_right_seq
++\cs_new_protected:Npn \ol_debug_longtable_save:Nnn #1#2#3
++  {
++    \group_begin:
++      \IfNoValueTF {#2}
++        { \cs:w protected@edef\cs_end: \l_tmpa_tl { {#3}\exp_not:N\par } }
++        { \cs:w protected@edef\cs_end: \l_tmpa_tl
++            { {\exp_not:N\color{#2}#3}\exp_not:N\par } }
++      \seq_gput_right:NV #1 \l_tmpa_tl
++    \group_end:
++  }
++\RenewDocumentCommand \oldebugnote { s o m }
++  {
++    \bool_if:NTF \g_ol_debug_longtable_bool
++      {
++        \IfBooleanTF {#1}
++          { \ol_debug_longtable_save:Nnn \g_ol_debug_longtable_left_seq {#2}{#3} }
++          { \ol_debug_longtable_save:Nnn \g_ol_debug_longtable_right_seq {#2}{#3} }
++      }
++      {
++        \IfBooleanTF {#1}
++          {
++            \IfNoValueTF {#2}
++              { \OLDebugNoteImmediate*{#3} }
++              { \OLDebugNoteImmediate*[#2]{#3} }
++          }
++          {
++            \IfNoValueTF {#2}
++              { \OLDebugNoteImmediate{#3} }
++              { \OLDebugNoteImmediate[#2]{#3} }
++          }
++      }
++  }
++\dim_new:N \l_ol_debug_longtable_prevdepth_dim
++\box_new:N \l_ol_debug_longtable_note_box
++\skip_new:N \l_ol_debug_longtable_lastskip_skip
++\bool_new:N \l_ol_debug_longtable_lastglue_bool
++\AddToHook{env/longtable/before}
++  { \bool_gset_true:N \g_ol_debug_longtable_bool }
++\AddToHook{env/longtable/after}
++  {
++    \bool_gset_false:N \g_ol_debug_longtable_bool
++    \group_begin:
++      % The package's default vertical wrapper adds a strut and negative
++      % baseline skip.  For this deferred overlay preserve prevdepth and
++      % give its visible note box exactly zero height, depth and width.
++      \cs_set_protected:cpn {mn@vlap} #1
++        {
++          \dim_set:Nn \l_ol_debug_longtable_prevdepth_dim {\tex_prevdepth:D}
++          \bool_set:Nn \l_ol_debug_longtable_lastglue_bool
++            {\int_compare_p:nNn{\tex_lastnodetype:D}={11}}
++          \skip_set:Nn \l_ol_debug_longtable_lastskip_skip {\tex_lastskip:D}
++          \bool_if:NT \l_ol_debug_longtable_lastglue_bool {\tex_unskip:D}
++          \vbox_set:Nn \l_ol_debug_longtable_note_box {#1}
++          \box_set_ht:Nn \l_ol_debug_longtable_note_box {0pt}
++          \box_set_dp:Nn \l_ol_debug_longtable_note_box {0pt}
++          \box_set_wd:Nn \l_ol_debug_longtable_note_box {0pt}
++          \tex_prevdepth:D=-1000pt\scan_stop:
++          \box_use_drop:N \l_ol_debug_longtable_note_box
++          \tex_prevdepth:D=\l_ol_debug_longtable_prevdepth_dim\scan_stop:
++          \bool_if:NT \l_ol_debug_longtable_lastglue_bool
++            {\tex_vskip:D\l_ol_debug_longtable_lastskip_skip}
++        }
++      \seq_if_empty:NF \g_ol_debug_longtable_left_seq
++        { \OLDebugNoteImmediate*
++            {\seq_map_function:NN \g_ol_debug_longtable_left_seq \use:n} }
++      \seq_if_empty:NF \g_ol_debug_longtable_right_seq
++        { \OLDebugNoteImmediate
++            {\seq_map_function:NN \g_ol_debug_longtable_right_seq \use:n} }
++    \group_end:
++    \seq_gclear:N \g_ol_debug_longtable_left_seq
++    \seq_gclear:N \g_ol_debug_longtable_right_seq
++  }
++\ExplSyntaxOff
+ 
+ % patch various commands and envs to produce margin notes
+ 

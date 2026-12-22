@@ -1,0 +1,46 @@
+% Tamil (its words in the \text parts of displays are long):
+% a display written as $$ ... $$ (not an environment) that is wider than the line is scaled down to it; one with a label,
+% a number or an alignment of its own is left as it is
+\def\OLP@locdispenvs{,equation,equation*,align,align*,gather,gather*,multline,multline*,flalign,flalign*,alignat,alignat*,xalignat,xalignat*,eqnarray,eqnarray*,displaymath,}
+\long\def\OLP@locdollarplain#1{\OLP@locplaintrue
+  \OLP@locin{\label}{#1}\ifin@\OLP@locplainfalse\fi
+  \OLP@locin{\eqno}{#1}\ifin@\OLP@locplainfalse\fi
+  \OLP@locin{\leqno}{#1}\ifin@\OLP@locplainfalse\fi
+  \OLP@locin{\tag}{#1}\ifin@\OLP@locplainfalse\fi
+  \OLP@locin{\halign}{#1}\ifin@\OLP@locplainfalse\fi
+  \OLP@locin{\displaylines}{#1}\ifin@\OLP@locplainfalse\fi
+  \OLP@locin{\eqalignno}{#1}\ifin@\OLP@locplainfalse\fi
+  \OLP@locin{\leqalignno}{#1}\ifin@\OLP@locplainfalse\fi}
+\def\OLP@locdollar{\edef\OLP@loctmpa{\noexpand\in@{,\@currenvir,}{\OLP@locdispenvs}}\OLP@loctmpa
+  \ifin@\else\expandafter\OLP@locdollargrab\fi}
+\long\def\OLP@locdollargrab#1$${\OLP@locdollarplain{#1}%
+  \ifOLP@locplain\sbox\OLP@locfitbox{$\displaystyle#1$}%
+    \ifdim\wd\OLP@locfitbox>\displaywidth\else\OLP@locplainfalse\fi\fi
+  \ifOLP@locplain\wlog{OLPlocfit: display scaled from \the\wd\OLP@locfitbox\space to \the\displaywidth}%
+    \resizebox{\displaywidth}{!}{\usebox\OLP@locfitbox}%
+  \else#1\fi$$}
+\AddToHook{begindocument/end}{\everydisplay\expandafter{\the\everydisplay\OLP@locdollar}}
+% as in the Tamil SLC: the text of a link without spaces (a web address) may break between any two of its characters, at a cost
+% (penalty 1000), after a dot at the cost of a hyphen; a text with spaces breaks only after its dots
+\ExplSyntaxOn
+\cs_set_protected:Npn \OLP@locbreakdots@ #1
+  {
+    \tl_set:Nn \l__olplocfit_tl {#1}
+    \tl_if_in:NnTF \l__olplocfit_tl { ~ }
+      {
+        \tl_replace_all:Nnn \l__olplocfit_tl { . } { . \penalty \exhyphenpenalty }
+        \tl_use:N \l__olplocfit_tl
+      }
+      {
+        \tl_map_inline:nn {#1}
+          {
+            ##1
+            \str_if_eq:nnTF {##1} { . } { \penalty \exhyphenpenalty } { \penalty 1000 \scan_stop: }
+          }
+      }
+  }
+\ExplSyntaxOff
+% as in the Tamil SLC: the space a photo of the biographies takes is narrower, so that the long words beside it fit (the photos
+% are defined after this file is read, so the change is made when the document begins; silent where the driver made it already)
+\AddToHook{begindocument/before}{\expandafter\patchcmd\csname\string\olphoto\endcsname
+  {{R}{1.2\olphotowidth}}{{R}{1.1\olphotowidth}}{\wlog{OLPlocfit: photo space 1.1 photo widths}}{}}

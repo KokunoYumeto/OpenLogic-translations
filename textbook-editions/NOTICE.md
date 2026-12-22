@@ -1,0 +1,5 @@
+# Attribution
+
+Open Logic source texts, metadata, source definitions, and supplied prior conversion tools are credited to the Open Logic Project and the authors named in the input files, under CC BY 4.0. The Python and JavaScript MathML adapters derive from the supplied Indonesian converter, itself crediting earlier Open Logic Persian conversion work. Those attributions remain applicable to the adapted portions. New implementation and modifications in this package were made by AI and are dedicated to the public domain under CC0 1.0 (see LICENSE_CODE.txt). This notice does not replace the textbook, portrait, or photograph licences.
+
+MathJax 3.2.2 is an external Apache-2.0 dependency. The independent `readback.py` checker also contains a finite static character/delimiter table extracted from that release, with the original module names and exact input hashes. Those data retain copyright 2017–2022 The MathJax Consortium and the Apache-2.0 terms in `MathJax-LICENSE.txt`. Its new parser and verification code are CC0 1.0. The complete MathJax runtime is installed separately; its notices remain in its npm package. Pandoc is an external executable.

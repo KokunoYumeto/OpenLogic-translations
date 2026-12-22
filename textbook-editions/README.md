@@ -1,0 +1,39 @@
+# Tools for the translations of the Open Logic Text
+
+The programs with which the translations of the [Open Logic Text](https://openlogicproject.org/) and of its seven textbooks are made, built and converted. The books themselves: [all languages on one page](https://openmaths.org/editions/open-logic/), or the [list of repositories](../README.md).
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| [olp2web](olp2web-2026-12-22.zip) (ZIP) | Converts a textbook to HTML and EPUB, from the English source or from a translation in `locale/`, on Linux and Windows: formulas as MathML, proofs and diagrams with descriptions in words. It has the phrases, rule names and picture descriptions for English, Bengali, Gujarati, Javanese and Marathi; `olp2web/README.md` says how to run it and what a further language needs, `CHANGES.md` what is new. Made with it: the [seven English textbooks](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-22). |
+| [locale-textbooks](locale-textbooks/) | Makes the translated textbooks in `locale/<id>/textbooks/` as `LOCALIZATION.md` describes them, from the English book, the translated chapters and the translated texts of the book itself (preface, summaries, glossary); then builds, checks and releases them. |
+| [minimal-layout](minimal-layout/) | Turns a translation in another layout into a repository in the project's localization layout, with `README.md`, `INDEX.md`, `latexmkrc` and the reference commands of zref-clever; and compares a translation with the English text: formulas, tokens, commands, length of paragraphs. |
+| [bibliography-words](bibliography-words/) | The words and notes of the bibliography in 17 languages, for pull request #488: append the file to `open-logic-locale.sty` of the translation. The Arabic, Persian, Pashto and Punjabi editions keep their list of works in English, so theirs are only for citations. The Chinese one has only the notes. |
+| [olpkit](../olpkit/) | Keeps the map from the English source files to the units of a translation, plans the update when the English text changes, records which revision an edition follows, and compares the TeX structure of a translation with the English. |
+
+## Pull requests to the Open Logic Project
+
+These parts belong in the project's own repository, and are pull requests to [OpenLogicProject/OpenLogic](https://github.com/OpenLogicProject/OpenLogic), made for its master of 21 December 2026 ([5a6d2c53](https://github.com/OpenLogicProject/OpenLogic/tree/5a6d2c530aa441d9d94c8f0c15bdcd2a2c32f90c)). They can be merged in any order.
+
+| Pull request | What it does | Earlier version here |
+| --- | --- | --- |
+| [#486](https://github.com/OpenLogicProject/OpenLogic/pull/486) | Four signed formulas in the tableaux of the propositional provability chapter: sign and formula as two arguments | |
+| [#487](https://github.com/OpenLogicProject/OpenLogic/pull/487) | Tokens agree with articles and other words, and can have further forms | the agreement packages |
+| [#488](https://github.com/OpenLogicProject/OpenLogic/pull/488) | Words and notes of the bibliography come from the localization file | |
+| [#489](https://github.com/OpenLogicProject/OpenLogic/pull/489) | Fonts of a localization in one file, `open-logic-fonts.sty` | |
+| [#490](https://github.com/OpenLogicProject/OpenLogic/pull/490) | The debug version finishes: a label moved into its caption | |
+| [#491](https://github.com/OpenLogicProject/OpenLogic/pull/491) | One heading with `\printtoken` instead of the `!!` shorthand, for running heads and bookmarks | |
+| [#492](https://github.com/OpenLogicProject/OpenLogic/pull/492) | `misc/locales`: get, build, and list the translations | olpbuild, for the translations |
+
+Corrections of the English text, one pull request for each part of the book: [#470](https://github.com/OpenLogicProject/OpenLogic/pull/470) to [#484](https://github.com/OpenLogicProject/OpenLogic/pull/484).
+
+## Earlier versions
+
+Packages of November and December 2026 that the tools and pull requests above replace are described in [EARLIER_VERSIONS.md](EARLIER_VERSIONS.md).
+
+## Credits and terms
+
+The [Open Logic Project authors and contributors](https://github.com/OpenLogicProject/OpenLogic) provide the source text under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The individual books and translations retain their named contributors, licence notices and source attributions. Matthew Leadbeater’s [portraits](https://github.com/OpenLogicProject/portraits) are under CC BY-NC 4.0. [Photographs](https://github.com/OpenLogicProject/photos) and fonts have separate terms.
+
+The tools were made by AI. The converter olp2web, the packages under "Earlier versions" and their language work: GPT-6 Astra (ChatGPT Pro mode); the code incorporates work from the Indonesian and Persian converters. The version of olp2web of 22 December, the generators of the Bengali, Gujarati, Javanese and Marathi editions, the pull requests above and the bibliography words: Claude Opus 5.6 (Anthropic, effort max). locale-textbooks and the other generators in minimal-layout: Claude Opus 5.5 (Anthropic, effort max). See the [attribution and dependency notices](NOTICE.md), the [licence of the code](LICENSE_CODE.txt), CC0 1.0, and the font and MathJax notices in the converter. This documentation is CC0 1.0 too. [SHA-256 checksums](SHA256SUMS.txt) identify these files.

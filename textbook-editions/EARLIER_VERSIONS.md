@@ -7,7 +7,8 @@ Each archive includes a patch, the corresponding files for inspection and their 
 | Source archive | Purpose |
 | --- | --- |
 | [olp2web, first version](olp2web.zip) | The converter as it was in early December 2026, as a patch with the corresponding files. See `files/doc/HTML_EPUB.md` and `files/olp2web/README.md`. |
-| [olp2web, 22 December, first version](olp2web-2026-12-22.zip) | The converter with the phrases of English, Bengali, Gujarati, Javanese and Marathi. **Replaced by [olp2web-2026-12-22.3.zip](olp2web-2026-12-22.3.zip)**, which has all seventeen translations. Its licence file still names the MIT licence; the code is CC0 1.0. |
+| [olp2web, 22 December, first version](olp2web-2026-12-22.zip) | The converter with the phrases of English, Bengali, Gujarati, Javanese and Marathi. **Replaced by [olp2web-2026-12-22.4.zip](olp2web-2026-12-22.4.zip)**, which has all seventeen translations. Its licence file still names the MIT licence; the code is CC0 1.0. |
+| [olp2web, 22 December, third version](olp2web-2026-12-22.3.zip) | The converter for the project's English text of 21 December. **Replaced by [olp2web-2026-12-22.4.zip](olp2web-2026-12-22.4.zip)**, which also knows the commands for grammatical agreement and the new logo in the imprint. |
 | [olpbuild](olpbuild.zip) | Discover and build English and translated targets, then generate a catalogue. See `files/doc/BUILD.md`. For the translations, #492 does this with the project's own Makefiles. |
 | [Agreement for 26.12](agreement-26.12.zip) | Token forms for the tagged release. **Replaced by #487.** |
 | [Agreement for the reference-system branch](agreement-zref.zip) | Token forms with the language and case conventions used by zref-clever. **Replaced by #487.** |

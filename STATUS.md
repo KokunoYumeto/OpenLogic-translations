@@ -2,7 +2,7 @@
 
 **State of 23 December 2026.** The [Open Logic Text](https://openlogicproject.org/) and its seven textbooks in 21 complete editions. All of them were made by AI; each repository says which models did what. They follow Richard Zach's English at the revision given in the table, at present [`dd0d6454`](https://github.com/OpenLogicProject/OpenLogic/tree/dd0d6454326f1b8f8984234fb8d0f4780c4857ec) of 23 December 2026. What was merged on the evening of that day and later, beginning with [#500](https://github.com/OpenLogicProject/OpenLogic/pull/500) and [#474](https://github.com/OpenLogicProject/OpenLogic/pull/474), comes in the next round; some of the repositories have the two sentences of #500 already.
 
-[Choose a language](https://kokunoyumeto.github.io/OpenLogic-translations/) · [All languages on one page, with download links](https://openmaths.org/editions/open-logic/) · [The English textbooks as web pages and EPUB](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-23)
+[Choose a language](https://kokunoyumeto.github.io/OpenLogic-translations/) · [All languages on one page, with download links](https://openmaths.org/editions/open-logic/) · [The English textbooks as web pages and EPUB](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-23.3)
 
 **From 24 to 30 December 2026 we may not be able to answer or to change anything.** What is on this page is finished and can be used without us. An issue or a comment you write in the meantime will be read afterwards.
 
@@ -94,7 +94,7 @@ Merged on 22 and 23 December: #471, #474, #478 and #500 (corrections), #486, #48
 
 [olp2web, locale-textbooks, minimal-layout, bibliography-words, olpkit](textbook-editions/README.md): the programs with which the web pages, the textbooks and the repositories are made, free for any use (CC0 1.0). [How an edition is updated with olpkit](MAINTAINING.md).
 
-The [English textbooks as web pages and EPUB](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-23) have 16 files. All 937 files of the releases in the table, and these, were downloaded without signing in and compared by size and checksum: [editions](evidence/OLP_LOCALES_20261223_READBACK.json), [English](evidence/ENGLISH_TEXTBOOKS_HTML_EPUB_20261223_READBACK.json).
+The [English textbooks as web pages and EPUB](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-23.3) have 16 files. All 937 files of the releases in the table, and these, were downloaded without signing in and compared by size and checksum: [editions](evidence/OLP_LOCALES_20261223_READBACK.json), [English](evidence/ENGLISH_TEXTBOOKS_HTML_EPUB_20261223_3_READBACK.json).
 
 Not complete, or not ours:
 

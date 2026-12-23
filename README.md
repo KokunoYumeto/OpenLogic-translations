@@ -131,8 +131,8 @@ These links identify the published release for each work and language. The langu
 | Edition | Published release | Date |
 | --- | --- | --- |
 | English — complete frozen-source reader | [en-olp-0722-frozen-20260905](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/en-olp-0722-frozen-20260905) | 2026-09-05 |
-| Nederlands — wetenschappelijk | [v2026-12-23.2](https://github.com/KokunoYumeto/OpenLogic-nl/releases/tag/v2026-12-23.2) | 2026-12-23 |
-| Nederlands — alledaags | [v2026-12-23.2](https://github.com/KokunoYumeto/OpenLogic-nl/releases/tag/v2026-12-23.2) | 2026-12-23 |
+| Nederlands — wetenschappelijk | [v2026-12-23.3](https://github.com/KokunoYumeto/OpenLogic-nl/releases/tag/v2026-12-23.3) | 2026-12-23 |
+| Nederlands — alledaags | [v2026-12-23.3](https://github.com/KokunoYumeto/OpenLogic-nl/releases/tag/v2026-12-23.3) | 2026-12-23 |
 | Français | [v1.6.2](https://github.com/KokunoYumeto/OpenLogic-fr/releases/tag/v1.6.2) | 2026-12-23 |
 | العربية — الفصحى المعاصرة والطبعة التراثية | [v2026-12-23](https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/v2026-12-23) | 2026-12-23 |
 | فارسی ایرانی | [v2026-12-23.1](https://github.com/KokunoYumeto/OpenLogic-fa-ir/releases/tag/v2026-12-23.1) | 2026-12-23 |

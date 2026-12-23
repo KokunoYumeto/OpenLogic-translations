@@ -2,15 +2,17 @@
   "schema": "openlogic.legacy-edition-input.v1",
   "edition": {
     "id": "openlogic-nl-standard",
-    "name": "Nederlands — wetenschappelijk register",
+    "name": "Nederlands — wetenschappelijk",
     "language_tag": "nl",
     "metadata_language": "nl-NL",
     "search_aliases": [
       "Dutch",
       "Netherlands Dutch",
-      "Nederlands"
+      "Nederlands",
+      "academic Dutch",
+      "wetenschappelijk Nederlands"
     ],
-    "semantic_layer": "Wetenschappelijk Nederlands; gedeeltelijke leesuitgave",
+    "semantic_layer": "Wetenschappelijk Nederlands: het hele boek in de taal van Nederlandse logicadictaten",
     "scripts": [
       "Latn"
     ],
@@ -18,36 +20,35 @@
       "192 corresponderende broneenheden in twee registers",
       "Beide registers gebruiken dezelfde Engelse bron; geen samenvatting of kinderversie."
     ],
-    "source_revision": "7e5e3e6684c356c0c870555703db09b781c78dbd",
+    "source_revision": "8d13b5093dd119cd3931abd886e8f34b86fe588b",
     "repository": "https://github.com/KokunoYumeto/OpenLogic-nl",
     "release": "https://github.com/KokunoYumeto/OpenLogic-nl/releases/tag/v0.5.0-paired-192-of-722-readers",
     "license": "CC BY 4.0; oorspronkelijke componentvermeldingen blijven behouden.",
-    "source_units_translated": 318,
-    "standalone_reader_units": 318,
+    "source_units_translated": 722,
+    "standalone_reader_units": 722,
     "pair_id": "openlogic-nl-dual-register",
     "paired_edition_id": "openlogic-nl-gewone-mensentaal",
     "status": [
-      "partial",
-      "public-reader-318/722",
+      "public-reader-722/722",
       "audit-needed"
     ],
     "evidence": {
       "manager_public_readback": "evidence/DUTCH_READERS192_PUBLIC_20260927.json",
-      "public_source_commit": "80b3a656a74d96fe7bb962f621ed7278108a7539",
-      "public_reader_commit": "80b3a656a74d96fe7bb962f621ed7278108a7539",
+      "public_source_commit": "2d4b86e11f3f473432c24ed0ab7f7b699bf5e28f",
+      "public_reader_commit": "2d4b86e11f3f473432c24ed0ab7f7b699bf5e28f",
       "review_entries": 643,
       "full_linguistic_certification": false,
       "previous_reader_public_readback": "evidence/DUTCH_READERS160_PUBLIC_20260927.json",
       "previous_source_public_readback": "evidence/DUTCH_PAIRED160_SOURCE_PUBLIC_20260926.json"
     },
     "limitations": [
-      "318 van 722 eenheden: acht van de negentien delen; daarnaast ontbreken de lambda-calculus vanaf η-conversie, methoden, geschiedenis en naslag, die er in gewone mensentaal wel zijn.",
-      "Op enkele plaatsen verbetert de vertaling een verschrijving in de Engelse tekst; die staan in CORRECTIONS.md van de repository.",
-      "De vertaling is gemaakt door kunstmatige intelligentie: GPT-5.6 Sol (OpenAI, in Codex, reasoning effort ultra) en Claude Opus 5.6 (Anthropic, effort max). Geen menselijke redactie of beoordeling."
+      "722 van 722 eenheden: het hele boek, naar revisie 8d13b509, en alle zeven studieboeken.",
+      "De vertaling volgt de Engelse tekst, ook waar daar een verschrijving in zit; verbeteringen worden apart voorgesteld aan het Open Logic Project.",
+      "De vertaling is gemaakt door kunstmatige intelligentie: GPT-5.6 Sol (OpenAI, in Codex, reasoning effort ultra) en Claude Opus 5.6 (Anthropic, effort high, extra high en max); wie welk deel deed, staat in de README. Geen menselijke redactie of beoordeling."
     ],
     "release_tag": "v0.5.0-paired-192-of-722-readers",
     "source_coverage_label": "Gepubliceerde broneenheden",
-    "status_label": "Leesuitgave · 318/722",
+    "status_label": "Het hele boek · 722/722",
     "ui_labels": {
       "standalone_reader": "Gepubliceerde PDF",
       "repository": "Project",
@@ -116,7 +117,7 @@
         "url": "https://kokunoyumeto.github.io/OpenLogic-nl/"
       },
       {
-        "label": "Naar gewone mensentaal",
+        "label": "Naar alledaags Nederlands",
         "url": "#openlogic-nl-gewone-mensentaal"
       }
     ],
@@ -296,44 +297,241 @@
   },
   "release_discovery": "latest",
   "release_selection": {
-    "tag": "v2026-12-22.2",
+    "tag": "v2026-12-23.2",
     "assets": [
       {
         "name": "open-logic-complete-nl.pdf",
-        "bytes": 3121730,
-        "sha256": "f9ed67b3b8db2f680341dc2bd81143d5e7d5731e14b6da001a8fbcc2bc43fb32",
+        "bytes": 6337033,
+        "sha256": "0ef08ac39d9dd76d77c79facdf45901c99bebf61ccde862d66cdca0d3fe39ce2",
         "format": "PDF",
-        "download_label": "Het hele boek (PDF) — 318 eenheden, 650 blz.",
-        "scope_kind": "partial",
-        "source_units": 318,
-        "pages": 650,
+        "download_label": "Het hele boek (PDF), 1197 blz.",
+        "scope_kind": "complete",
+        "source_units": 722,
+        "pages": 1197,
         "profile": "complete"
       },
       {
+        "name": "slc-screen-nl.pdf",
+        "bytes": 4965714,
+        "sha256": "912181e6d1a5243b8aba6949572a7677f18cf6b6463c35991c23adb05153643a",
+        "format": "PDF",
+        "download_label": "Verzamelingen, logica, berekening: PDF voor het scherm (463 blz.)",
+        "scope_kind": "textbook",
+        "pages": 463,
+        "profile": "slc-screen"
+      },
+      {
+        "name": "ic-screen-nl.pdf",
+        "bytes": 4241168,
+        "sha256": "91ba19a96189df4e99ed1304a70e717c4958aaa235e0fb99eb069550f5c9a4e2",
+        "format": "PDF",
+        "download_label": "Onvolledigheid en berekenbaarheid: PDF voor het scherm (348 blz.)",
+        "scope_kind": "textbook",
+        "pages": 348,
+        "profile": "ic-screen"
+      },
+      {
+        "name": "il-screen-nl.pdf",
+        "bytes": 5520699,
+        "sha256": "739911378f0ce6da723f090d729a963c0c58fdde4c49aaa972c5d9da2d5c8c41",
+        "format": "PDF",
+        "download_label": "Logica voor gevorderden: PDF voor het scherm (582 blz.)",
+        "scope_kind": "textbook",
+        "pages": 582,
+        "profile": "il-screen"
+      },
+      {
+        "name": "settheory-screen-nl.pdf",
+        "bytes": 4067312,
+        "sha256": "73381c923b7d8571c807d5f5eef74ef6f3546c598b4e68e411446f6dd4c960c6",
+        "format": "PDF",
+        "download_label": "Verzamelingenleer: PDF voor het scherm (285 blz.)",
+        "scope_kind": "textbook",
+        "pages": 285,
+        "profile": "settheory-screen"
+      },
+      {
+        "name": "bd-screen-nl.pdf",
+        "bytes": 4220620,
+        "sha256": "dddbcf8ec136fc263aed364d11fd3b3f5f371043fc021adae7352220d0b98e0d",
+        "format": "PDF",
+        "download_label": "Vierkantjes en ruitjes: PDF voor het scherm (340 blz.)",
+        "scope_kind": "textbook",
+        "pages": 340,
+        "profile": "bd-screen"
+      },
+      {
+        "name": "wi-screen-nl.pdf",
+        "bytes": 4295526,
+        "sha256": "fa72bc7a0f0bd57ffb7a83ce6124f1170351d23579f21e7f576af721881d1900",
+        "format": "PDF",
+        "download_label": "Wat als?: PDF voor het scherm (373 blz.)",
+        "scope_kind": "textbook",
+        "pages": 373,
+        "profile": "wi-screen"
+      },
+      {
+        "name": "spt-screen-nl.pdf",
+        "bytes": 3904191,
+        "sha256": "28954df01ceba50e1c02d59406c55bc528d106949db659b359f73d7b9080a922",
+        "format": "PDF",
+        "download_label": "Sequenten, bewijzen, typen: PDF voor het scherm (385 blz.)",
+        "scope_kind": "textbook",
+        "pages": 385,
+        "profile": "spt-screen"
+      },
+      {
         "name": "open-logic-complete-nl.epub",
-        "bytes": 1469420,
-        "sha256": "f37e3066aecc87602b729cdb7cb0b882d2cbfec3a3738e74c5731c6d869a10c1",
+        "bytes": 3397054,
+        "sha256": "63c8c35086f310a76c415fad2e07cc6fd90d941ff9c67ed3b14b6e7124f3f312",
         "format": "EPUB",
-        "download_label": "Het hele boek (EPUB) — 318 eenheden",
-        "scope_kind": "partial",
-        "source_units": 318
+        "download_label": "Het hele boek (EPUB)",
+        "scope_kind": "complete",
+        "source_units": 722
       },
       {
         "name": "open-logic-complete-html-nl.zip",
-        "bytes": 1488710,
-        "sha256": "a6bdfc6b06b8b4dbaf76e2384c7a1d73a332767f83a6345278056273f6338bed",
+        "bytes": 3435328,
+        "sha256": "16dc01c997e1c3c440da7e1248cf3c07bb3fbfb22a152fa43083365d278d3321",
         "format": "HTML-ZIP",
-        "download_label": "Het hele boek als webpagina’s (ZIP) — 318 eenheden",
-        "scope_kind": "partial",
-        "source_units": 318
+        "download_label": "Het hele boek als webpagina’s (ZIP)",
+        "scope_kind": "complete",
+        "source_units": 722
+      },
+      {
+        "name": "slc-nl.epub",
+        "bytes": 2760003,
+        "sha256": "7a9ac3f5aad4c5ab7f247e9b49fff1b5fdf454d2e1b7d1c55130269ee48e1280",
+        "format": "EPUB",
+        "download_label": "Verzamelingen, logica, berekening: EPUB",
+        "scope_kind": "textbook",
+        "profile": "slc-epub"
+      },
+      {
+        "name": "slc-html-nl.zip",
+        "bytes": 2762625,
+        "sha256": "13a2646caf79d2f5c7915843d1677d03427c5d3b8fec5ecf37bfe149e446b7a3",
+        "format": "HTML-ZIP",
+        "download_label": "Verzamelingen, logica, berekening: webpagina’s (ZIP)",
+        "scope_kind": "textbook",
+        "profile": "slc-html"
+      },
+      {
+        "name": "ic-nl.epub",
+        "bytes": 1931274,
+        "sha256": "31b16935f56fa1e50bf0aefff7b098f2ddfbc912b870ae7feeeba663df0ca7af",
+        "format": "EPUB",
+        "download_label": "Onvolledigheid en berekenbaarheid: EPUB",
+        "scope_kind": "textbook",
+        "profile": "ic-epub"
+      },
+      {
+        "name": "ic-html-nl.zip",
+        "bytes": 1933221,
+        "sha256": "d6fbcb9e9e8ab19af0e8a6cf68c0eeb92c444164c2a0e655a97decd8fa971faf",
+        "format": "HTML-ZIP",
+        "download_label": "Onvolledigheid en berekenbaarheid: webpagina’s (ZIP)",
+        "scope_kind": "textbook",
+        "profile": "ic-html"
+      },
+      {
+        "name": "il-nl.epub",
+        "bytes": 2679280,
+        "sha256": "b15968a72b2842751c92e42b4dc6fba09fb61c96f8f68e56e24ea9b937e238d7",
+        "format": "EPUB",
+        "download_label": "Logica voor gevorderden: EPUB",
+        "scope_kind": "textbook",
+        "profile": "il-epub"
+      },
+      {
+        "name": "il-html-nl.zip",
+        "bytes": 2682012,
+        "sha256": "2e6535feb0f510bbfe93f39530dffd13f5320b78ee469a5006f08a6c493fb2fc",
+        "format": "HTML-ZIP",
+        "download_label": "Logica voor gevorderden: webpagina’s (ZIP)",
+        "scope_kind": "textbook",
+        "profile": "il-html"
+      },
+      {
+        "name": "settheory-nl.epub",
+        "bytes": 1939950,
+        "sha256": "5aba86fcd57ad2dcfed435000f3720b3cf3398b5238977e3a111d9a29eb2031d",
+        "format": "EPUB",
+        "download_label": "Verzamelingenleer: EPUB",
+        "scope_kind": "textbook",
+        "profile": "settheory-epub"
+      },
+      {
+        "name": "settheory-html-nl.zip",
+        "bytes": 1944408,
+        "sha256": "0a4c90a4ff3c99d1388e62dc6ca237160f5a8afff3f75afa36c63e21bf681e7e",
+        "format": "HTML-ZIP",
+        "download_label": "Verzamelingenleer: webpagina’s (ZIP)",
+        "scope_kind": "textbook",
+        "profile": "settheory-html"
+      },
+      {
+        "name": "bd-nl.epub",
+        "bytes": 1731818,
+        "sha256": "65dc2dd0d38396d1de85350450eefe9588ae83ec97adea4c00de58bc574ba6d4",
+        "format": "EPUB",
+        "download_label": "Vierkantjes en ruitjes: EPUB",
+        "scope_kind": "textbook",
+        "profile": "bd-epub"
+      },
+      {
+        "name": "bd-html-nl.zip",
+        "bytes": 1733974,
+        "sha256": "c5d5fa8e4b68ef6454bd780348f1da4a20bde9d5f07b14859c8a848c0844b775",
+        "format": "HTML-ZIP",
+        "download_label": "Vierkantjes en ruitjes: webpagina’s (ZIP)",
+        "scope_kind": "textbook",
+        "profile": "bd-html"
+      },
+      {
+        "name": "wi-nl.epub",
+        "bytes": 1773495,
+        "sha256": "8490ab3c2131d0ffd2130921379606aa19c42f4df1bb58a7d1543542c83b745f",
+        "format": "EPUB",
+        "download_label": "Wat als?: EPUB",
+        "scope_kind": "textbook",
+        "profile": "wi-epub"
+      },
+      {
+        "name": "wi-html-nl.zip",
+        "bytes": 1775943,
+        "sha256": "dbf991228a93563a3d66e66ddbcdbad83a53bff3417dc3c9f21d70e3118cb191",
+        "format": "HTML-ZIP",
+        "download_label": "Wat als?: webpagina’s (ZIP)",
+        "scope_kind": "textbook",
+        "profile": "wi-html"
+      },
+      {
+        "name": "spt-nl.epub",
+        "bytes": 1695340,
+        "sha256": "4e9f13d1c450c390f301cd77d2fb82feeec098e8670dc43d343c1fce4ca43892",
+        "format": "EPUB",
+        "download_label": "Sequenten, bewijzen, typen: EPUB",
+        "scope_kind": "textbook",
+        "profile": "spt-epub"
+      },
+      {
+        "name": "spt-html-nl.zip",
+        "bytes": 1699130,
+        "sha256": "0cc92349f4aaba82fc7668987300396cae3a96e95ff5f0896ad837f82b19959e",
+        "format": "HTML-ZIP",
+        "download_label": "Sequenten, bewijzen, typen: webpagina’s (ZIP)",
+        "scope_kind": "textbook",
+        "profile": "spt-html"
       }
     ],
-    "readback": "evidence/DUTCH_7E5E3E66_20261222_READBACK.json",
-    "coverage_basis": "318 van de 722 eenheden (acht van de negentien delen), volledig vertaald op revisie 7e5e3e66, als PDF, EPUB en webpagina’s.",
-    "epub_coverage_note": "PDF, EPUB en webpagina’s (ZIP) van het hele boek, naar revisie 7e5e3e66.",
-    "readme_note": "**Wetenschappelijk Nederlands · 318/722 · 650 blz.** Op de tak `nl` van dezelfde repository. Niet door een mens nagekeken.",
+    "readback": "evidence/DUTCH_8D13B509_20261223_READBACK.json",
+    "coverage_basis": "722 van de 722 eenheden, volledig vertaald op revisie 8d13b509; het hele boek en zeven studieboeken als PDF, EPUB en webpagina’s (ZIP).",
+    "epub_coverage_note": "PDF, EPUB en webpagina’s (ZIP) van het hele boek en van zeven studieboeken, naar revisie 8d13b509.",
+    "readme_note": "**Wetenschappelijk Nederlands · 722/722 · 1197 blz.** Het hele boek en zeven studieboeken, op de tak `nl` van dezelfde repository. Niet door een mens nagekeken.",
     "profiles": [
-      "318 broneenheden, acht delen, in de indeling `locale/nl` van het Open Logic Project (revisie 7e5e3e66), op de tak `nl`."
+      "Het hele boek: 722 broneenheden, in de indeling `locale/nl` van het Open Logic Project (revisie 8d13b509), op de tak `nl`.",
+      "Zeven studieboeken: Verzamelingen, logica, berekening; Onvolledigheid en berekenbaarheid; Logica voor gevorderden; Verzamelingenleer; Vierkantjes en ruitjes; Wat als?; Sequenten, bewijzen, typen (scherm, druk, omslag)."
     ]
   },
   "textbook": null

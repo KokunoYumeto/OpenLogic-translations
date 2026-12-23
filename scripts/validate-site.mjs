@@ -163,7 +163,7 @@ check(persianPriority.includes(persian.release) && persianPriority.includes(pers
 check(persianPriority.includes("all 722 source units") && persianPriority.includes("۷۲۲") && persianPriority.includes("does not establish full linguistic or human review"), "Persian priority must distinguish complete coverage from linguistic review");
 check(persian.download_layout === "compact-grouped" && (persian.download_summary.includes("بازبینی همهٔ انتخاب‌های ترجمه") || persian.download_summary.includes("بازبینی زبانی کل کتاب") || persian.download_summary.includes("بازبینی زبانی و قراردادهای نمایشیِ باقی‌مانده")) && persian.download_summary.includes("ادامه دارد"), "Persian compact downloads must retain the localized review caveat");
 check(persian.metadata_language === "fa-IR" && persian.metadata_direction === "rtl", "Persian metadata needs language and direction");
-check(html.includes('site.js?v=20260930-interface-ps') && script.includes('edition.ui_labels?.complete_edition') && script.includes('edition.ui_labels?.script_samples'), "Localized navigation and current publication evidence must reach browsers");
+check(html.includes('site.js?v=20261223') && script.includes('edition.ui_labels?.complete_edition') && script.includes('edition.ui_labels?.script_samples'), "Localized navigation and current publication evidence must reach browsers");
 check(persian.search_aliases?.includes("Persian") && persian.search_aliases?.includes("Farsi"), "Localized Persian must remain searchable by its English aliases");
 check(persian.ui_labels?.script_samples?.includes("یک واحد") && persian.ui_labels?.publication_and_evidence, "Persian sample and metadata navigation must be localized");
 const persianAudit = JSON.parse(await read(persian.evidence.manager_public_readback));
@@ -1085,23 +1085,22 @@ check(dutchCurrent.github.files.length === 10 && dutchCurrent.zenodo.files.lengt
 check(dutchCurrent.html.length === 2 && dutchCurrent.html.every(x => x.matches && x.ordered_anchors === 192), 'Dutch192 needs two ordered 192-unit online readers');
 check(dutchCurrent.package_checks.assets.filter(x => x.aligned_target_units_verified === 192 && x.direct_tex_identical).length === 2, 'Dutch192 direct LaTeX and paired source archives must match');
 check(dutchCurrent.full_linguistic_certification === false && dutchCurrent.review_log.entries === 643, 'Dutch192 review ledger is not linguistic certification');
-// Since v2026-12-22.1 (22 Dec 2026): everyday Dutch 366 units with three textbooks, academic Dutch 318 units, PDF, EPUB and HTML made from the locale layout at 7e5e3e66.
-for (const [id, units, files] of [['openlogic-nl-standard', 318, ['open-logic-complete-nl.pdf', 'open-logic-complete-nl.epub', 'open-logic-complete-html-nl.zip']],
-    ['openlogic-nl-gewone-mensentaal', 366, ['open-logic-complete-nl-gewoon.pdf', 'slc-screen-nl-gewoon.pdf', 'ic-screen-nl-gewoon.pdf', 'il-screen-nl-gewoon.pdf',
-      'open-logic-complete-nl-gewoon.epub', 'open-logic-complete-html-nl-gewoon.zip', 'slc-nl-gewoon.epub', 'slc-html-nl-gewoon.zip', 'ic-nl-gewoon.epub', 'ic-html-nl-gewoon.zip', 'il-nl-gewoon.epub', 'il-html-nl-gewoon.zip']]]) {
+// Since v2026-12-23.2 (23 Dec 2026): both Dutch editions hold the whole text (722 units, revision 8d13b509) and all seven textbooks.
+for (const [id, units, files] of [['openlogic-nl-standard', 722, ["open-logic-complete-nl.pdf", "slc-screen-nl.pdf", "ic-screen-nl.pdf", "il-screen-nl.pdf", "settheory-screen-nl.pdf", "bd-screen-nl.pdf", "wi-screen-nl.pdf", "spt-screen-nl.pdf"]],
+    ['openlogic-nl-gewone-mensentaal', 722, ["open-logic-complete-nl-gewoon.pdf", "slc-screen-nl-gewoon.pdf", "ic-screen-nl-gewoon.pdf", "il-screen-nl-gewoon.pdf", "settheory-screen-nl-gewoon.pdf", "bd-screen-nl-gewoon.pdf", "wi-screen-nl-gewoon.pdf", "spt-screen-nl-gewoon.pdf"]]]) {
   const edition = catalogue.editions.find(item => item.id === id);
-  check(edition.source_units_translated === units && edition.standalone_reader_units === units, `${id}: published reader scope must remain ${units}/722`);
+  check(edition.source_units_translated === units && edition.standalone_reader_units === units, `${id}: published reader scope must be ${units}/722`);
   const route = ownership.editions.find(item=>item.id===id);
   check(route?.repository === edition.repository && route.release === edition.release, `${id}: public routing lineage must match the edition catalogue`);
-  check(route?.source_units_translated === units && route.standalone_reader_units === units, `${id}: public routing must retain the actual partial reader coverage`);
+  check(route?.source_units_translated === units && route.standalone_reader_units === units, `${id}: public routing must retain the actual reader coverage`);
   const receipt = JSON.parse(await read(edition.evidence.current_format_readback));
   check(edition.release === receipt.release && edition.source_revision === receipt.source_revision, `${id}: public lineage mismatch`);
   for (const name of files) {
     const asset = edition.ordered_downloads.find(item => item.name === name);
     check(asset && receipt.assets.some(item => item.name === name && item.sha256 === asset.sha256 && item.bytes === asset.bytes), `${id}: ${name} must match its readback`);
   }
-  check(edition.ordered_downloads[0].source_units === units && edition.ordered_downloads[0].scope_kind === 'partial' && edition.status.includes('partial'), `${id}: no complete-reader claim permitted`);
-  check(edition.limitations[0].startsWith(`${units} van 722`), `${id}: partial scope must remain explicit`);
+  check(edition.ordered_downloads[0].source_units === units && edition.ordered_downloads[0].scope_kind === 'complete' && !edition.status.includes('partial'), `${id}: the complete reader comes first`);
+  check(edition.limitations[0].startsWith(`${units} van 722`), `${id}: scope must remain explicit`);
   check(edition.search_aliases?.includes('Dutch') && edition.search_aliases?.includes('Nederlands'), `${id}: native and English names required`);
   check(edition.metadata_language === 'nl-NL', `${id}: Dutch metadata language required`);
 }
@@ -1246,13 +1245,13 @@ if (marathiTextbookSelection?.release_tag === marathiSLCR2 || marathiTextbook.re
 check(html.includes('id="textbooks"') && currentReadme.includes('<!-- textbooks:begin -->'), "Textbooks need visible separate entry points");
 const dec21LocaleReadback = JSON.parse(await read("evidence/OLP_0C87D6B9_LOCALE_20261221_READBACK.json"));
 check(dec21LocaleReadback.mode === "public" && dec21LocaleReadback.files.length === 68 && dec21LocaleReadback.files.every(f => f.anonymous && f.matches), "Dec 21 0c87d6b9 locale releases require 68 anonymous public matches");
-const tb7Readback = JSON.parse(await read("evidence/OLP_0C87D6B9_TB7_20261221_READBACK.json"));
+const tb7Readback = JSON.parse(await read("evidence/OLP_LOCALES_20261223_READBACK.json"));
 check(tb7Readback.mode === "public" && tb7Readback.files.length >= 261 && tb7Readback.files.every(f => f.anonymous && f.matches), "Dec 21 0c87d6b9 seven-book locale releases require verified anonymous public matches");
 for (const id of [
   "openlogic-fr", "openlogic-ar", "openlogic-es",
   "openlogic-fa-ir", "openlogic-hi", "openlogic-id",
   "openlogic-pnb-arab-pk", "openlogic-ps-arab-pk", "openlogic-ta-taml-in",
-  "openlogic-te-telu-in", "openlogic-tr", "openlogic-zh-hans-cn"
+  "openlogic-te-telu-in", "openlogic-tr", "openlogic-zh-hans-cn", "openlogic-hi-bolchal", "openlogic-ur"
 ]) {
   const rb = tb7Readback.editions?.[id] ? tb7Readback : dec21LocaleReadback;
   const tag = rb.editions?.[id]?.tag;

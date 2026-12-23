@@ -29,7 +29,7 @@
 % eqnarray*: measured as its three columns, as LaTeX sets them; one wider than the line is scaled down to it
 \expandafter\let\expandafter\OLP@loceqnstar\csname eqnarray*\endcsname
 \expandafter\let\expandafter\OLP@locendeqnstar\csname endeqnarray*\endcsname
-\renewenvironment{eqnarray*}{\collect@body\OLP@loceqnarray}{}
+\renewenvironment{eqnarray*}{\collect@body\OLP@loceqnarray}{\ignorespacesafterend}
 \def\OLP@loceqcr{{\ifnum0=`}\fi\@ifstar\OLP@loceqcr@\OLP@loceqcr@}
 \def\OLP@loceqcr@{\@ifnextchar[\OLP@loceqcr@@{\ifnum0=`{\fi}\cr}}
 \def\OLP@loceqcr@@[#1]{\ifnum0=`{\fi}\cr\noalign{\vskip#1}}

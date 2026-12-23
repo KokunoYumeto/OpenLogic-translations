@@ -21,7 +21,7 @@ FITAMS=r'''% align* and multline*: a display too wide is set as aligned or gathe
 \newif\ifOLP@wide
 \expandafter\let\expandafter\OLP@alignstar\csname align*\endcsname
 \expandafter\let\expandafter\OLP@endalignstar\csname endalign*\endcsname
-\renewenvironment{align*}{\collect@body\OLP@align}{}
+\renewenvironment{align*}{\collect@body\OLP@align}{\ignorespacesafterend}
 \long\def\OLP@align#1{\OLP@in{\intertext}{#1}%
   \ifin@
     \global\OLP@widefalse
@@ -51,7 +51,7 @@ FITAMS=r'''% align* and multline*: a display too wide is set as aligned or gathe
   \endgroup}
 \expandafter\let\expandafter\OLP@multlinestar\csname multline*\endcsname
 \expandafter\let\expandafter\OLP@endmultlinestar\csname endmultline*\endcsname
-\renewenvironment{multline*}{\collect@body\OLP@multline}{}
+\renewenvironment{multline*}{\collect@body\OLP@multline}{\ignorespacesafterend}
 \long\def\OLP@multline#1{\OLP@checkplain{#1}%
   \ifOLP@plain\sbox\OLP@fitbox{$\displaystyle\begin{gathered}#1\end{gathered}$}\fi
   \ifOLP@plain\ifdim\wd\OLP@fitbox>\linewidth\else\OLP@plainfalse

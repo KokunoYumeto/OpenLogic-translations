@@ -6,10 +6,12 @@ const nativeNames = {
   "en": "English",
   "fr": "Français",
   "nl": "Nederlands",
-  "nl-x-gewoon": "Nederlands — gewone mensentaal",
+  "nl-x-gewoon": "Nederlands — alledaags",
   "ar": "العربية",
   "fa-IR": "فارسی",
   "hi-Deva-IN": "हिन्दी",
+  "ur": "اردو",
+  "hi-x-bolchal": "बोलचाल की हिंदी",
   "id-Latn-ID": "Bahasa Indonesia",
   "zh-Hans-CN": "简体中文",
   "tr": "Türkçe",
@@ -29,7 +31,7 @@ const nativeNames = {
   "te-Telu-IN": "తెలుగు"
 };
 
-const rtlTags = new Set(["ar", "fa-IR", "art-x-interfarsi", "pnb-Arab-PK", "ps-Arab-PK"]);
+const rtlTags = new Set(["ar", "ur", "fa-IR", "art-x-interfarsi", "pnb-Arab-PK", "ps-Arab-PK"]);
 const grid = document.querySelector("#edition-grid");
 const summary = document.querySelector("#catalogue-summary");
 const select = document.querySelector("#language-select");

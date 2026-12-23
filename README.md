@@ -151,7 +151,7 @@ These links identify the published release for each work and language. The langu
 | ગુજરાતી | [v2026-12-22.6](https://github.com/KokunoYumeto/OpenLogic-gu-Gujr-IN/releases/tag/v2026-12-22.6) | 2026-12-22 |
 | मराठी | [v2026-12-22.7](https://github.com/KokunoYumeto/OpenLogic-mr-Deva-IN/releases/tag/v2026-12-22.7) | 2026-12-22 |
 | বাংলা (ভারত) | [v2026-12-23.2](https://github.com/KokunoYumeto/OpenLogic-bn-Beng-IN/releases/tag/v2026-12-23.2) | 2026-12-23 |
-| پښتو (پاکستان) | [v2026-12-23](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases/tag/v2026-12-23) | 2026-12-23 |
+| پښتو (پاکستان) | [v2026-12-23.1](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases/tag/v2026-12-23.1) | 2026-12-23 |
 | தமிழ் (இந்தியா) | [v2026-12-23](https://github.com/KokunoYumeto/OpenLogic-ta-Taml-IN/releases/tag/v2026-12-23) | 2026-12-23 |
 | తెలుగు | [v2026-12-23.1](https://github.com/KokunoYumeto/OpenLogic-te-Telu-IN/releases/tag/v2026-12-23.1) | 2026-12-23 |
 

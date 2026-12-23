@@ -133,27 +133,27 @@ These links identify the published release for each work and language. The langu
 | English — complete frozen-source reader | [en-olp-0722-frozen-20260905](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/en-olp-0722-frozen-20260905) | 2026-09-05 |
 | Nederlands — wetenschappelijk | [v2026-12-23.2](https://github.com/KokunoYumeto/OpenLogic-nl/releases/tag/v2026-12-23.2) | 2026-12-23 |
 | Nederlands — alledaags | [v2026-12-23.2](https://github.com/KokunoYumeto/OpenLogic-nl/releases/tag/v2026-12-23.2) | 2026-12-23 |
-| Français | [v1.6.1](https://github.com/KokunoYumeto/OpenLogic-fr/releases/tag/v1.6.1) | 2026-12-22 |
+| Français | [v1.6.2](https://github.com/KokunoYumeto/OpenLogic-fr/releases/tag/v1.6.2) | 2026-12-23 |
 | العربية — الفصحى المعاصرة والطبعة التراثية | [v2026-12-23](https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/v2026-12-23) | 2026-12-23 |
-| فارسی ایرانی | [v2026-12-23](https://github.com/KokunoYumeto/OpenLogic-fa-ir/releases/tag/v2026-12-23) | 2026-12-23 |
+| فارسی ایرانی | [v2026-12-23.1](https://github.com/KokunoYumeto/OpenLogic-fa-ir/releases/tag/v2026-12-23.1) | 2026-12-23 |
 | हिन्दी | [v2026-12-23.1](https://github.com/KokunoYumeto/open-logic-hi/releases/tag/v2026-12-23.1) | 2026-12-23 |
 | बोलचाल की हिंदी | [v2026-12-23.1](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/tag/v2026-12-23.1) | 2026-12-23 |
 | اردو | [v2026-12-23](https://github.com/KokunoYumeto/OpenLogic-ur/releases/tag/v2026-12-23) | 2026-12-23 |
 | Bahasa Indonesia | [v2026-12-23](https://github.com/KokunoYumeto/OpenLogic-id/releases/tag/v2026-12-23) | 2026-12-23 |
 | 简体中文 | [v2026-12-23.1](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/tag/v2026-12-23.1) | 2026-12-23 |
 | Türkçe | [v2026-12-23.1](https://github.com/KokunoYumeto/OpenLogic-tr/releases/tag/v2026-12-23.1) | 2026-12-23 |
-| Español | [v2026-12-23](https://github.com/KokunoYumeto/OpenLogic-es/releases/tag/v2026-12-23) | 2026-12-23 |
+| Español | [v2026-12-23.1](https://github.com/KokunoYumeto/OpenLogic-es/releases/tag/v2026-12-23.1) | 2026-12-23 |
 | Português brasileiro | [v2026-11-30-pedro-lima-completo](https://github.com/KokunoYumeto/OpenLogic-pt-BR/releases/tag/v2026-11-30-pedro-lima-completo) | 2026-11-30 |
 | Canon-first Inter-Turkic (concept version) | [v2.2.1](https://github.com/KokunoYumeto/canon-first-turkic-interlanguage-openlogic/releases/tag/v2.2.1) | 2026-12-03 |
 | Romance interlingua | [v0.1.0](https://github.com/KokunoYumeto/OpenLogic-romance-interlingua/releases/tag/v0.1.0) | 2026-12-03 |
 | Punjabi (Pakistan, Shahmukhi) | [v2026-12-23.1](https://github.com/KokunoYumeto/OpenLogic-pnb-Arab-PK/releases/tag/v2026-12-23.1) | 2026-12-23 |
-| Basa Jawa (aksara Latin) | [v2026-12-23.2](https://github.com/KokunoYumeto/OpenLogic-jv-Latn-ID/releases/tag/v2026-12-23.2) | 2026-12-23 |
-| ગુજરાતી | [v2026-12-22.6](https://github.com/KokunoYumeto/OpenLogic-gu-Gujr-IN/releases/tag/v2026-12-22.6) | 2026-12-22 |
-| मराठी | [v2026-12-22.7](https://github.com/KokunoYumeto/OpenLogic-mr-Deva-IN/releases/tag/v2026-12-22.7) | 2026-12-22 |
-| বাংলা (ভারত) | [v2026-12-23.2](https://github.com/KokunoYumeto/OpenLogic-bn-Beng-IN/releases/tag/v2026-12-23.2) | 2026-12-23 |
+| Basa Jawa (aksara Latin) | [v2026-12-23.3](https://github.com/KokunoYumeto/OpenLogic-jv-Latn-ID/releases/tag/v2026-12-23.3) | 2026-12-23 |
+| ગુજરાતી | [v2026-12-23](https://github.com/KokunoYumeto/OpenLogic-gu-Gujr-IN/releases/tag/v2026-12-23) | 2026-12-23 |
+| मराठी | [v2026-12-23](https://github.com/KokunoYumeto/OpenLogic-mr-Deva-IN/releases/tag/v2026-12-23) | 2026-12-23 |
+| বাংলা (ভারত) | [v2026-12-23.3](https://github.com/KokunoYumeto/OpenLogic-bn-Beng-IN/releases/tag/v2026-12-23.3) | 2026-12-23 |
 | پښتو (پاکستان) | [v2026-12-23.1](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases/tag/v2026-12-23.1) | 2026-12-23 |
 | தமிழ் (இந்தியா) | [v2026-12-23](https://github.com/KokunoYumeto/OpenLogic-ta-Taml-IN/releases/tag/v2026-12-23) | 2026-12-23 |
-| తెలుగు | [v2026-12-23.1](https://github.com/KokunoYumeto/OpenLogic-te-Telu-IN/releases/tag/v2026-12-23.1) | 2026-12-23 |
+| తెలుగు | [v2026-12-23.2](https://github.com/KokunoYumeto/OpenLogic-te-Telu-IN/releases/tag/v2026-12-23.2) | 2026-12-23 |
 
 [Download filenames, sizes and source-provided checksums](catalogue/releases.json).
 <!-- releases:end -->

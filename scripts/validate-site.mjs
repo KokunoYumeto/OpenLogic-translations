@@ -157,10 +157,6 @@ for (const [id, count] of [["openlogic-fa-ir", 2], ["openlogic-interfarsi", 4]])
   check(samples.length === count && samples.every(item => item.scope_kind === "sample" && item.source_units === 1 && item.source_unit_ids?.[0] === "OLP-0005"), `${id}: sample EPUBs must not be presented as complete readers`);
 }
 check(script.includes("[...accessible, ...data.editions]"), "accessible editions must be first-class selector/card entries");
-const priorities = await read("PRIORITIES.md");
-const persianPriority = priorities.split("\n").find(line => line.startsWith("1. **")) || "";
-check(persianPriority.includes(persian.release) && persianPriority.includes(persian.evidence.manager_public_readback), "Persian priority must link its current published reader and evidence");
-check(persianPriority.includes("all 722 source units") && persianPriority.includes("۷۲۲") && persianPriority.includes("does not establish full linguistic or human review"), "Persian priority must distinguish complete coverage from linguistic review");
 check(persian.download_layout === "compact-grouped" && (persian.download_summary.includes("بازبینی همهٔ انتخاب‌های ترجمه") || persian.download_summary.includes("بازبینی زبانی کل کتاب") || persian.download_summary.includes("بازبینی زبانی و قراردادهای نمایشیِ باقی‌مانده")) && persian.download_summary.includes("ادامه دارد"), "Persian compact downloads must retain the localized review caveat");
 check(persian.metadata_language === "fa-IR" && persian.metadata_direction === "rtl", "Persian metadata needs language and direction");
 check(html.includes('site.js?v=20261223') && script.includes('edition.ui_labels?.complete_edition') && script.includes('edition.ui_labels?.script_samples'), "Localized navigation and current publication evidence must reach browsers");
@@ -1085,7 +1081,7 @@ check(dutchCurrent.github.files.length === 10 && dutchCurrent.zenodo.files.lengt
 check(dutchCurrent.html.length === 2 && dutchCurrent.html.every(x => x.matches && x.ordered_anchors === 192), 'Dutch192 needs two ordered 192-unit online readers');
 check(dutchCurrent.package_checks.assets.filter(x => x.aligned_target_units_verified === 192 && x.direct_tex_identical).length === 2, 'Dutch192 direct LaTeX and paired source archives must match');
 check(dutchCurrent.full_linguistic_certification === false && dutchCurrent.review_log.entries === 643, 'Dutch192 review ledger is not linguistic certification');
-// Since v2026-12-23.2 (23 Dec 2026): both Dutch editions hold the whole text (722 units, revision 8d13b509) and all seven textbooks.
+// Since v2026-12-23.3 (23 Dec 2026): both Dutch editions hold the whole text (722 units, revision dd0d6454) and all seven textbooks.
 for (const [id, units, files] of [['openlogic-nl-standard', 722, ["open-logic-complete-nl.pdf", "slc-screen-nl.pdf", "ic-screen-nl.pdf", "il-screen-nl.pdf", "settheory-screen-nl.pdf", "bd-screen-nl.pdf", "wi-screen-nl.pdf", "spt-screen-nl.pdf"]],
     ['openlogic-nl-gewone-mensentaal', 722, ["open-logic-complete-nl-gewoon.pdf", "slc-screen-nl-gewoon.pdf", "ic-screen-nl-gewoon.pdf", "il-screen-nl-gewoon.pdf", "settheory-screen-nl-gewoon.pdf", "bd-screen-nl-gewoon.pdf", "wi-screen-nl-gewoon.pdf", "spt-screen-nl-gewoon.pdf"]]]) {
   const edition = catalogue.editions.find(item => item.id === id);

@@ -137,7 +137,7 @@ These links identify the published release for each work and language. The langu
 | العربية — الفصحى المعاصرة والطبعة التراثية | [v2026-12-23](https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/v2026-12-23) | 2026-12-23 |
 | فارسی ایرانی | [v2026-12-23.1](https://github.com/KokunoYumeto/OpenLogic-fa-ir/releases/tag/v2026-12-23.1) | 2026-12-23 |
 | हिन्दी | [v2026-12-23.1](https://github.com/KokunoYumeto/open-logic-hi/releases/tag/v2026-12-23.1) | 2026-12-23 |
-| बोलचाल की हिंदी | [v2026-12-23.1](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/tag/v2026-12-23.1) | 2026-12-23 |
+| बोलचाल की हिंदी | [v2026-12-23.2](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/tag/v2026-12-23.2) | 2026-12-23 |
 | اردو | [v2026-12-23](https://github.com/KokunoYumeto/OpenLogic-ur/releases/tag/v2026-12-23) | 2026-12-23 |
 | Bahasa Indonesia | [v2026-12-23](https://github.com/KokunoYumeto/OpenLogic-id/releases/tag/v2026-12-23) | 2026-12-23 |
 | 简体中文 | [v2026-12-23.1](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/tag/v2026-12-23.1) | 2026-12-23 |

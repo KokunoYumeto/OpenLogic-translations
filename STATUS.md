@@ -1,10 +1,8 @@
 # Open Logic translations: what there is, and how to use it
 
-**State of 23 December 2026.** The [Open Logic Text](https://openlogicproject.org/) and its seven textbooks in 21 complete editions. All of them were made by AI; each repository says which models did what. Their releases follow Richard Zach's English of the morning of 23 December 2026 (the exact revision is in the table). The repositories are a little ahead of them: all 21 have the two sentences of [#500](https://github.com/OpenLogicProject/OpenLogic/pull/500), and Arabic (both), Bengali, Dutch (both), Gujarati, Hindi (everyday), Javanese, Marathi, Persian and Urdu also have [#474](https://github.com/OpenLogicProject/OpenLogic/pull/474), so they follow [`1e06e297`](https://github.com/OpenLogicProject/OpenLogic/tree/1e06e2971852f07bdf23116ed981ad50ede6f7f4). The rest, and what is merged from now on, comes in the next round.
+**State of 24 December 2026.** The [Open Logic Text](https://openlogicproject.org/) and its seven textbooks in 21 complete editions. All of them were made by AI; each repository says which models did what. Their releases follow Richard Zach's English of the morning of 23 December 2026 (the exact revision is in the table). The text in all 21 repositories is further: it follows [`1e06e297`](https://github.com/OpenLogicProject/OpenLogic/tree/1e06e2971852f07bdf23116ed981ad50ede6f7f4) of that evening, with the corrections that Richard Zach merged in [#500](https://github.com/OpenLogicProject/OpenLogic/pull/500) and [#474](https://github.com/OpenLogicProject/OpenLogic/pull/474). New PDFs, EPUBs and web pages with them come out from 24 December on, one edition after the other. So far: [Spanish](https://github.com/KokunoYumeto/OpenLogic-es/releases/tag/v2026-12-23.3). What is merged from now on comes in the next round.
 
 [Choose a language](https://kokunoyumeto.github.io/OpenLogic-translations/) · [All languages on one page, with download links](https://openmaths.org/editions/open-logic/) · [The English textbooks as web pages and EPUB](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-23.3)
-
-**From 24 to 30 December 2026 we may not be able to answer or to change anything.** What is on this page is finished and can be used without us. An issue or a comment you write in the meantime will be read afterwards.
 
 1. [Get and build the translations](#1-get-and-build-the-translations)
 2. [The editions](#2-the-editions)
@@ -80,13 +78,13 @@ Our pull requests with corrections, one for each part of the book, are in [OpenL
 - **Where to look first.** Each of them but #499 opens with "What matters most here": the definitions, statements and proofs that are wrong as printed, and exercises that cannot be solved. The complete list follows below it, file by file, with reasons.
 - **Take what you like.** Maintainers may change our branches directly. What you do not want can simply be left out; we follow whatever is merged.
 
-Merged on 22 and 23 December: #471, #474, #478 and #500 (corrections), #486, #487, #489 to #492, #494 to #498 and #501 (words of a language, fonts, the bibliography with biblatex, `misc/locales` and its table).
+Merged on 22 and 23 December: #471, #474, #478 and #500 (corrections), #486, #487, #489 to #492, #494 to #498, #501 and #502 (words of a language, fonts, the bibliography with biblatex, `misc/locales` and its table, the direction of the index pages).
 
 ## 6. What is not good yet
 
 - **Terms.** `TERMS.tsv` in each repository lists the technical terms; French keeps its own under `provenance/`. For Dutch (nearly all), Hindi (both), Javanese, Pashto, Punjabi, Tamil, Telugu and Urdu it says for each term where it comes from; for Arabic, Bengali, Gujarati, Marathi and Persian only for some; for Chinese, Indonesian, Spanish and Turkish not yet. If a term sounds wrong to you, that is the place to start.
 - **Works cited.** Where a cited work has been published in the language of an edition, the bibliography names that translation: in Arabic, Bengali, Chinese, Dutch, French, Hindi, Indonesian, Marathi, Persian, Spanish and Turkish. For the other languages we found none, or have not looked yet (Urdu).
-- **Arabic, Pashto, Persian, Punjabi and Urdu: displayed formulas with words in them.** Until the evening of 23 December, a formula among the words of a displayed formula was partly printed back to front ("17" as "71"), and a word such as "if" could stand on the wrong side of its formula. In the newest releases of Arabic, Persian and Urdu this is repaired. For Pashto and Punjabi it is repaired in the repositories; their releases up to Pashto `v2026-12-23.2` and Punjabi `v2026-12-23.1` still have it. 
+- **Arabic, Pashto, Persian, Punjabi and Urdu: displayed formulas with words in them.** Until the evening of 23 December, a formula among the words of a displayed formula was partly printed back to front ("17" as "71"), and a word such as "if" could stand on the wrong side of its formula. In the newest releases of Arabic, Pashto, Persian and Urdu this is repaired. For Punjabi it is repaired in the repository; its release `v2026-12-23.1` still has it. 
 - **Web pages and EPUB.** Nobody who works with a screen reader has tried them.
 - **Everyday Dutch, Hindi and Urdu.** They are new, and nobody has done this for these texts before. Whether they read well is for people who speak the language to say; [more about them](everyday-language/).
 

@@ -10,6 +10,8 @@ const nativeNames = {
   "ar": "العربية",
   "fa-IR": "فارسی",
   "hi-Deva-IN": "हिन्दी",
+  "uk": "Українська",
+  "pa-Guru-IN": "ਪੰਜਾਬੀ",
   "ur": "اردو",
   "hi-x-bolchal": "बोलचाल की हिंदी",
   "id-Latn-ID": "Bahasa Indonesia",

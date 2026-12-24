@@ -1081,7 +1081,7 @@ check(dutchCurrent.github.files.length === 10 && dutchCurrent.zenodo.files.lengt
 check(dutchCurrent.html.length === 2 && dutchCurrent.html.every(x => x.matches && x.ordered_anchors === 192), 'Dutch192 needs two ordered 192-unit online readers');
 check(dutchCurrent.package_checks.assets.filter(x => x.aligned_target_units_verified === 192 && x.direct_tex_identical).length === 2, 'Dutch192 direct LaTeX and paired source archives must match');
 check(dutchCurrent.full_linguistic_certification === false && dutchCurrent.review_log.entries === 643, 'Dutch192 review ledger is not linguistic certification');
-// Since v2026-12-23.3 (23 Dec 2026): both Dutch editions hold the whole text (722 units, revision dd0d6454) and all seven textbooks.
+// Since v2026-12-24 (23 Dec 2026): both Dutch editions hold the whole text (722 units, revision 1e06e297) and all seven textbooks.
 for (const [id, units, files] of [['openlogic-nl-standard', 722, ["open-logic-complete-nl.pdf", "slc-screen-nl.pdf", "ic-screen-nl.pdf", "il-screen-nl.pdf", "settheory-screen-nl.pdf", "bd-screen-nl.pdf", "wi-screen-nl.pdf", "spt-screen-nl.pdf"]],
     ['openlogic-nl-gewone-mensentaal', 722, ["open-logic-complete-nl-gewoon.pdf", "slc-screen-nl-gewoon.pdf", "ic-screen-nl-gewoon.pdf", "il-screen-nl-gewoon.pdf", "settheory-screen-nl-gewoon.pdf", "bd-screen-nl-gewoon.pdf", "wi-screen-nl-gewoon.pdf", "spt-screen-nl-gewoon.pdf"]]]) {
   const edition = catalogue.editions.find(item => item.id === id);
@@ -1247,7 +1247,7 @@ for (const id of [
   "openlogic-fr", "openlogic-ar", "openlogic-es",
   "openlogic-fa-ir", "openlogic-hi", "openlogic-id",
   "openlogic-pnb-arab-pk", "openlogic-ps-arab-pk", "openlogic-ta-taml-in",
-  "openlogic-te-telu-in", "openlogic-tr", "openlogic-zh-hans-cn", "openlogic-hi-bolchal", "openlogic-ur"
+  "openlogic-te-telu-in", "openlogic-tr", "openlogic-zh-hans-cn", "openlogic-hi-bolchal", "openlogic-ur", "openlogic-pa-guru-in", "openlogic-uk"
 ]) {
   const rb = tb7Readback.editions?.[id] ? tb7Readback : dec21LocaleReadback;
   const tag = rb.editions?.[id]?.tag;

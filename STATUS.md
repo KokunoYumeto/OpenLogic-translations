@@ -98,7 +98,7 @@ The [English textbooks as web pages and EPUB](https://github.com/KokunoYumeto/Op
 
 Not complete, or not ours:
 
-- **Portuguese (Brazil):** [OpenLogic-pt](https://github.com/OpenLogicProject/OpenLogic-pt), by Pedro Sá de Lima and KokunoYumeto, in the project's own repository. Our [earlier version](https://github.com/KokunoYumeto/OpenLogic-pt-BR) is not continued.
+- **Portuguese (Brazil):** [OpenLogic-pt](https://github.com/OpenLogicProject/OpenLogic-pt), by Pedro Sá de Lima, in the project's own repository. He translated two of the textbooks himself, *Sets, Logic, Computation* and *Set Theory*; the rest started from our AI drafts, which he revised and reworked. Our [earlier version](https://github.com/KokunoYumeto/OpenLogic-pt-BR) began from his translation (250 of its 722 files are his text) and is not continued.
 - **Inter-Turkic**, a constructed language between the Turkic languages, in Latin, Cyrillic and Arabic script: a [first version to try out](https://github.com/KokunoYumeto/canon-first-turkic-interlanguage-openlogic); 193 sections are complete, the other 529 are summaries.
 - **Interslavic:** [296 of the 722 files](https://github.com/KokunoYumeto/modern-latex-manuscripts/tree/gh-pages/open-logic-interslavic).
 - **Interlingua:** [a provisional text](https://github.com/KokunoYumeto/OpenLogic-romance-interlingua); 55 of the 722 files have been checked.

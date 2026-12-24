@@ -239,13 +239,18 @@ function cardFor(edition) {
   const primary = link(readerUrl ? "Read / download" : "Open release", readerUrl || edition.release, true);
   const repository = link(edition.ui_labels?.repository || "Repository", edition.repository, !primary);
   const evidence = localEvidenceLink(edition);
+  const official = (edition.related_editions || []).filter(item => item.first);
+  for (const item of official) {
+    const officialLink = link(item.label, item.url, true);
+    if (officialLink) actions.append(officialLink);
+  }
   if (orderedDownloads.length) {
     orderedDownloads.forEach((item, index) => {
       const fullLabel = item.download_label || item.profile || item.format;
       const sample = item.scope_kind === "sample";
       const multipleSameFormat = orderedDownloads.filter(x => x.format === item.format && x.scope_kind !== "sample").length > 1;
       const shortLabel = multipleSameFormat ? fullLabel : ({ TEX: "LaTeX", ZIP: edition.ui_labels?.source_zip || "Source ZIP" }[item.format] || item.format);
-      const download = link(compactDownloads && !sample ? shortLabel : fullLabel, item.url, index === 0);
+      const download = link(compactDownloads && !sample ? shortLabel : fullLabel, item.url, index === 0 && !official.length);
       if (!download) return;
       if (compactDownloads) {
         download.setAttribute("aria-label", fullLabel);
@@ -292,7 +297,7 @@ function cardFor(edition) {
     actions.append(metadata);
   }
   [repository, evidence].filter(Boolean).forEach(item => metadata.append(item));
-  for (const related of edition.related_editions || []) {
+  for (const related of (edition.related_editions || []).filter(item => !item.first)) {
     const relatedLink = link(related.label, related.url);
     if (relatedLink) actions.append(relatedLink);
   }

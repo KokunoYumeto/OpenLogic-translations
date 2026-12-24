@@ -8,7 +8,7 @@ const count = n => Number.isSafeInteger(n) && n>=0 ? String(n) : '—';
 export function editionTable(catalogue) {
   const rows=catalogue.editions.map(e=>{
     const assets=e.ordered_downloads?.length ? e.ordered_downloads : [...(e.readers||[]),e.direct_cumulative_source,e.source_archive].filter(Boolean);
-    const seen=new Set();const downloads=[];
+    const seen=new Set();const downloads=(e.related_editions||[]).filter(x=>x.first&&x.url).map(x=>link(x.label,x.url));      // an official edition by somebody else stands before our own files
     for(const a of assets) {
       if(!a.url || seen.has(a.url) || a.scope_kind==='sample')continue;
       seen.add(a.url);downloads.push(link(a.download_label||a.profile||a.format||a.name||'Reader',a.url));
@@ -17,7 +17,7 @@ export function editionTable(catalogue) {
     if(e.release)resources.push(link('GitHub',e.release));
     else if(e.repository)resources.push(link(e.ui_labels?.repository||'GitHub',e.repository));
     if(e.public_source_checkpoint_commit)resources.push(link('Source',`${e.repository}/tree/${e.public_source_checkpoint_commit}`));
-    for(const item of e.related_editions||[])if(item.url)resources.push(link(item.label||item.name||item.title||'↗',item.url));
+    for(const item of e.related_editions||[])if(item.url&&!item.first)resources.push(link(item.label||item.name||item.title||'↗',item.url));
     const scope=`${count(e.source_units_translated)} | ${count(e.standalone_reader_units)} | ${count(e.epub_reader_units)}`;
     return `| ${text(e.name)} | ${scope} | ${downloads.join(' · ')||'—'} | ${resources.join(' · ')||'—'} |`;
   });

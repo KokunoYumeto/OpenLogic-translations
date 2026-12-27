@@ -1,6 +1,6 @@
 # Open Logic translations: what there is, and how to use it
 
-**State of 24 December 2026.** The [Open Logic Text](https://openlogicproject.org/) and its seven textbooks in 23 complete editions. All of them were made by AI; each repository says which models did what. The text and the files of all of them follow Richard Zach's English of the evening of 23 December 2026, [`1e06e297`](https://github.com/OpenLogicProject/OpenLogic/tree/1e06e2971852f07bdf23116ed981ad50ede6f7f4), with the corrections he merged in [#500](https://github.com/OpenLogicProject/OpenLogic/pull/500) and [#474](https://github.com/OpenLogicProject/OpenLogic/pull/474). What is merged from now on comes into all editions in one round.
+**State of 27 December 2026.** The [Open Logic Text](https://openlogicproject.org/) and its seven textbooks in 23 complete editions. All of them were made by AI; each repository says which models did what. The text of all of them, in their repositories, follows Richard Zach's English of 27 December 2026, [`b7816c38`](https://github.com/OpenLogicProject/OpenLogic/tree/b7816c3802b64560d6b3c3e6e924b12eb0a98b71), with the corrections he merged on 25 December in [#473](https://github.com/OpenLogicProject/OpenLogic/pull/473), [#475](https://github.com/OpenLogicProject/OpenLogic/pull/475), [#480](https://github.com/OpenLogicProject/OpenLogic/pull/480) and [#481](https://github.com/OpenLogicProject/OpenLogic/pull/481). The releases with the PDFs, EPUBs and web pages were made before that and follow [`1e06e297`](https://github.com/OpenLogicProject/OpenLogic/tree/1e06e2971852f07bdf23116ed981ad50ede6f7f4) of 23 December; new ones come after the next release of the Open Logic Text. What is merged from now on comes into all editions in one round again.
 
 [Choose a language](https://kokunoyumeto.github.io/OpenLogic-translations/) · [All languages on one page, with download links](https://openmaths.org/editions/open-logic/) · [The English textbooks as web pages and EPUB](https://github.com/KokunoYumeto/OpenLogic-translations/releases/tag/english-textbooks-html-epub-2026-12-23.3)
 
@@ -62,25 +62,26 @@ Each edition has the whole text (722 files) and the seven textbooks **SLC** (*Se
 
 - **Read beside the English.** Between 22 and 24 December every edition but the Urdu was read from beginning to end next to Richard Zach's text, sentence by sentence, by a model that had not translated the passage itself: Chinese, French, Hindi (formal), Indonesian, Pashto, Punjabi (Shahmukhi), Spanish, Tamil, Telugu and Turkish by Claude Opus 5.5 (Anthropic, effort extra high); Arabic (both), Bengali, Dutch (both), Gujarati, Hindi (everyday), Javanese, Marathi, Persian, Punjabi (Gurmukhi) and Ukrainian by Claude Opus 5.6 (Anthropic, effort high and extra high). What they found was corrected: between a few hundred and some five thousand places in an edition. The Urdu was made from the everyday Hindi; it was read whole as Urdu, and the introductions, the history and all explanations beside the English.
 - **How much such a reading finds.** In seven of these readings we had put in errors on purpose, 1,001 in all. 934 were found. So expect that errors are left.
+- **The corrections of 25 December,** some 210 passages in each edition, were translated by Claude Opus 5.6 (Anthropic, effort high), into Ukrainian by GPT-6.2 Sol (OpenAI, reasoning effort high). Another instance of Claude Opus 5.6 (effort medium) then read every passage beside the English; of 92 corrections that we had left out on purpose it found 90. A program compared all formulas in them with his.
 - **They print what the English prints.** We do not correct Richard Zach's text in a translation, and there are no notes of ours in the books. Corrections of the English go to him as pull requests (section 5).
 - **Every PDF** was built without errors and without open references, and the pages with lines that run far into the margin were looked at.
 - **No person who knows the language has read an edition in full.** That is the most useful thing anyone could do for them, even for a single chapter.
 
 ## 4. When the English text changes
 
-- The folder `content/` of an edition has the same files as `content/` of the English text, so a change in an English file belongs in the file of the same name. The README of an edition names the revision it follows. What has changed in the English since then: `git diff <revision>..master -- content textbooks`, for example with `1e06e297`.
+- The folder `content/` of an edition has the same files as `content/` of the English text, so a change in an English file belongs in the file of the same name. The README of an edition names the revision it follows. What has changed in the English since then: `git diff <revision>..master -- content textbooks`, for example with `b7816c38`.
 - We follow after a group of merges, all editions in one round. Until then an edition keeps saying which revision it follows, in its README and here. An older translation still builds with a newer Open Logic, as long as the names of the files stay the same.
 - You can also change a translation yourself: pull requests to an edition are welcome, and everything is under CC BY 4.0.
 
 ## 5. Corrections of the English text
 
-Our pull requests with corrections, one for each part of the book, are in [OpenLogicProject/OpenLogic](https://github.com/OpenLogicProject/OpenLogic/pulls). Open on the evening of 23 December: #470, #472, #473, #475 to #477, #479 to #484, and #499 (derivations in the axiomatic systems consist of sentences, as Richard Zach asked in #474).
+Our pull requests with corrections, one for each part of the book, are in [OpenLogicProject/OpenLogic](https://github.com/OpenLogicProject/OpenLogic/pulls). Open on 27 December: #470, #472, #476, #477, #479, #482 to #484, and #499 (derivations in the axiomatic systems consist of sentences, as Richard Zach asked in #474); #520 brings the templates in `locale/` up to date.
 
-- **In any order.** On 23 December all of them, with #474 and #500, were merged into `dd0d6454` in three different orders: no conflict, and always the same text. The complete text then builds without an error (1,126 pages).
-- **Where to look first.** Each of them but #499 opens with "What matters most here": the definitions, statements and proofs that are wrong as printed, and exercises that cannot be solved. The complete list follows below it, file by file, with reasons.
+- **In any order.** On 23 December all that were open then, with #474 and #500, were merged into `dd0d6454` in three different orders: no conflict, and always the same text. The complete text then builds without an error (1,126 pages).
+- **Where to look first.** Each of them but #499 and #520 opens with "What matters most here": the definitions, statements and proofs that are wrong as printed, and exercises that cannot be solved. The complete list follows below it, file by file, with reasons.
 - **Take what you like.** Maintainers may change our branches directly. What you do not want can simply be left out; we follow whatever is merged.
 
-Merged on 22 and 23 December: #471, #474, #478 and #500 (corrections), #486, #487, #489 to #492, #494 to #498, #501 and #502 (words of a language, fonts, the bibliography with biblatex, `misc/locales` and its table, the direction of the index pages).
+Merged on 25 December: #473, #475, #480 and #481 (corrections). Merged on 22 and 23 December: #471, #474, #478 and #500 (corrections), #486, #487, #489 to #492, #494 to #498, #501 and #502 (words of a language, fonts, the bibliography with biblatex, `misc/locales` and its table, the direction of the index pages).
 
 ## 6. What is not good yet
 

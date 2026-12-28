@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{lmodern,microtype,booktabs,longtable,array,graphicx,xcolor,textcomp}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,frame=leftline,framerule=.6pt,xleftmargin=1em,language=[LaTeX]TeX,keywordstyle=,commentstyle=\color{black!60}}
+\setlength{\LTcapwidth}{\linewidth}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.55em plus .1em}
+\emergencystretch=3em
+\newcommand{\pr}[1]{\href{https://github.com/OpenLogicProject/OpenLogic/pull/#1}{\##1}}
+\DeclareUrlCommand\file{\def\UrlFont{\ttfamily\small}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\hypersetup{pdftitle={Page check of the French edition of the Open Logic Text},pdfauthor={Claude Opus 5.6, for KokunoYumeto}}
+\title{Page check of the French edition\\ of the Open Logic Text}
+\author{Claude Opus 5.6 (effort max), AI assistant, for KokunoYumeto}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+
+\section{What was compared}
+
+The French edition of the Open Logic Text was checked page by page after Pedro Sá de Lima's protocol of December 2026. The published build is release v1.8.0 of 24 December. The new build is the text that stands on GitHub now, on Open Logic \texttt{b7816c38} (27 December), built with TeX Live on GitHub's servers. Page numbers below are pages of the PDF files; ``complete'' is the complete text, the seven books are named by their short names, and the English pages are those of the builds of 26 December on \url{builds.openlogicproject.org}.
+
+Every page was paired by a program with the published page that holds the same text, and measured: white at the foot and between blocks, headings and heads of statements, marks and text outside the text block. This was done with two builds. The first, of 27 December, also had the trial rules of Section~\ref{sec:cures}. In its complete text and seven screen books every page that had changed was looked at as an image, and doubtful places were enlarged and compared with the published page and with the English; the print versions were looked at where a measure differed from the screen version. The second is the text as it stands on GitHub, without those rules. It was measured in the same way, and the pages that the measure marked were looked at. The numbers below are those of the second build.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{screen} & \multicolumn{2}{c}{print} & English,\\
+ & & published & new & published & new & screen\\
+\midrule
+complete text &  & 1,170 & 1,170 & -- & -- & 1,122\\
+\emph{Sets, Logic, Computation} & slc & 463 & 464 & 462 & 463 & 438\\
+\emph{Incompleteness and Computability} & ic & 353 & 350 & 352 & 349 & 331\\
+\emph{Boxes and Diamonds} & bd & 339 & 339 & 338 & 338 & 318\\
+\emph{Set Theory} & settheory & 288 & 287 & 288 & 286 & 264\\
+\emph{Intermediate Logic} & il & 583 & 582 & 582 & 581 & 548\\
+\emph{What If\kern0pt?} & wi & 374 & 374 & 373 & 373 & 351\\
+\emph{Sequents, Proofs, Types} & spt & 392 & 391 & 391 & 390 & 366\\
+\bottomrule
+\end{tabular}
+\caption{Pages of the French PDFs (published: release v1.8.0; together 6,748 and 6,737) and of the English ones. The seven covers were looked at as well.}
+\end{table}
+
+\section{What is the same, and what changed}
+
+\textbf{Wording and numbering.} The wording differs only where the text was changed since the release: by the corrections of Pedro Sá de Lima merged on 25 December, and by corrections of the French. Every difference was traced to its line in the source. The numbers of sections, statements, equations, figures and tables are the same.
+
+\textbf{Design.} The release already stood on the new style files, so the design changes of the Portuguese report (its Table~3) are on both sides here. New is that \emph{Sets, Logic, Computation} and \emph{Set Theory} in French have the common layout of the textbooks, where they had one of their own.
+
+\textbf{A fault of our own, repaired.} Our translations have a rule that fits formulas too wide for the line. It put the end-of-proof mark on a line of its own below a closing \texttt{align*} or \texttt{multline*}, where the original has it in the last line of the formula. With \pr{511} merged, the mark would also have moved on every run, and \texttt{latexmk} would have stopped with ``Maximum runs of pdflatex reached'' (tried with the Spanish \emph{What If}: eight runs; with the repair four). The repair is in all 23 translations. A protocol of one \LaTeX{} run (\file{markrec.tex} and \file{markeval.py}, Section~\ref{sec:files}) names the formula or the list to which each mark goes: of the 1,792 proofs in the complete text and the seven books, none has its mark at a wrong place now, in any of the 23. In our Chinese edition about 180 proofs had the mark at the last formula or list inside the proof instead of at the end: a line that ends with a Chinese character leaves no space before \texttt{\textbackslash end}, and \file{keytheorems} takes the space for the sign that text ends the proof. That is repaired too; place 13 of the table is the same fault in the English source.
+
+\section{What the pages showed}
+
+The table gives each fault of the layout once, with a place in the English where it is seen there too. None of them is a fault of the French: 1 to 12 come from the style files or from packages, 13 from the English source, 14 from the main files. ``Rule'' is the number of the cure in \file{layout-rules.tex} (Section~\ref{sec:cures}).
+
+\begingroup\small
+\begin{longtable}{@{}r L{6.3cm} L{4.0cm} L{3.9cm}@{}}
+\toprule
+ & What is seen & In the English & Cure\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & \textbf{Text printed across a portrait}, and the next life set narrow beside nothing. The run-in head ``Further Reading'' makes \file{wrapfig} forget its narrow lines (Figure~\ref{fig:portrait}). & slc 408 (Church, then Gentzen) & rule 1\\
+2 & \textbf{The heading of a biography alone at the foot.} \file{wrapfig} puts a permitted break right after the heading, or a forced one when the page is nearly full. & il 536 (D.11) & rule 2\\
+3 & \textbf{A heading with one line of its paragraph at the foot.} LaTeX forbids the break only within the group in which the paragraph begins; \texttt{explain}, \texttt{intro} and \texttt{digress} end before the paragraph does, and a reference or \texttt{!!\textasciicircum a\{formula\}} in front is a group too. & ic 201 (8.5), 261 (B.5) & rule 3\\
+4 & \textbf{A heading alone before an editorial remark} in the complete text: the frame of \texttt{editorial} has the same \texttt{\textbackslash MakeFramed} as the rule frames of \pr{519}. & complete 689 (47.2) & rule 4\\
+5 & \textbf{A page pulled apart before a long derivation} in the complete text: its pages are equally high and displays may not be divided, so a long one moves to the next page as a whole. & complete 592 (37.8, L\"ob) & rule 5\\
+6 & \textbf{Contents:} the number of part XVIII runs into its title. & complete 23 & rule 6\\
+7 & \textbf{Bookmarks lose the formulas in titles:} ``-Definable Arithmetical Functions''. & 22 in complete, four in ic & rule 7\\
+8 & \textbf{A divided formula:} \texttt{multline*} with only ``$X=$'' at the foot, because six books allow breaks in displays. & not at a page end now & \texttt{\textbackslash interdisplay\-linepenalty=10000} at the beginning of \texttt{multline} and \texttt{multline*}\\
+9 & \textbf{End-of-proof marks outside the text block,} 3 to 19\,pt, beside a \texttt{multline*} or \texttt{align*} that fills the line. & ic 235, 276; il 150; settheory 100; slc 151; spt 260; wi 199 & none here; \pr{511} covers marks beside other displays\\
+10 & \textbf{``Proof.'' alone at the foot} before a derivation: \texttt{derivation} is a trivlist and allows the break. & bd 62, 63; wi 124, 127; complete 732, 733 & see below\\
+11 & \textbf{A closing bracket at the beginning of a line} in \texttt{\$\textbackslash tuple\{A, <\}\$}, after the relation sign. & settheory 151, 152; complete 416 & \texttt{\textbackslash nobreak} before the bracket of \texttt{\textbackslash closeTuple}\\
+12 & \textbf{A divided title:} ``Counter-/factuals''. & bd 180 & no division in chapter and part titles\\
+13 & \textbf{An end-of-proof mark in the middle of the proof.} The option \texttt{auto-qed} of \file{keytheorems} knows by the space before \texttt{\textbackslash end} that a proof ends with text. There is none after \texttt{\textbackslash dots} at the end of a line and after ``!''; and a list with a blank line before its last \texttt{\textbackslash tagitem}, which prints nothing, is not counted. The mark then goes to the last display before. & complete 69 (Theorem 4.18), 86 (5.4), 158 (10.22); slc 81 and il 83 (4.18), settheory 92 (Theorem 6.4) & \texttt{\textbackslash dots\{\}}, \texttt{!\{\}}, no blank line there\\
+14 & \textbf{Print pages pulled apart.} \file{slc-print.tex}, \file{ic-print.tex} and \file{il-print.tex} have no \texttt{\textbackslash raggedbottom}; the screen versions have it, and so have the print versions of the other three textbooks with this layout. 48 English print pages are 36 to 126\,pt longer than the screen page with the same text. & slc-print 25, 45, 168; ic-print 286; il-print 47, 77 & the line in the three files\\
+\end{longtable}
+\endgroup
+
+On 10: \texttt{\textbackslash @beginparpenalty\textbackslash @M\textbackslash interlinepenalty\textbackslash @M} at the beginning of \texttt{derivation} ends it, but a derivation cannot be divided, and in a test with the French \emph{Boxes and Diamonds} three pages in a row then ended with 36 to 41\,\% white.
+
+On 13: the author of \file{keytheorems} has had a report since 28 December 2026 (\url{https://github.com/mbertucci47/keytheorems/issues/79}). The three small changes in the text help without waiting for the package.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.94\linewidth]{fig_portrait.png}
+\caption{The life of Alonzo Church. Left: \emph{slc}, page 408, as it is; middle: the same page with rule~1; right: the French \emph{ic} as it is now, page 334. The photographs are replaced by grey fields.}
+\label{fig:portrait}
+\end{figure}
+
+\section{What is left in the French, and what became better}
+
+These places are in the French PDFs as they stand on GitHub now. A star marks those that the release does not have.
+\begin{itemize}\itemsep.1em
+\item \textbf{A heading alone at the foot,} twelve times: bd 35, 289; ic 236; il 97, 291*; settheory 89*; spt 101, 374, 387; wi 42, 125; complete 61. In print the same headings stand alone, one page earlier, and slc 94* and 290* as well. With \pr{506} to \pr{514} merged, which was tried on the same servers, eleven of the twelve are gone and complete 61 is left.
+\item \textbf{A heading with only the first line of its paragraph:} ic 207, il 274, and in print also slc 273* and 325* (place 3 of the table).
+\item \textbf{The text across the portrait of Church:} ic 334 (place 1; Figure~\ref{fig:portrait}).
+\item \textbf{Stretched heads of statements,} 743 in all 15 PDFs together, the subject of \pr{509}. With the nine merged there are none.
+\item \textbf{White between the blocks,} where the pages are equally high: complete 247*, 484*, 781*, 968* (place 5) and settheory 22*. In the print versions of slc, ic and il, 54 pages are pulled apart by 36\,pt or more (51 in the release), for the reason given at place 14.
+\item \textbf{White of 15 to 25\,\% at the foot,} because a figure, a derivation or a frame did not fit: slc 50*, 199*, 356*; wi-print 88*; complete 368*.
+\item \textbf{Outside the text block:} one line of the complete text (675, 5\,pt), and a brace or a label beside a wide derivation in ic 263, il 499 and spt 60, 62, 63 (9 to 14\,pt). No end-of-proof mark stands outside (place 9).
+\end{itemize}
+
+On the other side, 64 pages that had 15\,\% or more of white at the foot in the release no longer have it, 52 of them in slc and settheory; 22 pages no longer have a wide gap between the blocks; a page number in the contents of bd, spt and wi, which stood 16\,pt outside the text, and four lines of the complete text, which stood 4 to 24\,pt outside (pages 457, 613, 758 and 845 of the release), are in place. The headings ic 120 and il 424 of the release do not stand alone any more.
+
+With the nine merged, a coloured frame begins with a single line under a heading at the foot three times: ic 72, il 260 and il 371 of that build. \pr{506} allows this on purpose, so that the heading need not move.
+
+\section{The cures, and how they were tried}\label{sec:cures}
+
+The cures for 1 to 7 stand with comments in one file of 114 lines, \url{https://github.com/KokunoYumeto/OpenLogic/blob/layout-rules/layout-rules.tex}. Nothing uses this file. In the English \emph{slc}, \emph{ic}, \emph{il} and the complete text it cures the places above, without errors; there the pages that end with a heading, or with a heading and one line, go from 5 to 3 in \emph{ic}, from 2 to 1 in \emph{il} and from 9 to 7 in the complete text; \emph{slc} keeps its one. Six of those that are left are headings directly before a framed statement or a problem (slc 160, il 160, ic 223, complete 180, 337, 494), the subject of \pr{507}; the other six have a paragraph, a statement or a problem of one line below them. No book gets longer.
+
+The first version of the file held more: rules that only the translations need, copies of \pr{506}, \pr{507}, \pr{510} and \pr{519}, and a rule that kept the names in cross-references (``Definition 3.4'') undivided. This last one is not suited to the original: in the English complete text, which has little extra stretch, 74 lines instead of 48 stuck out by more than 15\,pt. It is gone from the file.
+
+As a test, the longer first version was also built with all 23 translations, complete text and seven books, 22 PDFs in each language, on \texttt{b7816c38}: no PDF had an error, an undefined reference or a missing character. Table~\ref{tab:all} counts, over the complete text and the seven screen books, before and after. No translation has these rules now.
+
+\begingroup\small\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{@{}l rr rr rr rr rr@{}}
+\caption{The 23 editions without and with the longer first version of the rules; in each pair the first number is before, the second after. Pages: the complete text; the other columns: the complete text and the seven screen books together. Headings: sections and lists of problems; unnumbered subheadings are not counted. Arabic and Shahmukhi are counted in both of their versions.\label{tab:all}}\\
+\toprule
+ & \multicolumn{2}{c}{pages,} & \multicolumn{2}{c}{heading alone} & \multicolumn{2}{c}{heading with} & \multicolumn{2}{c}{pages 15\,\% white} & \multicolumn{2}{c}{text across}\\
+Edition & \multicolumn{2}{c}{complete text} & \multicolumn{2}{c}{at the foot} & \multicolumn{2}{c}{one line there} & \multicolumn{2}{c}{or more at the foot} & \multicolumn{2}{c}{a portrait}\\
+\midrule
+\endfirsthead
+\toprule
+Edition & \multicolumn{2}{c}{pages} & \multicolumn{2}{c}{alone} & \multicolumn{2}{c}{one line} & \multicolumn{2}{c}{white} & \multicolumn{2}{c}{portrait}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Arabic & 929 & 926 & 2 & 0 & 16 & 53 & 550 & 453 & 0 & 0\\
+Arabic, classical & 916 & 907 & 1 & 0 & 3 & 14 & 307 & 231 & 0 & 0\\
+Bengali & 1,045 & 1,032 & 8 & 0 & 10 & 16 & 238 & 207 & 0 & 0\\
+Chinese & 975 & 963 & 6 & 0 & 16 & 21 & 229 & 191 & 0 & 0\\
+Dutch & 1,199 & 1,190 & 5 & 0 & 8 & 12 & 270 & 242 & 2 & 0\\
+Dutch, everyday & 1,177 & 1,170 & 8 & 0 & 7 & 11 & 272 & 253 & 1 & 0\\
+French & 1,171 & 1,148 & 10 & 0 & 5 & 7 & 289 & 242 & 2 & 0\\
+Gujarati & 1,038 & 1,031 & 2 & 0 & 12 & 15 & 238 & 227 & 0 & 0\\
+Hindi & 1,038 & 1,030 & 3 & 0 & 10 & 14 & 233 & 220 & 2 & 0\\
+Hindi, everyday & 1,065 & 1,059 & 13 & 0 & 14 & 18 & 262 & 228 & 0 & 0\\
+Indonesian & 1,235 & 1,226 & 7 & 0 & 3 & 9 & 282 & 242 & 0 & 0\\
+Javanese & 1,191 & 1,182 & 15 & 0 & 7 & 19 & 267 & 228 & 0 & 0\\
+Marathi & 1,048 & 1,036 & 7 & 0 & 7 & 12 & 222 & 208 & 0 & 0\\
+Pashto & 1,127 & 1,116 & 7 & 0 & 8 & 16 & 246 & 234 & 1 & 0\\
+Persian & 980 & 973 & 1 & 0 & 3 & 18 & 318 & 224 & 0 & 0\\
+Punjabi (Gurmukhi) & 1,103 & 1,097 & 7 & 0 & 4 & 9 & 270 & 225 & 0 & 0\\
+Punjabi (Shahmukhi) & 1,542 & 1,529 & 18 & 0 & 21 & 45 & 704 & 582 & 0 & 0\\
+Spanish & 1,201 & 1,191 & 4 & 0 & 5 & 8 & 291 & 255 & 1 & 0\\
+Tamil & 1,504 & 1,501 & 8 & 0 & 6 & 8 & 275 & 250 & 0 & 0\\
+Telugu & 1,105 & 1,096 & 4 & 0 & 11 & 8 & 255 & 242 & 2 & 0\\
+Turkish & 1,151 & 1,142 & 7 & 0 & 3 & 10 & 254 & 227 & 3 & 0\\
+Ukrainian & 1,210 & 1,202 & 5 & 0 & 5 & 10 & 281 & 248 & 0 & 0\\
+Urdu, everyday & 1,609 & 1,597 & 6 & 0 & 12 & 15 & 409 & 321 & 0 & 0\\
+\midrule
+all & & & 154 & 0 & 196 & 368 & 6,962 & 5,980 & 14 & 0\\
+\end{longtable}
+\endgroup
+
+Pages with white at the foot include the last pages of chapters. The headings with one line below them that are left were looked at: they are paragraphs, exercises and statements of a single line, and coloured frames that begin with one line. There are more of them than before because our editions keep a room of seven lines below every section heading, which costs white, and in this test they did not.
+
+\section{Small places in the English source}
+
+None changes the mathematics.
+\begin{itemize}\itemsep.1em
+\item \texttt{\textbackslash Cut} before a plain space swallows it: ``has no proof without Cutwhen'' (\file{normal-modal-logic/sequent-calculus/more-rules.tex}, line 299; bd 138, wi 205, complete 788) and ``over Cutbecause'' (\file{proof-theory/cut-elimination/introduction.tex}, line 105; spt 51, complete 974).
+\item \file{first-order-logic/syntax-and-semantics/satisfaction.tex}, line 228: \texttt{\textbackslash intertext} is the last line of the \texttt{align*} and leaves an empty line below it; the sentence belongs after \texttt{\textbackslash end\{align*\}}.
+\item The relation sign stands before \texttt{\&} and loses the space after it, five times: \file{lambda-calculus/introduction/currying.tex} 47, 48; \file{lambda-calculus/lambda-definability/primitive-recursive-functions.tex} 78, 81; \file{methods/induction/structural-induction.tex} 25.
+\item \file{set-theory/story/grundgesetze.tex}, line 49: \texttt{[in \textbackslash emph\{Grundgesetze\}.]} has a full stop inside the brackets; the head adds its own.
+\item \file{incompleteness/theories-computability/theories-computability.tex}: the editorial remark stands before \texttt{\textbackslash olchapter}, so it is printed at the end of chapter 35 (complete 573).
+\item The label \texttt{sfr:siz:red:prob:nat-nat} is defined in \file{reduction.tex} (line 108) and in \file{reduction-alt.tex} (line 106); the complete text reads both.
+\item A tie beside a space prints a doubled space: \file{covered-structures.tex} 37, \file{intro-semantics.tex} 30, \file{introduction.tex} 50, all in \file{first-order-logic/syntax-and-semantics}.
+\item The glossary of \emph{Sets, Logic, Computation} prints ``it is inconsistent..'' (slc 424); its entry is the only one with its own full stop.
+\end{itemize}
+
+One fault is neither in the files of the Open Logic Text nor in ours: with \file{babel-french} 4.1c (8 November 2026) every contents number with a capital letter prints as ``partie'' (``A.1 Cantor'' becomes ``partie Cantor''). The French build of 26 December on \url{builds.openlogicproject.org} shows it. \texttt{\textbackslash frenchsetup\{TocPartNameFull=false\}} avoids it; our French files have the line, and the author of the package has had a report since 28 December 2026.
+
+\section{Files}\label{sec:files}
+
+All of this stands in \url{https://github.com/KokunoYumeto/OpenLogic-translations/tree/main/textbook-editions/page-check}:
+\begin{itemize}\itemsep.1em
+\item \file{pages-fr.tsv}: one line for every page of the new PDFs, with the page of the release that has the same text, what changed, the white at the foot and between two blocks, and what the measure marked;
+\item \file{programs/}: the programs that measured the pages, paired them and compared them;
+\item \file{marks/}: the protocol of the end-of-proof marks. \file{marks.sh} runs it on the complete text and the seven books; one run is enough, and no earlier \file{.aux} file is needed;
+\item the source of this report.
+\end{itemize}
+The programs are in the public domain (CC0 1.0). The pages shown in Figure~\ref{fig:portrait} are from the Open Logic Text (CC BY 4.0).
+
+\end{document}

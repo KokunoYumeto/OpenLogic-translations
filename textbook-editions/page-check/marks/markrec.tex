@@ -1,0 +1,14 @@
+% protocol of the end-of-proof marks (one pass is enough, no .aux needed). Claude Opus 5.6 at effort max, 28 Dec 2026
+% COUNT = the number of displays and lists counted so far in this proof, at the end of a display or list; PROOFEND = what stands before \end{proof};
+% MARKREC = keytheorems takes the proof for one that ends with display or list number m (the mark goes there in the next run); QEDHERE = the mark is set there in this run
+\makeatletter\ExplSyntaxOn
+\cs_new_protected:Npn \zzm_say:n #1 { \cs_set:Npe \zzm_tmp: { #1 | \int_use:N \g__keythms_thmmarks_absthm_int | \int_use:N \g__keythms_thmmarks_envwithin_int | \CurrentFilePath / \CurrentFile : \the \inputlineno | \ifhmode h \else v \fi | \dim_eval:n { \lastskip } | \int_eval:n { \lastnodetype } } \exp_args:No \typeout { \zzm_tmp: } }
+\cs_set_eq:NN \zzm_record: \__keythms_thmmarks_record:
+\cs_set_protected:Npn \__keythms_thmmarks_record: { \zzm_say:n { MARKREC } \zzm_record: }
+\hook_gput_code:nnn { env/proof/end } { zzm } { \zzm_say:n { PROOFEND } }
+\hook_gset_rule:nnnn { env/proof/end } { zzm } { before } { keytheorems }
+\clist_map_inline:nn { equation*, multline*, gather*, align*, equation, multline, align, gather, alignat, enumerate, description, itemize, list, verbatim, quote, quotation, center, tabbing }
+  { \hook_gput_code:nnn { env/#1/after } { zzm } { \bool_if:NT \l__keythms_thmmarks_qedthm_bool { \zzm_say:n { COUNT } } } }
+\cs_set_eq:NN \zzmqedhere \qedhere
+\cs_set_protected:Npn \qedhere { \zzm_say:n { QEDHERE } \zzmqedhere }
+\ExplSyntaxOff\makeatother

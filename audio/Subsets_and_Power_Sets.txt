@@ -1,0 +1,49 @@
+Subsets and Power Sets.
+
+Explanation.
+
+We will often want to compare sets. And one obvious kind of comparison one might make is as follows: everything in one set is in the other too. This situation is sufficiently important for us to introduce some new notation.
+
+Definition: Subset.
+
+If every element of a set A is also an element of B, then we say that A is a subset of B, and write A subseteq B. If A is not a subset of B we write A is not a subset of B. If A is a subset of B but A is not equal to B, we write A is a proper subset of B and say that A is a proper subset of B.
+
+Example 4.
+
+Every set is a subset of itself, and the empty set is a subset of every set. The set of natural even numbers is a subset of the set of natural numbers. Also, the set a, b is a subset of the set a, b, c. But the set containing a, b, and e is not a subset of the set containing a, b, and c.
+
+Example 5.
+
+The number 2 is an element of the set of integers, whereas the set of even numbers is a subset of the set of integers. However, a set may happen to both be an element and a subset of some other set, for example, the singleton set containing 0 is an element of the set containing 0 and the singleton set containing 0 and also the singleton set containing 0 is a subset of the set containing 0 and the singleton set containing 0.
+
+Extensionality gives a criterion of identity for sets: A equals B if and only if every element of A is also an element of B and vice versa. The definition of “subset” defines A is a subset of B precisely as the first half of this criterion: every element of A is also an element of B. Of course the definition also applies if we switch A and B: that is, B is a subset of A if and only if every element of B is also an element of A. And that, in turn, is exactly the “vice versa” part of extensionality. In other words, extensionality entails that sets are equal if and only if they are subsets of one another.
+
+Proposition.
+
+A equals B if and only if both A is a subset of B and B is a subset of A.
+
+Now is also a good opportunity to introduce some further bits of helpful notation. In defining when A is a subset of B we said that “every element of A is and so on,” and filled the “and so on” with “an element of B”. But this is such a common shape of expression that it will be helpful to introduce some formal notation for it.
+
+Definition.
+
+for every x in A, phi abbreviates for every x, if x is in A then phi. Similarly, there exists an x in A such that phi abbreviates there exists an x such that x is in A and phi.
+
+Using this notation, we can say that A is a subset of B if and only if for every x in A, x is in B.
+
+Now we move on to considering a certain kind of set: the set of all subsets of a given set.
+
+Definition: Power Set.
+
+The set consisting of all subsets of a set A is called the power set of A, written the power set of A. The power set of A equals the set of B such that B is a subset of A.
+
+Example 6.
+
+What are all the possible subsets of the set containing a, b, and c? They are: the empty set, the singleton set containing a, the singleton set containing b, the singleton set containing c, the set containing a and b, the set containing a and c, the set containing b and c, the set containing a, b, and c. The set of all these subsets is the power set of the set a, b, c: the power set of the set a, b, c equals the set containing the empty set; the singleton a; the singleton b; the singleton c; the sets a, b; b, c; a, c; and a, b, c.
+
+Exercise 2.
+
+List all subsets of the set containing a, b, c, and d.
+
+Exercise 3.
+
+Show that if A has n elements, then the power set of A has 2 to the n power elements.

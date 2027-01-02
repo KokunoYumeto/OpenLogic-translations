@@ -1,0 +1,127 @@
+Unions and Intersections.
+
+Explanation.
+
+In the Extensionality section, we introduced definitions of sets by abstraction, that is, definitions of the form the set of x such that phi of x. Here, we invoke some property phi, and this property can mention sets we've already defined. So for instance, if A and B are sets, the set the set of x such that x is in A or x is in B consists of all those objects which are elements of either A or B, that is, it's the set that combines the elements of A and B. We can visualize this as in the union diagram, where the highlighted area indicates the elements of the two sets A and B together.
+
+The union A union B of two sets is the set of elements of A together with those of B.
+
+Union of A and B: elements in A or B. The highlighted region contains every element in A or B, including elements in both sets.
+
+Set A.
+
+The left boundary.
+
+Set B.
+
+The right boundary.
+
+Highlighted region.
+
+The highlighted region contains every element in A or B, including elements in both sets.
+
+This operation on sets—combining them—is very useful and common, and so we give it a formal name and a symbol.
+
+Definition: Union.
+
+The union of two sets A and B, written A union B, is the set of all things which are elements of A, B, or both. A union B equals the set of x such that x is in A or x is in B.
+
+Example 10.
+
+Since the multiplicity of elements doesn't matter, the union of two sets which have an element in common contains that element only once, for example, the set a, b, c union the set a, 0, 1 equals the set a, b, c, 0, 1.
+
+The union of a set and one of its subsets is just the bigger set: the set a, b, c union the singleton a equals the set a, b, c.
+
+The union of a set with the empty set is identical to the set: the set a, b, c union the empty set equals the set a, b, c.
+
+Exercise 4.
+
+Prove that if A is a subset of B, then A union B equals B.
+
+Explanation.
+
+We can also consider a “dual” operation to union. This is the operation that forms the set of all elements that are elements of A and are also elements of B. This operation is called intersection, and can be depicted as in the intersection diagram.
+
+The intersection A intersect B of two sets is the set of elements they have in common.
+
+Intersection of A and B: elements common to both. The highlighted region is the overlap containing the elements that belong to both A and B.
+
+Set A.
+
+The left boundary.
+
+Set B.
+
+The right boundary.
+
+Highlighted region.
+
+The highlighted region is the overlap containing the elements that belong to both A and B.
+
+Definition: Intersection.
+
+The intersection of two sets A and B, written A intersect B, is the set of all things which are elements of both A and B. A intersect B equals the set of x such that x is in A and x is in B. Two sets are called disjoint if their intersection is empty. This means they have no elements in common.
+
+Example 11.
+
+If two sets have no elements in common, their intersection is empty: the set a, b, c intersect the set 0, 1 equals the empty set.
+
+If two sets do have elements in common, their intersection is the set of all those: the set a, b, c intersect the set a, b, d equals the set a, b.
+
+The intersection of a set with one of its subsets is just the smaller set: the set a, b, c intersect the set a, b equals the set a, b.
+
+The intersection of any set with the empty set is empty: the set a, b, c intersect the empty set equals the empty set.
+
+Exercise 5.
+
+Prove rigorously that if A is a subset of B, then A intersect B equals A.
+
+Explanation.
+
+We can also form the union or intersection of more than two sets. An elegant way of dealing with this in general is the following: suppose you collect all the sets you want to form the union (or intersection) of into a single set. Then we can define the union of all our original sets as the set of all objects which belong to at least one element of the set, and the intersection as the set of all objects which belong to every element of the set.
+
+Definition.
+
+If A is a set of sets, then the union of A is the set of elements of elements of A: The union of A equals the set of x belonging to an element of A; that is, the set of x for which there is a B in A with x in B.
+
+Definition.
+
+If A is a set of sets, then the intersection of A is the set of objects which all elements of A have in common: The intersection of A equals the set of x belonging to every element of A; that is, the set of x such that for every B in A, x is in B.
+
+Example 12.
+
+Suppose A equals the set whose elements are the set a, b; the set a, d, e; and the set a, d. Then The union of A equals the set containing a, b, d, and e and The intersection of A equals the singleton set containing a.
+
+Exercise 6.
+
+Show that if A is a set and A is an element of B, then A is a subset of the union of B.
+
+We could also do the same for a sequence of sets A sub 1, A sub 2, and so on. The union over i of A sub i equals the set of x belonging to at least one A sub i; the intersection over i of A sub i equals the set of x belonging to every A sub i.
+
+When we have an index of sets, that is, some set I such that we are considering A sub i for each i is an element of I, we may also use these abbreviations: the union over i in I of A sub i equals the union of the set of A sub i for i in I; the intersection over i in I of A sub i equals the intersection of the set of A sub i for i in I.
+
+Finally, we may want to think about the set of all elements in A which are not in B. We can depict this as in the difference diagram.
+
+The difference A set minus B of two sets is the set of those elements of A which are not also elements of B.
+
+Difference A minus B: elements in A but not B. The highlighted region is the part of A outside B, containing elements in A that are not in B.
+
+Set A.
+
+The left boundary.
+
+Set B.
+
+The right boundary.
+
+Highlighted region.
+
+The highlighted region is the part of A outside B, containing elements in A that are not in B.
+
+Definition: Difference.
+
+The set difference A set minus B is the set of all elements of A which are not also elements of B, that is, A set minus B equals the set of x such that x is in A and x is not in B.
+
+Exercise 7.
+
+Prove that if A is a proper subset of B, then B set minus A is not the empty set.

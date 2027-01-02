@@ -164,6 +164,15 @@ These links identify the published release for each work and language. The langu
 [Download filenames, sizes and source-provided checksums](catalogue/releases.json).
 <!-- releases:end -->
 
+## Glossaries
+
+The technical words of the translations are collected in glossaries, which anyone may use for other translations:
+
+- [one glossary for each language](https://github.com/KokunoYumeto/mathematical-glossaries/blob/main/CATALOGUE.md#logic-the-open-logic-text)
+- [the words that the definitions of the Open Logic Text introduce, in 22 languages side by side](https://github.com/KokunoYumeto/mathematical-glossaries/blob/main/lists/openlogic_defined-terms_22-languages.tsv)
+
+All our glossaries together: [look up a word](https://kokunoyumeto.github.io/mathematical-glossaries/) · [the whole collection](https://github.com/KokunoYumeto/mathematical-glossaries).
+
 ## Feedback, requests and commissions
 
 These editions are made by AI, and their maintainer does not speak most of their languages. Comments and corrections from readers of any edition, and from anyone who knows a language or a field better, are what make them work: please [open an issue](https://github.com/KokunoYumeto/OpenLogic-translations/issues) here or in the edition's repository. Requests for new editions, languages or formats are welcome too. This work is done unpaid, as far as computing time allows; if you would like a version of this or similar work made, we are glad to take it on as a commission, and support through [GitHub Sponsors](https://github.com/sponsors/KokunoYumeto) helps.
